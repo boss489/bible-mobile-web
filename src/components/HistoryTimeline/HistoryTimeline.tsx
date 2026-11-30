@@ -44,6 +44,7 @@ import type {
   TimelineViewState,
 } from '../../types/history';
 import { canonicalIdToScriptureRef } from '../../utils/verseId';
+import { getCurrentChurchSeason } from '../../utils/churchCalendar';
 import { DedicatedEraChartView } from './DedicatedEraChartView';
 import { TimelineStudyNotesView } from './TimelineStudyNotesView';
 import { TimelineVerticalView } from './TimelineVerticalView';
@@ -136,6 +137,13 @@ export function HistoryTimeline({
   const categoryFilter: TimelineCategoryFilter = 'ALL';
   const [activeEraId, setActiveEraId] = useState<HistoryEraId | null>(defaultEraId);
   const [selection, setSelection] = useState<TimelineSelection | null>(defaultSelection);
+  const [today, setToday] = useState(() => new Date());
+
+  useEffect(() => {
+    const nextMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+    const timer = window.setTimeout(() => setToday(new Date()), nextMidnight.getTime() - Date.now() + 100);
+    return () => window.clearTimeout(timer);
+  }, [today]);
 
   // 모바일 가시 면적 확보를 위한 바텀시트·전체화면·기준안내 접힘 상태
   const [isDetailSheetOpen, setIsDetailSheetOpen] = useState<boolean>(() => {
@@ -154,6 +162,7 @@ export function HistoryTimeline({
   useBodyScrollLock(isFullscreen);
 
   const viewportRef = useRef<HTMLDivElement>(null);
+  const chroniclePillsRef = useRef<HTMLDivElement>(null);
   const pendingScrollLeftRef = useRef<number | null>(
     initialViewState ? initialViewState.scrollLeft : null,
   );
@@ -162,6 +171,8 @@ export function HistoryTimeline({
   );
   const pendingVerticalEraIdRef = useRef<HistoryEraId | null>(null);
   const didInitialAutoScrollRef = useRef<boolean>(false);
+  const pillDragRef = useRef({ pointerId: -1, startX: 0, startLeft: 0, moved: false });
+  const suppressPillClickRef = useRef(false);
 
   // PC 마우스 드래그 패닝 상태
   const dragStateRef = useRef<{
@@ -214,8 +225,10 @@ export function HistoryTimeline({
       activeChronicle.kind === 'special' ? specialsById.get(activeChronicle.id) ?? null : null,
     [activeChronicle, specialsById],
   );
+  const currentChurchSeason = getCurrentChurchSeason(today);
+  const festivalTodayLabel = `오늘(${today.getMonth() + 1}.${today.getDate()}) · ${currentChurchSeason.label}`;
 
-  // 12시대 + 2특집 순차 탐색 목록 (1 ~ 14 카르투슈 네비게이션)
+  // 12시대 + 특집 순차 탐색 목록
   const chronicleSequence = useMemo<ActiveChronicleTarget[]>(() => {
     const list: ActiveChronicleTarget[] = dataset.eras.map((e) => ({
       kind: 'era',
@@ -689,6 +702,40 @@ export function HistoryTimeline({
     }
   };
 
+  const handlePillPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    suppressPillClickRef.current = false;
+    pillDragRef.current = {
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startLeft: e.currentTarget.scrollLeft,
+      moved: false,
+    };
+  };
+
+  const handlePillPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = pillDragRef.current;
+    if (drag.pointerId !== e.pointerId) return;
+    const distance = e.clientX - drag.startX;
+    if (!drag.moved && Math.abs(distance) <= 5) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+    }
+    e.currentTarget.scrollLeft = drag.startLeft - distance;
+  };
+
+  const handlePillPointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = pillDragRef.current;
+    if (drag.pointerId !== e.pointerId) return;
+    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    drag.pointerId = -1;
+    suppressPillClickRef.current = drag.moved;
+    window.setTimeout(() => { suppressPillClickRef.current = false; }, 0);
+  };
+
   const handleSelectItem = (item: TimelineItem, shouldScroll = false) => {
     setSelection({ kind: 'item', id: item.id });
     setIsDetailSheetOpen(true);
@@ -865,9 +912,24 @@ export function HistoryTimeline({
           })}
         </div>
 
-        {/* 1. 12시대 + 2특집 빠른 이동 개요 바 */}
+        {/* 1. 12시대 + 특집 빠른 이동 개요 바 */}
         <div className="timeline-era-jump-box">
-          <div className="timeline-era-pills" role="navigation" aria-label="시대 빠른 이동">
+          <div
+            ref={chroniclePillsRef}
+            className="timeline-era-pills"
+            role="navigation"
+            aria-label="시대 빠른 이동"
+            onPointerDown={handlePillPointerDown}
+            onPointerMove={handlePillPointerMove}
+            onPointerUp={handlePillPointerUp}
+            onPointerCancel={handlePillPointerUp}
+            onClickCapture={(e) => {
+              if (!suppressPillClickRef.current) return;
+              e.preventDefault();
+              e.stopPropagation();
+              suppressPillClickRef.current = false;
+            }}
+          >
             {dataset.eras.map((era) => {
               const isEraActive =
                 activeChronicle.kind === 'era'
@@ -921,7 +983,7 @@ export function HistoryTimeline({
                   ✦ {sp.shortNameKo}
                 </button>
               );
-            })}
+              })}
           </div>
 
           <div className="timeline-scale-meta-row">
@@ -1220,6 +1282,7 @@ export function HistoryTimeline({
                         const topPx = TRACK_PAD_Y_PX + packed.subLane * SUB_LANE_HEIGHT_PX;
                         const isEvent = item.category === 'event';
                         const isWindow = item.periodScale === 'uncertainty_window';
+                        const isManassehEstimate = item.id.startsWith('event-manasseh-');
                         const isUncertain =
                           item.datePrecision === 'estimated' || item.datePrecision === 'range';
                         const isExternal = item.recordType === 'external_history';
@@ -1252,7 +1315,7 @@ export function HistoryTimeline({
                                 isEvent ? 'timeline-bar-event' : ''
                               } ${isWindow ? 'timeline-bar-window' : ''} ${
                                 isUncertain ? 'timeline-bar-uncertain' : ''
-                              } ${isExternal ? 'timeline-bar-external' : ''} ${
+                              } ${isManassehEstimate ? 'timeline-bar-manasseh-estimate' : ''} ${isExternal ? 'timeline-bar-external' : ''} ${
                                 hasWhisker ? 'timeline-bar-whiskered' : ''
                               }`}
                               style={{
@@ -1276,7 +1339,7 @@ export function HistoryTimeline({
                               ) : null}
                             </span>
 
-                            {!packed.labelInside ? (
+                          {!packed.labelInside ? (
                               <span className="timeline-bar-label-outside">
                                 {packed.displayLabel}
                               </span>
@@ -1298,6 +1361,8 @@ export function HistoryTimeline({
             mode={activeChronicle.kind}
             eraLayout={dedicatedEraLayout}
             specialChronicle={activeSpecialChronicle}
+            currentFestivalEventId={currentChurchSeason.eventId}
+            festivalTodayLabel={festivalTodayLabel}
             chroniclePositionLabel={chroniclePositionLabel}
             onPrevChronicle={() => handleStepChronicle(-1)}
             onNextChronicle={() => handleStepChronicle(1)}
@@ -1323,6 +1388,8 @@ export function HistoryTimeline({
             dataset={dataset}
             translation={translation}
             activeChronicle={activeChronicle}
+            currentFestivalEventId={currentChurchSeason.eventId}
+            festivalTodayLabel={festivalTodayLabel}
             verticalScope={verticalScope}
             categoryFilter={categoryFilter}
             selection={selection}
@@ -1511,7 +1578,9 @@ export function HistoryTimeline({
                       {selectedSpecialPair.event.timeLabelKo}
                     </span>
                     <span className="comm-tag comm-tag-neutral">
-                      {DATE_PRECISION_LABELS_KO[selectedSpecialPair.event.datePrecision]}
+                      {selectedSpecialPair.chronicle.id === 'redemption_festivals'
+                        ? '교회력 기념일'
+                        : DATE_PRECISION_LABELS_KO[selectedSpecialPair.event.datePrecision]}
                     </span>
                     <span className="comm-tag comm-tag-interp">
                       특집 · {selectedSpecialPair.chronicle.shortNameKo}

@@ -51,20 +51,32 @@ class HistoryDataPipelineTest(unittest.TestCase):
         ):
             self.assertIn(required_name, item_names)
 
+        isaiah = next(it for it in compiled["items"] if it["id"] == "item-isaiah")
+        isaiah_chapters = next(mp for mp in compiled["chapterMappings"] if mp["id"] == "history-23-1-39")
+        self.assertEqual(isaiah["endYear"], -701)
+        self.assertEqual(isaiah_chapters["focusEndYear"], -701)
+        self.assertIn("사망 연도는 알 수 없습니다", isaiah["dateHypothesesKo"])
+
         # 역사 정보가 없는 지혜서(잠언 20, 전도서 21, 아가 22, 욥기 18) 및 연대 미상 요엘(29)은 임의 매핑 금지 검증
         mapped_books = {mp["book"] for mp in compiled["chapterMappings"]}
         for unanchored_book in (18, 20, 21, 22, 29):
             self.assertNotIn(unanchored_book, mapped_books)
 
-        # 12시대 전체 연대 산출 근거 노트(anchorBasisKo, studyNotesKo) 및 특집 연대기(성막사·고난주간) 검증
+        # 12시대 전체 연대 산출 근거 노트(anchorBasisKo, studyNotesKo) 및 특집 연대기 검증
         for era in compiled["eras"]:
             self.assertTrue(era.get("anchorBasisKo"))
             self.assertGreaterEqual(len(era.get("studyNotesKo") or []), 1)
 
         specials = {sp["id"]: sp for sp in compiled.get("specialChronicles") or []}
         self.assertIn("sanctuary_history", specials)
+        self.assertIn("redemption_festivals", specials)
         self.assertIn("passion_week", specials)
+        self.assertEqual(list(specials), ["sanctuary_history", "redemption_festivals", "passion_week"])
         self.assertEqual(specials["sanctuary_history"]["layout"], "stages")
+        self.assertEqual(specials["redemption_festivals"]["layout"], "day_columns")
+        self.assertEqual(len(specials["redemption_festivals"]["events"]), 11)
+        self.assertEqual(specials["redemption_festivals"]["events"][0]["titleKo"], "대림절")
+        self.assertEqual(specials["redemption_festivals"]["events"][-1]["titleKo"], "성령강림절")
         self.assertEqual(specials["passion_week"]["layout"], "day_columns")
         self.assertEqual(len(specials["passion_week"]["groups"]), 8)
 

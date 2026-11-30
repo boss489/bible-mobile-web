@@ -1355,11 +1355,13 @@ add_dated_item(
     "prophet_priest",
     "divided_kingdom,judah_alone",
     -740,
-    -698,
+    -701,
     [("ISA.6.1-8", "웃시야 왕이 죽던 해 성전 보좌 환상 가운데 ‘내가 여기 있나이다 나를 보내소서’ 응답한 소명장입니다."), ("ISA.37.14-20", "산헤립의 협박 편지를 성전에 펴 놓고 기도한 히스기야에게 구원 응답을 전한 본문입니다."), ("ISA.53.4-6", "장차 오실 고난받는 여호와의 종의 대속을 노래한 예언입니다.")],
-    "웃시야가 죽던 해(BC 740년)부터 요담·아하스·히스기야 시대에 예루살렘에서 사역하며 거룩하신 하나님과 메시아 소망을 선포한 선지자입니다.",
+    "웃시야가 죽던 해(BC 740년경)부터 요담·아하스·히스기야 시대에 예루살렘에서 사역하며 거룩하신 하나님과 메시아 소망을 선포한 선지자입니다.",
     precision="estimated",
+    display_period="약 BC 740–701년 (기록으로 확인되는 활동)",
     role_label="선지자",
+    hypotheses="시작점은 웃시야가 죽던 해(사 6:1)를 BC 740년경으로 환산한 추정치입니다. 끝점 BC 701년은 산헤립 침공 때 이사야의 활동이 확인되는 기준점(사 36–37장; 왕하 18:13)이며, 사역 종료와 사망 연도는 알 수 없습니다. 므낫세 치하 순교설은 후대 전승입니다.",
     contemporaries=["item-uzziah", "item-jotham", "item-ahaz", "item-hezekiah", "item-micah", "item-hosea", "item-sennacherib"],
 )
 add_dated_item(
@@ -1515,6 +1517,20 @@ add_dated_item(
     precision="confirmed",
     display_period="BC 626–539년",
     related=["item-nebuchadnezzar", "item-jerusalem-fall", "item-persian-empire"],
+)
+add_dated_item(
+    "item-jehoahaz-judah",
+    "여호아하스 (남유다)",
+    "ruler",
+    "judah_alone",
+    -609,
+    -609,
+    [("2KGS.23.31-34", "요시야의 아들로 석 달 동안 다스린 뒤 애굽 왕 바로 느고에게 폐위되어 애굽으로 끌려간 기록입니다.")],
+    "요시야의 아들로 남유다 왕위에 올랐으나 석 달 만에 바로 느고에게 폐위되어 애굽에서 죽었습니다.",
+    scale="point_or_brief",
+    precision="confirmed",
+    display_period="BC 609년 · 재위 3개월",
+    role_label="남유다 왕",
 )
 add_dated_item(
     "item-jehoiakim",
@@ -2492,14 +2508,38 @@ for book_num, start_y, end_y, rel_ids, sec_note in EPISTLE_SPECS:
 for item_id, name, slot, ref, summary in [
     ("event-jordan-crossing", "요단강 도하", 17, "JOSH.3.14-17", "이스라엘이 언약궤를 앞세워 마른 땅으로 요단강을 건넜습니다."),
     ("event-jericho", "여리고 함락", 17, "JOSH.6.20", "백성이 나팔 소리에 외치자 여리고 성벽이 무너졌습니다."),
+    ("event-gibeon-battle", "기브온 전투", 17, "JOSH.10.12-14", "여호수아가 기브온을 구원하러 나아가 아모리 왕들의 연합군을 물리쳤습니다."),
+    ("event-land-allotment", "가나안 땅 분배", 18, "JOSH.14.1-5", "이스라엘 지파들이 제비를 뽑아 가나안 땅을 기업으로 나누었습니다."),
+    ("event-shiloh-tabernacle", "실로에 회막 설치", 18, "JOSH.18.1", "온 회중이 실로에 모여 회막을 세웠습니다."),
+    ("event-shechem-covenant", "세겜 언약 갱신", 18, "JOSH.24.25-27", "여호수아가 세겜에서 백성과 언약을 세우고 율례를 기록했습니다."),
+    ("event-othniel-deliverance", "옷니엘의 구원", 19, "JUDG.3.9-11", "옷니엘이 구산리사다임의 압제에서 이스라엘을 구원했습니다."),
+    ("event-ehud-deliverance", "에훗의 모압 격파", 20, "JUDG.3.26-30", "에훗이 이스라엘을 이끌고 모압을 물리쳤습니다."),
+    ("event-deborah-barak", "드보라·바락의 승리", 21, "JUDG.4.14-16", "드보라의 격려를 받은 바락이 시스라의 군대를 무찔렀습니다."),
     ("event-gideon-300", "기드온의 삼백 용사", 22, "JUDG.7.19-22", "기드온의 삼백 명이 미디안 진영을 공격해 승리했습니다."),
+    ("event-jephthah-ammon", "입다의 암몬 격파", 23, "JUDG.11.29-33", "입다가 암몬 자손과 싸워 승리했습니다."),
+    ("event-samson-temple", "삼손과 다곤 신전", 24, "JUDG.16.27-30", "삼손이 블레셋 사람들의 신전 기둥을 무너뜨렸습니다."),
+    ("event-ark-captured", "언약궤를 빼앗김", 25, "1SAM.4.10-11", "블레셋과의 전투에서 이스라엘이 패하고 언약궤를 빼앗겼습니다."),
     ("event-mizpah", "미스바 회개와 에벤에셀", 25, "1SAM.7.5-12", "사무엘이 미스바에 백성을 모아 회개를 이끌고 블레셋을 물리쳤습니다."),
+    ("event-request-king", "왕을 요구한 이스라엘", 25, "1SAM.8.4-7", "이스라엘 장로들이 사무엘에게 다른 나라들처럼 왕을 세워 달라고 요구했습니다."),
 ]:
     add_relative_item(item_id, name, "event", "conquest_judges", slot, 1, "event", "본문 사건 순서", summary, [(ref, summary)])
 
 for item_id, name, era, year, ref, summary in [
+    ("event-saul-anointed", "사울이 왕으로 기름 부음 받음", "united_kingdom", -1050, "1SAM.10.1", "사무엘이 사울에게 기름을 부어 이스라엘 초대 왕으로 세웠습니다."),
+    ("event-saul-rejected", "사울의 불순종과 왕권 거절", "united_kingdom", -1030, "1SAM.15.22-23", "사무엘이 사울의 불순종을 꾸짖고 왕권이 버림받았다고 선포했습니다."),
+    ("event-david-anointed", "다윗이 왕으로 기름 부음 받음", "united_kingdom", -1028, "1SAM.16.12-13", "사무엘이 이새의 아들 다윗에게 기름을 부었습니다."),
+    ("event-david-goliath", "다윗과 골리앗", "united_kingdom", -1025, "1SAM.17.48-50", "다윗이 물맷돌로 블레셋 장수 골리앗을 쓰러뜨렸습니다."),
+    ("event-saul-gilboa", "길보아산에서 사울 전사", "united_kingdom", -1010, "1SAM.31.1-6", "사울과 아들들이 블레셋과의 전투에서 죽었습니다."),
+    ("event-david-jerusalem", "다윗의 예루살렘 점령", "united_kingdom", -1003, "2SAM.5.6-9", "다윗이 여부스 성읍 예루살렘을 점령하고 다윗 성으로 삼았습니다."),
+    ("event-ark-jerusalem", "언약궤의 예루살렘 안치", "united_kingdom", -1002, "2SAM.6.16-17", "다윗이 언약궤를 예루살렘의 장막에 안치했습니다."),
     ("event-david-covenant", "다윗 언약", "united_kingdom", -1000, "2SAM.7.12-16", "하나님이 다윗의 집과 왕위를 견고하게 하겠다고 약속하셨습니다."),
+    ("event-nathan-rebuke", "나단의 책망과 다윗의 회개", "united_kingdom", -990, "2SAM.12.7-13", "나단이 밧세바 사건을 꾸짖자 다윗이 죄를 인정했습니다."),
+    ("event-absalom-revolt", "압살롬의 반역", "united_kingdom", -980, "2SAM.15.10-14", "압살롬이 헤브론에서 반역을 일으켜 다윗이 예루살렘을 떠났습니다."),
+    ("event-solomon-wisdom", "솔로몬의 지혜 요청", "united_kingdom", -969, "1KGS.3.5-12", "솔로몬이 백성을 재판할 지혜로운 마음을 구했습니다."),
+    ("event-first-temple-start", "솔로몬 성전 착공", "united_kingdom", -966, "1KGS.6.1", "솔로몬이 즉위 제4년에 예루살렘 성전 건축을 시작했습니다."),
     ("event-first-temple", "솔로몬 성전 봉헌", "united_kingdom", -960, "1KGS.8.10-13", "솔로몬이 세운 성전에 여호와의 영광이 가득했습니다."),
+    ("event-queen-sheba", "스바 여왕의 방문", "united_kingdom", -950, "1KGS.10.1-10", "스바 여왕이 솔로몬의 지혜와 왕국의 번영을 확인했습니다."),
+    ("event-solomon-idolatry", "솔로몬의 우상숭배와 분열 예고", "united_kingdom", -940, "1KGS.11.1-13", "솔로몬이 다른 신을 따르자 그의 사후 나라가 나뉠 것이라는 말씀이 주어졌습니다."),
     ("event-golden-calves-dan-bethel", "단·벧엘 금송아지", "divided_kingdom", -930, "1KGS.12.28-30", "여로보암이 단과 벧엘에 금송아지를 세워 북왕국의 예배를 예루살렘에서 분리했습니다."),
     ("event-samaria-capital", "사마리아 수도 건설", "divided_kingdom", -880, "1KGS.16.24", "오므리가 사마리아 산을 사서 성읍을 세우고 북왕국의 수도로 삼았습니다."),
     ("event-carmel", "갈멜산 대결", "divided_kingdom", -860, "1KGS.18.36-39", "엘리야의 기도에 불이 내려와 백성이 여호와를 하나님으로 고백했습니다."),
@@ -2508,8 +2548,12 @@ for item_id, name, era, year, ref, summary in [
     ("event-amos-justice", "아모스의 공의 선포", "divided_kingdom", -760, "AMOS.5.21-24", "아모스가 북왕국의 형식적 예배와 사회 불의를 꾸짖고 공의를 촉구했습니다."),
     ("event-ahaz-assyria", "아하스의 앗수르 원조 요청", "divided_kingdom", -734, "2KGS.16.7-9", "남유다 아하스가 아람과 북이스라엘의 압박에 맞서 앗수르에 원조를 청했습니다."),
     ("event-galilee-captivity", "앗수르의 갈릴리 점령", "divided_kingdom", -732, "2KGS.15.29", "앗수르가 갈릴리와 길르앗을 점령하고 북왕국 주민을 사로잡아 갔습니다."),
+    ("event-hezekiah-temple-restoration", "히스기야의 성전 정화", "judah_alone", -715, "2CHR.29.3-11", "히스기야가 즉위 첫해 성전 문을 열어 수리하고 제사장과 레위인에게 성전을 정결하게 하도록 했습니다."),
     ("event-jerusalem-deliverance", "앗수르 포위에서 예루살렘 구원", "judah_alone", -701, "2KGS.19.32-36", "산헤립의 군대가 예루살렘을 점령하지 못하고 물러났습니다."),
+    ("event-jeremiah-call", "예레미야의 소명", "judah_alone", -627, "JER.1.2-10", "요시야 제13년에 예레미야에게 말씀이 임하고 선지자로 부름받았습니다."),
     ("event-josiah-reform", "율법책 발견과 요시야 개혁", "judah_alone", -622, "2KGS.22.8-13", "성전에서 율법책을 발견한 요시야가 언약에 따른 개혁을 시작했습니다."),
+    ("event-josiah-death", "므깃도에서 요시야 전사", "judah_alone", -609, "2KGS.23.29-30", "요시야가 바로 느고와 맞서다 므깃도에서 죽고 여호아하스가 왕위에 올랐습니다."),
+    ("event-first-deportation", "바벨론의 첫 침공과 다니엘 포로", "judah_alone", -605, "DAN.1.1-6", "다니엘 1장은 바벨론의 예루살렘 포위와 다니엘을 비롯한 유다 왕족·귀족의 이송을 기록합니다."),
     ("event-second-deportation", "여호야긴의 바벨론 포로", "judah_alone", -597, "2KGS.24.10-15", "여호야긴과 지도층이 바벨론으로 사로잡혀 갔습니다."),
     ("event-jehoiachin-release", "여호야긴 석방", "exile", -561, "2KGS.25.27-30", "바벨론 왕이 포로였던 여호야긴을 석방하고 예우했습니다."),
     ("event-babylon-fall", "바벨론 함락", "exile", -539, "DAN.5.30-31", "벨사살이 죽고 메대·바사의 통치로 넘어가는 전환점입니다."),
@@ -2523,7 +2567,30 @@ for item_id, name, era, year, ref, summary in [
     ("event-stephen-martyrdom", "스데반 순교와 교회 흩어짐", "early_church", 34, "ACTS.8.1-4", "스데반의 순교 뒤 박해로 흩어진 성도들이 곳곳에 복음을 전했습니다."),
     ("event-cornelius", "고넬료 집의 이방인 성령 강림", "early_church", 40, "ACTS.10.44-48", "베드로의 설교를 듣던 이방인들에게도 성령이 임했습니다."),
 ]:
-    add_dated_item(item_id, name, "event", era, year, year, [(ref, summary)], summary, precision="estimated")
+    add_dated_item(
+        item_id, name, "event", era, year, year, [(ref, summary)], summary,
+        precision="estimated",
+        hypotheses="본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다." if era == "united_kingdom" else None,
+    )
+
+for item_id, name, start, end, summary in [
+    ("event-manasseh-captured", "므낫세가 포로로 잡혀감", -670, -669, "므낫세가 앗수르에 사로잡혀 바벨론으로 끌려갔습니다."),
+    ("event-manasseh-repents", "므낫세의 회개와 귀환", -668, -667, "므낫세가 환난 중에 하나님께 기도하자 예루살렘으로 돌아와 왕위에 앉았습니다."),
+]:
+    add_dated_item(
+        item_id,
+        name,
+        "event",
+        "judah_alone",
+        start,
+        end,
+        [("2CHR.33.11-13", summary)],
+        f"{summary} 정확한 사건 연도는 기록되지 않았습니다.",
+        scale="point_or_brief",
+        precision="estimated",
+        display_period="므낫세 재위 중 (추정, 연도 미상)",
+        related=["item-manasseh"],
+    )
 
 for item_id, name, start, end, ref, summary in [
     ("event-jesus-temptation", "광야 시험", 27, 28, "MATT.4.1-11", "예수님이 광야에서 시험을 받으시고 말씀으로 이기셨습니다."),
@@ -2728,7 +2795,7 @@ DATED_OT_MAPPINGS = [
     (15, 7, 10, "return_persian", ["item-ezra"], -458, -430, "range", "학사 에스라의 2차 귀환과 율법 교육·공동체 정결 개혁을 다룹니다.", ["item-nehemiah", "item-malachi"], ["item-persian-empire"], None, OVERVIEWS[15]["chronology"]),
     (16, 1, 13, "return_persian", ["item-nehemiah"], -445, -430, "confirmed", "아닥사스다 제20년(BC 445년) 느헤미야의 귀환, 52일 성벽 완공, 에스라의 율법 낭독과 언약 갱신을 다룹니다.", ["item-ezra", "item-malachi"], ["item-persian-empire"], None, None),
     (17, 1, 10, "return_persian", ["item-esther", "item-xerxes"], -486, -465, "confirmed", "페르시아 크세르크세스 1세(아하수에로) 통치기 수도 수산에서 유다 민족이 구원받고 부림절이 제정된 배경입니다.", [], ["item-persian-empire"], None, None),
-    (23, 1, 39, "judah_alone", ["item-isaiah"], -740, -698, "estimated", "웃시야 사후부터 아하스·히스기야 통치기에 걸쳐 앗수르 위기 속 유다와 열방을 향해 선포된 예언과 역사 기사입니다.", ["item-uzziah", "item-jotham", "item-ahaz", "item-hezekiah", "item-micah", "item-sennacherib"], ["item-assyrian-empire"], None, OVERVIEWS[23]["chronology"]),
+    (23, 1, 39, "judah_alone", ["item-isaiah"], -740, -701, "estimated", "웃시야 사후부터 아하스·히스기야 통치기에 걸쳐 앗수르 위기 속 유다와 열방을 향해 선포된 예언과 역사 기사입니다. BC 701년은 기록으로 확인되는 기준점이며 이후 사역 종료 시기는 알 수 없습니다.", ["item-uzziah", "item-jotham", "item-ahaz", "item-hezekiah", "item-micah", "item-sennacherib"], ["item-assyrian-empire"], None, OVERVIEWS[23]["chronology"]),
     (23, 40, 66, "exile", ["item-isaiah", "item-cyrus"], -586, -515, "range", "바벨론 포로 귀환 위로, 고난받는 여호와의 종의 노래(53장), 새 하늘과 새 땅 회복 비전을 다룹니다.", ["item-zerubbabel"], ["item-return", "item-persian-empire"], "예언이 겨냥하는 역사적 지평은 바벨론 포로 말기~귀환 이후 공동체입니다.", OVERVIEWS[23]["chronology"]),
     (24, 1, 39, "judah_alone", ["item-jeremiah"], -627, -586, "confirmed", "요시야 제13년(BC 627년) 소명부터 시드기야 제11년 예루살렘 함락까지 40여 년간 선포된 경고와 새 언약 약속입니다.", ["item-josiah", "item-jehoiakim", "item-jehoiachin", "item-zedekiah", "item-zephaniah", "item-habakkuk", "item-nebuchadnezzar"], ["item-jerusalem-fall", "item-babylonian-empire"], None, None),
     (24, 40, 52, "exile", ["item-jeremiah"], -586, -580, "estimated", "예루살렘 함락 직후 그달랴 피살과 남은 백성의 애굽 이주, 열방 심판 신탁 및 함락 역사 부록(52장)입니다.", ["item-zedekiah", "item-jehoiachin", "item-nebuchadnezzar"], ["item-jerusalem-fall"], None, None),
@@ -2958,7 +3025,7 @@ for era_obj in eras:
     era_obj["studyNotesKo"] = notes
 
 # =====================================================================
-# 12. 특집 연대기(specialChronicles): ① 성막·성전사 (단계 차트) · ② 고난주간 (8일 요일별 조화 보드)
+# 12. 특집 연대기(specialChronicles): 성막·성전사 · 구원의 절기 · 고난주간
 # =====================================================================
 special_chronicles: list[dict] = [
     {
@@ -3139,6 +3206,98 @@ special_chronicles: list[dict] = [
             },
         ],
         "sourceIds": BIBLE_CHRONO,
+    },
+    {
+        "id": "redemption_festivals",
+        "nameKo": "구원의 절기",
+        "shortNameKo": "구원의 절기",
+        "subtitleKo": "대림절부터 성령강림절까지, 교회력으로 읽는 구원의 이야기",
+        "displayPeriodKo": "교회력 한 해 · 성탄절과 부활절을 기준으로 산정",
+        "layout": "day_columns",
+        "color": "#416a58",
+        "summaryKo": "예수 그리스도의 오심, 수난, 부활, 승천과 성령강림을 따라가는 교회력의 주요 절기입니다. 날짜는 예배력의 기념일이며 성경 사건의 실제 발생일을 뜻하지 않습니다.",
+        "anchorBasisKo": "연합감리교회 교회력 산정 기준 · 마태복음 1–2장, 21–28장 · 누가복음 2장, 24장 · 사도행전 1–2장",
+        "studyNotesKo": [
+            "대림절은 성탄절 전 네 번째 주일부터 시작합니다. 성탄절은 12월 25일, 주현절은 1월 6일입니다.",
+            "사순절은 재의 수요일에 시작하며 부활절 46일 전입니다. 40일 사순 기간에는 주일을 금식일로 세지 않습니다.",
+            "이동 절기는 서방교회의 부활절 산정법을 기준으로 합니다. 종려주일은 7일 전, 성목요일은 3일 전, 성금요일은 2일 전, 승천일은 39일 후, 성령강림절은 49일 후입니다.",
+            "절기 명칭과 날짜는 교회 전통에 따른 기념 방식입니다. 관련 성경 구절은 기념하는 사건과 주제를 보여 줍니다.",
+        ],
+        "groups": [
+            {"key": "church_arrival", "labelKo": "오심과 드러남", "subLabelKo": "대림절 · 성탄절 · 주현절", "color": "#67547a"},
+            {"key": "church_preparation", "labelKo": "회개와 준비", "subLabelKo": "사순절", "color": "#7b6252"},
+            {"key": "church_passion", "labelKo": "수난과 부활", "subLabelKo": "종려주일 · 고난주간 · 부활절", "color": "#8b4634"},
+            {"key": "church_spirit", "labelKo": "승천과 성령", "subLabelKo": "승천일 · 성령강림절", "color": "#416a58"},
+        ],
+        "events": [
+            {
+                "id": "church-advent", "groupKey": "church_arrival", "timeLabelKo": "성탄절 전 네 번째 주일부터",
+                "titleKo": "대림절", "summaryKo": "구원자의 오심을 기억하고 다시 오심을 기다립니다.",
+                "datePrecision": "undetermined", "recordType": "biblical_record",
+                "passages": [passage("MATT.1.18-23", "예수님의 오심을 전하는 본문입니다."), passage("1THESS.4.16-17", "주님의 다시 오심을 말합니다.")],
+            },
+            {
+                "id": "church-christmas", "groupKey": "church_arrival", "timeLabelKo": "12월 25일",
+                "titleKo": "성탄절", "summaryKo": "예수 그리스도의 성육신을 기념합니다.",
+                "datePrecision": "undetermined", "recordType": "biblical_record",
+                "passages": [passage("LUKE.2.1-7", "예수님의 탄생 기록입니다."), passage("JOHN.1.14", "말씀이 육신이 되어 우리 가운데 거하셨다는 선언입니다.")],
+            },
+            {
+                "id": "church-epiphany", "groupKey": "church_arrival", "timeLabelKo": "1월 6일",
+                "titleKo": "주현절", "summaryKo": "구원자가 온 세상에 드러나심을 기념합니다.",
+                "datePrecision": "undetermined", "recordType": "biblical_record",
+                "passages": [passage("MATT.2.1-12", "동방 박사들이 아기 예수께 경배한 기록입니다.")],
+            },
+            {
+                "id": "church-lent", "groupKey": "church_preparation", "timeLabelKo": "부활절 46일 전부터 · 재의 수요일",
+                "titleKo": "사순절", "summaryKo": "회개하며 예수님의 고난과 부활을 준비합니다.",
+                "datePrecision": "undetermined", "recordType": "biblical_record",
+                "passages": [passage("MATT.4.1-11", "예수님의 광야 시험을 기록합니다."), passage("MARK.1.14-15", "회개하고 복음을 믿으라는 선포입니다.")],
+            },
+            {
+                "id": "church-palm-sunday", "groupKey": "church_passion", "timeLabelKo": "부활절 7일 전",
+                "titleKo": "종려주일", "summaryKo": "예수님의 예루살렘 입성을 기념합니다.",
+                "datePrecision": "undetermined", "recordType": "biblical_record",
+                "passages": [passage("MATT.21.1-11", "예수님의 예루살렘 입성 기록입니다.")],
+            },
+            {
+                "id": "church-holy-week", "groupKey": "church_passion", "timeLabelKo": "종려주일부터 부활절 전날까지",
+                "titleKo": "고난주간", "summaryKo": "예수 그리스도의 수난을 묵상하는 한 주간입니다.",
+                "datePrecision": "undetermined", "recordType": "biblical_record",
+                "passages": [passage("MARK.11.1-11", "예루살렘 입성으로 시작하는 수난 주간입니다."), passage("MARK.15.33-39", "십자가 죽음의 기록입니다.")],
+            },
+            {
+                "id": "church-maundy-thursday", "groupKey": "church_passion", "timeLabelKo": "부활절 3일 전",
+                "titleKo": "성목요일", "summaryKo": "최후의 만찬과 제자들의 발을 씻기신 섬김을 기념합니다.",
+                "datePrecision": "undetermined", "recordType": "biblical_record",
+                "passages": [passage("LUKE.22.19-20", "마지막 만찬의 떡과 잔입니다."), passage("JOHN.13.1-15", "예수님이 제자들의 발을 씻기신 기록입니다.")],
+            },
+            {
+                "id": "church-good-friday", "groupKey": "church_passion", "timeLabelKo": "부활절 2일 전",
+                "titleKo": "성금요일", "summaryKo": "예수 그리스도의 십자가 죽음과 대속을 기억합니다.",
+                "datePrecision": "undetermined", "recordType": "biblical_record",
+                "passages": [passage("MARK.15.33-39", "예수님의 십자가 죽음 기록입니다.")],
+            },
+            {
+                "id": "church-easter", "groupKey": "church_passion", "timeLabelKo": "서방교회 부활절 산정법 적용",
+                "titleKo": "부활절", "summaryKo": "예수님의 부활과 죄·사망에 대한 승리를 기념합니다.",
+                "datePrecision": "undetermined", "recordType": "biblical_record",
+                "passages": [passage("LUKE.24.1-12", "빈 무덤과 부활 소식 기록입니다."), passage("1COR.15.20-22", "그리스도의 부활과 생명을 선포합니다.")],
+            },
+            {
+                "id": "church-ascension", "groupKey": "church_spirit", "timeLabelKo": "부활절 39일 후",
+                "titleKo": "승천일", "summaryKo": "부활하신 예수 그리스도의 승천을 기념합니다.",
+                "datePrecision": "undetermined", "recordType": "biblical_record",
+                "passages": [passage("ACTS.1.9-11", "예수님의 승천 기록입니다.")],
+            },
+            {
+                "id": "church-pentecost", "groupKey": "church_spirit", "timeLabelKo": "부활절 49일 후",
+                "titleKo": "성령강림절", "summaryKo": "성령의 임재와 교회의 복음 증언 시작을 기념합니다.",
+                "datePrecision": "undetermined", "recordType": "biblical_record",
+                "passages": [passage("ACTS.2.1-4", "오순절 성령 강림 기록입니다.")],
+            },
+        ],
+        "sourceIds": ["biblical-internal-text", "church-calendar-umc"],
     },
     {
         "id": "passion_week",

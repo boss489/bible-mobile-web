@@ -3364,10 +3364,10 @@
       "periodKind": "ministry",
       "periodScale": "actual_duration",
       "datePrecision": "estimated",
-      "displayPeriodKo": "약 BC 740–698년",
+      "displayPeriodKo": "약 BC 740–701년 (기록으로 확인되는 활동)",
       "startYear": -740,
-      "endYear": -698,
-      "summaryKo": "웃시야가 죽던 해(BC 740년)부터 요담·아하스·히스기야 시대에 예루살렘에서 사역하며 거룩하신 하나님과 메시아 소망을 선포한 선지자입니다.",
+      "endYear": -701,
+      "summaryKo": "웃시야가 죽던 해(BC 740년경)부터 요담·아하스·히스기야 시대에 예루살렘에서 사역하며 거룩하신 하나님과 메시아 소망을 선포한 선지자입니다.",
       "passages": [
         {
           "verseId": "ISA.6.1-8",
@@ -3390,6 +3390,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
+      "dateHypothesesKo": "시작점은 웃시야가 죽던 해(사 6:1)를 BC 740년경으로 환산한 추정치입니다. 끝점 BC 701년은 산헤립 침공 때 이사야의 활동이 확인되는 기준점(사 36–37장; 왕하 18:13)이며, 사역 종료와 사망 연도는 알 수 없습니다. 므낫세 치하 순교설은 후대 전승입니다.",
       "contemporaryItemIds": [
         "item-uzziah",
         "item-jotham",
@@ -3853,6 +3854,35 @@
         "item-nebuchadnezzar",
         "item-jerusalem-fall",
         "item-persian-empire"
+      ]
+    },
+    {
+      "id": "item-jehoahaz-judah",
+      "nameKo": "여호아하스 (남유다)",
+      "roleLabelKo": "남유다 왕",
+      "category": "ruler",
+      "eraIds": [
+        "judah_alone"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "reign",
+      "periodScale": "point_or_brief",
+      "datePrecision": "confirmed",
+      "displayPeriodKo": "BC 609년 · 재위 3개월",
+      "startYear": -609,
+      "endYear": -609,
+      "summaryKo": "요시야의 아들로 남유다 왕위에 올랐으나 석 달 만에 바로 느고에게 폐위되어 애굽에서 죽었습니다.",
+      "passages": [
+        {
+          "verseId": "2KGS.23.31-34",
+          "titleKo": "열왕기하",
+          "roleKo": "요시야의 아들로 석 달 동안 다스린 뒤 애굽 왕 바로 느고에게 폐위되어 애굽으로 끌려간 기록입니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
       ]
     },
     {
@@ -7190,6 +7220,216 @@
       ]
     },
     {
+      "id": "event-gibeon-battle",
+      "nameKo": "기브온 전투",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 17,
+      "relativeSpan": 1,
+      "summaryKo": "여호수아가 기브온을 구원하러 나아가 아모리 왕들의 연합군을 물리쳤습니다.",
+      "passages": [
+        {
+          "verseId": "JOSH.10.12-14",
+          "titleKo": "여호수아",
+          "roleKo": "여호수아가 기브온을 구원하러 나아가 아모리 왕들의 연합군을 물리쳤습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ]
+    },
+    {
+      "id": "event-land-allotment",
+      "nameKo": "가나안 땅 분배",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 18,
+      "relativeSpan": 1,
+      "summaryKo": "이스라엘 지파들이 제비를 뽑아 가나안 땅을 기업으로 나누었습니다.",
+      "passages": [
+        {
+          "verseId": "JOSH.14.1-5",
+          "titleKo": "여호수아",
+          "roleKo": "이스라엘 지파들이 제비를 뽑아 가나안 땅을 기업으로 나누었습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ]
+    },
+    {
+      "id": "event-shiloh-tabernacle",
+      "nameKo": "실로에 회막 설치",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 18,
+      "relativeSpan": 1,
+      "summaryKo": "온 회중이 실로에 모여 회막을 세웠습니다.",
+      "passages": [
+        {
+          "verseId": "JOSH.18.1",
+          "titleKo": "여호수아",
+          "roleKo": "온 회중이 실로에 모여 회막을 세웠습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ]
+    },
+    {
+      "id": "event-shechem-covenant",
+      "nameKo": "세겜 언약 갱신",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 18,
+      "relativeSpan": 1,
+      "summaryKo": "여호수아가 세겜에서 백성과 언약을 세우고 율례를 기록했습니다.",
+      "passages": [
+        {
+          "verseId": "JOSH.24.25-27",
+          "titleKo": "여호수아",
+          "roleKo": "여호수아가 세겜에서 백성과 언약을 세우고 율례를 기록했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ]
+    },
+    {
+      "id": "event-othniel-deliverance",
+      "nameKo": "옷니엘의 구원",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 19,
+      "relativeSpan": 1,
+      "summaryKo": "옷니엘이 구산리사다임의 압제에서 이스라엘을 구원했습니다.",
+      "passages": [
+        {
+          "verseId": "JUDG.3.9-11",
+          "titleKo": "사사기",
+          "roleKo": "옷니엘이 구산리사다임의 압제에서 이스라엘을 구원했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ]
+    },
+    {
+      "id": "event-ehud-deliverance",
+      "nameKo": "에훗의 모압 격파",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 20,
+      "relativeSpan": 1,
+      "summaryKo": "에훗이 이스라엘을 이끌고 모압을 물리쳤습니다.",
+      "passages": [
+        {
+          "verseId": "JUDG.3.26-30",
+          "titleKo": "사사기",
+          "roleKo": "에훗이 이스라엘을 이끌고 모압을 물리쳤습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ]
+    },
+    {
+      "id": "event-deborah-barak",
+      "nameKo": "드보라·바락의 승리",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 21,
+      "relativeSpan": 1,
+      "summaryKo": "드보라의 격려를 받은 바락이 시스라의 군대를 무찔렀습니다.",
+      "passages": [
+        {
+          "verseId": "JUDG.4.14-16",
+          "titleKo": "사사기",
+          "roleKo": "드보라의 격려를 받은 바락이 시스라의 군대를 무찔렀습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ]
+    },
+    {
       "id": "event-gideon-300",
       "nameKo": "기드온의 삼백 용사",
       "roleLabelKo": "역사적 사건",
@@ -7212,6 +7452,96 @@
           "verseId": "JUDG.7.19-22",
           "titleKo": "사사기",
           "roleKo": "기드온의 삼백 명이 미디안 진영을 공격해 승리했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ]
+    },
+    {
+      "id": "event-jephthah-ammon",
+      "nameKo": "입다의 암몬 격파",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 23,
+      "relativeSpan": 1,
+      "summaryKo": "입다가 암몬 자손과 싸워 승리했습니다.",
+      "passages": [
+        {
+          "verseId": "JUDG.11.29-33",
+          "titleKo": "사사기",
+          "roleKo": "입다가 암몬 자손과 싸워 승리했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ]
+    },
+    {
+      "id": "event-samson-temple",
+      "nameKo": "삼손과 다곤 신전",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 24,
+      "relativeSpan": 1,
+      "summaryKo": "삼손이 블레셋 사람들의 신전 기둥을 무너뜨렸습니다.",
+      "passages": [
+        {
+          "verseId": "JUDG.16.27-30",
+          "titleKo": "사사기",
+          "roleKo": "삼손이 블레셋 사람들의 신전 기둥을 무너뜨렸습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ]
+    },
+    {
+      "id": "event-ark-captured",
+      "nameKo": "언약궤를 빼앗김",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 25,
+      "relativeSpan": 1,
+      "summaryKo": "블레셋과의 전투에서 이스라엘이 패하고 언약궤를 빼앗겼습니다.",
+      "passages": [
+        {
+          "verseId": "1SAM.4.10-11",
+          "titleKo": "사무엘상",
+          "roleKo": "블레셋과의 전투에서 이스라엘이 패하고 언약궤를 빼앗겼습니다."
         }
       ],
       "sourceIds": [
@@ -7250,6 +7580,246 @@
       ]
     },
     {
+      "id": "event-request-king",
+      "nameKo": "왕을 요구한 이스라엘",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 25,
+      "relativeSpan": 1,
+      "summaryKo": "이스라엘 장로들이 사무엘에게 다른 나라들처럼 왕을 세워 달라고 요구했습니다.",
+      "passages": [
+        {
+          "verseId": "1SAM.8.4-7",
+          "titleKo": "사무엘상",
+          "roleKo": "이스라엘 장로들이 사무엘에게 다른 나라들처럼 왕을 세워 달라고 요구했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ]
+    },
+    {
+      "id": "event-saul-anointed",
+      "nameKo": "사울이 왕으로 기름 부음 받음",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "united_kingdom"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 1050년",
+      "startYear": -1050,
+      "endYear": -1050,
+      "summaryKo": "사무엘이 사울에게 기름을 부어 이스라엘 초대 왕으로 세웠습니다.",
+      "passages": [
+        {
+          "verseId": "1SAM.10.1",
+          "titleKo": "사무엘상",
+          "roleKo": "사무엘이 사울에게 기름을 부어 이스라엘 초대 왕으로 세웠습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+    },
+    {
+      "id": "event-saul-rejected",
+      "nameKo": "사울의 불순종과 왕권 거절",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "united_kingdom"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 1030년",
+      "startYear": -1030,
+      "endYear": -1030,
+      "summaryKo": "사무엘이 사울의 불순종을 꾸짖고 왕권이 버림받았다고 선포했습니다.",
+      "passages": [
+        {
+          "verseId": "1SAM.15.22-23",
+          "titleKo": "사무엘상",
+          "roleKo": "사무엘이 사울의 불순종을 꾸짖고 왕권이 버림받았다고 선포했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+    },
+    {
+      "id": "event-david-anointed",
+      "nameKo": "다윗이 왕으로 기름 부음 받음",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "united_kingdom"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 1028년",
+      "startYear": -1028,
+      "endYear": -1028,
+      "summaryKo": "사무엘이 이새의 아들 다윗에게 기름을 부었습니다.",
+      "passages": [
+        {
+          "verseId": "1SAM.16.12-13",
+          "titleKo": "사무엘상",
+          "roleKo": "사무엘이 이새의 아들 다윗에게 기름을 부었습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+    },
+    {
+      "id": "event-david-goliath",
+      "nameKo": "다윗과 골리앗",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "united_kingdom"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 1025년",
+      "startYear": -1025,
+      "endYear": -1025,
+      "summaryKo": "다윗이 물맷돌로 블레셋 장수 골리앗을 쓰러뜨렸습니다.",
+      "passages": [
+        {
+          "verseId": "1SAM.17.48-50",
+          "titleKo": "사무엘상",
+          "roleKo": "다윗이 물맷돌로 블레셋 장수 골리앗을 쓰러뜨렸습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+    },
+    {
+      "id": "event-saul-gilboa",
+      "nameKo": "길보아산에서 사울 전사",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "united_kingdom"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 1010년",
+      "startYear": -1010,
+      "endYear": -1010,
+      "summaryKo": "사울과 아들들이 블레셋과의 전투에서 죽었습니다.",
+      "passages": [
+        {
+          "verseId": "1SAM.31.1-6",
+          "titleKo": "사무엘상",
+          "roleKo": "사울과 아들들이 블레셋과의 전투에서 죽었습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+    },
+    {
+      "id": "event-david-jerusalem",
+      "nameKo": "다윗의 예루살렘 점령",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "united_kingdom"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 1003년",
+      "startYear": -1003,
+      "endYear": -1003,
+      "summaryKo": "다윗이 여부스 성읍 예루살렘을 점령하고 다윗 성으로 삼았습니다.",
+      "passages": [
+        {
+          "verseId": "2SAM.5.6-9",
+          "titleKo": "사무엘하",
+          "roleKo": "다윗이 여부스 성읍 예루살렘을 점령하고 다윗 성으로 삼았습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+    },
+    {
+      "id": "event-ark-jerusalem",
+      "nameKo": "언약궤의 예루살렘 안치",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "united_kingdom"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 1002년",
+      "startYear": -1002,
+      "endYear": -1002,
+      "summaryKo": "다윗이 언약궤를 예루살렘의 장막에 안치했습니다.",
+      "passages": [
+        {
+          "verseId": "2SAM.6.16-17",
+          "titleKo": "사무엘하",
+          "roleKo": "다윗이 언약궤를 예루살렘의 장막에 안치했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+    },
+    {
       "id": "event-david-covenant",
       "nameKo": "다윗 언약",
       "roleLabelKo": "역사적 사건",
@@ -7276,7 +7846,128 @@
         "biblical-internal-text",
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
-      ]
+      ],
+      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+    },
+    {
+      "id": "event-nathan-rebuke",
+      "nameKo": "나단의 책망과 다윗의 회개",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "united_kingdom"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 990년",
+      "startYear": -990,
+      "endYear": -990,
+      "summaryKo": "나단이 밧세바 사건을 꾸짖자 다윗이 죄를 인정했습니다.",
+      "passages": [
+        {
+          "verseId": "2SAM.12.7-13",
+          "titleKo": "사무엘하",
+          "roleKo": "나단이 밧세바 사건을 꾸짖자 다윗이 죄를 인정했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+    },
+    {
+      "id": "event-absalom-revolt",
+      "nameKo": "압살롬의 반역",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "united_kingdom"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 980년",
+      "startYear": -980,
+      "endYear": -980,
+      "summaryKo": "압살롬이 헤브론에서 반역을 일으켜 다윗이 예루살렘을 떠났습니다.",
+      "passages": [
+        {
+          "verseId": "2SAM.15.10-14",
+          "titleKo": "사무엘하",
+          "roleKo": "압살롬이 헤브론에서 반역을 일으켜 다윗이 예루살렘을 떠났습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+    },
+    {
+      "id": "event-solomon-wisdom",
+      "nameKo": "솔로몬의 지혜 요청",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "united_kingdom"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 969년",
+      "startYear": -969,
+      "endYear": -969,
+      "summaryKo": "솔로몬이 백성을 재판할 지혜로운 마음을 구했습니다.",
+      "passages": [
+        {
+          "verseId": "1KGS.3.5-12",
+          "titleKo": "열왕기상",
+          "roleKo": "솔로몬이 백성을 재판할 지혜로운 마음을 구했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+    },
+    {
+      "id": "event-first-temple-start",
+      "nameKo": "솔로몬 성전 착공",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "united_kingdom"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 966년",
+      "startYear": -966,
+      "endYear": -966,
+      "summaryKo": "솔로몬이 즉위 제4년에 예루살렘 성전 건축을 시작했습니다.",
+      "passages": [
+        {
+          "verseId": "1KGS.6.1",
+          "titleKo": "열왕기상",
+          "roleKo": "솔로몬이 즉위 제4년에 예루살렘 성전 건축을 시작했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
     },
     {
       "id": "event-first-temple",
@@ -7305,7 +7996,68 @@
         "biblical-internal-text",
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
-      ]
+      ],
+      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+    },
+    {
+      "id": "event-queen-sheba",
+      "nameKo": "스바 여왕의 방문",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "united_kingdom"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 950년",
+      "startYear": -950,
+      "endYear": -950,
+      "summaryKo": "스바 여왕이 솔로몬의 지혜와 왕국의 번영을 확인했습니다.",
+      "passages": [
+        {
+          "verseId": "1KGS.10.1-10",
+          "titleKo": "열왕기상",
+          "roleKo": "스바 여왕이 솔로몬의 지혜와 왕국의 번영을 확인했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+    },
+    {
+      "id": "event-solomon-idolatry",
+      "nameKo": "솔로몬의 우상숭배와 분열 예고",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "united_kingdom"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 940년",
+      "startYear": -940,
+      "endYear": -940,
+      "summaryKo": "솔로몬이 다른 신을 따르자 그의 사후 나라가 나뉠 것이라는 말씀이 주어졌습니다.",
+      "passages": [
+        {
+          "verseId": "1KGS.11.1-13",
+          "titleKo": "열왕기상",
+          "roleKo": "솔로몬이 다른 신을 따르자 그의 사후 나라가 나뉠 것이라는 말씀이 주어졌습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
     },
     {
       "id": "event-golden-calves-dan-bethel",
@@ -7540,6 +8292,35 @@
       ]
     },
     {
+      "id": "event-hezekiah-temple-restoration",
+      "nameKo": "히스기야의 성전 정화",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "judah_alone"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 715년",
+      "startYear": -715,
+      "endYear": -715,
+      "summaryKo": "히스기야가 즉위 첫해 성전 문을 열어 수리하고 제사장과 레위인에게 성전을 정결하게 하도록 했습니다.",
+      "passages": [
+        {
+          "verseId": "2CHR.29.3-11",
+          "titleKo": "역대하",
+          "roleKo": "히스기야가 즉위 첫해 성전 문을 열어 수리하고 제사장과 레위인에게 성전을 정결하게 하도록 했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ]
+    },
+    {
       "id": "event-jerusalem-deliverance",
       "nameKo": "앗수르 포위에서 예루살렘 구원",
       "roleLabelKo": "역사적 사건",
@@ -7569,6 +8350,35 @@
       ]
     },
     {
+      "id": "event-jeremiah-call",
+      "nameKo": "예레미야의 소명",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "judah_alone"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 627년",
+      "startYear": -627,
+      "endYear": -627,
+      "summaryKo": "요시야 제13년에 예레미야에게 말씀이 임하고 선지자로 부름받았습니다.",
+      "passages": [
+        {
+          "verseId": "JER.1.2-10",
+          "titleKo": "예레미야",
+          "roleKo": "요시야 제13년에 예레미야에게 말씀이 임하고 선지자로 부름받았습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ]
+    },
+    {
       "id": "event-josiah-reform",
       "nameKo": "율법책 발견과 요시야 개혁",
       "roleLabelKo": "역사적 사건",
@@ -7589,6 +8399,64 @@
           "verseId": "2KGS.22.8-13",
           "titleKo": "열왕기하",
           "roleKo": "성전에서 율법책을 발견한 요시야가 언약에 따른 개혁을 시작했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ]
+    },
+    {
+      "id": "event-josiah-death",
+      "nameKo": "므깃도에서 요시야 전사",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "judah_alone"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 609년",
+      "startYear": -609,
+      "endYear": -609,
+      "summaryKo": "요시야가 바로 느고와 맞서다 므깃도에서 죽고 여호아하스가 왕위에 올랐습니다.",
+      "passages": [
+        {
+          "verseId": "2KGS.23.29-30",
+          "titleKo": "열왕기하",
+          "roleKo": "요시야가 바로 느고와 맞서다 므깃도에서 죽고 여호아하스가 왕위에 올랐습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ]
+    },
+    {
+      "id": "event-first-deportation",
+      "nameKo": "바벨론의 첫 침공과 다니엘 포로",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "judah_alone"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 605년",
+      "startYear": -605,
+      "endYear": -605,
+      "summaryKo": "다니엘 1장은 바벨론의 예루살렘 포위와 다니엘을 비롯한 유다 왕족·귀족의 이송을 기록합니다.",
+      "passages": [
+        {
+          "verseId": "DAN.1.1-6",
+          "titleKo": "다니엘",
+          "roleKo": "다니엘 1장은 바벨론의 예루살렘 포위와 다니엘을 비롯한 유다 왕족·귀족의 이송을 기록합니다."
         }
       ],
       "sourceIds": [
@@ -7943,6 +8811,70 @@
         "biblical-internal-text",
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
+      ]
+    },
+    {
+      "id": "event-manasseh-captured",
+      "nameKo": "므낫세가 포로로 잡혀감",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "judah_alone"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "므낫세 재위 중 (추정, 연도 미상)",
+      "startYear": -670,
+      "endYear": -669,
+      "summaryKo": "므낫세가 앗수르에 사로잡혀 바벨론으로 끌려갔습니다. 정확한 사건 연도는 기록되지 않았습니다.",
+      "passages": [
+        {
+          "verseId": "2CHR.33.11-13",
+          "titleKo": "역대하",
+          "roleKo": "므낫세가 앗수르에 사로잡혀 바벨론으로 끌려갔습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "relatedItemIds": [
+        "item-manasseh"
+      ]
+    },
+    {
+      "id": "event-manasseh-repents",
+      "nameKo": "므낫세의 회개와 귀환",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "judah_alone"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "므낫세 재위 중 (추정, 연도 미상)",
+      "startYear": -668,
+      "endYear": -667,
+      "summaryKo": "므낫세가 환난 중에 하나님께 기도하자 예루살렘으로 돌아와 왕위에 앉았습니다. 정확한 사건 연도는 기록되지 않았습니다.",
+      "passages": [
+        {
+          "verseId": "2CHR.33.11-13",
+          "titleKo": "역대하",
+          "roleKo": "므낫세가 환난 중에 하나님께 기도하자 예루살렘으로 돌아와 왕위에 앉았습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "relatedItemIds": [
+        "item-manasseh"
       ]
     },
     {
@@ -9344,10 +10276,10 @@
       "eraId": "judah_alone",
       "periodKind": "narrative_time",
       "datePrecision": "estimated",
-      "displayPeriodKo": "약 BC 740–698년",
+      "displayPeriodKo": "약 BC 740–701년",
       "focusStartYear": -740,
-      "focusEndYear": -698,
-      "contextSummaryKo": "웃시야 사후부터 아하스·히스기야 통치기에 걸쳐 앗수르 위기 속 유다와 열방을 향해 선포된 예언과 역사 기사입니다.",
+      "focusEndYear": -701,
+      "contextSummaryKo": "웃시야 사후부터 아하스·히스기야 통치기에 걸쳐 앗수르 위기 속 유다와 열방을 향해 선포된 예언과 역사 기사입니다. BC 701년은 기록으로 확인되는 기준점이며 이후 사역 종료 시기는 알 수 없습니다.",
       "primaryItemIds": [
         "item-isaiah"
       ],
@@ -11369,6 +12301,261 @@
         "biblical-internal-text",
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
+      ]
+    },
+    {
+      "id": "redemption_festivals",
+      "nameKo": "구원의 절기",
+      "shortNameKo": "구원의 절기",
+      "subtitleKo": "대림절부터 성령강림절까지, 교회력으로 읽는 구원의 이야기",
+      "displayPeriodKo": "교회력 한 해 · 성탄절과 부활절을 기준으로 산정",
+      "layout": "day_columns",
+      "color": "#416a58",
+      "summaryKo": "예수 그리스도의 오심, 수난, 부활, 승천과 성령강림을 따라가는 교회력의 주요 절기입니다. 날짜는 예배력의 기념일이며 성경 사건의 실제 발생일을 뜻하지 않습니다.",
+      "anchorBasisKo": "연합감리교회 교회력 산정 기준 · 마태복음 1–2장, 21–28장 · 누가복음 2장, 24장 · 사도행전 1–2장",
+      "studyNotesKo": [
+        "대림절은 성탄절 전 네 번째 주일부터 시작합니다. 성탄절은 12월 25일, 주현절은 1월 6일입니다.",
+        "사순절은 재의 수요일에 시작하며 부활절 46일 전입니다. 40일 사순 기간에는 주일을 금식일로 세지 않습니다.",
+        "이동 절기는 서방교회의 부활절 산정법을 기준으로 합니다. 종려주일은 7일 전, 성목요일은 3일 전, 성금요일은 2일 전, 승천일은 39일 후, 성령강림절은 49일 후입니다.",
+        "절기 명칭과 날짜는 교회 전통에 따른 기념 방식입니다. 관련 성경 구절은 기념하는 사건과 주제를 보여 줍니다."
+      ],
+      "groups": [
+        {
+          "key": "church_arrival",
+          "labelKo": "오심과 드러남",
+          "subLabelKo": "대림절 · 성탄절 · 주현절",
+          "color": "#67547a"
+        },
+        {
+          "key": "church_preparation",
+          "labelKo": "회개와 준비",
+          "subLabelKo": "사순절",
+          "color": "#7b6252"
+        },
+        {
+          "key": "church_passion",
+          "labelKo": "수난과 부활",
+          "subLabelKo": "종려주일 · 고난주간 · 부활절",
+          "color": "#8b4634"
+        },
+        {
+          "key": "church_spirit",
+          "labelKo": "승천과 성령",
+          "subLabelKo": "승천일 · 성령강림절",
+          "color": "#416a58"
+        }
+      ],
+      "events": [
+        {
+          "id": "church-advent",
+          "groupKey": "church_arrival",
+          "timeLabelKo": "성탄절 전 네 번째 주일부터",
+          "titleKo": "대림절",
+          "summaryKo": "구원자의 오심을 기억하고 다시 오심을 기다립니다.",
+          "datePrecision": "undetermined",
+          "recordType": "biblical_record",
+          "passages": [
+            {
+              "verseId": "MATT.1.18-23",
+              "titleKo": "마태복음",
+              "roleKo": "예수님의 오심을 전하는 본문입니다."
+            },
+            {
+              "verseId": "1THESS.4.16-17",
+              "titleKo": "데살로니가전서",
+              "roleKo": "주님의 다시 오심을 말합니다."
+            }
+          ]
+        },
+        {
+          "id": "church-christmas",
+          "groupKey": "church_arrival",
+          "timeLabelKo": "12월 25일",
+          "titleKo": "성탄절",
+          "summaryKo": "예수 그리스도의 성육신을 기념합니다.",
+          "datePrecision": "undetermined",
+          "recordType": "biblical_record",
+          "passages": [
+            {
+              "verseId": "LUKE.2.1-7",
+              "titleKo": "누가복음",
+              "roleKo": "예수님의 탄생 기록입니다."
+            },
+            {
+              "verseId": "JOHN.1.14",
+              "titleKo": "요한복음",
+              "roleKo": "말씀이 육신이 되어 우리 가운데 거하셨다는 선언입니다."
+            }
+          ]
+        },
+        {
+          "id": "church-epiphany",
+          "groupKey": "church_arrival",
+          "timeLabelKo": "1월 6일",
+          "titleKo": "주현절",
+          "summaryKo": "구원자가 온 세상에 드러나심을 기념합니다.",
+          "datePrecision": "undetermined",
+          "recordType": "biblical_record",
+          "passages": [
+            {
+              "verseId": "MATT.2.1-12",
+              "titleKo": "마태복음",
+              "roleKo": "동방 박사들이 아기 예수께 경배한 기록입니다."
+            }
+          ]
+        },
+        {
+          "id": "church-lent",
+          "groupKey": "church_preparation",
+          "timeLabelKo": "부활절 46일 전부터 · 재의 수요일",
+          "titleKo": "사순절",
+          "summaryKo": "회개하며 예수님의 고난과 부활을 준비합니다.",
+          "datePrecision": "undetermined",
+          "recordType": "biblical_record",
+          "passages": [
+            {
+              "verseId": "MATT.4.1-11",
+              "titleKo": "마태복음",
+              "roleKo": "예수님의 광야 시험을 기록합니다."
+            },
+            {
+              "verseId": "MARK.1.14-15",
+              "titleKo": "마가복음",
+              "roleKo": "회개하고 복음을 믿으라는 선포입니다."
+            }
+          ]
+        },
+        {
+          "id": "church-palm-sunday",
+          "groupKey": "church_passion",
+          "timeLabelKo": "부활절 7일 전",
+          "titleKo": "종려주일",
+          "summaryKo": "예수님의 예루살렘 입성을 기념합니다.",
+          "datePrecision": "undetermined",
+          "recordType": "biblical_record",
+          "passages": [
+            {
+              "verseId": "MATT.21.1-11",
+              "titleKo": "마태복음",
+              "roleKo": "예수님의 예루살렘 입성 기록입니다."
+            }
+          ]
+        },
+        {
+          "id": "church-holy-week",
+          "groupKey": "church_passion",
+          "timeLabelKo": "종려주일부터 부활절 전날까지",
+          "titleKo": "고난주간",
+          "summaryKo": "예수 그리스도의 수난을 묵상하는 한 주간입니다.",
+          "datePrecision": "undetermined",
+          "recordType": "biblical_record",
+          "passages": [
+            {
+              "verseId": "MARK.11.1-11",
+              "titleKo": "마가복음",
+              "roleKo": "예루살렘 입성으로 시작하는 수난 주간입니다."
+            },
+            {
+              "verseId": "MARK.15.33-39",
+              "titleKo": "마가복음",
+              "roleKo": "십자가 죽음의 기록입니다."
+            }
+          ]
+        },
+        {
+          "id": "church-maundy-thursday",
+          "groupKey": "church_passion",
+          "timeLabelKo": "부활절 3일 전",
+          "titleKo": "성목요일",
+          "summaryKo": "최후의 만찬과 제자들의 발을 씻기신 섬김을 기념합니다.",
+          "datePrecision": "undetermined",
+          "recordType": "biblical_record",
+          "passages": [
+            {
+              "verseId": "LUKE.22.19-20",
+              "titleKo": "누가복음",
+              "roleKo": "마지막 만찬의 떡과 잔입니다."
+            },
+            {
+              "verseId": "JOHN.13.1-15",
+              "titleKo": "요한복음",
+              "roleKo": "예수님이 제자들의 발을 씻기신 기록입니다."
+            }
+          ]
+        },
+        {
+          "id": "church-good-friday",
+          "groupKey": "church_passion",
+          "timeLabelKo": "부활절 2일 전",
+          "titleKo": "성금요일",
+          "summaryKo": "예수 그리스도의 십자가 죽음과 대속을 기억합니다.",
+          "datePrecision": "undetermined",
+          "recordType": "biblical_record",
+          "passages": [
+            {
+              "verseId": "MARK.15.33-39",
+              "titleKo": "마가복음",
+              "roleKo": "예수님의 십자가 죽음 기록입니다."
+            }
+          ]
+        },
+        {
+          "id": "church-easter",
+          "groupKey": "church_passion",
+          "timeLabelKo": "서방교회 부활절 산정법 적용",
+          "titleKo": "부활절",
+          "summaryKo": "예수님의 부활과 죄·사망에 대한 승리를 기념합니다.",
+          "datePrecision": "undetermined",
+          "recordType": "biblical_record",
+          "passages": [
+            {
+              "verseId": "LUKE.24.1-12",
+              "titleKo": "누가복음",
+              "roleKo": "빈 무덤과 부활 소식 기록입니다."
+            },
+            {
+              "verseId": "1COR.15.20-22",
+              "titleKo": "고린도전서",
+              "roleKo": "그리스도의 부활과 생명을 선포합니다."
+            }
+          ]
+        },
+        {
+          "id": "church-ascension",
+          "groupKey": "church_spirit",
+          "timeLabelKo": "부활절 39일 후",
+          "titleKo": "승천일",
+          "summaryKo": "부활하신 예수 그리스도의 승천을 기념합니다.",
+          "datePrecision": "undetermined",
+          "recordType": "biblical_record",
+          "passages": [
+            {
+              "verseId": "ACTS.1.9-11",
+              "titleKo": "사도행전",
+              "roleKo": "예수님의 승천 기록입니다."
+            }
+          ]
+        },
+        {
+          "id": "church-pentecost",
+          "groupKey": "church_spirit",
+          "timeLabelKo": "부활절 49일 후",
+          "titleKo": "성령강림절",
+          "summaryKo": "성령의 임재와 교회의 복음 증언 시작을 기념합니다.",
+          "datePrecision": "undetermined",
+          "recordType": "biblical_record",
+          "passages": [
+            {
+              "verseId": "ACTS.2.1-4",
+              "titleKo": "사도행전",
+              "roleKo": "오순절 성령 강림 기록입니다."
+            }
+          ]
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "church-calendar-umc"
       ]
     },
     {

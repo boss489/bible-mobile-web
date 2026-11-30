@@ -20,6 +20,8 @@ interface TimelineVerticalViewProps {
   dataset: BibleHistoryDataset;
   translation: TranslationId;
   activeChronicle: ActiveChronicleTarget;
+  currentFestivalEventId: string | null;
+  festivalTodayLabel: string;
   verticalScope: 'selected' | 'all';
   categoryFilter: TimelineCategoryFilter;
   selection: TimelineSelection | null;
@@ -36,6 +38,8 @@ export function TimelineVerticalView({
   dataset,
   translation,
   activeChronicle,
+  currentFestivalEventId,
+  festivalTodayLabel,
   verticalScope,
   categoryFilter,
   selection,
@@ -100,7 +104,7 @@ export function TimelineVerticalView({
         </div>
       ) : null}
 
-      {/* 1) 특집 연대기 세로 카드 뷰 (성막·성전사 / 고난주간 일별 조화) */}
+      {/* 1) 특집 연대기 세로 카드 뷰 */}
       {activeSpecial ? (
         <article className="vertical-era-block">
           <header
@@ -111,7 +115,12 @@ export function TimelineVerticalView({
               <span className="vertical-era-step">특집 연대기</span>
               <span className="vertical-era-period">{activeSpecial.displayPeriodKo}</span>
             </div>
-            <h3 className="vertical-era-title">{activeSpecial.nameKo}</h3>
+            <h3 className="vertical-era-title">
+              {activeSpecial.nameKo}
+              {activeSpecial.id === 'redemption_festivals' ? (
+                <span className="church-season-inline" role="status">{festivalTodayLabel}</span>
+              ) : null}
+            </h3>
             <p className="vertical-era-summary">{activeSpecial.summaryKo}</p>
           </header>
 
@@ -137,10 +146,12 @@ export function TimelineVerticalView({
                         key={ev.id}
                         className={`vertical-event-card ${
                           isSelected ? 'vertical-event-card-selected' : ''
-                        }`}
+                        } ${activeSpecial.id === 'redemption_festivals' && ev.id === currentFestivalEventId ? 'vertical-event-card-current' : ''}`}
                       >
                         <div className="vertical-card-when">
-                          <span className="vertical-card-period">{ev.timeLabelKo}</span>
+                          {activeSpecial.id === 'redemption_festivals' ? null : (
+                            <span className="vertical-card-period">{ev.timeLabelKo}</span>
+                          )}
                           <span
                             className="vertical-card-lane"
                             style={{ color: grp.color }}
@@ -156,7 +167,11 @@ export function TimelineVerticalView({
                             onClick={() => onSelectSpecialEvent(activeSpecial, ev)}
                           >
                             {ev.titleKo}
+                            {activeSpecial.id === 'redemption_festivals' ? ` (${ev.timeLabelKo})` : null}
                           </button>
+                          {activeSpecial.id === 'redemption_festivals' && ev.id === currentFestivalEventId ? (
+                            <span className="church-season-current-label">현재 절기</span>
+                          ) : null}
                           <button
                             type="button"
                             className="vertical-card-detail-btn"

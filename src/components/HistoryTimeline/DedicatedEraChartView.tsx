@@ -17,6 +17,8 @@ interface DedicatedEraChartViewProps {
   mode: 'era' | 'special';
   eraLayout: DedicatedEraChartLayout | null;
   specialChronicle: SpecialChronicle | null;
+  currentFestivalEventId: string | null;
+  festivalTodayLabel: string;
   chroniclePositionLabel: string;
   onPrevChronicle: () => void;
   onNextChronicle: () => void;
@@ -38,16 +40,16 @@ interface DedicatedEraChartViewProps {
 const SUB_LANE_HEIGHT_PX = 38;
 const TRACK_PAD_Y_PX = 9;
 const JESUS_EVENT_GROUPS = [
-  { labelKo: '탄생', fromYear: -Infinity, toYear: 1 },
-  { labelKo: '공생애 시작', fromYear: 1, toYear: 28 },
-  { labelKo: '가르침과 표적', fromYear: 28, toYear: 30 },
-  { labelKo: '수난·부활·승천', fromYear: 30, toYear: Infinity },
+  { key: 'beginning', label: '공생애 시작', ids: ['event-jesus-baptism', 'event-jesus-temptation', 'event-first-disciples', 'event-cana', 'event-sermon-mount'] },
+  { key: 'ministry', label: '가르침과 표적', ids: ['event-feeding-five-thousand', 'event-peter-confession', 'event-transfiguration'] },
+  { key: 'passion', label: '수난·부활·승천', ids: ['event-lazarus', 'event-triumphal-entry', 'event-last-supper', 'item-crucifixion', 'event-ascension'] },
 ] as const;
-
 export function DedicatedEraChartView({
   mode,
   eraLayout,
   specialChronicle,
+  currentFestivalEventId,
+  festivalTodayLabel,
   chroniclePositionLabel,
   onPrevChronicle,
   onNextChronicle,
@@ -65,7 +67,7 @@ export function DedicatedEraChartView({
   onSelectSpecialEvent,
   onSelectPassage,
 }: DedicatedEraChartViewProps) {
-  const [expandedJesusGroup, setExpandedJesusGroup] = useState<number | null>(null);
+  const [expandedJesusGroup, setExpandedJesusGroup] = useState<string | null>(null);
   const headerTitle =
     mode === 'era' && eraLayout
       ? `${eraLayout.era.order}. ${eraLayout.era.nameKo}`
@@ -81,6 +83,12 @@ export function DedicatedEraChartView({
       ? eraLayout.era.color
       : specialChronicle?.color ?? '#2c4a3e';
   const hasScaleBreaks = Boolean(mode === 'era' && eraLayout && eraLayout.scaleBreaks.length > 0);
+  const dayColumns = specialChronicle?.layout === 'day_columns'
+    ? specialChronicle.groups.map((group) => ({
+        ...group,
+        events: specialChronicle.events.filter((event) => event.groupKey === group.key),
+      }))
+    : [];
 
   return (
     <div className="dedicated-era-chart-wrap">
@@ -103,6 +111,9 @@ export function DedicatedEraChartView({
           <div className="era-chronicle-title-group">
             <span className="era-chronicle-counter">{chroniclePositionLabel}</span>
             <strong className="era-chronicle-title">{headerTitle}</strong>
+            {specialChronicle?.id === 'redemption_festivals' ? (
+              <span className="church-season-inline" role="status">{festivalTodayLabel}</span>
+            ) : null}
             <span className="era-chronicle-period">{headerPeriod}</span>
           </div>
 
@@ -254,32 +265,14 @@ export function DedicatedEraChartView({
             </div>
 
             {eraLayout.tracks.map((track) => {
-              const groupJesusEvents = eraLayout.era.id === 'jesus_life' && track.key === 'jl_events';
-              const eventGroups = groupJesusEvents
-                ? JESUS_EVENT_GROUPS.map((group) => ({
-                    ...group,
-                    items: track.items.filter((packed) => {
-                      const year = packed.item.startYear ?? 30;
-                      return year >= group.fromYear && year < group.toYear;
-                    }),
-                  }))
-                : [];
-              const groupLaneCount = groupJesusEvents ? JESUS_EVENT_GROUPS.length : 0;
-              const expandedItems = groupJesusEvents && expandedJesusGroup !== null
-                ? eventGroups[expandedJesusGroup].items
-                : [];
-              const visibleItems = groupJesusEvents
-                ? [
-                    ...eventGroups.flatMap((group, index) => group.items.length === 1
-                      ? [{ packed: group.items[0], lane: index }]
-                      : []),
-                    ...expandedItems.map((packed, index) => ({ packed, lane: groupLaneCount + index })),
-                  ]
-                : track.items.map((packed) => ({ packed, lane: packed.subLane }));
-              const visibleLaneCount = groupJesusEvents
-                ? groupLaneCount + expandedItems.length
-                : track.subLaneCount;
-              const laneHeight = visibleLaneCount * SUB_LANE_HEIGHT_PX + TRACK_PAD_Y_PX * 2;
+              const isJesusEventTrack = eraLayout.era.id === 'jesus_life' && track.key === 'jl_events';
+              const activeJesusGroup = JESUS_EVENT_GROUPS.find((group) => group.key === expandedJesusGroup);
+              const visibleItems = isJesusEventTrack
+                ? track.items.filter((entry) => entry.item.id === 'event-jesus-birth' || activeJesusGroup?.ids.some((id) => id === entry.item.id))
+                : track.items;
+              const laneHeight = isJesusEventTrack
+                ? activeJesusGroup ? 360 : 170
+                : track.subLaneCount * SUB_LANE_HEIGHT_PX + TRACK_PAD_Y_PX * 2;
               return (
                 <div key={track.key} className="timeline-track-row">
                   <div className="timeline-track-label-cell">
@@ -292,6 +285,22 @@ export function DedicatedEraChartView({
                     className="timeline-track-canvas"
                     style={{ width: `${eraLayout.canvasWidth}px`, height: `${laneHeight}px` }}
                   >
+                    {isJesusEventTrack ? (
+                      <div className="timeline-event-groups" style={{ left: `${eraLayout.yearOrOrderToX(26)}px` }}>
+                        {JESUS_EVENT_GROUPS.map((group) => (
+                          <button
+                            key={group.key}
+                            type="button"
+                            className="timeline-event-group-button"
+                            aria-expanded={expandedJesusGroup === group.key}
+                            aria-label={`${group.label} 사건 ${group.ids.length}개 ${expandedJesusGroup === group.key ? '접기' : '펼치기'}`}
+                            onClick={() => setExpandedJesusGroup(expandedJesusGroup === group.key ? null : group.key)}
+                          >
+                            {expandedJesusGroup === group.key ? '−' : '+'} {group.label} ({group.ids.length})
+                          </button>
+                        ))}
+                      </div>
+                    ) : null}
                     <svg
                       className="timeline-track-bg-svg"
                       width={eraLayout.canvasWidth}
@@ -349,35 +358,18 @@ export function DedicatedEraChartView({
                       ) : null}
                     </svg>
 
-                    {eventGroups.map((group, index) => group.items.length > 1 ? (
-                      <button
-                        key={group.labelKo}
-                        type="button"
-                        className={`timeline-event-group ${
-                          group.items.some((packed) => selection?.kind === 'item' && selection.id === packed.item.id)
-                            ? 'timeline-event-group-selected' : ''
-                        }`}
-                        style={{
-                          left: `${Math.min(...group.items.map((packed) => packed.barX))}px`,
-                          top: `${TRACK_PAD_Y_PX + index * SUB_LANE_HEIGHT_PX}px`,
-                        }}
-                        aria-expanded={expandedJesusGroup === index}
-                        aria-label={`${group.labelKo} 사건 ${group.items.length}개 ${expandedJesusGroup === index ? '접기' : '펼치기'}`}
-                        onClick={() => setExpandedJesusGroup((current) => current === index ? null : index)}
-                      >
-                        ◆ {group.labelKo} · {group.items.length}건
-                      </button>
-                    ) : null)}
-
-                    {visibleItems.map(({ packed, lane }) => {
+                    {visibleItems.map((packed) => {
                       const { item } = packed;
                       const isSelected = selection?.kind === 'item' && selection.id === item.id;
                       const isPrimary = primaryHighlightIds.has(item.id);
                       const isRelated = relatedHighlightIds.has(item.id);
                       const baseColor = item.accentColor ?? track.defaultColor;
-                      const topPx = TRACK_PAD_Y_PX + lane * SUB_LANE_HEIGHT_PX;
+                      const topPx = isJesusEventTrack && item.id !== 'event-jesus-birth'
+                        ? 138 + (activeJesusGroup?.ids.findIndex((id) => id === item.id) ?? 0) * SUB_LANE_HEIGHT_PX
+                        : TRACK_PAD_Y_PX + (isJesusEventTrack ? 0 : packed.subLane) * SUB_LANE_HEIGHT_PX;
                       const isEvent = item.category === 'event';
                       const isWindow = item.periodScale === 'uncertainty_window';
+                      const isManassehEstimate = item.id.startsWith('event-manasseh-');
                       const isUncertain =
                         item.datePrecision === 'estimated' || item.datePrecision === 'range';
                       const isExternal = item.recordType === 'external_history';
@@ -409,7 +401,7 @@ export function DedicatedEraChartView({
                               isEvent ? 'timeline-bar-event' : ''
                             } ${isWindow ? 'timeline-bar-window' : ''} ${
                               isUncertain ? 'timeline-bar-uncertain' : ''
-                            } ${isExternal ? 'timeline-bar-external' : ''} ${
+                            } ${isManassehEstimate ? 'timeline-bar-manasseh-estimate' : ''} ${isExternal ? 'timeline-bar-external' : ''} ${
                               packed.hasUncertaintyWhisker ? 'timeline-bar-whiskered' : ''
                             }`}
                             style={{
@@ -527,7 +519,7 @@ export function DedicatedEraChartView({
         </div>
       ) : null}
 
-      {/* 3) 특집 연대기 B: 요일별 컬럼 조화 보드 (예: 고난주간 일별 조화 — Holy Week 스타일) */}
+      {/* 3) 특집 연대기 B: 절기·요일별 컬럼 보드 */}
       {mode === 'special' && specialChronicle && specialChronicle.layout === 'day_columns' ? (
         <div
           ref={viewportRef}
@@ -538,18 +530,23 @@ export function DedicatedEraChartView({
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
           role="region"
-          aria-label={`${specialChronicle.nameKo} 일별 조화 보드`}
+          aria-label={`${specialChronicle.nameKo} ${specialChronicle.id === 'passion_week' ? '일별 조화 보드' : '절기 보드'}`}
         >
-          <div className="special-days-board">
-            {specialChronicle.groups.map((dayGrp) => {
-              const dayEvents = specialChronicle.events.filter((e) => e.groupKey === dayGrp.key);
+          <div
+            className="special-days-board"
+            style={{ gridTemplateColumns: `repeat(${dayColumns.length}, minmax(224px, 1fr))` }}
+          >
+            {dayColumns.map((dayGrp) => {
+              const dayEvents = dayGrp.events;
               return (
                 <section key={dayGrp.key} className="special-day-column">
                   <header
                     className="special-day-head"
                     style={{ backgroundColor: dayGrp.color }}
                   >
-                    <strong className="special-day-title">{dayGrp.labelKo}</strong>
+                    <strong className="special-day-title">
+                      {dayGrp.labelKo}
+                    </strong>
                     <span className="special-day-sub">{dayGrp.subLabelKo}</span>
                   </header>
 
@@ -562,7 +559,7 @@ export function DedicatedEraChartView({
                           key={ev.id}
                           className={`special-day-card ${
                             isSelected ? 'special-day-card-selected' : ''
-                          }`}
+                          } ${specialChronicle.id === 'redemption_festivals' && ev.id === currentFestivalEventId ? 'special-day-card-current' : ''}`}
                         >
                           <button
                             type="button"
@@ -570,8 +567,16 @@ export function DedicatedEraChartView({
                             aria-pressed={isSelected}
                             onClick={() => onSelectSpecialEvent(specialChronicle, ev)}
                           >
-                            <span className="special-day-time">{ev.timeLabelKo}</span>
-                            <strong className="special-day-ev-title">{ev.titleKo}</strong>
+                            {specialChronicle.id === 'redemption_festivals' ? null : (
+                              <span className="special-day-time">{ev.timeLabelKo}</span>
+                            )}
+                            <strong className="special-day-ev-title">
+                              {ev.titleKo}
+                              {specialChronicle.id === 'redemption_festivals' ? ` (${ev.timeLabelKo})` : null}
+                            </strong>
+                            {specialChronicle.id === 'redemption_festivals' && ev.id === currentFestivalEventId ? (
+                              <span className="church-season-current-label">현재 절기</span>
+                            ) : null}
                             <p className="special-day-ev-desc">{ev.summaryKo}</p>
 
                             {ev.gospelTags && ev.gospelTags.length > 0 ? (

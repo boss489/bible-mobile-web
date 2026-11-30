@@ -221,7 +221,7 @@ export function TimelineStudyNotesView({
             <p className="study-note-summary">{sp.summaryKo}</p>
 
             <div className="study-note-anchor-box">
-              <strong>성경 기준 본문:</strong> {sp.anchorBasisKo}
+              <strong>기준 자료·본문:</strong> {sp.anchorBasisKo}
             </div>
 
             <ol className="study-note-list">

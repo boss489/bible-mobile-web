@@ -38,7 +38,7 @@ export const DATE_PRECISION_LABELS_KO: Readonly<Record<DatePrecision, string>> =
 
 export const RECORD_TYPE_LABELS_KO: Readonly<Record<HistoricalRecordType, string>> = {
   biblical_record: '성경 본문 기록',
-  external_history: '신구약 중간기·외부 역사',
+  external_history: '성경 밖 역사·전승',
   epistle_background: '서신 작성·역사 배경',
 };
 
@@ -1005,7 +1005,15 @@ export function buildDedicatedEraChartLayout(
         item.relativeOrder,
         item.relativeSpan,
       );
-      const barX = geom.x;
+      const sameSlotEvents =
+        (era.id === 'exodus' || era.id === 'conquest_judges') && item.category === 'event'
+          ? groupItems.filter((candidate) =>
+              candidate.category === 'event' && candidate.relativeOrder === item.relativeOrder,
+            )
+          : [];
+      const barX = sameSlotEvents.length > 1
+        ? geom.x + Math.round(geom.width * 0.75 * sameSlotEvents.indexOf(item) / (sameSlotEvents.length - 1))
+        : geom.x;
       const barWidth =
         item.periodScale === 'point_or_brief' ||
         (item.category === 'event' &&

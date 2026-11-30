@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,6 +19,7 @@ import {
 } from '../services/historyDataService';
 import type { ChapterData, CommentaryIndex } from '../types/bible';
 import type { BibleHistoryDataset } from '../types/history';
+import { getCurrentChurchSeason } from '../utils/churchCalendar';
 
 const UNLOCKED_SHA256 = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
 
@@ -117,6 +118,25 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
         return { ok: false, status: 404, json: async () => ({}) };
       }),
     );
+  });
+
+  it('현재 교회력 절기를 날짜 경계와 해마다 이동하는 부활절에 맞춰 계산한다', () => {
+    const cases: [number, number, number, string, string | null][] = [
+      [2026, 11, 28, '성령강림절 이후 기간', null],
+      [2026, 11, 29, '대림절', 'church-advent'],
+      [2026, 12, 25, '성탄절 기간', 'church-christmas'],
+      [2027, 1, 6, '주현절', 'church-epiphany'],
+      [2026, 2, 18, '사순절', 'church-lent'],
+      [2026, 3, 29, '고난주간', 'church-holy-week'],
+      [2026, 4, 3, '성금요일 · 고난주간', 'church-good-friday'],
+      [2026, 4, 5, '부활절', 'church-easter'],
+      [2026, 5, 14, '승천일 · 부활절 기간', 'church-ascension'],
+      [2026, 5, 24, '성령강림절', 'church-pentecost'],
+      [2027, 3, 28, '부활절', 'church-easter'],
+    ];
+    for (const [year, month, day, label, eventId] of cases) {
+      expect(getCurrentChurchSeason(new Date(year, month - 1, day))).toEqual({ label, eventId });
+    }
   });
 
   it('1. 시간축 수학 및 레이아웃 검증: BC/AD 사이 0년이 없고, 모든 배율에서 막대·텍스트 수평 영역이 절대 겹치지 않는다', () => {
@@ -244,7 +264,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     const maccabeanBar = screen.getByRole('button', { name: /^마카비 항쟁,/ });
     await user.click(maccabeanBar);
 
-    expect(screen.getByText('신구약 중간기·외부 역사')).toBeInTheDocument();
+    expect(screen.getByText('성경 밖 역사·전승')).toBeInTheDocument();
     expect(
       screen.getByText(/외부 역사 항목이므로 임의의 성경 장절을 연결하지 않습니다/),
     ).toBeInTheDocument();
@@ -581,15 +601,42 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     const exodusVertical = buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'exodus')[0];
     expect(exodusVertical.entries[0].item.id).toBe('item-exodus');
 
+    for (const [eraId, orderedIds] of [
+      ['exodus', ['item-exodus', 'event-manna']],
+      ['exodus', ['item-sinai', 'event-golden-calf']],
+      ['exodus', ['event-spies', 'event-bronze-serpent']],
+      ['conquest_judges', ['event-jordan-crossing', 'event-jericho', 'event-gibeon-battle']],
+      ['conquest_judges', ['event-land-allotment', 'event-shiloh-tabernacle', 'event-shechem-covenant']],
+      ['conquest_judges', ['event-ark-captured', 'event-mizpah', 'event-request-king']],
+    ] as const) {
+      const era = REAL_HISTORY_DATASET.eras.find((entry) => entry.id === eraId)!;
+      const layout = buildDedicatedEraChartLayout(era, REAL_HISTORY_DATASET.items, 2, 'ALL');
+      const positions = orderedIds.map((id) => layout.tracks[0].items.find((entry) => entry.item.id === id)!.barX);
+      expect(positions).toEqual([...positions].sort((a, b) => a - b));
+      expect(new Set(positions).size).toBe(orderedIds.length);
+    }
+
     const newKeyEvents: Record<string, string[]> = {
-      conquest_judges: ['event-jordan-crossing', 'event-jericho', 'event-gideon-300', 'event-mizpah'],
-      united_kingdom: ['event-david-covenant', 'event-first-temple'],
+      conquest_judges: [
+        'event-jordan-crossing', 'event-land-allotment', 'event-shiloh-tabernacle',
+        'event-deborah-barak', 'event-gideon-300', 'event-ark-captured', 'event-request-king',
+      ],
+      united_kingdom: [
+        'event-saul-anointed', 'event-david-goliath', 'event-david-jerusalem',
+        'event-david-covenant', 'event-first-temple-start', 'event-first-temple',
+        'event-solomon-idolatry',
+      ],
       divided_kingdom: [
         'event-golden-calves-dan-bethel', 'event-samaria-capital', 'event-carmel',
         'event-jehu', 'event-joash-temple-repair', 'event-amos-justice',
         'event-ahaz-assyria', 'event-galilee-captivity',
       ],
-      judah_alone: ['event-jerusalem-deliverance', 'event-josiah-reform', 'event-second-deportation'],
+      judah_alone: [
+        'event-hezekiah-temple-restoration', 'event-jerusalem-deliverance',
+        'event-manasseh-captured', 'event-manasseh-repents',
+        'event-jeremiah-call', 'event-josiah-reform', 'event-josiah-death',
+        'event-first-deportation', 'event-second-deportation', 'item-jerusalem-fall',
+      ],
       exile: ['event-jehoiachin-release', 'event-babylon-fall'],
       return_persian: ['event-esther-deliverance', 'event-wall-complete', 'event-torah-reading'],
       intertestamental: ['external-temple-rededication', 'external-judean-independence'],
@@ -605,10 +652,15 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     for (const era of REAL_HISTORY_DATASET.eras.filter((e) => newKeyEvents[e.id])) {
       const layout = buildDedicatedEraChartLayout(era, REAL_HISTORY_DATASET.items, 2, 'ALL');
       expect(layout.tracks[0].items.every((p) => p.item.category === 'event')).toBe(true);
+      if (era.id === 'conquest_judges' || era.id === 'united_kingdom') {
+        expect(layout.tracks[0].items.length).toBeGreaterThanOrEqual(15);
+      }
       expect(layout.tracks[0].items.map((p) => p.item.id)).toEqual(
         expect.arrayContaining(newKeyEvents[era.id]),
       );
     }
+
+    expect(REAL_HISTORY_DATASET.items.filter((item) => item.id.startsWith('event-manasseh-')).map((item) => item.periodScale)).toEqual(['point_or_brief', 'point_or_brief']);
 
     // 예수님 생애·중간기·초대교회: 공백 구간 가변 축척 압축 마커(≈) 생성 검증
     const jesusEra = REAL_HISTORY_DATASET.eras.find((e) => e.id === 'jesus_life')!;
@@ -626,13 +678,48 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     expect(verticalAll).toHaveLength(12);
   });
 
-  it('10. 3중 뷰 전환(시대별 차트 · 특집 성막사/고난주간 · 모바일 세로 읽기 · 연대 노트) 및 본문 이동 후 뷰 상태 복원', async () => {
+  it('10. 3중 뷰 전환(시대별 차트 · 특집 · 모바일 세로 읽기 · 연대 노트) 및 본문 이동 후 뷰 상태 복원', async () => {
     window.localStorage.setItem('bible_web_v1:unlocked_hash', UNLOCKED_SHA256);
     const user = userEvent.setup();
     render(<App />);
 
     await user.click(screen.getByRole('button', { name: /역사 연대표/ }));
     await screen.findByRole('heading', { name: '연대순 읽기 · 역사 연대표' });
+
+    const touchPointer = (type: string, x: number, y: number) => {
+      const event = new MouseEvent(type, { bubbles: true, cancelable: true, clientX: x, clientY: y });
+      Object.defineProperties(event, { pointerId: { value: 2 }, pointerType: { value: 'touch' } });
+      return event;
+    };
+    const timelineViewport = screen.getByRole('region', { name: /전용 역사 시간축/ });
+    timelineViewport.scrollLeft = 120;
+    timelineViewport.scrollTop = 40;
+    fireEvent(timelineViewport, touchPointer('pointerdown', 260, 260));
+    fireEvent(timelineViewport, touchPointer('pointermove', 130, 170));
+    fireEvent(timelineViewport, touchPointer('pointerup', 130, 170));
+    expect([timelineViewport.scrollLeft, timelineViewport.scrollTop]).toEqual([120, 40]);
+
+    const eraPills = screen.getByRole('navigation', { name: '시대 빠른 이동' });
+    const primevalPill = within(eraPills).getByRole('button', { name: /원역사/ });
+    eraPills.scrollLeft = 100;
+    fireEvent(eraPills, touchPointer('pointerdown', 200, 100));
+    fireEvent(eraPills, touchPointer('pointermove', 120, 100));
+    fireEvent(eraPills, touchPointer('pointerup', 120, 100));
+    expect(eraPills.scrollLeft).toBe(100);
+    const mousePointer = (type: string, x: number) => {
+      const event = new MouseEvent(type, { bubbles: true, button: 0, clientX: x });
+      Object.defineProperties(event, { pointerId: { value: 1 }, pointerType: { value: 'mouse' } });
+      return event;
+    };
+    fireEvent(primevalPill, mousePointer('pointerdown', 200));
+    fireEvent(eraPills, mousePointer('pointermove', 120));
+    expect(eraPills.scrollLeft).toBe(180);
+    fireEvent(eraPills, mousePointer('pointerup', 120));
+    fireEvent.click(primevalPill);
+    expect(primevalPill).toHaveAttribute('aria-pressed', 'false');
+    await user.click(primevalPill);
+    expect(primevalPill).toHaveAttribute('aria-pressed', 'true');
+    await user.click(within(eraPills).getByRole('button', { name: /분열왕국/ }));
 
     // 1) '🔍 시대별 차트' 전환 -> 분열왕국 맞춤 행(북이스라엘 왕 / 남유다 왕) 노출 확인
     await user.click(screen.getByRole('button', { name: '🔍 시대별 차트' }));
@@ -652,6 +739,29 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     const sanctuaryChart = screen.getByRole('region', { name: '성막과 성전의 역사 단계별 차트' });
     expect(within(sanctuaryChart).getByText('시내산 성막')).toBeInTheDocument();
     expect(within(sanctuaryChart).getByText('솔로몬 제1성전')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /구원의 절기/ }));
+    const festivalsBoard = screen.getByRole('region', { name: '구원의 절기 절기 보드' });
+    const festivalToday = screen.getByRole('status');
+    expect(festivalToday).toHaveTextContent(getCurrentChurchSeason(new Date()).label);
+    expect(festivalToday.closest('.era-chronicle-title-group')).not.toBeNull();
+    if (getCurrentChurchSeason(new Date()).eventId) {
+      expect(within(festivalsBoard).getByText('현재 절기')).toBeInTheDocument();
+    }
+    expect(within(festivalsBoard).getByText('오심과 드러남')).toBeInTheDocument();
+    expect(within(festivalsBoard).getByText('대림절 (성탄절 전 네 번째 주일부터)')).toBeInTheDocument();
+    expect(within(festivalsBoard).getByText('종려주일 (부활절 7일 전)')).toBeInTheDocument();
+    expect(within(festivalsBoard).getByText('승천일 (부활절 39일 후)')).toBeInTheDocument();
+    expect(within(festivalsBoard).getByText('성령강림절 (부활절 49일 후)')).toBeInTheDocument();
+    expect(within(festivalsBoard).getByText('예수 그리스도의 성육신을 기념합니다.')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '📱 세로 읽기' }));
+    const festivalsVertical = screen.getByRole('region', { name: '모바일 세로 읽기 연대기' });
+    expect(within(festivalsVertical).getByRole('status').closest('.vertical-era-title')).not.toBeNull();
+    expect(within(festivalsVertical).getByRole('button', { name: '대림절 (성탄절 전 네 번째 주일부터)' })).toBeInTheDocument();
+    expect(within(festivalsVertical).getByRole('button', { name: '성령강림절 (부활절 49일 후)' })).toBeInTheDocument();
+    if (getCurrentChurchSeason(new Date()).eventId) {
+      expect(within(festivalsVertical).getByText('현재 절기')).toBeInTheDocument();
+    }
 
     // 4) '📖 연대 노트' 뷰에서 족장 시대 차트 바로 열기 동작 확인
     await user.click(screen.getByRole('button', { name: '📖 연대 노트' }));
@@ -737,6 +847,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     await user.click(within(eventRow).getByRole('button', { name: '수난·부활·승천 사건 5개 접기' }));
     expect(canvas).toHaveStyle({ height: '170px' });
     expect(eventRow.querySelectorAll('[data-item-id]')).toHaveLength(1);
+    expect(within(chart).getByText('로마 · 유대 통치자')).toBeInTheDocument();
   });
 
   it('12. 분열왕국 왕 행에 북이스라엘 19왕과 남유다 통치자가 빠짐없이 표시된다', () => {
@@ -759,5 +870,15 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       'item-jehoram-judah', 'item-ahaziah-judah', 'item-athaliah',
       'item-joash-judah', 'item-amaziah', 'item-uzziah', 'item-jotham', 'item-ahaz',
     ]));
+  });
+
+  it('남유다 여호아하스의 3개월 재위가 왕 행에 표시된다', () => {
+    const era = REAL_HISTORY_DATASET.eras.find((item) => item.id === 'judah_alone')!;
+    const layout = buildDedicatedEraChartLayout(era, REAL_HISTORY_DATASET.items, 2, 'ALL');
+    const kings = layout.tracks.find((track) => track.key === 'ja_judah')!.items;
+    const jehoahaz = kings.find((packed) => packed.item.id === 'item-jehoahaz-judah');
+
+    expect(jehoahaz?.item.nameKo).toBe('여호아하스 (남유다)');
+    expect(jehoahaz?.item.displayPeriodKo).toBe('BC 609년 · 재위 3개월');
   });
 });

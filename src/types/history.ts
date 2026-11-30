@@ -130,7 +130,7 @@ export interface ChapterHistoryMapping {
   sourceIds: string[];
 }
 
-export type SpecialChronicleId = 'sanctuary_history' | 'passion_week';
+export type SpecialChronicleId = 'sanctuary_history' | 'redemption_festivals' | 'passion_week';
 
 export type GospelNameKo = '마태' | '마가' | '누가' | '요한';
 

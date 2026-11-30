@@ -649,7 +649,7 @@ def validate_and_compile_history_data(
     for s_idx, sp in enumerate(specials_raw):
         sp_id = (sp.get("id") or "").strip()
         s_ctx = f"specialChronicles[{s_idx}]({sp_id})"
-        if sp_id not in {"sanctuary_history", "passion_week"} or sp_id in seen_special_ids:
+        if sp_id not in {"sanctuary_history", "redemption_festivals", "passion_week"} or sp_id in seen_special_ids:
             raise ValueError(f"[{s_ctx}] 잘못되었거나 중복된 특집 연대기 ID: {sp_id!r}")
         seen_special_ids.add(sp_id)
 

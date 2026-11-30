@@ -32,6 +32,15 @@
       "license": "Public Domain Historical Facts",
       "attribution": "앗수르 에포님 연대기, 바벨론 연대기(BC 597/539), 델피 갈리오 비문(AD 51/52) 등 공개 역사 사료의 연대 기준점을 대조하고 학설 차이가 있는 구간은 범위로 병기함",
       "version": "2026.11-v1"
+    },
+    {
+      "id": "church-calendar-umc",
+      "title": "연합감리교회 기독교 교회력 안내",
+      "authorOrOrg": "The United Methodist Church",
+      "url": "https://www.umc.org/en/content/glossary-calendar-christian",
+      "license": "날짜 산정 사실 참조",
+      "attribution": "대림절·성탄절·주현절·사순절·부활절·성령강림절의 교회력 기준을 참조하고 설명은 새로 작성함",
+      "version": "2026.11"
     }
   ]
 }
