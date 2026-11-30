@@ -5,6 +5,7 @@ import { App } from '../App';
 import { BROWSER_STORAGE_NOTICE } from '../config/siteConfig';
 import { sha256Hex } from '../services/auth';
 import { clearDataCaches } from '../services/dataLoader';
+import { loadPersonalRecords } from '../services/storage';
 import type { ChapterCommentary, ChapterData, CommentaryIndex } from '../types/bible';
 
 const MOCK_CHAPTERS: Record<string, ChapterData> = {
@@ -440,6 +441,57 @@ describe('성경 모바일 웹사이트 핵심 요구사항 검증', () => {
 
     expect(await screen.findByRole('heading', { name: 'Genesis 1' })).toBeInTheDocument();
     expect(screen.getByText('Now the earth was formless and empty.')).toBeInTheDocument();
+  });
+
+  it('여러 절을 선택해 순서대로 복사·공유하고 밑줄을 번역본별로 저장한다', async () => {
+    window.localStorage.setItem('bible_web_v1:unlocked_hash', '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4');
+    const writeText = vi.fn(async () => {});
+    const share = vi.fn(async () => {});
+    const user = userEvent.setup();
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    Object.defineProperty(navigator, 'share', { configurable: true, value: share });
+
+    render(<App />);
+    await screen.findByText('태초에 하나님이 천지를 창조하시니라');
+    await user.click(screen.getByRole('button', { name: '여러 절 선택' }));
+    const toolbar = screen.getByRole('toolbar', { name: '여러 절 도구' });
+    await user.click(screen.getByRole('button', { name: /3절 선택/ }));
+    await user.click(screen.getByRole('button', { name: /1절 선택/ }));
+    expect(within(toolbar).getByText('2절 선택')).toBeInTheDocument();
+
+    await user.click(within(toolbar).getByRole('button', { name: '복사' }));
+    const formatted = '창세기 1장 1, 3절 (개역개정)\n1 태초에 하나님이 천지를 창조하시니라\n3 하나님이 이르시되 빛이 있으라 하시니 빛이 있었고';
+    expect(writeText).toHaveBeenCalledWith(formatted);
+    await user.click(within(toolbar).getByRole('button', { name: '공유' }));
+    expect(share).toHaveBeenCalledWith({ title: '창세기 1장 1, 3절 (개역개정)', text: formatted });
+
+    await user.click(within(toolbar).getByRole('button', { name: '밑줄 긋기' }));
+    expect(screen.getByText('태초에 하나님이 천지를 창조하시니라')).toHaveAttribute('data-underlined', 'true');
+    expect(screen.getByText('하나님이 이르시되 빛이 있으라 하시니 빛이 있었고')).toHaveAttribute('data-underlined', 'true');
+    await user.click(within(toolbar).getByRole('button', { name: '밑줄 긋기' }));
+    expect(loadPersonalRecords().filter((record) => record.type === 'underline')).toHaveLength(2);
+
+    await user.click(screen.getByRole('button', { name: 'NIV' }));
+    expect(await screen.findByText('In the beginning God created the heavens and the earth.')).toHaveAttribute('data-underlined', 'false');
+    expect(screen.queryByRole('toolbar', { name: '여러 절 도구' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '여러 절 선택' }));
+    await user.click(screen.getByRole('button', { name: /1절 선택/ }));
+    await user.click(within(screen.getByRole('toolbar', { name: '여러 절 도구' })).getByRole('button', { name: '밑줄 긋기' }));
+    expect(loadPersonalRecords().map((record) => record.id)).toEqual(expect.arrayContaining(['underline:kr:1:1:1', 'underline:en:1:1:1']));
+    await user.click(within(screen.getByRole('toolbar', { name: '여러 절 도구' })).getByRole('button', { name: '종료' }));
+    expect(screen.queryByRole('toolbar', { name: '여러 절 도구' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '여러 절 선택' })).toBeInTheDocument();
+  });
+
+  it('기존 개인 기록 ID를 번역본별 ID로 옮기며 저장 내용은 유지한다', () => {
+    window.localStorage.setItem('bible_web_v1:records', JSON.stringify([{
+      id: 'underline:1:1:2', type: 'underline', translation: 'en', book: 1, chapter: 1,
+      verse: 2, previewText: 'Now the earth was formless and empty.', createdAt: 123,
+    }]));
+    expect(loadPersonalRecords()).toEqual([expect.objectContaining({
+      id: 'underline:en:1:1:2', previewText: 'Now the earth was formless and empty.', createdAt: 123,
+    })]);
+    expect(JSON.parse(window.localStorage.getItem('bible_web_v1:records')!)[0].id).toBe('underline:en:1:1:2');
   });
 
   it('6. 책·장·절 직접 이동 및 글자 크기 변경 시 읽던 절 화면 위치 보정(Scroll Anchoring)', async () => {

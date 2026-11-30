@@ -10,6 +10,7 @@ import { makeRecordId } from '../../services/storage';
 import {
   copyTextToClipboard,
   formatVerseClipboardText,
+  shareOrCopyText,
   shareOrCopyVerse,
 } from '../../services/studyDataService';
 import type {
@@ -21,6 +22,7 @@ import type {
   ReadingFact,
   ReadingPosition,
   ScriptureRef,
+  VerseItem,
 } from '../../types/bible';
 import type { BibleHistoryDataset, ChapterHistoryMapping } from '../../types/history';
 import { ChapterHistorySection } from '../HistoryTimeline/ChapterHistorySection';
@@ -46,6 +48,7 @@ interface ChapterViewProps {
   onDismissNotice: () => void;
   onSelectVerse: (verse: number | null) => void;
   onToggleRecord: (type: PersonalRecordType, verse: number, text: string) => void;
+  onAddUnderlines: (verses: readonly VerseItem[]) => void;
   onOpenVerseStudy?: (verse: number, mode: VerseStudyOpenMode) => void;
   onOpenCommentary?: () => void;
   onSelectHistoryPassage?: (ref: ScriptureRef) => void;
@@ -74,6 +77,7 @@ export function ChapterView({
   onDismissNotice,
   onSelectVerse,
   onToggleRecord,
+  onAddUnderlines,
   onOpenVerseStudy,
   onOpenCommentary,
   onSelectHistoryPassage,
@@ -83,6 +87,9 @@ export function ChapterView({
   onReturnToOrigin,
 }: ChapterViewProps) {
   const [actionToast, setActionToast] = useState<{ verse: number; msg: string } | null>(null);
+  const [multiMode, setMultiMode] = useState(false);
+  const [multiSelected, setMultiSelected] = useState<ReadonlySet<number>>(new Set());
+  const [multiFeedback, setMultiFeedback] = useState<string | null>(null);
   const fontMeta = FONT_SIZE_OPTIONS.find((f) => f.level === fontSize) ?? FONT_SIZE_OPTIONS[2];
 
   const showFeedback = (verse: number, msg: string) => {
@@ -90,6 +97,21 @@ export function ChapterView({
     window.setTimeout(() => {
       setActionToast((prev) => (prev?.verse === verse && prev.msg === msg ? null : prev));
     }, 1800);
+  };
+
+  const showMultiFeedback = (msg: string) => {
+    setMultiFeedback(msg);
+    window.setTimeout(() => setMultiFeedback((prev) => (prev === msg ? null : prev)), 1800);
+  };
+
+  const toggleMultiVerse = (verse: number) => {
+    setMultiSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(verse)) next.delete(verse);
+      else next.add(verse);
+      return next;
+    });
+    setMultiFeedback(null);
   };
 
   if (loading && !chapterData) {
@@ -115,10 +137,13 @@ export function ChapterView({
   const keyVerse = chapterCommentary?.summary?.reviewed
     ? chapterCommentary.summary.keyVerses[0]
     : null;
+  const selectedItems = chapterData.verses.filter((verse) => !verse.isOmitted && multiSelected.has(verse.verse));
+  const multiTitle = `${getChapterLabel(chapterData.book, chapterData.chapter, chapterData.translation)} ${selectedItems.map((verse) => verse.verse).join(', ')}절 (${getTranslationLabel(chapterData.translation)})`;
+  const multiText = `${multiTitle}\n${selectedItems.map((verse) => `${verse.verse} ${verse.text}`).join('\n')}`;
 
   return (
     <main
-      className="chapter-main"
+      className={`chapter-main ${multiMode ? 'chapter-main-multi' : ''}`}
       style={{
         ['--verse-font-size' as string]: fontMeta.remSize,
         ['--verse-line-height' as string]: fontMeta.lineHeight,
@@ -160,6 +185,20 @@ export function ChapterView({
         <span className="chapter-heading-tr">{getTranslationLabel(chapterData.translation)}</span>
       </div>
 
+      <button
+        type="button"
+        className="multi-verse-toggle"
+        aria-pressed={multiMode}
+        onClick={() => {
+          setMultiMode((prev) => !prev);
+          setMultiSelected(new Set());
+          setMultiFeedback(null);
+          onSelectVerse(null);
+        }}
+      >
+        {multiMode ? '여러 절 선택 종료' : '여러 절 선택'}
+      </button>
+
       {/* 역사적 배경이 검증된 본문에만 버튼 제공 (기본 접힘 상태 권장 · 비역사 본문에는 임의 연대 미표시) */}
       {historyDataset && chapterHistoryContext ? (
         <ChapterHistorySection
@@ -184,13 +223,13 @@ export function ChapterView({
       <div className="verses-list" role="list">
         {chapterData.verses.map((v) => {
           const isBookmarked = recordIds.has(
-            makeRecordId('bookmark', chapterData.book, chapterData.chapter, v.verse),
+            makeRecordId('bookmark', chapterData.translation, chapterData.book, chapterData.chapter, v.verse),
           );
           const isUnderlined = recordIds.has(
-            makeRecordId('underline', chapterData.book, chapterData.chapter, v.verse),
+            makeRecordId('underline', chapterData.translation, chapterData.book, chapterData.chapter, v.verse),
           );
           const hasStudyNotes = Boolean(studyVersesInChapter?.has(v.verse));
-          const isSelected = selectedVerse === v.verse;
+          const isSelected = multiMode ? multiSelected.has(v.verse) : selectedVerse === v.verse;
           const isHighlighted = highlightedVerse === v.verse;
 
           return (
@@ -207,9 +246,11 @@ export function ChapterView({
                 id={`verse-btn-${v.verse}`}
                 type="button"
                 className="verse-tap-area"
-                onClick={() => onSelectVerse(isSelected ? null : v.verse)}
-                aria-expanded={isSelected}
-                aria-label={`${v.verse}절 선택${isBookmarked ? ', 책갈피됨' : ''}${
+                onClick={() => multiMode ? toggleMultiVerse(v.verse) : onSelectVerse(isSelected ? null : v.verse)}
+                aria-expanded={multiMode ? undefined : isSelected}
+                aria-pressed={multiMode ? isSelected : undefined}
+                disabled={multiMode && v.isOmitted}
+                aria-label={`${v.verse}절 ${multiMode && isSelected ? '선택 해제' : '선택'}${isBookmarked ? ', 책갈피됨' : ''}${
                   isUnderlined ? ', 밑줄됨' : ''
                 }${hasStudyNotes ? ', 탐구 해설 있음' : ''}`}
               >
@@ -236,7 +277,7 @@ export function ChapterView({
                 </span>
               </button>
 
-              {isSelected ? (
+              {!multiMode && isSelected ? (
                 <div className="verse-action-bar" role="toolbar" aria-label={`${v.verse}절 도구`}>
                   {onOpenVerseStudy ? (
                     <>
@@ -334,6 +375,29 @@ export function ChapterView({
           );
         })}
       </div>
+
+      {multiMode ? (
+        <div className="multi-verse-toolbar" role="toolbar" aria-label="여러 절 도구">
+          <strong>{selectedItems.length}절 선택</strong>
+          <button type="button" onClick={() => {
+            setMultiMode(false);
+            setMultiSelected(new Set());
+            setMultiFeedback(null);
+          }}>종료</button>
+          <button type="button" disabled={selectedItems.length === 0} onClick={() => {
+            onAddUnderlines(selectedItems);
+            showMultiFeedback('밑줄을 그었습니다');
+          }}>밑줄 긋기</button>
+          <button type="button" disabled={selectedItems.length === 0} onClick={async () => {
+            showMultiFeedback(await copyTextToClipboard(multiText) ? '복사됨' : '복사 실패');
+          }}>복사</button>
+          <button type="button" disabled={selectedItems.length === 0} onClick={async () => {
+            const result = await shareOrCopyText(multiTitle, multiText);
+            if (result !== 'failed') showMultiFeedback(result === 'shared' ? '공유됨' : '클립보드에 복사됨');
+          }}>공유</button>
+          {multiFeedback ? <span role="status" aria-live="polite">{multiFeedback}</span> : null}
+        </div>
+      ) : null}
 
       <nav className="chapter-bottom-nav" aria-label="이전 장 및 다음 장 이동">
         <button

@@ -236,8 +236,8 @@ export function VerseStudySheet({
   const nextVerseNum =
     verseIdx >= 0 && verseIdx < chapterVerses.length - 1 ? chapterVerses[verseIdx + 1].verse : null;
 
-  const isBookmarked = recordIds.has(makeRecordId('bookmark', book, chapter, verse));
-  const isUnderlined = recordIds.has(makeRecordId('underline', book, chapter, verse));
+  const isBookmarked = recordIds.has(makeRecordId('bookmark', translation, book, chapter, verse));
+  const isUnderlined = recordIds.has(makeRecordId('underline', translation, book, chapter, verse));
 
   let canonicalBadge = '';
   try {

@@ -23,6 +23,7 @@ import {
 } from './services/dataLoader';
 import { findChapterHistoryContext } from './services/historyDataService';
 import {
+  addUnderlineRecords,
   isSessionUnlocked,
   loadFontSize,
   loadLastReadPosition,
@@ -46,6 +47,7 @@ import type {
   ReturnOriginState,
   ScriptureRef,
   StudyIndex,
+  VerseItem,
   TranslationId,
 } from './types/bible';
 import type {
@@ -578,6 +580,10 @@ export function App() {
     );
   };
 
+  const handleAddUnderlines = (verses: readonly VerseItem[]) => {
+    setRecords((prev) => addUnderlineRecords(prev, { translation, book, chapter, verses }));
+  };
+
   const handleRemoveRecord = (id: string) => {
     setRecords((prev) => removePersonalRecord(prev, id));
   };
@@ -965,6 +971,7 @@ export function App() {
           />
 
           <ChapterView
+            key={`${translation}:${book}:${chapter}`}
             chapterData={chapterData}
             loading={loadingChapter}
             error={chapterError}
@@ -987,6 +994,7 @@ export function App() {
             onDismissNotice={() => setVerseNotice(null)}
             onSelectVerse={handleSelectVerseInBody}
             onToggleRecord={handleToggleRecord}
+            onAddUnderlines={handleAddUnderlines}
             onOpenVerseStudy={handleOpenVerseStudy}
             onOpenCommentary={() => setIsCommentaryOpen(true)}
             onSelectHistoryPassage={(ref) => handleReadFullRelatedChapter(ref)}

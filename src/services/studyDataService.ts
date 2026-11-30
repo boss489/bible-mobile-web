@@ -158,6 +158,10 @@ export async function shareOrCopyVerse(params: {
   );
   const title = `${formatVerseRef(params.book, params.chapter, params.verse, params.translation)} (${getTranslationLabel(params.translation)})`;
 
+  return shareOrCopyText(title, formatted);
+}
+
+export async function shareOrCopyText(title: string, formatted: string): Promise<'shared' | 'copied' | 'failed'> {
   if (typeof navigator.share === 'function') {
     try {
       await navigator.share({ title, text: formatted });
