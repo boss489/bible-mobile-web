@@ -516,9 +516,12 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
   });
 
   it('9. 시대별 전용 차트 엔진 검증: 12시대 맞춤 행 분리(북이스라엘/남유다 왕, 족장 4대, 바울서신 등), 가변 축척(≈) 및 전 배율 비겹침 보장', () => {
+    const hiddenEarlyChurchPeople = new Set(['item-mary', 'item-philip', 'item-cornelius', 'item-silas']);
     for (const era of REAL_HISTORY_DATASET.eras) {
       const expectedEraItems = REAL_HISTORY_DATASET.items.filter((it) =>
-        it.eraIds.includes(era.id),
+        it.eraIds.includes(era.id) &&
+        !(era.id === 'jesus_life' && it.id === 'person-jesus') &&
+        !(era.id === 'early_church' && hiddenEarlyChurchPeople.has(it.id)),
       );
 
       for (const preset of TIMELINE_ZOOM_PRESETS) {
@@ -565,6 +568,28 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     expect(dividedTrackNames).toEqual(
       expect.arrayContaining(['북이스라엘 왕', '남유다 왕', '활동 선지자']),
     );
+
+    const earlyChurchEra = REAL_HISTORY_DATASET.eras.find((e) => e.id === 'early_church')!;
+    const earlyChurchLayout = buildDedicatedEraChartLayout(earlyChurchEra, REAL_HISTORY_DATASET.items, 2, 'ALL');
+    expect(earlyChurchLayout.tracks.map((t) => t.labelKo)).toEqual([
+      '선교여행 · 교회 사건',
+      '바울 서신 작성',
+      '일반서신 · 계시록',
+      '사도',
+      '예루살렘 교회',
+      '선교 동역자',
+      '로마 황제 · 총독',
+    ]);
+    expect(earlyChurchLayout.tracks.find((track) => track.key === 'ec_apostles')?.items.map((entry) => entry.item.id)).toEqual(
+      expect.arrayContaining(['item-peter', 'item-john-apostle', 'item-paul']),
+    );
+    expect(earlyChurchLayout.tracks.find((track) => track.key === 'ec_jerusalem')?.items.map((entry) => entry.item.id)).toEqual(
+      expect.arrayContaining(['item-stephen', 'item-james']),
+    );
+    expect(earlyChurchLayout.tracks.find((track) => track.key === 'ec_coworkers')?.items.map((entry) => entry.item.id)).toEqual(
+      expect.arrayContaining(['item-barnabas', 'item-timothy', 'item-luke']),
+    );
+    expect(buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'early_church')[0].entries.some((entry) => hiddenEarlyChurchPeople.has(entry.item.id))).toBe(false);
 
     // 족장 시대: 핵심 사건을 먼저 보여 주고 인물 생애는 이어서 표시
     const patEra = REAL_HISTORY_DATASET.eras.find((e) => e.id === 'patriarchs')!;
@@ -671,6 +696,21 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       'ALL',
     );
     expect(jesusLayout.tracks[0].items).toHaveLength(14);
+    expect(jesusLayout.tracks[0].items.every((entry) => entry.barWidth <= 26 && !entry.hasUncertaintyWhisker)).toBe(true);
+    expect(jesusLayout.tracks[0].items.find((entry) => entry.item.id === 'event-sermon-mount')?.item.displayPeriodKo).toBe('약 AD 27–29년');
+    for (const [ids, nextYear] of [
+      [['event-jesus-baptism', 'event-jesus-temptation', 'event-first-disciples', 'event-cana', 'event-sermon-mount'], 28],
+      [['event-feeding-five-thousand', 'event-peter-confession', 'event-transfiguration'], 29],
+      [['event-lazarus', 'event-triumphal-entry', 'event-last-supper', 'item-crucifixion', 'event-ascension'], 31],
+    ] as const) {
+      const positions = ids.map((id) => jesusLayout.tracks[0].items.find((entry) => entry.item.id === id)!.barX);
+      expect(positions).toEqual([...positions].sort((a, b) => a - b));
+      expect(new Set(positions).size).toBe(ids.length);
+      expect(positions.at(-1)).toBeLessThan(jesusLayout.yearOrOrderToX(nextYear));
+    }
+    expect(jesusLayout.tracks.map((track) => track.labelKo)).not.toContain('예수 그리스도');
+    expect(jesusLayout.tracks.flatMap((track) => track.items).some((entry) => entry.item.id === 'person-jesus')).toBe(false);
+    expect(buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'jesus_life')[0].entries.some((entry) => entry.item.id === 'person-jesus')).toBe(false);
     expect(jesusLayout.scaleBreaks.length).toBeGreaterThan(0);
 
     // 세로 읽기 섹션 정렬 검증
@@ -842,6 +882,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     await user.click(within(eventRow).getByRole('button', { name: '수난·부활·승천 사건 5개 펼치기' }));
     expect(eventRow.querySelectorAll('[data-item-id]')).toHaveLength(6);
     expect(within(eventRow).getByRole('button', { name: /나사로/ })).toBeInTheDocument();
+    expect(eventRow.querySelector('.timeline-event-order')).toBeNull();
     expect(within(eventRow).queryByRole('button', { name: /광야 시험/ })).not.toBeInTheDocument();
 
     await user.click(within(eventRow).getByRole('button', { name: '수난·부활·승천 사건 5개 접기' }));

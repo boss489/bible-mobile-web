@@ -560,18 +560,38 @@ export const ERA_CUSTOM_TRACKS: Readonly<Record<HistoryEraId, readonly EraCustom
   ],
   jesus_life: [
     { key: 'jl_events', labelKo: '구속 중심 사건', subLabelKo: '십자가와 부활', color: '#9a4d24' },
-    { key: 'jl_jesus', labelKo: '예수 그리스도', subLabelKo: '성육신 · 공생애', color: '#8b3a2e' },
     { key: 'jl_disciples', labelKo: '성가족 · 선구자 · 제자', subLabelKo: '마리아·세례 요한·사도', color: '#2c6252' },
     { key: 'jl_rulers', labelKo: '로마 · 유대 통치자', subLabelKo: '아우구스투스·빌라도', color: '#4c6f94' },
   ],
   early_church: [
     { key: 'ec_journeys', labelKo: '선교여행 · 교회 사건', subLabelKo: '공의회·1~3차 여행', color: '#9a4d24' },
-    { key: 'ec_apostles', labelKo: '사도 · 교회 지도자', subLabelKo: '베드로·요한·바울', color: '#2c6252' },
     { key: 'ec_pauline', labelKo: '바울 서신 작성', subLabelKo: '로마서~목회서신', color: '#7b5e3b' },
     { key: 'ec_general_nt', labelKo: '일반서신 · 계시록', subLabelKo: '히브리서~요한계시록', color: '#6b5876' },
+    { key: 'ec_apostles', labelKo: '사도', subLabelKo: '베드로·요한·바울', color: '#2c6252' },
+    { key: 'ec_jerusalem', labelKo: '예루살렘 교회', subLabelKo: '스데반·야고보', color: '#44725f' },
+    { key: 'ec_coworkers', labelKo: '선교 동역자', subLabelKo: '바나바·디모데·누가', color: '#627660' },
     { key: 'ec_rulers', labelKo: '로마 황제 · 총독', subLabelKo: '글라우디오·갈리오·네로', color: '#4c6f94' },
   ],
 };
+
+const EARLY_CHURCH_PERSON_TRACKS: Record<string, string> = {
+  'item-peter': 'ec_apostles',
+  'item-john-apostle': 'ec_apostles',
+  'item-paul': 'ec_apostles',
+  'item-stephen': 'ec_jerusalem',
+  'item-james': 'ec_jerusalem',
+  'item-barnabas': 'ec_coworkers',
+  'item-timothy': 'ec_coworkers',
+  'item-luke': 'ec_coworkers',
+};
+
+function isVisibleEraItem(eraId: HistoryEraId, item: TimelineItem): boolean {
+  if (eraId === 'jesus_life' && item.id === 'person-jesus') return false;
+  if (eraId === 'early_church' && item.category === 'person') {
+    return item.id in EARLY_CHURCH_PERSON_TRACKS;
+  }
+  return true;
+}
 
 export function resolveEraCustomTrackDef(
   eraId: HistoryEraId,
@@ -653,7 +673,6 @@ export function resolveEraCustomTrackDef(
       return byKey('int_events');
     }
     case 'jesus_life': {
-      if (item.id === 'person-jesus') return byKey('jl_jesus');
       if (item.category === 'ruler' || item.category === 'polity') return byKey('jl_rulers');
       if (item.category === 'event') return byKey('jl_events');
       return byKey('jl_disciples');
@@ -667,7 +686,7 @@ export function resolveEraCustomTrackDef(
         return byKey('ec_general_nt');
       }
       if (item.category === 'event') return byKey('ec_journeys');
-      return byKey('ec_apostles');
+      return byKey(EARLY_CHURCH_PERSON_TRACKS[item.id] ?? 'ec_jerusalem');
     }
   }
 }
@@ -822,6 +841,12 @@ export interface DedicatedEraChartLayout {
 }
 
 const ERA_ZOOM_FACTORS = [0.76, 1.0, 1.32, 1.72, 2.25] as const;
+export const JESUS_EVENT_ORDER = [
+  'event-jesus-birth',
+  'event-jesus-baptism', 'event-jesus-temptation', 'event-first-disciples', 'event-cana', 'event-sermon-mount',
+  'event-feeding-five-thousand', 'event-peter-confession', 'event-transfiguration',
+  'event-lazarus', 'event-triumphal-entry', 'event-last-supper', 'item-crucifixion', 'event-ascension',
+];
 
 export function buildDedicatedEraChartLayout(
   era: TimelineEra,
@@ -836,6 +861,7 @@ export function buildDedicatedEraChartLayout(
   const eraItems = allItems.filter(
     (it) =>
       it.eraIds.includes(era.id) &&
+      isVisibleEraItem(era.id, it) &&
       (categoryFilter === 'ALL' || it.category === categoryFilter),
   );
 
@@ -1010,11 +1036,19 @@ export function buildDedicatedEraChartLayout(
           ? groupItems.filter((candidate) =>
               candidate.category === 'event' && candidate.relativeOrder === item.relativeOrder,
             )
+          : era.id === 'jesus_life' && def.key === 'jl_events' && item.startYear !== null
+            ? groupItems
+                .filter((candidate) => candidate.startYear === item.startYear)
+                .sort((a, b) => JESUS_EVENT_ORDER.indexOf(a.id) - JESUS_EVENT_ORDER.indexOf(b.id))
           : [];
       const barX = sameSlotEvents.length > 1
-        ? geom.x + Math.round(geom.width * 0.75 * sameSlotEvents.indexOf(item) / (sameSlotEvents.length - 1))
+        ? geom.x + Math.round(
+            (era.id === 'jesus_life' ? mapPoint((item.startYear ?? 0) + 1) - geom.x : geom.width)
+            * 0.75 * sameSlotEvents.indexOf(item) / (sameSlotEvents.length - 1),
+          )
         : geom.x;
       const barWidth =
+        (era.id === 'jesus_life' && def.key === 'jl_events') ||
         item.periodScale === 'point_or_brief' ||
         (item.category === 'event' &&
           item.datePrecision === 'undetermined' &&
@@ -1040,7 +1074,8 @@ export function buildDedicatedEraChartLayout(
         clippedLeft: geom.clippedLeft,
         clippedRight: geom.clippedRight,
         hasUncertaintyWhisker:
-          item.periodScale === 'uncertainty_window' || item.datePrecision === 'range',
+          (era.id !== 'jesus_life' || def.key !== 'jl_events') &&
+          (item.periodScale === 'uncertainty_window' || item.datePrecision === 'range'),
         customTrackKey: def.key,
         customTrackLabelKo: def.labelKo,
       };
@@ -1116,6 +1151,7 @@ export function buildVerticalEraSections(
     const rawItems = dataset.items.filter(
       (it) =>
         it.eraIds.includes(era.id) &&
+        isVisibleEraItem(era.id, it) &&
         (categoryFilter === 'ALL' || it.category === categoryFilter),
     );
 

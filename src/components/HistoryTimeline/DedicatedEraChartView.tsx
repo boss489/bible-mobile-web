@@ -1,6 +1,7 @@
 import { useState, type PointerEvent as ReactPointerEvent, type RefObject } from 'react';
 import {
   DATE_PRECISION_LABELS_KO,
+  JESUS_EVENT_ORDER,
   PERIOD_KIND_LABELS_KO,
   type DedicatedEraChartLayout,
 } from '../../services/historyDataService';
@@ -40,9 +41,9 @@ interface DedicatedEraChartViewProps {
 const SUB_LANE_HEIGHT_PX = 38;
 const TRACK_PAD_Y_PX = 9;
 const JESUS_EVENT_GROUPS = [
-  { key: 'beginning', label: '공생애 시작', ids: ['event-jesus-baptism', 'event-jesus-temptation', 'event-first-disciples', 'event-cana', 'event-sermon-mount'] },
-  { key: 'ministry', label: '가르침과 표적', ids: ['event-feeding-five-thousand', 'event-peter-confession', 'event-transfiguration'] },
-  { key: 'passion', label: '수난·부활·승천', ids: ['event-lazarus', 'event-triumphal-entry', 'event-last-supper', 'item-crucifixion', 'event-ascension'] },
+  { key: 'beginning', label: '공생애 시작', ids: JESUS_EVENT_ORDER.slice(1, 6) },
+  { key: 'ministry', label: '가르침과 표적', ids: JESUS_EVENT_ORDER.slice(6, 9) },
+  { key: 'passion', label: '수난·부활·승천', ids: JESUS_EVENT_ORDER.slice(9) },
 ] as const;
 export function DedicatedEraChartView({
   mode,
@@ -361,6 +362,7 @@ export function DedicatedEraChartView({
                     {visibleItems.map((packed) => {
                       const { item } = packed;
                       const isSelected = selection?.kind === 'item' && selection.id === item.id;
+                      const eventOrder = isJesusEventTrack ? JESUS_EVENT_ORDER.indexOf(item.id) + 1 : 0;
                       const isPrimary = primaryHighlightIds.has(item.id);
                       const isRelated = relatedHighlightIds.has(item.id);
                       const baseColor = item.accentColor ?? track.defaultColor;
@@ -368,7 +370,7 @@ export function DedicatedEraChartView({
                         ? 138 + (activeJesusGroup?.ids.findIndex((id) => id === item.id) ?? 0) * SUB_LANE_HEIGHT_PX
                         : TRACK_PAD_Y_PX + (isJesusEventTrack ? 0 : packed.subLane) * SUB_LANE_HEIGHT_PX;
                       const isEvent = item.category === 'event';
-                      const isWindow = item.periodScale === 'uncertainty_window';
+                      const isWindow = item.periodScale === 'uncertainty_window' && !isJesusEventTrack;
                       const isManassehEstimate = item.id.startsWith('event-manasseh-');
                       const isUncertain =
                         item.datePrecision === 'estimated' || item.datePrecision === 'range';
@@ -393,7 +395,7 @@ export function DedicatedEraChartView({
                             width: `${packed.visualWidth}px`,
                           }}
                           aria-pressed={isSelected}
-                          aria-label={`${item.nameKo}, ${packed.customTrackLabelKo}, ${PERIOD_KIND_LABELS_KO[item.periodKind]} ${item.displayPeriodKo}`}
+                          aria-label={`${eventOrder ? `${eventOrder}번째 사건, ` : ''}${item.nameKo}, ${packed.customTrackLabelKo}, ${PERIOD_KIND_LABELS_KO[item.periodKind]} ${item.displayPeriodKo}`}
                           onClick={() => onSelectItem(item)}
                         >
                           <span
