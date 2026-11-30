@@ -269,9 +269,9 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       screen.getByText(/외부 역사 항목이므로 임의의 성경 장절을 연결하지 않습니다/),
     ).toBeInTheDocument();
 
-    // 초대교회로 이동 후 서신 배경(로마서 작성 배경) 선택 -> '본문 작성 시기' 및 연결된 전도여행 구분 확인
+    // 초대교회로 이동 후 로마서 작성 선택 -> '본문 작성 시기' 및 연결된 전도여행 구분 확인
     await user.click(within(eraNav).getByRole('button', { name: /초대교회/ }));
-    const romansEpistleBar = screen.getByRole('button', { name: /^로마서 작성 배경,/ });
+    const romansEpistleBar = screen.getByRole('button', { name: /^로마서 작성,/ });
     await user.click(romansEpistleBar);
 
     expect(screen.getByText(/본문 작성 시기:/)).toBeInTheDocument();

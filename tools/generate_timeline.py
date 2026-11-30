@@ -2487,7 +2487,7 @@ for book_num, start_y, end_y, rel_ids, sec_note in EPISTLE_SPECS:
     )
     add_dated_item(
         f"epistle-{book_num}",
-        f"{b_name} 작성 배경",
+        f"{b_name} 작성",
         "event",
         "early_church",
         start_y,
