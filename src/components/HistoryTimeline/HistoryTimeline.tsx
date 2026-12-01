@@ -102,9 +102,9 @@ export function HistoryTimeline({
     if (initialViewState) return initialViewState.zoomIndex;
     if (anchorMapping) {
       const anchorEra = erasById.get(anchorMapping.eraId);
-      return anchorEra ? getRecommendedZoomIndexForEra(anchorEra) : 2;
+      return anchorEra ? Math.max(3, getRecommendedZoomIndexForEra(anchorEra)) : 3;
     }
-    return 2;
+    return 3;
   }, [initialViewState, anchorMapping, erasById]);
 
   const defaultEraId: HistoryEraId =
@@ -169,7 +169,7 @@ export function HistoryTimeline({
   const pendingScrollTopRef = useRef<number | null>(
     initialViewState ? initialViewState.scrollTop : null,
   );
-  const pendingVerticalEraIdRef = useRef<HistoryEraId | null>(null);
+  const pendingChronicleScrollRef = useRef<ActiveChronicleTarget | null>(null);
   const didInitialAutoScrollRef = useRef<boolean>(false);
   const pillDragRef = useRef({ pointerId: -1, startX: 0, startLeft: 0, moved: false });
   const suppressPillClickRef = useRef(false);
@@ -401,13 +401,13 @@ export function HistoryTimeline({
   }, [anchorGeometry, computeCenterScrollForX, displayMode, zoom, dedicatedEraLayout]);
 
   useLayoutEffect(() => {
-    if (displayMode !== 'vertical' || verticalScope !== 'all' || !pendingVerticalEraIdRef.current) return;
+    const chronicle = pendingChronicleScrollRef.current;
+    if (!chronicle) return;
     const vp = viewportRef.current;
-    const eraId = pendingVerticalEraIdRef.current;
-    const target = vp?.querySelector<HTMLElement>(`[data-era-id="${eraId}"]`);
+    const target = vp?.querySelector<HTMLElement>(`[data-${chronicle.kind}-id="${chronicle.id}"]`);
     if (!vp || !target) return;
     vp.scrollTop += target.getBoundingClientRect().top - vp.getBoundingClientRect().top;
-    pendingVerticalEraIdRef.current = null;
+    pendingChronicleScrollRef.current = null;
   }, [activeChronicle, displayMode, verticalScope]);
 
   // 본문 화면에서 장이 바뀌어 anchorMapping이 달라지면 새 시점으로 자동 정렬
@@ -419,7 +419,7 @@ export function HistoryTimeline({
     }
     prevAnchorIdRef.current = anchorMapping.id;
     const anchorEra = erasById.get(anchorMapping.eraId);
-    const nextZoomIdx = anchorEra ? getRecommendedZoomIndexForEra(anchorEra) : 2;
+    const nextZoomIdx = anchorEra ? Math.max(3, getRecommendedZoomIndexForEra(anchorEra)) : 3;
     const nextZoom = TIMELINE_ZOOM_PRESETS[nextZoomIdx] ?? TIMELINE_ZOOM_PRESETS[2];
     setZoomIndex(nextZoomIdx);
     setActiveEraId(anchorMapping.eraId);
@@ -444,6 +444,10 @@ export function HistoryTimeline({
   const handleChangeDisplayMode = (nextMode: TimelineDisplayMode) => {
     if (nextMode === displayMode) return;
     setIsDetailSheetOpen(false);
+    pendingChronicleScrollRef.current =
+      nextMode === 'notes' || (nextMode === 'vertical' && verticalScope === 'all')
+        ? activeChronicle
+        : null;
 
     if (nextMode === 'all') {
       const targetEra =
@@ -470,7 +474,6 @@ export function HistoryTimeline({
         pendingScrollLeftRef.current = computeCenterScrollForX(centerX);
       }
     } else if (nextMode === 'era') {
-      // 시대별 전용 차트는 기본 배율(1~2단계)에서 한 화면 밀도가 가장 읽기 좋음
       pendingScrollLeftRef.current = 0;
       pendingScrollTopRef.current = 0;
     } else {
@@ -538,8 +541,8 @@ export function HistoryTimeline({
     setIsDetailSheetOpen(false);
 
     if (displayMode !== 'all') {
-      if (displayMode === 'vertical' && verticalScope === 'all') {
-        pendingVerticalEraIdRef.current = era.id;
+      if (displayMode === 'notes' || (displayMode === 'vertical' && verticalScope === 'all')) {
+        pendingChronicleScrollRef.current = { kind: 'era', id: era.id };
       } else if (viewportRef.current) {
         viewportRef.current.scrollLeft = 0;
         viewportRef.current.scrollTop = 0;
@@ -588,6 +591,8 @@ export function HistoryTimeline({
       pendingScrollLeftRef.current = 0;
       pendingScrollTopRef.current = 0;
       setDisplayMode('era');
+    } else if (displayMode === 'notes') {
+      pendingChronicleScrollRef.current = { kind: 'special', id: sp.id };
     } else if (viewportRef.current) {
       viewportRef.current.scrollLeft = 0;
       viewportRef.current.scrollTop = 0;
@@ -857,32 +862,6 @@ export function HistoryTimeline({
       : variant === 'modal'
         ? 'history-timeline-modal'
         : 'history-timeline-page';
-
-  const peekDotColor = selectedSpecialPair
-    ? selectedSpecialPair.group?.color ?? selectedSpecialPair.chronicle.color
-    : selectedItem
-      ? selectedItem.accentColor ?? '#c2590a'
-      : selectedEra?.color ?? '#2c4a3e';
-
-  const peekTitle = selectedSpecialPair
-    ? selectedSpecialPair.event.titleKo
-    : selectedItem
-      ? selectedItem.nameKo
-      : `${selectedEra?.nameKo ?? ''} 시대`;
-
-  const peekPeriod = selectedSpecialPair
-    ? `${selectedSpecialPair.chronicle.shortNameKo} · ${selectedSpecialPair.event.timeLabelKo}`
-    : selectedItem
-      ? selectedItem.displayPeriodKo
-      : selectedEra?.displayPeriodKo ?? '';
-
-  const peekButtonLabel = isDetailSheetOpen
-    ? '상세 접기 ▾'
-    : selectedSpecialPair
-      ? `상세 · 말씀 (${selectedSpecialPair.event.passages.length}) ▴`
-      : selectedItem
-        ? `상세 · 말씀 (${selectedItem.passages.length}) ▴`
-        : `시대 설명 · 말씀 (${selectedEra?.keyPassages.length ?? 0}) ▴`;
 
   return (
     <section
@@ -1424,7 +1403,10 @@ export function HistoryTimeline({
             }}
             onOpenSpecialChart={(specialId) => {
               const sp = specialsById.get(specialId);
-              if (sp) handleSelectSpecialChronicle(sp);
+              if (sp) {
+                handleSelectSpecialChronicle(sp);
+                handleChangeDisplayMode('era');
+              }
             }}
             onSelectPassage={handlePassageClick}
           />
@@ -1530,31 +1512,6 @@ export function HistoryTimeline({
               <span aria-hidden="true">→</span>
             </button>
           ) : null}
-        </div>
-      ) : null}
-
-      {/* 4. 하단 미니 요약 바 (바텀시트가 접혀 있을 때 현재 선택된 인물/시대/특집 사건 요약 및 시트 열기 제공) */}
-      {selectedSpecialPair || selectedItem || selectedEra ? (
-        <div className="timeline-peek-bar">
-          <div className="timeline-peek-info">
-            <span
-              className="timeline-peek-dot"
-              style={{ backgroundColor: peekDotColor }}
-              aria-hidden="true"
-            />
-            <div className="timeline-peek-text">
-              <strong className="timeline-peek-title">{peekTitle}</strong>
-              <span className="timeline-peek-period">{peekPeriod}</span>
-            </div>
-          </div>
-          <button
-            type="button"
-            className="timeline-peek-open-btn"
-            aria-expanded={isDetailSheetOpen}
-            onClick={() => setIsDetailSheetOpen((prev) => !prev)}
-          >
-            {peekButtonLabel}
-          </button>
         </div>
       ) : null}
 

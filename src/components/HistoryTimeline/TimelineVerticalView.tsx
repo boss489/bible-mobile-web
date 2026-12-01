@@ -106,7 +106,7 @@ export function TimelineVerticalView({
 
       {/* 1) 특집 연대기 세로 카드 뷰 */}
       {activeSpecial ? (
-        <article className="vertical-era-block">
+        <article className="vertical-era-block" data-special-id={activeSpecial.id}>
           <header
             className="vertical-era-banner"
             style={{ backgroundColor: activeSpecial.color }}

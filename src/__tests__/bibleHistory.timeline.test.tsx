@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
+import { HistoryTimeline } from '../components/HistoryTimeline/HistoryTimeline';
 import { clearDataCaches } from '../services/dataLoader';
 import {
   buildDedicatedEraChartLayout,
@@ -213,7 +214,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
 
     // 확대 + 버튼 클릭
     await user.click(screen.getByRole('button', { name: '연대표 확대' }));
-    expect(screen.getByText('배율: 상세')).toBeInTheDocument();
+    expect(screen.getByText('배율: 초상세 (신약·왕정)')).toBeInTheDocument();
 
     // 스크롤 좌표 설정
     const viewport = screen.getByRole('region', { name: '분열왕국 전용 역사 시간축' });
@@ -235,13 +236,13 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       screen.getByText(/유다 왕 웃시야의 시대 곧 이스라엘 왕 요아스의 아들 여로보암의 시대/),
     ).toBeInTheDocument();
 
-    // '← 연대표' 뒤로 가기 클릭 -> 배율(상세), 선택(아모스), 스크롤(980) 모두 복원!
+    // '← 연대표' 뒤로 가기 클릭 -> 배율(초상세), 선택(아모스), 스크롤(980) 모두 복원!
     await user.click(screen.getByRole('button', { name: '← 연대표' }));
 
     expect(
       await screen.findByRole('heading', { name: '연대순 읽기 · 역사 연대표' }),
     ).toBeInTheDocument();
-    expect(screen.getByText('배율: 상세')).toBeInTheDocument();
+    expect(screen.getByText('배율: 초상세 (신약·왕정)')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: '아모스 · 관련 말씀' })).toBeInTheDocument();
     const restoredViewport = screen.getByRole('region', {
       name: '분열왕국 전용 역사 시간축',
@@ -333,7 +334,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     ).not.toBeInTheDocument();
   });
 
-  it('6. 모바일 화면 최적화(1단계): 초기 진입 시 차트 시야 확보(하단 요약 바), 바텀시트 열기·확장·닫기, 기준 안내 토글, 전체화면 모드를 지원한다', async () => {
+  it('6. 상세 팝업 열기·닫기, 기준 안내 토글, 전체화면 모드를 지원한다', async () => {
     window.localStorage.setItem('bible_web_v1:unlocked_hash', UNLOCKED_SHA256);
     const user = userEvent.setup();
     render(<App />);
@@ -341,16 +342,16 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     await user.click(screen.getByRole('button', { name: /역사 연대표/ }));
     await screen.findByRole('heading', { name: '연대순 읽기 · 역사 연대표' });
 
-    // 초기 진입 시 상세 바텀시트는 닫혀 있고 하단 요약 바를 통해 차트 가시 영역을 최대로 확보한다
+    // 초기 진입 시 상세 팝업은 닫혀 있다
     expect(
       screen.queryByRole('article', { name: '선택된 역사 항목 상세 정보' }),
     ).not.toBeInTheDocument();
 
-    const peekOpenBtn = screen.getByRole('button', { name: /시대 설명 · 말씀/ });
-    await user.click(peekOpenBtn);
+    const chart = screen.getByRole('region', { name: '분열왕국 전용 역사 시간축' });
+    await user.click(within(chart).getByRole('button', { name: /^아모스,/ }));
 
     const detailSheet = screen.getByRole('article', { name: '선택된 역사 항목 상세 정보' });
-    expect(within(detailSheet).getByRole('heading', { name: /시대 개관/ })).toBeInTheDocument();
+    expect(within(detailSheet).getByRole('heading', { name: '아모스' })).toBeInTheDocument();
 
     // 크기 전환 버튼 없이 기본 크게 열린 상태에서 닫기 동작 확인
     expect(within(detailSheet).queryByRole('button', { name: /크게|기본 높이/ })).not.toBeInTheDocument();
@@ -853,6 +854,66 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       'true',
     );
     expect(screen.getByRole('region', { name: '모바일 세로 읽기 연대기' })).toBeInTheDocument();
+  });
+
+  it('세로 읽기와 연대 노트에서 12시대 버튼이 선택한 내용으로 이동한다', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<HistoryTimeline dataset={REAL_HISTORY_DATASET} translation="kr" onSelectPassage={vi.fn()} />);
+    expect(container.querySelector('.timeline-peek-bar')).not.toBeInTheDocument();
+    expect(screen.getByText('배율: 상세')).toBeInTheDocument();
+    const eraButtons = within(screen.getByRole('navigation', { name: '시대 빠른 이동' }))
+      .getAllByRole('button').slice(0, 12);
+
+    await user.click(screen.getByRole('button', { name: '📱 세로 읽기' }));
+    const vertical = screen.getByRole('region', { name: '모바일 세로 읽기 연대기' });
+    expect(container.querySelector('.timeline-peek-bar')).not.toBeInTheDocument();
+    await user.click(within(vertical).getAllByRole('button', { name: /상세 열기$/ })[0]);
+    expect(screen.getByRole('article', { name: '선택된 역사 항목 상세 정보' })).toBeInTheDocument();
+    expect(container.querySelector('.timeline-peek-bar')).not.toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('article', { name: '선택된 역사 항목 상세 정보' })).not.toBeInTheDocument();
+    for (const [index, era] of REAL_HISTORY_DATASET.eras.entries()) {
+      vertical.scrollTop = 180;
+      await user.click(eraButtons[index]);
+      expect(eraButtons[index]).toHaveAttribute('aria-pressed', 'true');
+      expect(within(vertical).getAllByRole('article')).toHaveLength(1);
+      expect(within(vertical).getByRole('article')).toHaveAttribute('data-era-id', era.id);
+      expect(vertical.scrollTop).toBe(0);
+    }
+
+    await user.click(screen.getByRole('button', { name: '12시대 전체 연속' }));
+    for (const mode of ['vertical', 'notes']) {
+      if (mode === 'notes') await user.click(screen.getByRole('button', { name: '📖 연대 노트' }));
+      expect(container.querySelector('.timeline-peek-bar')).not.toBeInTheDocument();
+      const viewport = screen.getByRole('region', {
+        name: mode === 'vertical' ? '모바일 세로 읽기 연대기' : '성경 연대기 산출 근거 및 연구 노트',
+      });
+      const viewportRect = vi.spyOn(viewport, 'getBoundingClientRect').mockReturnValue({ top: 100 } as DOMRect);
+      for (const [index, era] of REAL_HISTORY_DATASET.eras.entries()) {
+        const card = viewport.querySelector<HTMLElement>(`[data-era-id="${era.id}"]`)!;
+        const cardRect = vi.spyOn(card, 'getBoundingClientRect').mockReturnValue({ top: 430 } as DOMRect);
+        viewport.scrollTop = 180;
+        await user.click(eraButtons[index]);
+        expect(eraButtons[index]).toHaveAttribute('aria-pressed', 'true');
+        expect(viewport.scrollTop).toBe(510);
+        cardRect.mockRestore();
+      }
+      viewportRect.mockRestore();
+    }
+
+    const notes = screen.getByRole('region', { name: '성경 연대기 산출 근거 및 연구 노트' });
+    const special = REAL_HISTORY_DATASET.specialChronicles![0];
+    const specialCard = notes.querySelector<HTMLElement>(`[data-special-id="${special.id}"]`)!;
+    const notesRect = vi.spyOn(notes, 'getBoundingClientRect').mockReturnValue({ top: 100 } as DOMRect);
+    const specialRect = vi.spyOn(specialCard, 'getBoundingClientRect').mockReturnValue({ top: 650 } as DOMRect);
+    notes.scrollTop = 180;
+    await user.click(screen.getByRole('button', { name: `✦ ${special.shortNameKo}` }));
+    expect(notes.scrollTop).toBe(730);
+    notesRect.mockRestore();
+    specialRect.mockRestore();
+    await user.click(within(specialCard).getByRole('button', { name: '🔍 특집 보드 열기' }));
+    expect(screen.getByRole('button', { name: '🔍 시대별 차트' })).toHaveAttribute('aria-pressed', 'true');
+    expect(container.querySelector('.timeline-peek-bar')).not.toBeInTheDocument();
   });
 
   it('11. 예수님 탄생은 바로 보이고 선택한 묶음의 사건만 펼쳐진다', async () => {

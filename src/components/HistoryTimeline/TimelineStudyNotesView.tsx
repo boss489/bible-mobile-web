@@ -115,6 +115,7 @@ export function TimelineStudyNotesView({
         return (
           <article
             key={era.id}
+            data-era-id={era.id}
             className={`study-note-era-card ${isCurrent ? 'study-note-era-card-active' : ''}`}
             style={{ borderTopColor: era.color }}
           >
@@ -192,6 +193,7 @@ export function TimelineStudyNotesView({
         return (
           <article
             key={sp.id}
+            data-special-id={sp.id}
             className={`study-note-era-card ${isCurrent ? 'study-note-era-card-active' : ''}`}
             style={{ borderTopColor: sp.color }}
           >
