@@ -41,7 +41,7 @@ npm run dev
 npm run build
 ```
 
-## 문서
+## 문서.
 
 - `.lfa` 변환 및 원본 대조 점검 보고서: [`docs/conversion-audit-report.md`](./docs/conversion-audit-report.md)
 - 배포 전 확인 체크리스트(저작권·배포 환경): [`docs/pre-deployment-checklist.md`](./docs/pre-deployment-checklist.md)
