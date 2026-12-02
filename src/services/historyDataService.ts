@@ -559,8 +559,10 @@ export const ERA_CUSTOM_TRACKS: Readonly<Record<HistoryEraId, readonly EraCustom
     { key: 'int_rulers', labelKo: '헬레니즘 · 유대 통치자', subLabelKo: '안티오코스·헤롯', color: '#4c6f94' },
   ],
   jesus_life: [
-    { key: 'jl_events', labelKo: '구속 중심 사건', subLabelKo: '십자가와 부활', color: '#9a4d24' },
-    { key: 'jl_disciples', labelKo: '성가족 · 선구자 · 제자', subLabelKo: '마리아·세례 요한·사도', color: '#2c6252' },
+    { key: 'jl_preparation', labelKo: '탄생 · 공생애 준비', subLabelKo: '탄생·세례·광야 시험', color: '#8b5e34' },
+    { key: 'jl_teaching', labelKo: '가르침 · 제자 사역', subLabelKo: '부르심·가르침·신앙 고백', color: '#2c6252' },
+    { key: 'jl_signs', labelKo: '표적 · 치유', subLabelKo: '가나·오병이어·나사로', color: '#4c6f94' },
+    { key: 'jl_passion', labelKo: '수난 · 부활 · 승천', subLabelKo: '예루살렘 입성부터 승천까지', color: '#9a4d24' },
     { key: 'jl_rulers', labelKo: '로마 · 유대 통치자', subLabelKo: '아우구스투스·빌라도', color: '#4c6f94' },
   ],
   early_church: [
@@ -586,7 +588,9 @@ const EARLY_CHURCH_PERSON_TRACKS: Record<string, string> = {
 };
 
 function isVisibleEraItem(eraId: HistoryEraId, item: TimelineItem): boolean {
-  if (eraId === 'jesus_life' && item.id === 'person-jesus') return false;
+  if (eraId === 'jesus_life') {
+    return item.category === 'event' || item.category === 'ruler' || item.category === 'polity';
+  }
   if (eraId === 'early_church' && item.category === 'person') {
     return item.id in EARLY_CHURCH_PERSON_TRACKS;
   }
@@ -674,8 +678,16 @@ export function resolveEraCustomTrackDef(
     }
     case 'jesus_life': {
       if (item.category === 'ruler' || item.category === 'polity') return byKey('jl_rulers');
-      if (item.category === 'event') return byKey('jl_events');
-      return byKey('jl_disciples');
+      if (['event-jesus-birth', 'event-jesus-baptism', 'event-jesus-temptation'].includes(item.id)) {
+        return byKey('jl_preparation');
+      }
+      if (['event-first-disciples', 'event-sermon-mount', 'event-peter-confession', 'event-transfiguration'].includes(item.id)) {
+        return byKey('jl_teaching');
+      }
+      if (['event-cana', 'event-feeding-five-thousand', 'event-lazarus'].includes(item.id)) {
+        return byKey('jl_signs');
+      }
+      return byKey('jl_passion');
     }
     case 'early_church': {
       if (item.category === 'ruler' || item.category === 'polity') return byKey('ec_rulers');
@@ -1039,9 +1051,9 @@ export function buildDedicatedEraChartLayout(
           ? groupItems.filter((candidate) =>
               candidate.category === 'event' && candidate.relativeOrder === item.relativeOrder,
             )
-          : era.id === 'jesus_life' && def.key === 'jl_events' && item.startYear !== null
-            ? groupItems
-                .filter((candidate) => candidate.startYear === item.startYear)
+          : era.id === 'jesus_life' && item.category === 'event' && item.startYear !== null
+            ? eraItems
+                .filter((candidate) => candidate.category === 'event' && candidate.startYear === item.startYear)
                 .sort((a, b) => JESUS_EVENT_ORDER.indexOf(a.id) - JESUS_EVENT_ORDER.indexOf(b.id))
           : [];
       const barX = sameSlotEvents.length > 1
@@ -1051,7 +1063,7 @@ export function buildDedicatedEraChartLayout(
           )
         : geom.x;
       const barWidth =
-        (era.id === 'jesus_life' && def.key === 'jl_events') ||
+        (era.id === 'jesus_life' && item.category === 'event') ||
         item.periodScale === 'point_or_brief' ||
         (item.category === 'event' &&
           item.datePrecision === 'undetermined' &&
@@ -1077,7 +1089,7 @@ export function buildDedicatedEraChartLayout(
         clippedLeft: geom.clippedLeft,
         clippedRight: geom.clippedRight,
         hasUncertaintyWhisker:
-          (era.id !== 'jesus_life' || def.key !== 'jl_events') &&
+          (era.id !== 'jesus_life' || item.category !== 'event') &&
           (item.periodScale === 'uncertainty_window' || item.datePrecision === 'range'),
         customTrackKey: def.key,
         customTrackLabelKo: def.labelKo,

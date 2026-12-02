@@ -552,7 +552,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     for (const era of REAL_HISTORY_DATASET.eras) {
       const expectedEraItems = REAL_HISTORY_DATASET.items.filter((it) =>
         it.eraIds.includes(era.id) &&
-        !(era.id === 'jesus_life' && it.id === 'person-jesus') &&
+        !(era.id === 'jesus_life' && (it.category === 'person' || it.category === 'prophet_priest')) &&
         !(era.id === 'early_church' && hiddenEarlyChurchPeople.has(it.id)),
       );
 
@@ -715,7 +715,8 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       if (era.id === 'conquest_judges' || era.id === 'united_kingdom') {
         expect(layout.tracks[0].items.length).toBeGreaterThanOrEqual(15);
       }
-      expect(layout.tracks[0].items.map((p) => p.item.id)).toEqual(
+      const events = layout.tracks.flatMap((track) => track.items).filter((entry) => entry.item.category === 'event');
+      expect(events.map((p) => p.item.id)).toEqual(
         expect.arrayContaining(newKeyEvents[era.id]),
       );
     }
@@ -753,21 +754,25 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       2,
       'ALL',
     );
-    expect(jesusLayout.tracks[0].items).toHaveLength(14);
-    expect(jesusLayout.tracks[0].items.every((entry) => entry.barWidth <= 26 && !entry.hasUncertaintyWhisker)).toBe(true);
-    expect(jesusLayout.tracks[0].items.find((entry) => entry.item.id === 'event-sermon-mount')?.item.displayPeriodKo).toBe('약 AD 27–29년');
+    const jesusEvents = jesusLayout.tracks.flatMap((track) => track.items).filter((entry) => entry.item.category === 'event');
+    expect(jesusEvents).toHaveLength(14);
+    expect(jesusLayout.tracks.map((track) => track.labelKo)).toEqual([
+      '탄생 · 공생애 준비', '가르침 · 제자 사역', '표적 · 치유', '수난 · 부활 · 승천', '로마 · 유대 통치자',
+    ]);
+    expect(jesusEvents.every((entry) => entry.barWidth <= 26 && !entry.hasUncertaintyWhisker)).toBe(true);
+    expect(jesusEvents.find((entry) => entry.item.id === 'event-sermon-mount')?.item.displayPeriodKo).toBe('약 AD 27–29년');
     for (const [ids, nextYear] of [
       [['event-jesus-baptism', 'event-jesus-temptation', 'event-first-disciples', 'event-cana', 'event-sermon-mount'], 28],
       [['event-feeding-five-thousand', 'event-peter-confession', 'event-transfiguration'], 29],
       [['event-lazarus', 'event-triumphal-entry', 'event-last-supper', 'item-crucifixion', 'event-ascension'], 31],
     ] as const) {
-      const positions = ids.map((id) => jesusLayout.tracks[0].items.find((entry) => entry.item.id === id)!.barX);
+      const positions = ids.map((id) => jesusEvents.find((entry) => entry.item.id === id)!.barX);
       expect(positions).toEqual([...positions].sort((a, b) => a - b));
       expect(new Set(positions).size).toBe(ids.length);
       expect(positions.at(-1)).toBeLessThan(jesusLayout.yearOrOrderToX(nextYear));
     }
     expect(jesusLayout.tracks.map((track) => track.labelKo)).not.toContain('예수 그리스도');
-    expect(jesusLayout.tracks.flatMap((track) => track.items).some((entry) => entry.item.id === 'person-jesus')).toBe(false);
+    expect(jesusLayout.tracks.flatMap((track) => track.items).some((entry) => ['person', 'prophet_priest'].includes(entry.item.category))).toBe(false);
     expect(buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'jesus_life')[0].entries.some((entry) => entry.item.id === 'person-jesus')).toBe(false);
     expect(jesusLayout.scaleBreaks.length).toBeGreaterThan(0);
 
@@ -973,7 +978,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     expect(container.querySelector('.timeline-peek-bar')).not.toBeInTheDocument();
   });
 
-  it('11. 예수님 탄생은 바로 보이고 선택한 묶음의 사건만 펼쳐진다', async () => {
+  it('11. 예수님 생애 사건이 네 카테고리 행에 바로 보이고 인물 행은 생략된다', async () => {
     window.localStorage.setItem('bible_web_v1:unlocked_hash', UNLOCKED_SHA256);
     const user = userEvent.setup();
     render(<App />);
@@ -984,29 +989,20 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     await user.click(within(notes).getAllByRole('button', { name: '🔍 이 시대 차트 열기' })[10]);
 
     const chart = screen.getByRole('region', { name: '예수님의 생애 전용 역사 시간축' });
-    const eventRow = within(chart).getByText('구속 중심 사건').closest('.timeline-track-row') as HTMLElement;
-    const canvas = eventRow.querySelector('.timeline-track-canvas') as HTMLElement;
-    expect(canvas).toHaveStyle({ height: '170px' });
-    expect(within(eventRow).getAllByRole('button', { name: /사건 \d+개 펼치기/ })).toHaveLength(3);
-    expect(eventRow.querySelectorAll('[data-item-id]')).toHaveLength(1);
-    expect(within(eventRow).getByRole('button', { name: /예수님의 탄생/ })).toBeInTheDocument();
-
-    await user.click(within(eventRow).getByRole('button', { name: '공생애 시작 사건 5개 펼치기' }));
-    expect(canvas).toHaveStyle({ height: '360px' });
-    expect(eventRow.querySelectorAll('[data-item-id]')).toHaveLength(6);
-    expect(within(eventRow).getByRole('button', { name: /광야 시험/ })).toBeInTheDocument();
-    expect(within(eventRow).queryByRole('button', { name: /나사로/ })).not.toBeInTheDocument();
-
-    await user.click(within(eventRow).getByRole('button', { name: '수난·부활·승천 사건 5개 펼치기' }));
-    expect(eventRow.querySelectorAll('[data-item-id]')).toHaveLength(6);
-    expect(within(eventRow).getByRole('button', { name: /나사로/ })).toBeInTheDocument();
-    expect(eventRow.querySelector('.timeline-event-order')).toBeNull();
-    expect(within(eventRow).queryByRole('button', { name: /광야 시험/ })).not.toBeInTheDocument();
-
-    await user.click(within(eventRow).getByRole('button', { name: '수난·부활·승천 사건 5개 접기' }));
-    expect(canvas).toHaveStyle({ height: '170px' });
-    expect(eventRow.querySelectorAll('[data-item-id]')).toHaveLength(1);
+    for (const [label, ids] of [
+      ['탄생 · 공생애 준비', ['event-jesus-birth', 'event-jesus-baptism', 'event-jesus-temptation']],
+      ['가르침 · 제자 사역', ['event-first-disciples', 'event-sermon-mount', 'event-peter-confession', 'event-transfiguration']],
+      ['표적 · 치유', ['event-cana', 'event-feeding-five-thousand', 'event-lazarus']],
+      ['수난 · 부활 · 승천', ['event-triumphal-entry', 'event-last-supper', 'item-crucifixion', 'event-ascension']],
+    ] as const) {
+      const row = within(chart).getByText(label).closest('.timeline-track-row') as HTMLElement;
+      expect(Array.from(row.querySelectorAll<HTMLElement>('[data-item-id]'), (el) => el.dataset.itemId)).toEqual([...ids]);
+    }
+    expect(within(chart).queryByText('성가족 · 선구자 · 제자')).not.toBeInTheDocument();
+    expect(within(chart).queryByRole('button', { name: /사건 \d+개 펼치기/ })).not.toBeInTheDocument();
     expect(within(chart).getByText('로마 · 유대 통치자')).toBeInTheDocument();
+    await user.click(within(chart).getByRole('button', { name: /나사로를 살리심/ }));
+    expect(screen.getByRole('article', { name: '선택된 역사 항목 상세 정보' })).toBeInTheDocument();
   });
 
   it('12. 분열왕국 왕 행에 북이스라엘 19왕과 남유다 통치자가 빠짐없이 표시된다', () => {

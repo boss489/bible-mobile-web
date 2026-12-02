@@ -1,4 +1,4 @@
-import { useState, type PointerEvent as ReactPointerEvent, type RefObject } from 'react';
+import { type PointerEvent as ReactPointerEvent, type RefObject } from 'react';
 import {
   DATE_PRECISION_LABELS_KO,
   JESUS_EVENT_ORDER,
@@ -40,11 +40,6 @@ interface DedicatedEraChartViewProps {
 
 const SUB_LANE_HEIGHT_PX = 38;
 const TRACK_PAD_Y_PX = 9;
-const JESUS_EVENT_GROUPS = [
-  { key: 'beginning', label: '공생애 시작', ids: JESUS_EVENT_ORDER.slice(1, 6) },
-  { key: 'ministry', label: '가르침과 표적', ids: JESUS_EVENT_ORDER.slice(6, 9) },
-  { key: 'passion', label: '수난·부활·승천', ids: JESUS_EVENT_ORDER.slice(9) },
-] as const;
 export function DedicatedEraChartView({
   mode,
   eraLayout,
@@ -68,7 +63,6 @@ export function DedicatedEraChartView({
   onSelectSpecialEvent,
   onSelectPassage,
 }: DedicatedEraChartViewProps) {
-  const [expandedJesusGroup, setExpandedJesusGroup] = useState<string | null>(null);
   const headerTitle =
     mode === 'era' && eraLayout
       ? `${eraLayout.era.order}. ${eraLayout.era.nameKo}`
@@ -266,14 +260,8 @@ export function DedicatedEraChartView({
             </div>
 
             {eraLayout.tracks.map((track) => {
-              const isJesusEventTrack = eraLayout.era.id === 'jesus_life' && track.key === 'jl_events';
-              const activeJesusGroup = JESUS_EVENT_GROUPS.find((group) => group.key === expandedJesusGroup);
-              const visibleItems = isJesusEventTrack
-                ? track.items.filter((entry) => entry.item.id === 'event-jesus-birth' || activeJesusGroup?.ids.some((id) => id === entry.item.id))
-                : track.items;
-              const laneHeight = isJesusEventTrack
-                ? activeJesusGroup ? 360 : 170
-                : track.subLaneCount * SUB_LANE_HEIGHT_PX + TRACK_PAD_Y_PX * 2;
+              const isJesusEventTrack = eraLayout.era.id === 'jesus_life' && track.items.some((entry) => entry.item.category === 'event');
+              const laneHeight = track.subLaneCount * SUB_LANE_HEIGHT_PX + TRACK_PAD_Y_PX * 2;
               return (
                 <div key={track.key} className="timeline-track-row">
                   <div className="timeline-track-label-cell">
@@ -286,22 +274,6 @@ export function DedicatedEraChartView({
                     className="timeline-track-canvas"
                     style={{ width: `${eraLayout.canvasWidth}px`, height: `${laneHeight}px` }}
                   >
-                    {isJesusEventTrack ? (
-                      <div className="timeline-event-groups" style={{ left: `${eraLayout.yearOrOrderToX(26)}px` }}>
-                        {JESUS_EVENT_GROUPS.map((group) => (
-                          <button
-                            key={group.key}
-                            type="button"
-                            className="timeline-event-group-button"
-                            aria-expanded={expandedJesusGroup === group.key}
-                            aria-label={`${group.label} 사건 ${group.ids.length}개 ${expandedJesusGroup === group.key ? '접기' : '펼치기'}`}
-                            onClick={() => setExpandedJesusGroup(expandedJesusGroup === group.key ? null : group.key)}
-                          >
-                            {expandedJesusGroup === group.key ? '−' : '+'} {group.label} ({group.ids.length})
-                          </button>
-                        ))}
-                      </div>
-                    ) : null}
                     <svg
                       className="timeline-track-bg-svg"
                       width={eraLayout.canvasWidth}
@@ -359,16 +331,14 @@ export function DedicatedEraChartView({
                       ) : null}
                     </svg>
 
-                    {visibleItems.map((packed) => {
+                    {track.items.map((packed) => {
                       const { item } = packed;
                       const isSelected = selection?.kind === 'item' && selection.id === item.id;
                       const eventOrder = isJesusEventTrack ? JESUS_EVENT_ORDER.indexOf(item.id) + 1 : 0;
                       const isPrimary = primaryHighlightIds.has(item.id);
                       const isRelated = relatedHighlightIds.has(item.id);
                       const baseColor = item.accentColor ?? track.defaultColor;
-                      const topPx = isJesusEventTrack && item.id !== 'event-jesus-birth'
-                        ? 138 + (activeJesusGroup?.ids.findIndex((id) => id === item.id) ?? 0) * SUB_LANE_HEIGHT_PX
-                        : TRACK_PAD_Y_PX + (isJesusEventTrack ? 0 : packed.subLane) * SUB_LANE_HEIGHT_PX;
+                      const topPx = TRACK_PAD_Y_PX + packed.subLane * SUB_LANE_HEIGHT_PX;
                       const isEvent = item.category === 'event';
                       const isWindow = item.periodScale === 'uncertainty_window' && !isJesusEventTrack;
                       const isManassehEstimate = item.id.startsWith('event-manasseh-');

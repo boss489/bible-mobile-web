@@ -3180,38 +3180,6 @@ input {
   flex-shrink: 0;
 }
 
-.timeline-event-groups {
-  position: absolute;
-  top: 8px;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 7px;
-}
-
-.timeline-event-group-button {
-  min-height: 31px;
-  padding: 4px 10px;
-  border: 1px solid #b78565;
-  border-radius: 7px;
-  background: #fff7ed;
-  color: #75411f;
-  font-size: 0.76rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.timeline-event-group-button[aria-expanded='true'] {
-  background: #9a4d24;
-  color: #fff;
-}
-
-.timeline-event-group-button:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 2px;
-}
-
 .timeline-track-bg-svg {
   position: absolute;
   inset: 0;
