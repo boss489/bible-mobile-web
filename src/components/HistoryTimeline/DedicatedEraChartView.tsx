@@ -395,7 +395,7 @@ export function DedicatedEraChartView({
                             width: `${packed.visualWidth}px`,
                           }}
                           aria-pressed={isSelected}
-                          aria-label={`${eventOrder ? `${eventOrder}번째 사건, ` : ''}${item.nameKo}, ${packed.customTrackLabelKo}, ${PERIOD_KIND_LABELS_KO[item.periodKind]} ${item.displayPeriodKo}`}
+                          aria-label={`${eventOrder ? `${eventOrder}번째 사건, ` : ''}${packed.displayLabel}, ${packed.customTrackLabelKo}, ${PERIOD_KIND_LABELS_KO[item.periodKind]} ${item.displayPeriodKo}`}
                           onClick={() => onSelectItem(item)}
                         >
                           <span

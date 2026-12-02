@@ -1024,7 +1024,10 @@ export function buildDedicatedEraChartLayout(
   const packedTracks: PackedEraCustomTrack[] = effectiveDefs.map((def) => {
     const groupItems = bucketMap.get(def.key) ?? [];
     const measured = groupItems.map((item) => {
-      const displayLabel = item.shortLabelKo ?? item.nameKo;
+      const label = item.shortLabelKo ?? item.nameKo;
+      const displayLabel = ['dk_israel', 'dk_judah', 'ja_judah'].includes(def.key)
+        ? label.replace(/^(?:남유다|유다|북이스라엘)\s+|\s*\((?:남유다|북이스라엘)(?: 왕)?\)$/g, '')
+        : label;
       const geom = mapSpan(
         item.startYear,
         item.endYear,

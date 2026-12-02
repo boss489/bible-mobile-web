@@ -516,6 +516,31 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     );
   });
 
+  it('왕국별 왕 행에서는 국가명을 생략하고 별칭과 원본 이름은 유지한다', () => {
+    for (const [eraId, expectedLabels] of [
+      ['divided_kingdom', {
+        'item-jehoram-judah': '여호람',
+        'item-ahaziah-judah': '아하시야',
+        'item-ahaziah-israel': '아하시야',
+        'item-jehoahaz-israel': '여호아하스',
+        'item-hoshea-king': '호세아',
+        'item-joash-judah': '요아스',
+        'item-joash-israel': '요아스',
+        'item-abijah-judah': '아비야 (아비얌)',
+      }],
+      ['judah_alone', { 'item-jehoahaz-judah': '여호아하스' }],
+    ] as const) {
+      const era = REAL_HISTORY_DATASET.eras.find((entry) => entry.id === eraId)!;
+      const layout = buildDedicatedEraChartLayout(era, REAL_HISTORY_DATASET.items, 2, 'ALL');
+      const entries = layout.tracks.flatMap((track) => track.items);
+      for (const [id, label] of Object.entries(expectedLabels)) {
+        expect(entries.find((entry) => entry.item.id === id)?.displayLabel).toBe(label);
+      }
+    }
+    expect(REAL_HISTORY_DATASET.items.find((item) => item.id === 'item-jehoahaz-judah')?.nameKo)
+      .toBe('여호아하스 (남유다)');
+  });
+
   it('9. 시대별 전용 차트 엔진 검증: 12시대 맞춤 행 분리(북이스라엘/남유다 왕, 족장 4대, 바울서신 등), 가변 축척(≈) 및 전 배율 비겹침 보장', () => {
     const hiddenEarlyChurchPeople = new Set(['item-mary', 'item-philip', 'item-cornelius', 'item-silas']);
     for (const era of REAL_HISTORY_DATASET.eras) {
