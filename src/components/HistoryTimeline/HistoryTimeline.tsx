@@ -1687,13 +1687,6 @@ export function HistoryTimeline({
 
                 <p className="comm-body-text">{selectedItem.summaryKo}</p>
 
-                {selectedItem.dateHypothesesKo ? (
-                  <div className="comm-card comm-card-views timeline-sub-alert">
-                    <span className="comm-tag comm-tag-views">절대 연대 가설 · 시기 안내</span>
-                    <p className="comm-body-text">{selectedItem.dateHypothesesKo}</p>
-                  </div>
-                ) : null}
-
                 {selectedItem.divergentViewsKo ? (
                   <div className="comm-card comm-card-views timeline-sub-alert">
                     <span className="comm-tag comm-tag-views">연대·학설 견해 안내</span>

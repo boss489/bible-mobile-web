@@ -78,6 +78,8 @@ export function DedicatedEraChartView({
       ? eraLayout.era.color
       : specialChronicle?.color ?? '#2c4a3e';
   const hasScaleBreaks = Boolean(mode === 'era' && eraLayout && eraLayout.scaleBreaks.length > 0);
+  const isJesusChart = mode === 'era' && eraLayout?.era.id === 'jesus_life';
+  const rulerHeight = isJesusChart ? 76 : 54;
   const dayColumns = specialChronicle?.layout === 'day_columns'
     ? specialChronicle.groups.map((group) => ({
         ...group,
@@ -143,10 +145,16 @@ export function DedicatedEraChartView({
           </span>
           {hasScaleBreaks ? (
             <span className="tl-legend-item tl-legend-break">
-              <strong aria-hidden="true">≈</strong> 공백 구간 축척 압축
+              <strong aria-hidden="true">≈</strong> {isJesusChart ? '축척 전환점' : '공백 구간 축척 압축'}
             </span>
           ) : null}
         </div>
+        {isJesusChart ? (
+          <p className="timeline-scale-notice">
+            성장기(BC 2–AD 24년) 압축 · 공생애(AD 27–30년) 확대 · AD 31년 이후 압축.
+            공생애의 1년 간격은 주변 기본 구간보다 5배 넓습니다.
+          </p>
+        ) : null}
       </div>
 
       {/* 1) 일반 12시대 전용 차트 (시대 맞춤 좌측 고정 행 + 전용 가변 축척 눈금자) */}
@@ -170,13 +178,13 @@ export function DedicatedEraChartView({
               <div className="timeline-corner-cell">맞춤 행 · 축</div>
               <div
                 className="timeline-ruler-cell"
-                style={{ width: `${eraLayout.canvasWidth}px` }}
+                style={{ width: `${eraLayout.canvasWidth}px`, height: `${rulerHeight}px` }}
               >
                 <svg
                   className="timeline-ruler-svg"
                   width={eraLayout.canvasWidth}
-                  height={54}
-                  viewBox={`0 0 ${eraLayout.canvasWidth} 54`}
+                  height={rulerHeight}
+                  viewBox={`0 0 ${eraLayout.canvasWidth} ${rulerHeight}`}
                   aria-hidden="true"
                 >
                   <rect
@@ -233,9 +241,10 @@ export function DedicatedEraChartView({
                   {/* 가변 축척 압축 구간(≈) 마커 */}
                   {eraLayout.scaleBreaks.map((brk, idx) => (
                     <g key={idx}>
+                      <title>{brk.labelKo}</title>
                       <rect
                         x={brk.x - 13}
-                        y={28}
+                        y={isJesusChart ? 55 : 28}
                         width={26}
                         height={18}
                         rx={4}
@@ -245,7 +254,7 @@ export function DedicatedEraChartView({
                       />
                       <text
                         x={brk.x}
-                        y={41}
+                        y={isJesusChart ? 68 : 41}
                         textAnchor="middle"
                         fill="#9a4d24"
                         fontSize="11.5"

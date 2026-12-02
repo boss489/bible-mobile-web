@@ -253,10 +253,6 @@ export function ChapterHistorySection({
                 </button>
               </div>
               <p className="chapter-history-quick-summary">{previewItem.summaryKo}</p>
-              {previewItem.dateHypothesesKo ? (
-                <p className="timeline-embedded-note">{previewItem.dateHypothesesKo}</p>
-              ) : null}
-
               {previewItem.passages.length > 0 ? (
                 <div className="chapter-history-quick-passages">
                   {previewItem.passages.map((p) => (

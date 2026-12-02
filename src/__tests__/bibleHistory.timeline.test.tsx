@@ -755,16 +755,26 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       'ALL',
     );
     const jesusEvents = jesusLayout.tracks.flatMap((track) => track.items).filter((entry) => entry.item.category === 'event');
-    expect(jesusEvents).toHaveLength(14);
+    expect(jesusEvents).toHaveLength(23);
+    expect(jesusEvents.find((entry) => entry.item.id === 'event-jesus-temple-child')?.item.startYear).toBe(8);
+    expect(jesusEvents.find((entry) => entry.item.id === 'item-crucifixion')?.item.nameKo).toBe('예수님의 십자가');
+    expect(jesusEvents.find((entry) => entry.item.id === 'event-resurrection')?.item.passages[0].verseId).toBe('MARK.16.1-8');
+    const passionWeek = REAL_HISTORY_DATASET.specialChronicles!.find((chronicle) => chronicle.id === 'passion_week')!;
+    expect(passionWeek.events.find((event) => event.id === 'pw-resurrection-sunday')?.linkedItemId).toBe('event-resurrection');
+    for (const mapping of REAL_HISTORY_DATASET.chapterMappings.filter((entry) =>
+      [40, 41, 42, 43].includes(entry.book) && (entry.relatedItemIds ?? []).includes('item-crucifixion'),
+    )) {
+      expect(mapping.relatedItemIds).toContain('event-resurrection');
+    }
     expect(jesusLayout.tracks.map((track) => track.labelKo)).toEqual([
       '탄생 · 공생애 준비', '가르침 · 제자 사역', '표적 · 치유', '수난 · 부활 · 승천', '로마 · 유대 통치자',
     ]);
     expect(jesusEvents.every((entry) => entry.barWidth <= 26 && !entry.hasUncertaintyWhisker)).toBe(true);
     expect(jesusEvents.find((entry) => entry.item.id === 'event-sermon-mount')?.item.displayPeriodKo).toBe('약 AD 27–29년');
     for (const [ids, nextYear] of [
-      [['event-jesus-baptism', 'event-jesus-temptation', 'event-first-disciples', 'event-cana', 'event-sermon-mount'], 28],
-      [['event-feeding-five-thousand', 'event-peter-confession', 'event-transfiguration'], 29],
-      [['event-lazarus', 'event-triumphal-entry', 'event-last-supper', 'item-crucifixion', 'event-ascension'], 31],
+      [['event-jesus-baptism', 'event-jesus-temptation', 'event-first-disciples', 'event-cana', 'event-samaritan-woman', 'event-paralytic-healed', 'event-twelve-apostles', 'event-sermon-mount'], 28],
+      [['event-storm-calmed', 'event-feeding-five-thousand', 'event-peter-confession', 'event-transfiguration'], 29],
+      [['event-lazarus', 'event-triumphal-entry', 'event-last-supper', 'event-gethsemane-arrest', 'event-pilate-trial', 'item-crucifixion', 'event-resurrection', 'event-emmaus', 'event-ascension'], 31],
     ] as const) {
       const positions = ids.map((id) => jesusEvents.find((entry) => entry.item.id === id)!.barX);
       expect(positions).toEqual([...positions].sort((a, b) => a - b));
@@ -775,6 +785,20 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     expect(jesusLayout.tracks.flatMap((track) => track.items).some((entry) => ['person', 'prophet_priest'].includes(entry.item.category))).toBe(false);
     expect(buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'jesus_life')[0].entries.some((entry) => entry.item.id === 'person-jesus')).toBe(false);
     expect(jesusLayout.scaleBreaks.length).toBeGreaterThan(0);
+    for (const preset of TIMELINE_ZOOM_PRESETS) {
+      const layout = buildDedicatedEraChartLayout(jesusEra, REAL_HISTORY_DATASET.items, preset.index, 'ALL');
+      const x = layout.yearOrOrderToX;
+      const basicYearWidth = x(26) - x(25);
+      expect(x(28) - x(27)).toBeCloseTo(basicYearWidth * 5);
+      expect(x(29) - x(28)).toBeCloseTo(x(30) - x(29));
+      expect(x(15) - x(14)).toBeCloseTo(basicYearWidth * 0.12);
+      expect(x(33) - x(32)).toBeCloseTo(basicYearWidth * 0.3);
+      expect(x(31) - x(27)).toBeGreaterThan((layout.canvasWidth - 174) / 2);
+      for (const year of [-2, 24, 27, 31, 35]) {
+        expect(layout.scaleBreaks.some((mark) => Math.abs(mark.x - x(year)) < 0.01)).toBe(true);
+      }
+      expect(layout.ticks.map((tick) => tick.year)).toEqual(expect.arrayContaining([27, 28, 29, 30]));
+    }
 
     // 세로 읽기 섹션 정렬 검증
     const verticalAll = buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'ALL');
@@ -989,11 +1013,13 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     await user.click(within(notes).getAllByRole('button', { name: '🔍 이 시대 차트 열기' })[10]);
 
     const chart = screen.getByRole('region', { name: '예수님의 생애 전용 역사 시간축' });
+    expect(screen.getByText(/공생애의 1년 간격은 주변 기본 구간보다 5배/)).toBeInTheDocument();
+    expect(screen.getByText('축척 전환점')).toBeInTheDocument();
     for (const [label, ids] of [
-      ['탄생 · 공생애 준비', ['event-jesus-birth', 'event-jesus-baptism', 'event-jesus-temptation']],
-      ['가르침 · 제자 사역', ['event-first-disciples', 'event-sermon-mount', 'event-peter-confession', 'event-transfiguration']],
-      ['표적 · 치유', ['event-cana', 'event-feeding-five-thousand', 'event-lazarus']],
-      ['수난 · 부활 · 승천', ['event-triumphal-entry', 'event-last-supper', 'item-crucifixion', 'event-ascension']],
+      ['탄생 · 공생애 준비', ['event-jesus-birth', 'event-jesus-temple-child', 'event-jesus-baptism', 'event-jesus-temptation']],
+      ['가르침 · 제자 사역', ['event-first-disciples', 'event-samaritan-woman', 'event-twelve-apostles', 'event-sermon-mount', 'event-peter-confession', 'event-transfiguration']],
+      ['표적 · 치유', ['event-cana', 'event-paralytic-healed', 'event-storm-calmed', 'event-feeding-five-thousand', 'event-lazarus']],
+      ['수난 · 부활 · 승천', ['event-triumphal-entry', 'event-last-supper', 'event-gethsemane-arrest', 'event-pilate-trial', 'item-crucifixion', 'event-resurrection', 'event-emmaus', 'event-ascension']],
     ] as const) {
       const row = within(chart).getByText(label).closest('.timeline-track-row') as HTMLElement;
       expect(Array.from(row.querySelectorAll<HTMLElement>('[data-item-id]'), (el) => el.dataset.itemId)).toEqual([...ids]);
@@ -1001,6 +1027,12 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     expect(within(chart).queryByText('성가족 · 선구자 · 제자')).not.toBeInTheDocument();
     expect(within(chart).queryByRole('button', { name: /사건 \d+개 펼치기/ })).not.toBeInTheDocument();
     expect(within(chart).getByText('로마 · 유대 통치자')).toBeInTheDocument();
+    await user.click(within(chart).getByRole('button', { name: /중풍병자 치유와 죄 사함/ }));
+    const detail = screen.getByRole('article', { name: '선택된 역사 항목 상세 정보' });
+    expect(within(detail).queryByText('절대 연대 가설 · 시기 안내')).not.toBeInTheDocument();
+    expect(within(detail).queryByText(/막 1–3장의 흐름/)).not.toBeInTheDocument();
+    expect(within(detail).getAllByText(/약 AD 27년/).length).toBeGreaterThan(0);
+    await user.click(within(detail).getByRole('button', { name: '상세 시트 닫기' }));
     await user.click(within(chart).getByRole('button', { name: /나사로를 살리심/ }));
     expect(screen.getByRole('article', { name: '선택된 역사 항목 상세 정보' })).toBeInTheDocument();
   });

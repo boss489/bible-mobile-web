@@ -559,7 +559,7 @@ export const ERA_CUSTOM_TRACKS: Readonly<Record<HistoryEraId, readonly EraCustom
     { key: 'int_rulers', labelKo: '헬레니즘 · 유대 통치자', subLabelKo: '안티오코스·헤롯', color: '#4c6f94' },
   ],
   jesus_life: [
-    { key: 'jl_preparation', labelKo: '탄생 · 공생애 준비', subLabelKo: '탄생·세례·광야 시험', color: '#8b5e34' },
+    { key: 'jl_preparation', labelKo: '탄생 · 공생애 준비', subLabelKo: '탄생·성장·세례·광야 시험', color: '#8b5e34' },
     { key: 'jl_teaching', labelKo: '가르침 · 제자 사역', subLabelKo: '부르심·가르침·신앙 고백', color: '#2c6252' },
     { key: 'jl_signs', labelKo: '표적 · 치유', subLabelKo: '가나·오병이어·나사로', color: '#4c6f94' },
     { key: 'jl_passion', labelKo: '수난 · 부활 · 승천', subLabelKo: '예루살렘 입성부터 승천까지', color: '#9a4d24' },
@@ -678,13 +678,13 @@ export function resolveEraCustomTrackDef(
     }
     case 'jesus_life': {
       if (item.category === 'ruler' || item.category === 'polity') return byKey('jl_rulers');
-      if (['event-jesus-birth', 'event-jesus-baptism', 'event-jesus-temptation'].includes(item.id)) {
+      if (['event-jesus-birth', 'event-jesus-temple-child', 'event-jesus-baptism', 'event-jesus-temptation'].includes(item.id)) {
         return byKey('jl_preparation');
       }
-      if (['event-first-disciples', 'event-sermon-mount', 'event-peter-confession', 'event-transfiguration'].includes(item.id)) {
+      if (['event-first-disciples', 'event-samaritan-woman', 'event-twelve-apostles', 'event-sermon-mount', 'event-peter-confession', 'event-transfiguration'].includes(item.id)) {
         return byKey('jl_teaching');
       }
-      if (['event-cana', 'event-feeding-five-thousand', 'event-lazarus'].includes(item.id)) {
+      if (['event-cana', 'event-paralytic-healed', 'event-storm-calmed', 'event-feeding-five-thousand', 'event-lazarus'].includes(item.id)) {
         return byKey('jl_signs');
       }
       return byKey('jl_passion');
@@ -766,10 +766,12 @@ const ERA_NUMERIC_SPECS: Partial<Record<HistoryEraId, EraNumericAxisSpec>> = {
   jesus_life: {
     domainStartYear: -8,
     domainEndYear: 35,
-    baseCanvasPx: 780,
-    tickYears: [-6, -4, 1, 14, 26, 28, 30, 33],
+    baseCanvasPx: 1120,
+    tickYears: [-6, -4, 1, 14, 24, 27, 28, 29, 30, 31, 33, 35],
     compressedStretches: [
-      { startYear: -2, endYear: 24, factor: 0.3, labelKo: '나사렛 성장기 축척 압축' },
+      { startYear: -2, endYear: 24, factor: 0.12, labelKo: '나사렛 성장기 축척 압축' },
+      { startYear: 27, endYear: 31, factor: 5, labelKo: '공생애 AD 27–30년 축척 확대' },
+      { startYear: 31, endYear: 35, factor: 0.3, labelKo: '공생애 이후 축척 압축' },
     ],
   },
   early_church: {
@@ -854,10 +856,12 @@ export interface DedicatedEraChartLayout {
 
 const ERA_ZOOM_FACTORS = [0.76, 1.0, 1.32, 1.72, 2.25] as const;
 export const JESUS_EVENT_ORDER = [
-  'event-jesus-birth',
-  'event-jesus-baptism', 'event-jesus-temptation', 'event-first-disciples', 'event-cana', 'event-sermon-mount',
-  'event-feeding-five-thousand', 'event-peter-confession', 'event-transfiguration',
-  'event-lazarus', 'event-triumphal-entry', 'event-last-supper', 'item-crucifixion', 'event-ascension',
+  'event-jesus-birth', 'event-jesus-temple-child',
+  'event-jesus-baptism', 'event-jesus-temptation', 'event-first-disciples', 'event-cana',
+  'event-samaritan-woman', 'event-paralytic-healed', 'event-twelve-apostles', 'event-sermon-mount',
+  'event-storm-calmed', 'event-feeding-five-thousand', 'event-peter-confession', 'event-transfiguration',
+  'event-lazarus', 'event-triumphal-entry', 'event-last-supper', 'event-gethsemane-arrest',
+  'event-pilate-trial', 'item-crucifixion', 'event-resurrection', 'event-emmaus', 'event-ascension',
 ];
 
 export function buildDedicatedEraChartLayout(
@@ -966,10 +970,19 @@ export function buildDedicatedEraChartLayout(
     const contToX = (cVal: number): number =>
       leftPad + (effectiveUnitsUpTo(cVal) / totalEffective) * innerWidth;
 
-    // 가변 축척 변화점(≈) 마커 산출
+    // 예수님 생애는 확대·압축 구간의 실제 경계에 축척 전환점을 표시한다.
     for (const st of stretches) {
-      const midX = (contToX(st.cStart) + contToX(st.cEnd)) / 2;
-      scaleBreaks.push({ x: midX, labelKo: st.labelKo });
+      if (era.id === 'jesus_life') {
+        for (const boundary of [st.cStart, st.cEnd]) {
+          const x = contToX(boundary);
+          if (!scaleBreaks.some((mark) => mark.x === x)) {
+            scaleBreaks.push({ x, labelKo: st.labelKo });
+          }
+        }
+      } else {
+        const midX = (contToX(st.cStart) + contToX(st.cEnd)) / 2;
+        scaleBreaks.push({ x: midX, labelKo: st.labelKo });
+      }
     }
 
     // 비겹침 눈금 생성 (BC/AD 0년 없음)

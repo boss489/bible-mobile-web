@@ -2006,7 +2006,7 @@ add_dated_item(
         "item-augustus",
         "item-tiberius",
     ],
-    related=["item-crucifixion"],
+    related=["item-crucifixion", "event-resurrection"],
 )
 add_dated_item(
     "item-mary",
@@ -2086,18 +2086,18 @@ add_dated_item(
 )
 add_dated_item(
     "item-crucifixion",
-    "예수님의 십자가와 부활",
+    "예수님의 십자가",
     "event",
     "jesus_life",
     30,
     30,
-    [("MARK.15.22-26", "골고다에서 십자가에 못 박히신 대속 수난 기록입니다."), ("MARK.16.6", "십자가에 못 박히신 나사렛 예수가 살아나셨음을 알리는 빈 무덤 선언입니다.")],
-    "유월절 절기에 본디오 빌라도 치하 예루살렘에서 십자가에 달려 죽으시고 사흘 만에 부활하신 복음의 핵심 사건입니다.",
+    [("MARK.15.22-39", "골고다에서 십자가에 못 박히시고 숨을 거두신 대속 수난 기록입니다.")],
+    "유월절 절기에 본디오 빌라도 치하 예루살렘에서 십자가에 달려 죽으신 대속 수난 사건입니다.",
     scale="point_or_brief",
     precision="range",
     display_period="약 AD 30년 (또는 AD 33년설)",
     divergent="빌라도 재임기(AD 26–36) 중 유월절 준비일이 금요일이었던 해를 천문학적으로 역산하면 AD 30년(4월 7일)과 AD 33년(4월 3일) 두 해가 유력 후보로 꼽힙니다.",
-    related=["person-jesus", "item-pilate"],
+    related=["person-jesus", "item-pilate", "event-resurrection"],
 )
 
 # =====================================================================
@@ -2619,6 +2619,25 @@ for item_id, name, start, end, summary in [
         related=["item-manasseh"],
     )
 
+for item_id, name, year, ref, summary, basis in [
+    ("event-jesus-temple-child", "열두 살 예수님의 성전 방문", 8, "LUKE.2.41-52", "열두 살 예수님이 유월절에 예루살렘 성전에 머물며 선생들의 말을 듣고 질문하셨고, 이후 부모와 나사렛으로 돌아가셨습니다.", "눅 2:42의 열두 살과 기존 탄생 추정 연도 BC 5년을 대조한 약 AD 8년입니다. 역사적 0년은 계산하지 않았습니다."),
+    ("event-samaritan-woman", "사마리아 여인과의 만남", 27, "JOHN.4.1-42", "예수님이 수가의 우물에서 사마리아 여인에게 생수와 참된 예배를 말씀하셨고, 여인의 증언을 듣고 많은 사마리아인이 예수님을 믿었습니다.", "요 2–4장의 흐름에 따라 가나의 첫 표적 이후의 초기 사역으로 배치했습니다. 공관복음 사건과의 세부 선후관계는 확정할 수 없습니다."),
+    ("event-paralytic-healed", "중풍병자 치유와 죄 사함", 27, "MARK.2.1-12", "예수님이 지붕을 통해 내려온 중풍병자의 죄를 사하시고 일어나 걸어가게 하여 죄를 사하는 권위를 보이셨습니다.", "막 1–3장의 흐름에 따라 첫 제자들을 부르신 이후, 열두 사도를 세우시기 이전의 갈릴리 사역으로 배치했습니다."),
+    ("event-twelve-apostles", "열두 사도를 세우심", 27, "LUKE.6.12-16", "예수님이 밤새 기도하신 뒤 제자들 가운데 열둘을 택하여 사도라 부르셨습니다.", "눅 6:12-20과 막 3장의 흐름에 따라 초기 제자 부르심과 중풍병자 치유 이후, 제자들을 향한 가르침 이전으로 배치했습니다. 산상수훈과 누가복음의 평지 설교의 관계에는 해석 차이가 있습니다."),
+    ("event-storm-calmed", "풍랑을 잠잠하게 하심", 28, "MARK.4.35-41", "예수님이 갈릴리 호수를 건너던 중 바람과 바다를 꾸짖어 잠잠하게 하셨고, 제자들에게 믿음을 물으셨습니다.", "막 4–6장의 흐름에 따라 비유 가르침 이후, 오병이어 이전으로 배치했습니다."),
+    ("event-gethsemane-arrest", "겟세마네 기도와 체포", 30, "MATT.26.36-56", "예수님이 겟세마네에서 아버지의 뜻을 구하며 기도하신 뒤 유다와 함께 온 무리에게 체포되셨습니다.", "마 26장의 흐름에 따라 마지막 만찬 이후, 재판과 십자가 이전으로 배치했습니다."),
+    ("event-pilate-trial", "빌라도의 재판", 30, "LUKE.23.1-25", "예수님이 빌라도와 헤롯 앞에서 심문을 받으셨고, 빌라도는 무죄를 인정하면서도 무리의 요구에 따라 십자가형에 넘겼습니다.", "눅 22–23장의 흐름에 따라 체포 이후, 십자가 처형 이전으로 배치했습니다."),
+    ("event-resurrection", "예수님의 부활", 30, "MARK.16.1-8", "안식 후 첫날 여인들이 빈 무덤을 발견했고, 십자가에 못 박히신 예수님이 살아나셨다는 소식을 들었습니다.", "막 15–16장과 눅 24장의 흐름에 따라 십자가 죽음과 장사 이후, 엠마오 현현 이전으로 배치했습니다."),
+    ("event-emmaus", "엠마오 제자들에게 나타나심", 30, "LUKE.24.13-35", "부활하신 예수님이 엠마오로 가던 두 제자에게 성경을 풀어 주셨고, 떡을 떼실 때 제자들이 예수님을 알아보았습니다.", "눅 24:13의 같은 날이라는 기록에 따라 부활 당일이며, 승천 이전으로 배치했습니다."),
+]:
+    add_dated_item(
+        item_id, name, "event", "jesus_life", year, year, [(ref, summary)], summary,
+        precision="estimated",
+        display_period=format_year_span(year, year, "estimated") + (" (수난 AD 33년설 병존)" if year == 30 else ""),
+        hypotheses=f"{basis} 본문에 절대 연도는 명시되지 않았으며, 차트는 기존 AD 27–30년 공생애 모형에 맞춘 대표 추정 시점입니다." if year != 8 else basis,
+        related=["person-jesus"] + (["item-crucifixion"] if item_id == "event-resurrection" else []),
+    )
+
 for item_id, name, start, end, ref, summary in [
     ("event-jesus-temptation", "광야 시험", 27, 28, "MATT.4.1-11", "예수님이 광야에서 시험을 받으시고 말씀으로 이기셨습니다."),
     ("event-first-disciples", "첫 제자들을 부르심", 27, 28, "MARK.1.16-20", "예수님이 시몬·안드레·야고보·요한을 부르셨습니다."),
@@ -2902,11 +2921,11 @@ add_mapping(
 # 10D. 복음서 · 사도행전 · 신약 서신서 전체(45..66권) 매핑
 NT_NARRATIVE_MAPPINGS = [
     (40, 1, 2, "jesus_life", ["person-jesus", "item-mary"], -6, -4, "estimated", "아브라함과 다윗의 자손 예수 그리스도의 베들레헴 탄생과 헤롯 대왕 말기의 사건을 다룹니다.", ["item-herod-great", "item-augustus"], [], OVERVIEWS[40]["chronology"], None),
-    (40, 3, 28, "jesus_life", ["person-jesus"], 26, 30, "range", "세례 요한의 사역과 예수님의 갈릴리·예루살렘 천국 복음 사역, 십자가 대속과 부활·지상명령을 다룹니다.", ["item-john-baptist", "item-peter", "item-john-apostle", "item-pilate", "item-herod-antipas", "item-tiberius"], ["item-crucifixion"], OVERVIEWS[40]["chronology"], "공생애·수난 연대는 AD 27–30년설과 AD 29–33년설이 병존합니다."),
-    (41, 1, 16, "jesus_life", ["person-jesus"], 26, 30, "range", "세례 요한의 광야 외침부터 예수님의 갈릴리 권능 사역과 예루살렘 수난·빈 무덤 부활을 집중 기록합니다.", ["item-john-baptist", "item-peter", "item-john-apostle", "item-pilate", "item-herod-antipas"], ["item-crucifixion"], OVERVIEWS[41]["chronology"], None),
-    (42, 1, 2, "jesus_life", ["person-jesus", "item-mary"], -6, -4, "estimated", "아우구스투스 황제와 헤롯 대왕 시기를 배경으로 세례 요한과 예수님의 탄생·유년기를 기록합니다.", ["item-john-baptist", "item-herod-great", "item-augustus"], [], OVERVIEWS[42]["chronology"], None),
-    (42, 3, 24, "jesus_life", ["person-jesus"], 26, 30, "range", "디베료 황제 제15년 세례 요한 등장부터 예수님의 공생애·수난·부활·승천까지를 역사적 순서로 증언합니다.", ["item-john-baptist", "item-peter", "item-john-apostle", "item-pilate", "item-herod-antipas", "item-tiberius"], ["item-crucifixion"], OVERVIEWS[42]["chronology"], None),
-    (43, 1, 21, "jesus_life", ["person-jesus"], 27, 30, "range", "성육신하신 말씀(로고스)이신 예수님의 일곱 표적과 다락방 강화, 십자가 영광과 부활 현현을 증언합니다.", ["item-john-baptist", "item-peter", "item-john-apostle", "item-mary", "item-pilate"], ["item-crucifixion"], OVERVIEWS[43]["chronology"], None),
+    (40, 3, 28, "jesus_life", ["person-jesus"], 26, 30, "range", "세례 요한의 사역과 예수님의 갈릴리·예루살렘 천국 복음 사역, 십자가 대속과 부활·지상명령을 다룹니다.", ["item-john-baptist", "item-peter", "item-john-apostle", "item-pilate", "item-herod-antipas", "item-tiberius"], ["item-crucifixion", "event-resurrection"], OVERVIEWS[40]["chronology"], "공생애·수난 연대는 AD 27–30년설과 AD 29–33년설이 병존합니다."),
+    (41, 1, 16, "jesus_life", ["person-jesus"], 26, 30, "range", "세례 요한의 광야 외침부터 예수님의 갈릴리 권능 사역과 예루살렘 수난·빈 무덤 부활을 집중 기록합니다.", ["item-john-baptist", "item-peter", "item-john-apostle", "item-pilate", "item-herod-antipas"], ["item-crucifixion", "event-resurrection"], OVERVIEWS[41]["chronology"], None),
+    (42, 1, 2, "jesus_life", ["person-jesus", "item-mary"], -6, 8, "estimated", "세례 요한과 예수님의 탄생·유년기부터 열두 살 예수님의 성전 방문까지를 기록합니다.", ["item-john-baptist", "item-herod-great", "item-augustus"], ["event-jesus-birth", "event-jesus-temple-child"], OVERVIEWS[42]["chronology"], None),
+    (42, 3, 24, "jesus_life", ["person-jesus"], 26, 30, "range", "디베료 황제 제15년 세례 요한 등장부터 예수님의 공생애·수난·부활·승천까지를 역사적 순서로 증언합니다.", ["item-john-baptist", "item-peter", "item-john-apostle", "item-pilate", "item-herod-antipas", "item-tiberius"], ["item-crucifixion", "event-resurrection"], OVERVIEWS[42]["chronology"], None),
+    (43, 1, 21, "jesus_life", ["person-jesus"], 27, 30, "range", "성육신하신 말씀(로고스)이신 예수님의 일곱 표적과 다락방 강화, 십자가 영광과 부활 현현을 증언합니다.", ["item-john-baptist", "item-peter", "item-john-apostle", "item-mary", "item-pilate"], ["item-crucifixion", "event-resurrection"], OVERVIEWS[43]["chronology"], None),
     (44, 1, 7, "early_church", ["item-peter", "item-stephen"], 30, 35, "estimated", "예수님 승천과 오순절 성령 강림, 예루살렘 초대교회의 성장과 일곱 일꾼 선출, 스데반의 순교를 다룹니다.", ["item-john-apostle", "item-mary", "item-philip", "item-james"], [], OVERVIEWS[44]["chronology"], None),
     (44, 8, 12, "early_church", ["item-philip", "item-peter", "item-paul"], 34, 44, "estimated", "사마리아·에티오피아 내시 전도, 사울(바울)의 다메섹 회심, 고넬료 가정 이방인 오순절, 안디옥 교회 성장을 다룹니다.", ["item-cornelius", "item-barnabas", "item-james", "item-claudius"], [], None, None),
     (44, 13, 15, "early_church", ["item-paul", "item-barnabas"], 46, 49, "estimated", "안디옥 교회의 파송에 따른 바울과 바나바의 1차 전도여행 및 AD 49년경 예루살렘 공의회를 다룹니다.", ["item-peter", "item-james", "item-silas"], ["item-first-journey", "item-council"], None, None),
@@ -3500,7 +3519,7 @@ special_chronicles: list[dict] = [
                 "datePrecision": "range",
                 "recordType": "biblical_record",
                 "gospelTags": ["마태", "마가", "누가", "요한"],
-                "linkedItemId": "item-crucifixion",
+                "linkedItemId": "event-resurrection",
                 "passages": [
                     passage("MATT.28.5-8", "그가 여기 계시지 않고 말씀하시던 대로 살아나셨느니라 선포한 빈 무덤 기사입니다."),
                     passage("LUKE.24.27-32", "엠마오로 가던 제자들에게 모세와 모든 선지자의 글로 자기에 관한 것을 풀어주신 본문입니다."),
@@ -3516,7 +3535,7 @@ OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(
     json.dumps(
         {
-            "contentVersion": "2026.12-v2",
+            "contentVersion": "2026.12-v3",
             "overviewNoticeKo": (
                 "왕정 이전(원역사·족장·출애굽·사사) 구간은 확정할 수 없는 개인 BC 연도 대신 성경 본문의 상대 순서와 기록 연수를 표시하며, "
                 "통일왕국 이후 구간은 사료 대조 비례 연도축(BC/AD 사이 0년 없음)으로 표시합니다. 발생 가능 연대 범위와 실제 활동 기간은 구분해 확인하세요."
