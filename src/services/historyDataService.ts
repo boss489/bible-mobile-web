@@ -804,7 +804,7 @@ const RELATIVE_ERA_SLOT_LABELS: Partial<Record<HistoryEraId, Record<number, stri
   conquest_judges: {
     17.2: '가나안 정복',
     18.4: '정착·분배',
-    18.9: '사사 시대',
+    18.7: '사사 시대',
     25.5: '왕정 전환',
   },
 };
@@ -908,7 +908,7 @@ export const JESUS_EVENT_ORDER = [
 
 // 인물별 본문 순서이며 실제 연수나 동시대 여부를 나타내지 않는다. 룻은 사사 시대 안의 추정 배치다.
 const JUDGES_NARRATIVE: Record<string, { start: number; end: number; trackKey: string }> = {
-  'item-joshua': { start: 17, end: 18.95, trackKey: 'jud_leaders' },
+  'item-joshua': { start: 17, end: 18.7, trackKey: 'jud_leaders' },
   'item-othniel': { start: 19, end: 19.95, trackKey: 'jud_leaders' },
   'item-ehud': { start: 20, end: 20.95, trackKey: 'jud_leaders' },
   'item-deborah': { start: 21, end: 21.95, trackKey: 'jud_prophets' },
@@ -926,8 +926,8 @@ const JUDGES_NARRATIVE: Record<string, { start: number; end: number; trackKey: s
   'event-gibeon-battle': { start: 17.9, end: 17.9, trackKey: 'jud_leaders' },
   'event-land-allotment': { start: 18.15, end: 18.15, trackKey: 'jud_leaders' },
   'event-shiloh-tabernacle': { start: 18.4, end: 18.4, trackKey: 'jud_leaders' },
-  'event-shechem-covenant': { start: 18.75, end: 18.75, trackKey: 'jud_leaders' },
-  'event-joshua-death': { start: 18.9, end: 18.9, trackKey: 'jud_leaders' },
+  'event-shechem-covenant': { start: 18.55, end: 18.55, trackKey: 'jud_leaders' },
+  'event-joshua-death': { start: 18.65, end: 18.65, trackKey: 'jud_leaders' },
   'event-othniel-deliverance': { start: 19.3, end: 19.3, trackKey: 'jud_leaders' },
   'event-ehud-eglon': { start: 20.2, end: 20.2, trackKey: 'jud_leaders' },
   'event-ehud-deliverance': { start: 20.65, end: 20.65, trackKey: 'jud_leaders' },
@@ -954,8 +954,8 @@ const JUDGES_NARRATIVE: Record<string, { start: number; end: number; trackKey: s
   'event-ark-returned': { start: 25.45, end: 25.45, trackKey: 'jud_prophets' },
   'event-mizpah': { start: 25.7, end: 25.7, trackKey: 'jud_prophets' },
   'event-request-king': { start: 25.9, end: 25.9, trackKey: 'jud_prophets' },
-  'event-micah-idol': { start: 18.82, end: 18.82, trackKey: 'jud_context' },
-  'event-levite-concubine': { start: 18.94, end: 18.94, trackKey: 'jud_context' },
+  'event-micah-idol': { start: 18.76, end: 18.76, trackKey: 'jud_context' },
+  'event-levite-concubine': { start: 18.88, end: 18.88, trackKey: 'jud_context' },
   'event-ruth-return': { start: 22.1, end: 22.1, trackKey: 'jud_ruth' },
   'event-ruth-gleaning': { start: 23.4, end: 23.4, trackKey: 'jud_ruth' },
   'event-ruth-redemption': { start: 24.8, end: 24.8, trackKey: 'jud_ruth' },
@@ -1032,7 +1032,7 @@ export function buildDedicatedEraChartLayout(
     ticks = [
       { year: 17.2, label: '가나안 정복' },
       { year: 18.4, label: '정착·분배' },
-      { year: 18.9, label: '사사 시대' },
+      { year: 18.7, label: '사사 시대' },
       { year: 25.5, label: '왕정 전환' },
     ].map((tick) => ({ ...tick, x: toX(tick.year) + 20 }));
     mapPoint = (position, relativeOrder) => toX(position !== null && position >= 17 && position <= 26 ? position : relativeOrder ?? 25);
