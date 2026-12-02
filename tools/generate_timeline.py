@@ -2573,6 +2573,26 @@ for item_id, name, era, year, ref, summary in [
         hypotheses="본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다." if era == "united_kingdom" else None,
     )
 
+# 남유다의 전환점을 왕 소개와 별개로 사건 행에도 표시한다.
+for item_id, name, start, end, ref, summary, related_ids, basis in [
+    ("event-shishak-jerusalem", "시삭의 예루살렘 침공", -926, -926, "1KGS.14.25-28", "애굽 왕 시삭이 예루살렘을 침공하여 성전과 왕궁의 보물, 솔로몬의 금 방패를 빼앗았습니다.", ["item-rehoboam"], "르호보암 제5년을 기존 추정 재위 연대에 대조한 배치입니다."),
+    ("event-asa-covenant", "아사의 개혁과 언약 갱신", -897, -897, "2CHR.15.8-15", "아사가 우상을 없애고 제단을 재건했으며, 백성은 예루살렘에 모여 마음을 다하여 여호와를 찾기로 언약했습니다.", ["item-asa"], "아사 제15년의 언약 집회를 기존 추정 재위 연대에 대조한 배치입니다."),
+    ("event-jehoshaphat-teaching", "여호사밧의 율법 교육", -870, -870, "2CHR.17.7-9", "여호사밧이 방백과 레위인과 제사장들을 보내 유다의 성읍들을 돌며 율법책으로 백성을 가르치게 했습니다.", ["item-jehoshaphat"], "여호사밧 제3년을 기존 추정 재위 연대에 대조한 배치입니다. 공동 섭정과 단독 재위의 기산에 따라 환산 연도는 달라질 수 있습니다."),
+    ("event-ramoth-gilead", "아합·여호사밧의 길르앗 라못 전투", -853, -853, "1KGS.22.29-38", "아합과 여호사밧이 함께 아람과 싸웠으나 아합은 전사하고 여호사밧은 추격을 벗어났습니다.", ["item-ahab", "item-jehoshaphat"], "아합의 마지막 해를 기존 추정 재위 연대에 대조한 배치입니다."),
+    ("event-jehoshaphat-deliverance", "여호사밧과 모압·암몬 연합군 격파", -872, -848, "2CHR.20.20-26", "유다 백성이 찬양하며 나아갈 때 침공한 모압·암몬·세일 연합군이 서로 싸워 무너졌고, 백성은 브라가 골짜기에서 여호와를 송축했습니다.", ["item-jehoshaphat"], "본문에 정확한 사건 연도가 없어 여호사밧의 추정 재위 전체를 발생 가능 범위로 표시합니다. 전쟁이 이 기간 내내 지속되었다는 뜻은 아닙니다."),
+    ("event-athaliah-coup", "아달랴의 왕위 찬탈과 요아스 구출", -841, -841, "2KGS.11.1-3", "아하시야가 죽자 아달랴가 왕족을 죽이고 권력을 잡았으나, 여호세바가 어린 요아스를 구하여 성전에 숨겼습니다.", ["item-ahaziah-judah", "item-athaliah", "item-joash-judah"], "아하시야의 죽음과 아달랴의 통치 시작을 기존 추정 재위 연대에 대조한 배치입니다."),
+    ("event-joash-crowned", "요아스 즉위와 여호야다의 언약 갱신", -835, -835, "2KGS.11.12-20", "여호야다가 요아스를 왕으로 세우고 아달랴를 몰아냈습니다. 왕과 백성은 여호와의 백성이 되기로 언약하고 바알 신당을 허물었습니다.", ["item-athaliah", "item-joash-judah"], "아달랴의 6년 통치 후 요아스가 즉위한 시점을 기존 추정 재위 연대에 대조한 배치입니다."),
+    ("event-amaziah-beth-shemesh", "아마샤의 벧세메스 패배와 성벽 훼손", -796, -782, "2KGS.14.8-14", "유다 왕 아마샤가 북이스라엘 왕 요아스와 싸우다 패하여 사로잡혔고, 예루살렘 성벽 일부와 성전·왕궁의 재물이 훼손되거나 약탈되었습니다.", ["item-amaziah", "item-joash-israel"], "본문에 정확한 사건 연도가 없어 두 왕의 기존 추정 재위가 겹치는 기간을 발생 가능 범위로 표시합니다. 전쟁의 지속 기간이 아닙니다."),
+    ("event-isaiah-call", "웃시야 사망과 이사야의 소명", -740, -740, "ISA.6.1-8", "웃시야 왕이 죽던 해 이사야가 성전에서 주의 영광을 보고 정결함을 받은 뒤 부르심에 응답했습니다.", ["item-uzziah", "item-isaiah"], "이사야 6장의 웃시야 사망 연도를 기존 추정 재위 연대에 대조한 배치입니다."),
+]:
+    add_dated_item(
+        item_id, name, "event", "divided_kingdom", start, end, [(ref, summary)], summary,
+        precision="estimated" if start == end else "range",
+        scale="point_or_brief" if start == end else "uncertainty_window",
+        related=related_ids,
+        hypotheses=basis,
+    )
+
 for item_id, name, start, end, summary in [
     ("event-manasseh-captured", "므낫세가 포로로 잡혀감", -670, -669, "므낫세가 앗수르에 사로잡혀 바벨론으로 끌려갔습니다."),
     ("event-manasseh-repents", "므낫세의 회개와 귀환", -668, -667, "므낫세가 환난 중에 하나님께 기도하자 예루살렘으로 돌아와 왕위에 앉았습니다."),
@@ -3489,7 +3509,7 @@ OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(
     json.dumps(
         {
-            "contentVersion": "2026.11-v3",
+            "contentVersion": "2026.12-v1",
             "overviewNoticeKo": (
                 "왕정 이전(원역사·족장·출애굽·사사) 구간은 확정할 수 없는 개인 BC 연도 대신 성경 본문의 상대 순서와 기록 연수를 표시하며, "
                 "통일왕국 이후 구간은 사료 대조 비례 연도축(BC/AD 사이 0년 없음)으로 표시합니다. 발생 가능 연대 범위와 실제 활동 기간은 구분해 확인하세요."

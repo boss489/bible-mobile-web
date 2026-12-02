@@ -681,6 +681,9 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
         'event-golden-calves-dan-bethel', 'event-samaria-capital', 'event-carmel',
         'event-jehu', 'event-joash-temple-repair', 'event-amos-justice',
         'event-ahaz-assyria', 'event-galilee-captivity',
+        'event-shishak-jerusalem', 'event-asa-covenant', 'event-jehoshaphat-teaching',
+        'event-ramoth-gilead', 'event-jehoshaphat-deliverance', 'event-athaliah-coup',
+        'event-joash-crowned', 'event-amaziah-beth-shemesh', 'event-isaiah-call',
       ],
       judah_alone: [
         'event-hezekiah-temple-restoration', 'event-jerusalem-deliverance',
@@ -712,6 +715,19 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     }
 
     expect(REAL_HISTORY_DATASET.items.filter((item) => item.id.startsWith('event-manasseh-')).map((item) => item.periodScale)).toEqual(['point_or_brief', 'point_or_brief']);
+
+    for (const id of ['event-jehoshaphat-deliverance', 'event-amaziah-beth-shemesh']) {
+      const event = REAL_HISTORY_DATASET.items.find((item) => item.id === id)!;
+      expect(event.periodScale).toBe('uncertainty_window');
+      expect(event.datePrecision).toBe('range');
+      expect(event.dateHypothesesKo).toContain('정확한 사건 연도');
+      expect(event.passages.length).toBeGreaterThan(0);
+      for (const relatedId of event.relatedItemIds ?? []) {
+        const ruler = REAL_HISTORY_DATASET.items.find((item) => item.id === relatedId)!;
+        expect(event.startYear!).toBeGreaterThanOrEqual(ruler.startYear!);
+        expect(event.endYear!).toBeLessThanOrEqual(ruler.endYear!);
+      }
+    }
 
     // 예수님 생애·중간기·초대교회: 공백 구간 가변 축척 압축 마커(≈) 생성 검증
     const jesusEra = REAL_HISTORY_DATASET.eras.find((e) => e.id === 'jesus_life')!;
