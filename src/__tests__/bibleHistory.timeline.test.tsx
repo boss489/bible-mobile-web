@@ -547,6 +547,24 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       .toBe('요아스 즉위와 여호야다의 언약 갱신');
   });
 
+  it('통일왕국은 왕국 체제 행 없이 이스라엘 왕과 네 선지자를 표시한다', () => {
+    const era = REAL_HISTORY_DATASET.eras.find((entry) => entry.id === 'united_kingdom')!;
+    const layout = buildDedicatedEraChartLayout(era, REAL_HISTORY_DATASET.items, 2, 'ALL');
+    expect(layout.tracks.map((track) => track.labelKo)).toEqual(['언약 · 성전 사건', '이스라엘 왕', '선지자']);
+    expect(layout.tracks.find((track) => track.key === 'uk_kings')!.items.map((entry) => entry.item.nameKo))
+      .toEqual(['사울', '다윗', '솔로몬']);
+    expect(layout.tracks.find((track) => track.key === 'uk_prophets')!.items.map((entry) => entry.item.nameKo))
+      .toEqual(expect.arrayContaining(['사무엘', '나단', '갓', '아히야']));
+    expect(layout.tracks.flatMap((track) => track.items).some((entry) => entry.item.id === 'item-united-israel')).toBe(false);
+    const section = buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'united_kingdom')[0];
+    expect(section.entries.some((entry) => entry.item.id === 'item-united-israel')).toBe(false);
+    for (const id of ['item-nathan', 'item-gad', 'item-ahijah']) {
+      const item = REAL_HISTORY_DATASET.items.find((entry) => entry.id === id)!;
+      expect(item.periodScale).toBe('uncertainty_window');
+      expect(item.passages.length).toBeGreaterThan(0);
+    }
+  });
+
   it('9. 시대별 전용 차트 엔진 검증: 12시대 맞춤 행 분리(북이스라엘/남유다 왕, 족장 4대, 바울서신 등), 가변 축척(≈) 및 전 배율 비겹침 보장', () => {
     const hiddenEarlyChurchPeople = new Set(['item-mary', 'item-philip', 'item-cornelius', 'item-silas']);
     for (const era of REAL_HISTORY_DATASET.eras) {
@@ -554,6 +572,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
         it.eraIds.includes(era.id) &&
         !(era.id === 'jesus_life' && (it.category === 'person' || it.category === 'prophet_priest')) &&
         !(era.id === 'exodus' && (it.id === 'item-miriam' || it.id === 'item-caleb')) &&
+        !(era.id === 'united_kingdom' && it.category === 'polity') &&
         !(era.id === 'early_church' && hiddenEarlyChurchPeople.has(it.id)),
       );
 
@@ -881,21 +900,24 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     expect(verticalAll).toHaveLength(12);
   });
 
-  it('정복·사사 차트는 인물별 막대와 사건을 연결하고 본문 순서를 모든 배율에서 유지한다', () => {
+  it('정복·사사 차트는 네 주제 행에서 인물·사건의 배치와 본문 순서를 모든 배율에서 유지한다', () => {
     const era = REAL_HISTORY_DATASET.eras.find((entry) => entry.id === 'conquest_judges')!;
     for (const preset of TIMELINE_ZOOM_PRESETS) {
       const layout = buildDedicatedEraChartLayout(era, REAL_HISTORY_DATASET.items, preset.index, 'ALL');
-      expect(layout.tracks.map((track) => track.labelKo)).toEqual(['여호수아', '옷니엘', '에훗', '드보라 · 바락', '기드온', '입다', '삼손', '사무엘', '룻']);
-      expect(layout.tracks.map((track) => track.items.filter((entry) => entry.item.category === 'event').length)).toEqual([11, 1, 2, 4, 5, 4, 5, 5, 3]);
+      expect(layout.tracks.map((track) => track.labelKo)).toEqual(['정복 지도자 · 사사', '사사 시대의 혼란', '선지자', '룻']);
+      expect(layout.tracks.map((track) => track.items.filter((entry) => entry.item.category === 'event').length)).toEqual([28, 2, 9, 3]);
+      expect(layout.tracks.map((track) => track.items.filter((entry) => entry.item.category !== 'event').map((entry) => entry.item.nameKo)))
+        .toEqual([['여호수아', '옷니엘', '에훗', '기드온', '입다', '삼손'], [], ['드보라', '사무엘'], ['룻']]);
       expect(layout.ticks.every((tick) => !/BC|AD/.test(tick.label))).toBe(true);
       for (const track of layout.tracks) {
-        const person = track.items.find((entry) => entry.item.category !== 'event')!;
-        expect(person.subLane).toBe(0);
-        expect(person.clippedRight).toBe(false);
+        const people = track.items.filter((entry) => entry.item.category !== 'event');
+        for (const person of people) {
+          expect(person.clippedRight).toBe(false);
+        }
         for (const event of track.items.filter((entry) => entry.item.category === 'event')) {
-          expect(event.subLane).toBeGreaterThan(0);
-          expect(event.barX).toBeGreaterThanOrEqual(person.barX);
-          expect(event.barX).toBeLessThanOrEqual(person.barX + person.barWidth);
+          if (people.length > 0) {
+            expect(people.some((person) => event.barX >= person.barX && event.barX <= person.barX + person.barWidth)).toBe(true);
+          }
           expect(event.item.startYear).toBeNull();
           expect(event.barWidth).toBe(14);
         }

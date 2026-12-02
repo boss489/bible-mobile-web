@@ -956,6 +956,58 @@ add_dated_item(
     related=["item-samson"],
 )
 add_dated_item(
+    "item-nathan",
+    "나단",
+    "prophet_priest",
+    "united_kingdom",
+    -1010,
+    -970,
+    [
+        ("2SAM.7.4-17", "다윗에게 왕조와 나라에 관한 하나님의 언약을 전했습니다."),
+        ("2SAM.12.1-7", "밧세바 사건 뒤 다윗의 죄를 책망했습니다."),
+        ("1KGS.1.32-40", "다윗의 명령에 따라 솔로몬의 왕위 계승에 참여했습니다."),
+    ],
+    "다윗에게 하나님의 언약을 전하고 죄를 책망했으며 솔로몬의 왕위 계승을 도운 선지자입니다.",
+    scale="uncertainty_window",
+    display_period="다윗 재위 ~ 솔로몬 즉위 무렵 (약 BC 1010–970년 범위)",
+    hypotheses="본문에 활동 시작·종료 연도가 없어 다윗 재위부터 솔로몬 즉위까지를 배치 가능 범위로 표시합니다. 40년 연속 사역을 뜻하지 않습니다.",
+    contemporaries=["item-david", "item-solomon"],
+)
+add_dated_item(
+    "item-gad",
+    "갓",
+    "prophet_priest",
+    "united_kingdom",
+    -1050,
+    -970,
+    [
+        ("1SAM.22.5", "도피 중인 다윗에게 유다 땅으로 들어가라고 전했습니다."),
+        ("2SAM.24.11-19", "인구 조사 뒤 다윗에게 심판과 제단을 쌓으라는 말씀을 전했습니다."),
+    ],
+    "다윗의 도피 시기부터 통치 말기까지 말씀을 전한 선지자이자 다윗의 선견자입니다.",
+    scale="uncertainty_window",
+    display_period="다윗의 도피 ~ 통치 말기 (약 BC 1050–970년 범위)",
+    hypotheses="본문에 활동 시작·종료 연도가 없어 사울·다윗 재위 구간을 배치 가능 범위로 표시합니다. 80년 연속 사역이나 생애를 뜻하지 않습니다.",
+    contemporaries=["item-david"],
+)
+add_dated_item(
+    "item-ahijah",
+    "아히야",
+    "prophet_priest",
+    "united_kingdom",
+    -970,
+    -931,
+    [
+        ("1KGS.11.29-39", "여로보암에게 왕국이 나뉘고 열 지파가 주어질 것을 예언했습니다."),
+        ("1KGS.14.1-18", "분열 이후 여로보암 집에 임할 심판을 전했습니다."),
+    ],
+    "실로 출신으로 솔로몬 말기 여로보암에게 왕국 분열을 예언했고 분열 이후에도 활동한 선지자입니다.",
+    scale="uncertainty_window",
+    display_period="솔로몬 말기 (통일왕국 내 배치 범위: 약 BC 970–931년)",
+    hypotheses="본문에 정확한 활동 연도가 없어 솔로몬 재위 구간을 배치 가능 범위로 표시합니다. 39년 연속 사역을 뜻하지 않으며 분열왕국 이후에도 활동했습니다(왕상 14장).",
+    contemporaries=["item-solomon", "item-jeroboam-i"],
+)
+add_dated_item(
     "item-united-israel",
     "통일 이스라엘 왕국",
     "polity",

@@ -524,9 +524,8 @@ export const ERA_CUSTOM_TRACKS: Readonly<Record<HistoryEraId, readonly EraCustom
   ],
   united_kingdom: [
     { key: 'uk_events', labelKo: '언약 · 성전 사건', subLabelKo: '주요 사건', color: '#9a4d24' },
-    { key: 'uk_polity', labelKo: '통일 왕국 체제', subLabelKo: '12지파 연합', color: '#526b7a' },
-    { key: 'uk_kings', labelKo: '사울 · 다윗 · 솔로몬', subLabelKo: '통일 3대 왕', color: '#4c6f94' },
-    { key: 'uk_prophets', labelKo: '선지자 · 제사장', subLabelKo: '사무엘·나단', color: '#8f6b3e' },
+    { key: 'uk_kings', labelKo: '이스라엘 왕', subLabelKo: '사울 · 다윗 · 솔로몬', color: '#4c6f94' },
+    { key: 'uk_prophets', labelKo: '선지자', subLabelKo: '사무엘 · 나단 · 갓 · 아히야', color: '#8f6b3e' },
   ],
   divided_kingdom: [
     { key: 'dk_events', labelKo: '분열 · 함락 사건', subLabelKo: '역사 분기점', color: '#9a4d24' },
@@ -588,6 +587,7 @@ const EARLY_CHURCH_PERSON_TRACKS: Record<string, string> = {
 };
 
 function isVisibleEraItem(eraId: HistoryEraId, item: TimelineItem): boolean {
+  if (eraId === 'united_kingdom' && item.category === 'polity') return false;
   if (eraId === 'exodus' && (item.id === 'item-miriam' || item.id === 'item-caleb')) return false;
   if (eraId === 'jesus_life') {
     return item.category === 'event' || item.category === 'ruler' || item.category === 'polity';
@@ -623,7 +623,6 @@ export function resolveEraCustomTrackDef(
       return byKey(JUDGES_NARRATIVE[item.id]?.trackKey ?? 'jud_prophets');
     }
     case 'united_kingdom': {
-      if (item.category === 'polity') return byKey('uk_polity');
       if (item.category === 'ruler') return byKey('uk_kings');
       if (item.category === 'prophet_priest') return byKey('uk_prophets');
       return byKey('uk_events');

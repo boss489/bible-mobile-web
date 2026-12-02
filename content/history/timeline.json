@@ -2794,6 +2794,127 @@
       ]
     },
     {
+      "id": "item-nathan",
+      "nameKo": "나단",
+      "roleLabelKo": "선지자·사사·제사장",
+      "category": "prophet_priest",
+      "eraIds": [
+        "united_kingdom"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "ministry",
+      "periodScale": "uncertainty_window",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "다윗 재위 ~ 솔로몬 즉위 무렵 (약 BC 1010–970년 범위)",
+      "startYear": -1010,
+      "endYear": -970,
+      "summaryKo": "다윗에게 하나님의 언약을 전하고 죄를 책망했으며 솔로몬의 왕위 계승을 도운 선지자입니다.",
+      "passages": [
+        {
+          "verseId": "2SAM.7.4-17",
+          "titleKo": "사무엘하",
+          "roleKo": "다윗에게 왕조와 나라에 관한 하나님의 언약을 전했습니다."
+        },
+        {
+          "verseId": "2SAM.12.1-7",
+          "titleKo": "사무엘하",
+          "roleKo": "밧세바 사건 뒤 다윗의 죄를 책망했습니다."
+        },
+        {
+          "verseId": "1KGS.1.32-40",
+          "titleKo": "열왕기상",
+          "roleKo": "다윗의 명령에 따라 솔로몬의 왕위 계승에 참여했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "dateHypothesesKo": "본문에 활동 시작·종료 연도가 없어 다윗 재위부터 솔로몬 즉위까지를 배치 가능 범위로 표시합니다. 40년 연속 사역을 뜻하지 않습니다.",
+      "contemporaryItemIds": [
+        "item-david",
+        "item-solomon"
+      ]
+    },
+    {
+      "id": "item-gad",
+      "nameKo": "갓",
+      "roleLabelKo": "선지자·사사·제사장",
+      "category": "prophet_priest",
+      "eraIds": [
+        "united_kingdom"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "ministry",
+      "periodScale": "uncertainty_window",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "다윗의 도피 ~ 통치 말기 (약 BC 1050–970년 범위)",
+      "startYear": -1050,
+      "endYear": -970,
+      "summaryKo": "다윗의 도피 시기부터 통치 말기까지 말씀을 전한 선지자이자 다윗의 선견자입니다.",
+      "passages": [
+        {
+          "verseId": "1SAM.22.5",
+          "titleKo": "사무엘상",
+          "roleKo": "도피 중인 다윗에게 유다 땅으로 들어가라고 전했습니다."
+        },
+        {
+          "verseId": "2SAM.24.11-19",
+          "titleKo": "사무엘하",
+          "roleKo": "인구 조사 뒤 다윗에게 심판과 제단을 쌓으라는 말씀을 전했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "dateHypothesesKo": "본문에 활동 시작·종료 연도가 없어 사울·다윗 재위 구간을 배치 가능 범위로 표시합니다. 80년 연속 사역이나 생애를 뜻하지 않습니다.",
+      "contemporaryItemIds": [
+        "item-david"
+      ]
+    },
+    {
+      "id": "item-ahijah",
+      "nameKo": "아히야",
+      "roleLabelKo": "선지자·사사·제사장",
+      "category": "prophet_priest",
+      "eraIds": [
+        "united_kingdom"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "ministry",
+      "periodScale": "uncertainty_window",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "솔로몬 말기 (통일왕국 내 배치 범위: 약 BC 970–931년)",
+      "startYear": -970,
+      "endYear": -931,
+      "summaryKo": "실로 출신으로 솔로몬 말기 여로보암에게 왕국 분열을 예언했고 분열 이후에도 활동한 선지자입니다.",
+      "passages": [
+        {
+          "verseId": "1KGS.11.29-39",
+          "titleKo": "열왕기상",
+          "roleKo": "여로보암에게 왕국이 나뉘고 열 지파가 주어질 것을 예언했습니다."
+        },
+        {
+          "verseId": "1KGS.14.1-18",
+          "titleKo": "열왕기상",
+          "roleKo": "분열 이후 여로보암 집에 임할 심판을 전했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "dateHypothesesKo": "본문에 정확한 활동 연도가 없어 솔로몬 재위 구간을 배치 가능 범위로 표시합니다. 39년 연속 사역을 뜻하지 않으며 분열왕국 이후에도 활동했습니다(왕상 14장).",
+      "contemporaryItemIds": [
+        "item-solomon",
+        "item-jeroboam-i"
+      ]
+    },
+    {
       "id": "item-united-israel",
       "nameKo": "통일 이스라엘 왕국",
       "roleLabelKo": "왕국·제국",
