@@ -2600,6 +2600,42 @@ for item_id, name, slot, ref, summary in [
 ]:
     add_relative_item(item_id, name, "event", "conquest_judges", slot, 1, "event", "본문 사건 순서", summary, [(ref, summary)])
 
+# 정복·사사 인물별 본문 흐름을 잇는 주요 사건.
+for item_id, name, slot, ref, summary, related_id in [
+    ("event-ai-defeat", "아간의 범죄와 아이 성 패배", 17, "JOSH.7.1-12", "이스라엘이 바친 물건을 범한 아간의 죄 때문에 아이 성 전투에서 패했고, 하나님은 공동체의 죄를 드러내셨습니다.", "item-joshua"),
+    ("event-ai-victory", "아이 성 승리", 17, "JOSH.8.18-29", "여호수아가 하나님의 명령에 따라 복병을 두고 아이 성을 점령했습니다.", "item-joshua"),
+    ("event-ebal-covenant", "에발산 제단과 율법 낭독", 17, "JOSH.8.30-35", "여호수아가 에발산에 제단을 쌓고 온 회중 앞에서 율법의 축복과 저주를 낭독했습니다.", "item-joshua"),
+    ("event-gibeon-treaty", "기브온과의 조약", 17, "JOSH.9.14-21", "이스라엘 지도자들이 여호와께 묻지 않고 기브온 사람들과 조약을 맺었고, 속임을 알게 된 뒤에도 맹세를 지켰습니다.", "item-joshua"),
+    ("event-joshua-death", "여호수아의 죽음", 18, "JOSH.24.29-31", "여호수아가 110세에 죽었고, 백성은 그와 함께 하나님의 일을 보았던 장로들이 살아 있는 동안 여호와를 섬겼습니다.", "item-joshua"),
+    ("event-ehud-eglon", "에훗과 모압 왕 에글론", 20, "JUDG.3.15-23", "이스라엘이 부르짖자 하나님이 에훗을 구원자로 세우셨고, 에훗은 모압 왕 에글론을 죽였습니다.", "item-ehud"),
+    ("event-deborah-calls-barak", "드보라가 바락을 부름", 21, "JUDG.4.4-9", "드보라가 하나님의 명령을 바락에게 전했고, 바락과 함께 전쟁에 나아가기로 했습니다.", "item-deborah"),
+    ("event-jael-sisera", "야엘과 시스라", 21, "JUDG.4.17-22", "전장에서 달아난 시스라가 야엘의 장막에 피했으나, 야엘이 그를 죽였습니다.", "item-deborah"),
+    ("event-deborah-song", "드보라와 바락의 노래", 21, "JUDG.5.1-9", "드보라와 바락이 승리의 날에 노래하며 여호와를 찬양하고 자원하여 나선 백성을 기억했습니다.", "item-deborah"),
+    ("event-gideon-call", "기드온을 부르심", 22, "JUDG.6.11-16", "여호와의 사자가 기드온을 찾아가 미디안의 손에서 이스라엘을 구원하라고 부르시며 함께하겠다고 약속하셨습니다.", "item-gideon"),
+    ("event-gideon-altar", "바알 제단을 허묾", 22, "JUDG.6.25-32", "기드온이 하나님의 명령에 순종하여 아버지의 바알 제단과 아세라를 없애고 여호와께 제단을 쌓았습니다.", "item-gideon"),
+    ("event-gideon-fleece", "양털 표징", 22, "JUDG.6.36-40", "기드온이 양털과 이슬의 표징을 구했고, 하나님은 그 요청에 응답하셨습니다.", "item-gideon"),
+    ("event-gideon-ephod", "기드온의 에봇과 올무", 22, "JUDG.8.24-28", "기드온이 전리품의 금으로 에봇을 만들자 백성이 그것을 따랐고, 그 에봇은 기드온과 그의 집에 올무가 되었습니다.", "item-gideon"),
+    ("event-jephthah-leader", "입다를 지도자로 세움", 23, "JUDG.11.4-11", "암몬의 공격을 받은 길르앗 장로들이 입다를 찾아왔고, 백성은 그를 머리와 장관으로 세웠습니다.", "item-jephthah"),
+    ("event-jephthah-vow", "입다의 서원", 23, "JUDG.11.30-31", "입다가 암몬과의 싸움을 앞두고 여호와께 서원했습니다.", "item-jephthah"),
+    ("event-jephthah-ephraim", "입다와 에브라임의 충돌", 23, "JUDG.12.1-6", "암몬과의 전쟁 뒤 에브라임과 길르앗 사이에 다툼과 전투가 일어나 큰 희생을 남겼습니다.", "item-jephthah"),
+    ("event-samson-birth-promise", "삼손의 출생 예고", 24, "JUDG.13.2-5", "여호와의 사자가 삼손의 출생을 알리고, 그가 태에서부터 나실인으로 구별되어 블레셋에게서 이스라엘을 구원하기 시작할 것이라고 말씀하셨습니다.", "item-samson"),
+    ("event-samson-timnah", "삼손과 딤나의 혼인", 24, "JUDG.14.1-4", "삼손이 딤나에서 블레셋 여인과 혼인하기를 원했고, 본문은 하나님이 블레셋을 칠 기회를 찾고 계셨다고 전합니다.", "item-samson"),
+    ("event-samson-lehi", "레히에서 블레셋 격파", 24, "JUDG.15.14-19", "여호와의 영이 삼손에게 임하자 결박이 풀렸고, 삼손은 블레셋 사람들을 물리친 뒤 하나님께 물을 구했습니다.", "item-samson"),
+    ("event-samson-captured", "들릴라와 삼손의 붙잡힘", 24, "JUDG.16.15-21", "삼손이 나실인의 비밀을 드러낸 뒤 힘을 잃었고, 블레셋 사람들이 그를 붙잡아 가사로 끌고 갔습니다.", "item-samson"),
+    ("event-samuel-call", "사무엘을 부르심", 25, "1SAM.3.1-10", "어린 사무엘이 여호와의 부르심을 듣고 엘리의 가르침에 따라 주의 종이 듣겠다고 응답했습니다.", "item-samuel"),
+    ("event-ark-returned", "언약궤가 돌아옴", 25, "1SAM.6.13-16", "블레셋 땅에 있던 언약궤가 벧세메스로 돌아왔고, 백성은 기뻐하며 하나님께 제사를 드렸습니다.", "item-samuel"),
+    ("event-ruth-return", "룻과 나오미의 귀환", 23, "RUTH.1.16-22", "룻이 나오미의 백성과 하나님을 따르겠다고 고백하고 함께 베들레헴으로 돌아왔습니다.", "item-ruth"),
+    ("event-ruth-gleaning", "보아스의 밭에서 이삭을 주움", 23, "RUTH.2.8-16", "룻이 보아스의 밭에서 이삭을 주웠고, 보아스는 룻을 보호하고 먹을 것을 나누도록 배려했습니다.", "item-ruth"),
+    ("event-ruth-redemption", "보아스의 기업 무름과 오벳 출생", 23, "RUTH.4.9-17", "보아스가 기업 무를 책임을 맡아 룻과 혼인했고, 룻이 낳은 오벳은 이새의 아버지이자 다윗의 할아버지가 되었습니다.", "item-ruth"),
+]:
+    add_relative_item(
+        item_id, name, "event", "conquest_judges", slot, 1, "event",
+        "사사 시대 배경 · 세부 시기 미상" if related_id == "item-ruth" else "본문 사건 순서",
+        summary, [(ref, summary)], related=[related_id],
+    )
+    if related_id == "item-ruth":
+        items[-1]["shortLabelKo"] = name + " (시기 미상)"
+
 for item_id, name, era, year, ref, summary in [
     ("event-saul-anointed", "사울이 왕으로 기름 부음 받음", "united_kingdom", -1050, "1SAM.10.1", "사무엘이 사울에게 기름을 부어 이스라엘 초대 왕으로 세웠습니다."),
     ("event-saul-rejected", "사울의 불순종과 왕권 거절", "united_kingdom", -1030, "1SAM.15.22-23", "사무엘이 사울의 불순종을 꾸짖고 왕권이 버림받았다고 선포했습니다."),
@@ -3657,7 +3693,7 @@ OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(
     json.dumps(
         {
-            "contentVersion": "2026.12-v7",
+            "contentVersion": "2026.12-v8",
             "overviewNoticeKo": (
                 "왕정 이전(원역사·족장·출애굽·사사) 구간은 확정할 수 없는 개인 BC 연도 대신 성경 본문의 상대 순서와 기록 연수를 표시하며, "
                 "통일왕국 이후 구간은 사료 대조 비례 연도축(BC/AD 사이 0년 없음)으로 표시합니다. 발생 가능 연대 범위와 실제 활동 기간은 구분해 확인하세요."

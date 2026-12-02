@@ -517,10 +517,15 @@ export const ERA_CUSTOM_TRACKS: Readonly<Record<HistoryEraId, readonly EraCustom
     { key: 'exo_joshua', labelKo: '여호수아', subLabelKo: '동역자에서 후계자로', color: '#4c6f94' },
   ],
   conquest_judges: [
-    { key: 'jud_events', labelKo: '정복·사사 중요 사건', subLabelKo: '입성·정복·회복', color: '#9a4d24' },
-    { key: 'jud_leaders', labelKo: '정복 · 전환 지도자', subLabelKo: '여호수아·사무엘', color: '#2c6252' },
-    { key: 'jud_cycle', labelKo: '사사 구원 주기', subLabelKo: '옷니엘~삼손', color: '#8f6b3e' },
-    { key: 'jud_lineage', labelKo: '언약 계보 · 사건', subLabelKo: '룻·다윗 계보', color: '#735c70' },
+    { key: 'jud_joshua', labelKo: '여호수아', subLabelKo: '가나안 정복 · 땅 분배', color: '#2c6252' },
+    { key: 'jud_othniel', labelKo: '옷니엘', subLabelKo: '구원 후 평온 40년', color: '#8f6b3e' },
+    { key: 'jud_ehud', labelKo: '에훗', subLabelKo: '모압 격파 · 평온 80년', color: '#9a713e' },
+    { key: 'jud_deborah', labelKo: '드보라 · 바락', subLabelKo: '사사 · 여선지자 · 평온 40년', color: '#735c70' },
+    { key: 'jud_gideon', labelKo: '기드온', subLabelKo: '미디안 격파 · 평온 40년', color: '#517555' },
+    { key: 'jud_jephthah', labelKo: '입다', subLabelKo: '암몬 격파 · 사사 6년', color: '#986549' },
+    { key: 'jud_samson', labelKo: '삼손', subLabelKo: '나실인 · 사사 20년', color: '#4c6f94' },
+    { key: 'jud_samuel', labelKo: '사무엘', subLabelKo: '마지막 사사 · 선지자', color: '#2c6252' },
+    { key: 'jud_ruth', labelKo: '룻', subLabelKo: '사사 시대 배경 · 시기 미상', color: '#735c70' },
   ],
   united_kingdom: [
     { key: 'uk_events', labelKo: '언약 · 성전 사건', subLabelKo: '주요 사건', color: '#9a4d24' },
@@ -620,10 +625,7 @@ export function resolveEraCustomTrackDef(
       return byKey('exo_moses');
     }
     case 'conquest_judges': {
-      if (item.category === 'event') return byKey('jud_events');
-      if (item.id === 'item-joshua' || item.id === 'item-samuel') return byKey('jud_leaders');
-      if (item.category === 'prophet_priest') return byKey('jud_cycle');
-      return byKey('jud_lineage');
+      return byKey(JUDGES_NARRATIVE[item.id]?.trackKey ?? 'jud_samuel');
     }
     case 'united_kingdom': {
       if (item.category === 'polity') return byKey('uk_polity');
@@ -911,6 +913,59 @@ export const JESUS_EVENT_ORDER = [
   'event-pilate-trial', 'item-crucifixion', 'event-resurrection', 'event-emmaus', 'event-ascension',
 ];
 
+// 인물별 본문 순서이며 실제 연수나 동시대 여부를 나타내지 않는다. 룻은 사사 시대 안의 추정 배치다.
+const JUDGES_NARRATIVE: Record<string, { start: number; end: number; trackKey: string }> = {
+  'item-joshua': { start: 17, end: 18.95, trackKey: 'jud_joshua' },
+  'item-othniel': { start: 19, end: 19.95, trackKey: 'jud_othniel' },
+  'item-ehud': { start: 20, end: 20.95, trackKey: 'jud_ehud' },
+  'item-deborah': { start: 21, end: 21.95, trackKey: 'jud_deborah' },
+  'item-gideon': { start: 22, end: 22.95, trackKey: 'jud_gideon' },
+  'item-jephthah': { start: 23, end: 23.95, trackKey: 'jud_jephthah' },
+  'item-samson': { start: 24, end: 24.95, trackKey: 'jud_samson' },
+  'item-samuel': { start: 25, end: 25.95, trackKey: 'jud_samuel' },
+  'item-ruth': { start: 22, end: 24.95, trackKey: 'jud_ruth' },
+  'event-jordan-crossing': { start: 17.1, end: 17.1, trackKey: 'jud_joshua' },
+  'event-jericho': { start: 17.23, end: 17.23, trackKey: 'jud_joshua' },
+  'event-ai-defeat': { start: 17.36, end: 17.36, trackKey: 'jud_joshua' },
+  'event-ai-victory': { start: 17.5, end: 17.5, trackKey: 'jud_joshua' },
+  'event-ebal-covenant': { start: 17.64, end: 17.64, trackKey: 'jud_joshua' },
+  'event-gibeon-treaty': { start: 17.77, end: 17.77, trackKey: 'jud_joshua' },
+  'event-gibeon-battle': { start: 17.9, end: 17.9, trackKey: 'jud_joshua' },
+  'event-land-allotment': { start: 18.15, end: 18.15, trackKey: 'jud_joshua' },
+  'event-shiloh-tabernacle': { start: 18.4, end: 18.4, trackKey: 'jud_joshua' },
+  'event-shechem-covenant': { start: 18.75, end: 18.75, trackKey: 'jud_joshua' },
+  'event-joshua-death': { start: 18.9, end: 18.9, trackKey: 'jud_joshua' },
+  'event-othniel-deliverance': { start: 19.3, end: 19.3, trackKey: 'jud_othniel' },
+  'event-ehud-eglon': { start: 20.2, end: 20.2, trackKey: 'jud_ehud' },
+  'event-ehud-deliverance': { start: 20.65, end: 20.65, trackKey: 'jud_ehud' },
+  'event-deborah-calls-barak': { start: 21.1, end: 21.1, trackKey: 'jud_deborah' },
+  'event-deborah-barak': { start: 21.35, end: 21.35, trackKey: 'jud_deborah' },
+  'event-jael-sisera': { start: 21.6, end: 21.6, trackKey: 'jud_deborah' },
+  'event-deborah-song': { start: 21.85, end: 21.85, trackKey: 'jud_deborah' },
+  'event-gideon-call': { start: 22.08, end: 22.08, trackKey: 'jud_gideon' },
+  'event-gideon-altar': { start: 22.25, end: 22.25, trackKey: 'jud_gideon' },
+  'event-gideon-fleece': { start: 22.42, end: 22.42, trackKey: 'jud_gideon' },
+  'event-gideon-300': { start: 22.65, end: 22.65, trackKey: 'jud_gideon' },
+  'event-gideon-ephod': { start: 22.9, end: 22.9, trackKey: 'jud_gideon' },
+  'event-jephthah-leader': { start: 23.1, end: 23.1, trackKey: 'jud_jephthah' },
+  'event-jephthah-vow': { start: 23.35, end: 23.35, trackKey: 'jud_jephthah' },
+  'event-jephthah-ammon': { start: 23.6, end: 23.6, trackKey: 'jud_jephthah' },
+  'event-jephthah-ephraim': { start: 23.85, end: 23.85, trackKey: 'jud_jephthah' },
+  'event-samson-birth-promise': { start: 24.05, end: 24.05, trackKey: 'jud_samson' },
+  'event-samson-timnah': { start: 24.25, end: 24.25, trackKey: 'jud_samson' },
+  'event-samson-lehi': { start: 24.5, end: 24.5, trackKey: 'jud_samson' },
+  'event-samson-captured': { start: 24.7, end: 24.7, trackKey: 'jud_samson' },
+  'event-samson-temple': { start: 24.9, end: 24.9, trackKey: 'jud_samson' },
+  'event-samuel-call': { start: 25.08, end: 25.08, trackKey: 'jud_samuel' },
+  'event-ark-captured': { start: 25.25, end: 25.25, trackKey: 'jud_samuel' },
+  'event-ark-returned': { start: 25.45, end: 25.45, trackKey: 'jud_samuel' },
+  'event-mizpah': { start: 25.7, end: 25.7, trackKey: 'jud_samuel' },
+  'event-request-king': { start: 25.9, end: 25.9, trackKey: 'jud_samuel' },
+  'event-ruth-return': { start: 22.1, end: 22.1, trackKey: 'jud_ruth' },
+  'event-ruth-gleaning': { start: 23.4, end: 23.4, trackKey: 'jud_ruth' },
+  'event-ruth-redemption': { start: 24.8, end: 24.8, trackKey: 'jud_ruth' },
+};
+
 const ERA_EVENT_ORDER_GROUPS: Partial<Record<HistoryEraId, readonly (readonly string[])[]>> = {
   patriarchs: [['event-jacob-israel', 'event-jacob-esau-reunion']],
   divided_kingdom: [['event-jehu', 'event-athaliah-coup']],
@@ -976,6 +1031,22 @@ export function buildDedicatedEraChartLayout(
       return { x: toX(first), width: Math.max(MIN_BAR_VISUAL_PX, toX(last) - toX(first)), clippedLeft: false, clippedRight: false };
     };
     scaleBreaks.push({ x: toX(3.5), labelKo: '긴 광야 여정 압축 · 실제 연수와 비례하지 않음' });
+  } else if (era.id === 'conquest_judges') {
+    innerWidth = Math.round(1440 * zFactor);
+    const toX = (position: number) => leftPad + (position - 17) / 9 * innerWidth;
+    ticks = [
+      { year: 17, label: '가나안 정복' },
+      { year: 19, label: '초기 사사' },
+      { year: 21, label: '드보라 · 기드온' },
+      { year: 23, label: '입다 · 삼손' },
+      { year: 25, label: '사무엘 · 왕정 전환' },
+    ].map((tick) => ({ ...tick, x: toX(tick.year) + 20 }));
+    mapPoint = (position, relativeOrder) => toX(position !== null && position >= 17 && position <= 26 ? position : relativeOrder ?? 25);
+    mapSpan = (start, end, relativeOrder, relativeSpan) => {
+      const first = start !== null && start >= 17 && start <= 26 ? start : relativeOrder ?? 25;
+      const last = end !== null && end >= first && end <= 26 ? end : Math.min(26, first + (relativeSpan ?? 1));
+      return { x: toX(first), width: Math.max(MIN_BAR_VISUAL_PX, toX(last) - toX(first)), clippedLeft: false, clippedRight: false };
+    };
   } else if (!numericSpec && era.relativeRange) {
     const [slotMin, slotMax] = era.relativeRange;
     const slotCount = Math.max(1, slotMax - slotMin + 1);
@@ -1138,6 +1209,7 @@ export function buildDedicatedEraChartLayout(
       const itemTrack = era.id === 'exodus' ? resolveEraCustomTrackDef(era.id, item) : def;
       const genealogy = era.id === 'patriarchs' ? PATRIARCH_CHRONOLOGY[item.id] : undefined;
       const journey = era.id === 'exodus' ? EXODUS_JOURNEY_POSITIONS[item.id] : undefined;
+      const narrative = era.id === 'conquest_judges' ? JUDGES_NARRATIVE[item.id] : undefined;
       const label = genealogy && item.category === 'person'
         ? `${item.nameKo} (${genealogy.end - genealogy.start}세)`
         : item.shortLabelKo ?? item.nameKo;
@@ -1145,8 +1217,8 @@ export function buildDedicatedEraChartLayout(
         ? label.replace(/^(?:남유다|유다|북이스라엘)\s+|\s*\((?:남유다|북이스라엘)(?: 왕)?\)$/g, '')
         : label;
       const geom = mapSpan(
-        genealogy?.start ?? journey?.[0] ?? item.startYear,
-        genealogy?.end ?? journey?.[1] ?? item.endYear,
+        genealogy?.start ?? journey?.[0] ?? narrative?.start ?? item.startYear,
+        genealogy?.end ?? journey?.[1] ?? narrative?.end ?? item.endYear,
         item.relativeOrder,
         item.relativeSpan,
       );
@@ -1155,7 +1227,7 @@ export function buildDedicatedEraChartLayout(
         : undefined;
       const eventOrder = findEventOrder(era.id, item.id);
       const sameSlotEvents =
-        era.id === 'conquest_judges' && item.category === 'event'
+        era.id === 'conquest_judges' && !narrative && item.category === 'event'
           ? groupItems.filter((candidate) =>
               candidate.category === 'event' && candidate.relativeOrder === item.relativeOrder,
             )
@@ -1288,6 +1360,9 @@ export function buildVerticalEraSections(
         const order = (EXODUS_JOURNEY_POSITIONS[a.id]?.[0] ?? 0) - (EXODUS_JOURNEY_POSITIONS[b.id]?.[0] ?? 0);
         return order || Number(b.category === 'event') - Number(a.category === 'event');
       }
+      if (era.id === 'conquest_judges') {
+        return (JUDGES_NARRATIVE[a.id]?.start ?? 25) - (JUDGES_NARRATIVE[b.id]?.start ?? 25);
+      }
       if (era.id === 'patriarchs') {
         return (PATRIARCH_CHRONOLOGY[a.id]?.start ?? 0) - (PATRIARCH_CHRONOLOGY[b.id]?.start ?? 0) || sequence;
       }
@@ -1295,10 +1370,6 @@ export function buildVerticalEraSections(
       const bRel = b.relativeOrder;
       if (aRel !== undefined && bRel !== undefined) {
         if (aRel !== bRel) return aRel - bRel;
-        if (era.id === 'conquest_judges' && a.category !== b.category) {
-          if (a.category === 'event') return -1;
-          if (b.category === 'event') return 1;
-        }
         return (b.relativeSpan ?? 1) - (a.relativeSpan ?? 1);
       }
       if (aRel !== undefined) return -1;

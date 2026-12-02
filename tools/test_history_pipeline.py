@@ -127,6 +127,18 @@ class HistoryDataPipelineTest(unittest.TestCase):
                     pathlib.Path(tf.name), self.sources, self.max_verses
                 )
 
+    def test_judges_narrative_events_have_passages_and_relative_dates(self) -> None:
+        compiled = validate_and_compile_history_data(self.history_path, self.sources, self.max_verses)
+        events = [item for item in compiled["items"] if "conquest_judges" in item["eraIds"] and item["category"] == "event"]
+        self.assertEqual(len(events), 40)
+        for event in events:
+            self.assertIsNone(event["startYear"])
+            self.assertIsNone(event["endYear"])
+            self.assertTrue(event["passages"])
+        for event in events:
+            if event["id"].startswith("event-ruth-"):
+                self.assertIn("시기 미상", event["shortLabelKo"])
+
     def test_rejects_invalid_reflection_questions(self) -> None:
         raw = json.loads(self.history_path.read_text(encoding="utf-8"))
         event = next(item for item in raw["items"] if item["id"] == "event-red-sea")

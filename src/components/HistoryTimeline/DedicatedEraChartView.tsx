@@ -80,6 +80,7 @@ export function DedicatedEraChartView({
   const hasScaleBreaks = Boolean(mode === 'era' && eraLayout && eraLayout.scaleBreaks.length > 0);
   const isJesusChart = mode === 'era' && eraLayout?.era.id === 'jesus_life';
   const isPatriarchChart = mode === 'era' && eraLayout?.era.id === 'patriarchs';
+  const isJudgesChart = mode === 'era' && eraLayout?.era.id === 'conquest_judges';
   const isExodusChart = mode === 'era' && eraLayout?.era.id === 'exodus';
   const rulerHeight = isJesusChart || isExodusChart ? 76 : 54;
   const dayColumns = specialChronicle?.layout === 'day_columns'
@@ -127,9 +128,9 @@ export function DedicatedEraChartView({
         </div>
 
         <div className="era-chronicle-legend" aria-label="차트 기호 범례">
-          {isPatriarchChart || isExodusChart ? (
+          {isPatriarchChart || isExodusChart || isJudgesChart ? (
             <>
-              <span className="tl-legend-item">{isExodusChart ? '━ 여정에서의 활동' : '━ 생애 · 본문 수명'}</span>
+              <span className="tl-legend-item">{isJudgesChart ? '━ 인물별 본문 흐름' : isExodusChart ? '━ 여정에서의 활동' : '━ 생애 · 본문 수명'}</span>
               <span className="tl-legend-item">○ 주요 사건</span>
               {isExodusChart ? <span className="tl-legend-item">≈ 광야 구간 압축</span> : null}
             </>
@@ -179,6 +180,9 @@ export function DedicatedEraChartView({
             인물 막대는 이 여정에서의 활동을 나타냅니다.
           </p>
         ) : null}
+        {isJudgesChart ? (
+          <p className="timeline-scale-notice">본문 순서 기준 · 막대 길이는 실제 연수와 비례하지 않으며, 인물 간 활동 시기의 겹침을 확정하지 않습니다.</p>
+        ) : null}
       </div>
 
       {/* 1) 일반 12시대 전용 차트 (시대 맞춤 좌측 고정 행 + 전용 가변 축척 눈금자) */}
@@ -199,7 +203,7 @@ export function DedicatedEraChartView({
             style={{ width: `calc(var(--tl-label-col-w) + ${eraLayout.canvasWidth}px)` }}
           >
             <div className="timeline-sticky-header">
-              <div className="timeline-corner-cell">{isExodusChart ? '여정 단계' : isPatriarchChart ? '인물 · 세대' : '맞춤 행 · 축'}</div>
+              <div className="timeline-corner-cell">{isExodusChart ? '여정 단계' : isJudgesChart ? '인물 · 사사' : isPatriarchChart ? '인물 · 세대' : '맞춤 행 · 축'}</div>
               <div
                 className="timeline-ruler-cell"
                 style={{ width: `${eraLayout.canvasWidth}px`, height: `${rulerHeight}px` }}
@@ -296,13 +300,13 @@ export function DedicatedEraChartView({
             {eraLayout.tracks.map((track) => {
               const isJesusEventTrack = eraLayout.era.id === 'jesus_life' && track.items.some((entry) => entry.item.category === 'event');
               const laneHeight = track.subLaneCount * SUB_LANE_HEIGHT_PX + TRACK_PAD_Y_PX * 2;
-              const life = isPatriarchChart ? track.items.find((entry) => entry.item.category === 'person') : undefined;
+              const life = isPatriarchChart || isJudgesChart ? track.items.find((entry) => entry.item.category !== 'event') : undefined;
               return (
-                <div key={track.key} className={`timeline-track-row${isPatriarchChart ? ' timeline-patriarch-row' : ''}`}>
+                <div key={track.key} className={`timeline-track-row${isPatriarchChart || isJudgesChart ? ' timeline-patriarch-row' : ''}`}>
                   <div className="timeline-track-label-cell">
                     <span className="timeline-track-name">{track.labelKo}</span>
                     <span className="timeline-track-sublabel">{track.subLabelKo}</span>
-                    {!isExodusChart || track.key === 'exo_events' ? <span className="timeline-track-count">{isPatriarchChart || isExodusChart ? `${track.items.filter((entry) => entry.item.category === 'event').length}개 사건` : `${track.items.length}개`}</span> : null}
+                    {!isExodusChart || track.key === 'exo_events' ? <span className="timeline-track-count">{isPatriarchChart || isExodusChart || isJudgesChart ? `${track.items.filter((entry) => entry.item.category === 'event').length}개 사건` : `${track.items.length}개`}</span> : null}
                   </div>
 
                   <div
@@ -392,7 +396,7 @@ export function DedicatedEraChartView({
                           type="button"
                           data-item-id={item.id}
                           data-sub-lane={packed.subLane}
-                          className={`timeline-item-hit ${isPointEvent ? 'timeline-event-point' : ''} ${isPatriarchChart ? isEvent ? 'timeline-patriarch-event' : 'timeline-patriarch-life' : ''} ${isExodusChart ? isEvent ? 'timeline-journey-event' : 'timeline-ministry' : ''} ${
+                          className={`timeline-item-hit ${isPointEvent ? 'timeline-event-point' : ''} ${isPatriarchChart ? isEvent ? 'timeline-patriarch-event' : 'timeline-patriarch-life' : ''} ${isJudgesChart && !isEvent ? 'timeline-ministry' : ''} ${isExodusChart ? isEvent ? 'timeline-journey-event' : 'timeline-ministry' : ''} ${
                             isSelected ? 'timeline-item-hit-selected' : ''
                           } ${isPrimary ? 'timeline-item-hit-primary' : ''} ${
                             isRelated && !isPrimary ? 'timeline-item-hit-related' : ''

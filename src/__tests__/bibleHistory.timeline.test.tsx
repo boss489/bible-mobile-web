@@ -787,8 +787,8 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     };
     for (const era of REAL_HISTORY_DATASET.eras.filter((e) => newKeyEvents[e.id])) {
       const layout = buildDedicatedEraChartLayout(era, REAL_HISTORY_DATASET.items, 2, 'ALL');
-      expect(layout.tracks[0].items.every((p) => p.item.category === 'event')).toBe(true);
-      if (era.id === 'conquest_judges' || era.id === 'united_kingdom') {
+      if (era.id !== 'conquest_judges') expect(layout.tracks[0].items.every((p) => p.item.category === 'event')).toBe(true);
+      if (era.id === 'united_kingdom') {
         expect(layout.tracks[0].items.length).toBeGreaterThanOrEqual(15);
       }
       const events = layout.tracks.flatMap((track) => track.items).filter((entry) => entry.item.category === 'event');
@@ -879,6 +879,38 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     // 세로 읽기 섹션 정렬 검증
     const verticalAll = buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'ALL');
     expect(verticalAll).toHaveLength(12);
+  });
+
+  it('정복·사사 차트는 인물별 막대와 사건을 연결하고 본문 순서를 모든 배율에서 유지한다', () => {
+    const era = REAL_HISTORY_DATASET.eras.find((entry) => entry.id === 'conquest_judges')!;
+    for (const preset of TIMELINE_ZOOM_PRESETS) {
+      const layout = buildDedicatedEraChartLayout(era, REAL_HISTORY_DATASET.items, preset.index, 'ALL');
+      expect(layout.tracks.map((track) => track.labelKo)).toEqual(['여호수아', '옷니엘', '에훗', '드보라 · 바락', '기드온', '입다', '삼손', '사무엘', '룻']);
+      expect(layout.tracks.map((track) => track.items.filter((entry) => entry.item.category === 'event').length)).toEqual([11, 1, 2, 4, 5, 4, 5, 5, 3]);
+      expect(layout.ticks.every((tick) => !/BC|AD/.test(tick.label))).toBe(true);
+      for (const track of layout.tracks) {
+        const person = track.items.find((entry) => entry.item.category !== 'event')!;
+        expect(person.subLane).toBe(0);
+        expect(person.clippedRight).toBe(false);
+        for (const event of track.items.filter((entry) => entry.item.category === 'event')) {
+          expect(event.subLane).toBeGreaterThan(0);
+          expect(event.barX).toBeGreaterThanOrEqual(person.barX);
+          expect(event.barX).toBeLessThanOrEqual(person.barX + person.barWidth);
+          expect(event.item.startYear).toBeNull();
+          expect(event.barWidth).toBe(14);
+        }
+      }
+      const entries = layout.tracks.flatMap((track) => track.items);
+      for (const ordered of [
+        ['event-jericho', 'event-ai-defeat', 'event-ai-victory', 'event-ebal-covenant', 'event-gibeon-treaty', 'event-gibeon-battle'],
+        ['event-gideon-call', 'event-gideon-altar', 'event-gideon-fleece', 'event-gideon-300', 'event-gideon-ephod'],
+        ['event-samson-birth-promise', 'event-samson-timnah', 'event-samson-lehi', 'event-samson-captured', 'event-samson-temple'],
+        ['event-samuel-call', 'event-ark-captured', 'event-ark-returned', 'event-mizpah', 'event-request-king'],
+      ]) {
+        const positions = ordered.map((id) => entries.find((entry) => entry.item.id === id)!.barX);
+        for (let index = 1; index < positions.length; index += 1) expect(positions[index]).toBeGreaterThan(positions[index - 1]);
+      }
+    }
   });
 
   it('같은 연도의 사건 순서를 가로·세로에서 유지하고 포로기 사건을 확인 가능한 범위 안에 배치한다', () => {
@@ -1074,6 +1106,15 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     const conquestDetail = screen.getByRole('article', { name: '선택된 역사 항목 상세 정보' });
     expect(within(conquestDetail).getByText('정복기 지도자 · 정복·사사')).toBeInTheDocument();
     await user.click(within(conquestDetail).getByRole('button', { name: '상세 시트 닫기' }));
+    expect(conquestChart.querySelectorAll('.timeline-track-row')).toHaveLength(9);
+    expect(conquestChart.querySelectorAll('.timeline-ministry')).toHaveLength(9);
+    expect(conquestChart.querySelectorAll('.timeline-event-point')).toHaveLength(40);
+    expect(conquestChart.querySelectorAll('.timeline-event-connector')).toHaveLength(40);
+    await user.click(within(conquestChart).getByRole('button', { name: /기드온을 부르심/ }));
+    const gideonDetail = screen.getByRole('article', { name: '선택된 역사 항목 상세 정보' });
+    expect(within(gideonDetail).getByRole('button', { name: /사사기 6:11–16/ })).toBeInTheDocument();
+    await user.click(within(gideonDetail).getByRole('button', { name: '상세 시트 닫기' }));
+
 
     await user.click(within(screen.getByRole('navigation', { name: '시대 빠른 이동' })).getByRole('button', { name: /포로/ }));
     const exileChart = screen.getByRole('region', { name: '포로 전용 역사 시간축' });

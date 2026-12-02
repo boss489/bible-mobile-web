@@ -1,5 +1,5 @@
 {
-  "contentVersion": "2026.12-v7",
+  "contentVersion": "2026.12-v8",
   "overviewNoticeKo": "왕정 이전(원역사·족장·출애굽·사사) 구간은 확정할 수 없는 개인 BC 연도 대신 성경 본문의 상대 순서와 기록 연수를 표시하며, 통일왕국 이후 구간은 사료 대조 비례 연도축(BC/AD 사이 0년 없음)으로 표시합니다. 발생 가능 연대 범위와 실제 활동 기간은 구분해 확인하세요.",
   "eras": [
     {
@@ -8681,6 +8681,834 @@
         "biblical-internal-text",
         "standard-biblical-intro"
       ]
+    },
+    {
+      "id": "event-ai-defeat",
+      "nameKo": "아간의 범죄와 아이 성 패배",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 17,
+      "relativeSpan": 1,
+      "summaryKo": "이스라엘이 바친 물건을 범한 아간의 죄 때문에 아이 성 전투에서 패했고, 하나님은 공동체의 죄를 드러내셨습니다.",
+      "passages": [
+        {
+          "verseId": "JOSH.7.1-12",
+          "titleKo": "여호수아",
+          "roleKo": "이스라엘이 바친 물건을 범한 아간의 죄 때문에 아이 성 전투에서 패했고, 하나님은 공동체의 죄를 드러내셨습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-joshua"
+      ]
+    },
+    {
+      "id": "event-ai-victory",
+      "nameKo": "아이 성 승리",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 17,
+      "relativeSpan": 1,
+      "summaryKo": "여호수아가 하나님의 명령에 따라 복병을 두고 아이 성을 점령했습니다.",
+      "passages": [
+        {
+          "verseId": "JOSH.8.18-29",
+          "titleKo": "여호수아",
+          "roleKo": "여호수아가 하나님의 명령에 따라 복병을 두고 아이 성을 점령했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-joshua"
+      ]
+    },
+    {
+      "id": "event-ebal-covenant",
+      "nameKo": "에발산 제단과 율법 낭독",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 17,
+      "relativeSpan": 1,
+      "summaryKo": "여호수아가 에발산에 제단을 쌓고 온 회중 앞에서 율법의 축복과 저주를 낭독했습니다.",
+      "passages": [
+        {
+          "verseId": "JOSH.8.30-35",
+          "titleKo": "여호수아",
+          "roleKo": "여호수아가 에발산에 제단을 쌓고 온 회중 앞에서 율법의 축복과 저주를 낭독했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-joshua"
+      ]
+    },
+    {
+      "id": "event-gibeon-treaty",
+      "nameKo": "기브온과의 조약",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 17,
+      "relativeSpan": 1,
+      "summaryKo": "이스라엘 지도자들이 여호와께 묻지 않고 기브온 사람들과 조약을 맺었고, 속임을 알게 된 뒤에도 맹세를 지켰습니다.",
+      "passages": [
+        {
+          "verseId": "JOSH.9.14-21",
+          "titleKo": "여호수아",
+          "roleKo": "이스라엘 지도자들이 여호와께 묻지 않고 기브온 사람들과 조약을 맺었고, 속임을 알게 된 뒤에도 맹세를 지켰습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-joshua"
+      ]
+    },
+    {
+      "id": "event-joshua-death",
+      "nameKo": "여호수아의 죽음",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 18,
+      "relativeSpan": 1,
+      "summaryKo": "여호수아가 110세에 죽었고, 백성은 그와 함께 하나님의 일을 보았던 장로들이 살아 있는 동안 여호와를 섬겼습니다.",
+      "passages": [
+        {
+          "verseId": "JOSH.24.29-31",
+          "titleKo": "여호수아",
+          "roleKo": "여호수아가 110세에 죽었고, 백성은 그와 함께 하나님의 일을 보았던 장로들이 살아 있는 동안 여호와를 섬겼습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-joshua"
+      ]
+    },
+    {
+      "id": "event-ehud-eglon",
+      "nameKo": "에훗과 모압 왕 에글론",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 20,
+      "relativeSpan": 1,
+      "summaryKo": "이스라엘이 부르짖자 하나님이 에훗을 구원자로 세우셨고, 에훗은 모압 왕 에글론을 죽였습니다.",
+      "passages": [
+        {
+          "verseId": "JUDG.3.15-23",
+          "titleKo": "사사기",
+          "roleKo": "이스라엘이 부르짖자 하나님이 에훗을 구원자로 세우셨고, 에훗은 모압 왕 에글론을 죽였습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-ehud"
+      ]
+    },
+    {
+      "id": "event-deborah-calls-barak",
+      "nameKo": "드보라가 바락을 부름",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 21,
+      "relativeSpan": 1,
+      "summaryKo": "드보라가 하나님의 명령을 바락에게 전했고, 바락과 함께 전쟁에 나아가기로 했습니다.",
+      "passages": [
+        {
+          "verseId": "JUDG.4.4-9",
+          "titleKo": "사사기",
+          "roleKo": "드보라가 하나님의 명령을 바락에게 전했고, 바락과 함께 전쟁에 나아가기로 했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-deborah"
+      ]
+    },
+    {
+      "id": "event-jael-sisera",
+      "nameKo": "야엘과 시스라",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 21,
+      "relativeSpan": 1,
+      "summaryKo": "전장에서 달아난 시스라가 야엘의 장막에 피했으나, 야엘이 그를 죽였습니다.",
+      "passages": [
+        {
+          "verseId": "JUDG.4.17-22",
+          "titleKo": "사사기",
+          "roleKo": "전장에서 달아난 시스라가 야엘의 장막에 피했으나, 야엘이 그를 죽였습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-deborah"
+      ]
+    },
+    {
+      "id": "event-deborah-song",
+      "nameKo": "드보라와 바락의 노래",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 21,
+      "relativeSpan": 1,
+      "summaryKo": "드보라와 바락이 승리의 날에 노래하며 여호와를 찬양하고 자원하여 나선 백성을 기억했습니다.",
+      "passages": [
+        {
+          "verseId": "JUDG.5.1-9",
+          "titleKo": "사사기",
+          "roleKo": "드보라와 바락이 승리의 날에 노래하며 여호와를 찬양하고 자원하여 나선 백성을 기억했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-deborah"
+      ]
+    },
+    {
+      "id": "event-gideon-call",
+      "nameKo": "기드온을 부르심",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 22,
+      "relativeSpan": 1,
+      "summaryKo": "여호와의 사자가 기드온을 찾아가 미디안의 손에서 이스라엘을 구원하라고 부르시며 함께하겠다고 약속하셨습니다.",
+      "passages": [
+        {
+          "verseId": "JUDG.6.11-16",
+          "titleKo": "사사기",
+          "roleKo": "여호와의 사자가 기드온을 찾아가 미디안의 손에서 이스라엘을 구원하라고 부르시며 함께하겠다고 약속하셨습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-gideon"
+      ]
+    },
+    {
+      "id": "event-gideon-altar",
+      "nameKo": "바알 제단을 허묾",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 22,
+      "relativeSpan": 1,
+      "summaryKo": "기드온이 하나님의 명령에 순종하여 아버지의 바알 제단과 아세라를 없애고 여호와께 제단을 쌓았습니다.",
+      "passages": [
+        {
+          "verseId": "JUDG.6.25-32",
+          "titleKo": "사사기",
+          "roleKo": "기드온이 하나님의 명령에 순종하여 아버지의 바알 제단과 아세라를 없애고 여호와께 제단을 쌓았습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-gideon"
+      ]
+    },
+    {
+      "id": "event-gideon-fleece",
+      "nameKo": "양털 표징",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 22,
+      "relativeSpan": 1,
+      "summaryKo": "기드온이 양털과 이슬의 표징을 구했고, 하나님은 그 요청에 응답하셨습니다.",
+      "passages": [
+        {
+          "verseId": "JUDG.6.36-40",
+          "titleKo": "사사기",
+          "roleKo": "기드온이 양털과 이슬의 표징을 구했고, 하나님은 그 요청에 응답하셨습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-gideon"
+      ]
+    },
+    {
+      "id": "event-gideon-ephod",
+      "nameKo": "기드온의 에봇과 올무",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 22,
+      "relativeSpan": 1,
+      "summaryKo": "기드온이 전리품의 금으로 에봇을 만들자 백성이 그것을 따랐고, 그 에봇은 기드온과 그의 집에 올무가 되었습니다.",
+      "passages": [
+        {
+          "verseId": "JUDG.8.24-28",
+          "titleKo": "사사기",
+          "roleKo": "기드온이 전리품의 금으로 에봇을 만들자 백성이 그것을 따랐고, 그 에봇은 기드온과 그의 집에 올무가 되었습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-gideon"
+      ]
+    },
+    {
+      "id": "event-jephthah-leader",
+      "nameKo": "입다를 지도자로 세움",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 23,
+      "relativeSpan": 1,
+      "summaryKo": "암몬의 공격을 받은 길르앗 장로들이 입다를 찾아왔고, 백성은 그를 머리와 장관으로 세웠습니다.",
+      "passages": [
+        {
+          "verseId": "JUDG.11.4-11",
+          "titleKo": "사사기",
+          "roleKo": "암몬의 공격을 받은 길르앗 장로들이 입다를 찾아왔고, 백성은 그를 머리와 장관으로 세웠습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-jephthah"
+      ]
+    },
+    {
+      "id": "event-jephthah-vow",
+      "nameKo": "입다의 서원",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 23,
+      "relativeSpan": 1,
+      "summaryKo": "입다가 암몬과의 싸움을 앞두고 여호와께 서원했습니다.",
+      "passages": [
+        {
+          "verseId": "JUDG.11.30-31",
+          "titleKo": "사사기",
+          "roleKo": "입다가 암몬과의 싸움을 앞두고 여호와께 서원했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-jephthah"
+      ]
+    },
+    {
+      "id": "event-jephthah-ephraim",
+      "nameKo": "입다와 에브라임의 충돌",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 23,
+      "relativeSpan": 1,
+      "summaryKo": "암몬과의 전쟁 뒤 에브라임과 길르앗 사이에 다툼과 전투가 일어나 큰 희생을 남겼습니다.",
+      "passages": [
+        {
+          "verseId": "JUDG.12.1-6",
+          "titleKo": "사사기",
+          "roleKo": "암몬과의 전쟁 뒤 에브라임과 길르앗 사이에 다툼과 전투가 일어나 큰 희생을 남겼습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-jephthah"
+      ]
+    },
+    {
+      "id": "event-samson-birth-promise",
+      "nameKo": "삼손의 출생 예고",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 24,
+      "relativeSpan": 1,
+      "summaryKo": "여호와의 사자가 삼손의 출생을 알리고, 그가 태에서부터 나실인으로 구별되어 블레셋에게서 이스라엘을 구원하기 시작할 것이라고 말씀하셨습니다.",
+      "passages": [
+        {
+          "verseId": "JUDG.13.2-5",
+          "titleKo": "사사기",
+          "roleKo": "여호와의 사자가 삼손의 출생을 알리고, 그가 태에서부터 나실인으로 구별되어 블레셋에게서 이스라엘을 구원하기 시작할 것이라고 말씀하셨습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-samson"
+      ]
+    },
+    {
+      "id": "event-samson-timnah",
+      "nameKo": "삼손과 딤나의 혼인",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 24,
+      "relativeSpan": 1,
+      "summaryKo": "삼손이 딤나에서 블레셋 여인과 혼인하기를 원했고, 본문은 하나님이 블레셋을 칠 기회를 찾고 계셨다고 전합니다.",
+      "passages": [
+        {
+          "verseId": "JUDG.14.1-4",
+          "titleKo": "사사기",
+          "roleKo": "삼손이 딤나에서 블레셋 여인과 혼인하기를 원했고, 본문은 하나님이 블레셋을 칠 기회를 찾고 계셨다고 전합니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-samson"
+      ]
+    },
+    {
+      "id": "event-samson-lehi",
+      "nameKo": "레히에서 블레셋 격파",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 24,
+      "relativeSpan": 1,
+      "summaryKo": "여호와의 영이 삼손에게 임하자 결박이 풀렸고, 삼손은 블레셋 사람들을 물리친 뒤 하나님께 물을 구했습니다.",
+      "passages": [
+        {
+          "verseId": "JUDG.15.14-19",
+          "titleKo": "사사기",
+          "roleKo": "여호와의 영이 삼손에게 임하자 결박이 풀렸고, 삼손은 블레셋 사람들을 물리친 뒤 하나님께 물을 구했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-samson"
+      ]
+    },
+    {
+      "id": "event-samson-captured",
+      "nameKo": "들릴라와 삼손의 붙잡힘",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 24,
+      "relativeSpan": 1,
+      "summaryKo": "삼손이 나실인의 비밀을 드러낸 뒤 힘을 잃었고, 블레셋 사람들이 그를 붙잡아 가사로 끌고 갔습니다.",
+      "passages": [
+        {
+          "verseId": "JUDG.16.15-21",
+          "titleKo": "사사기",
+          "roleKo": "삼손이 나실인의 비밀을 드러낸 뒤 힘을 잃었고, 블레셋 사람들이 그를 붙잡아 가사로 끌고 갔습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-samson"
+      ]
+    },
+    {
+      "id": "event-samuel-call",
+      "nameKo": "사무엘을 부르심",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 25,
+      "relativeSpan": 1,
+      "summaryKo": "어린 사무엘이 여호와의 부르심을 듣고 엘리의 가르침에 따라 주의 종이 듣겠다고 응답했습니다.",
+      "passages": [
+        {
+          "verseId": "1SAM.3.1-10",
+          "titleKo": "사무엘상",
+          "roleKo": "어린 사무엘이 여호와의 부르심을 듣고 엘리의 가르침에 따라 주의 종이 듣겠다고 응답했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-samuel"
+      ]
+    },
+    {
+      "id": "event-ark-returned",
+      "nameKo": "언약궤가 돌아옴",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "본문 사건 순서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 25,
+      "relativeSpan": 1,
+      "summaryKo": "블레셋 땅에 있던 언약궤가 벧세메스로 돌아왔고, 백성은 기뻐하며 하나님께 제사를 드렸습니다.",
+      "passages": [
+        {
+          "verseId": "1SAM.6.13-16",
+          "titleKo": "사무엘상",
+          "roleKo": "블레셋 땅에 있던 언약궤가 벧세메스로 돌아왔고, 백성은 기뻐하며 하나님께 제사를 드렸습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-samuel"
+      ]
+    },
+    {
+      "id": "event-ruth-return",
+      "nameKo": "룻과 나오미의 귀환",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "사사 시대 배경 · 세부 시기 미상",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 23,
+      "relativeSpan": 1,
+      "summaryKo": "룻이 나오미의 백성과 하나님을 따르겠다고 고백하고 함께 베들레헴으로 돌아왔습니다.",
+      "passages": [
+        {
+          "verseId": "RUTH.1.16-22",
+          "titleKo": "룻기",
+          "roleKo": "룻이 나오미의 백성과 하나님을 따르겠다고 고백하고 함께 베들레헴으로 돌아왔습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-ruth"
+      ],
+      "shortLabelKo": "룻과 나오미의 귀환 (시기 미상)"
+    },
+    {
+      "id": "event-ruth-gleaning",
+      "nameKo": "보아스의 밭에서 이삭을 주움",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "사사 시대 배경 · 세부 시기 미상",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 23,
+      "relativeSpan": 1,
+      "summaryKo": "룻이 보아스의 밭에서 이삭을 주웠고, 보아스는 룻을 보호하고 먹을 것을 나누도록 배려했습니다.",
+      "passages": [
+        {
+          "verseId": "RUTH.2.8-16",
+          "titleKo": "룻기",
+          "roleKo": "룻이 보아스의 밭에서 이삭을 주웠고, 보아스는 룻을 보호하고 먹을 것을 나누도록 배려했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-ruth"
+      ],
+      "shortLabelKo": "보아스의 밭에서 이삭을 주움 (시기 미상)"
+    },
+    {
+      "id": "event-ruth-redemption",
+      "nameKo": "보아스의 기업 무름과 오벳 출생",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "conquest_judges"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "사사 시대 배경 · 세부 시기 미상",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 23,
+      "relativeSpan": 1,
+      "summaryKo": "보아스가 기업 무를 책임을 맡아 룻과 혼인했고, 룻이 낳은 오벳은 이새의 아버지이자 다윗의 할아버지가 되었습니다.",
+      "passages": [
+        {
+          "verseId": "RUTH.4.9-17",
+          "titleKo": "룻기",
+          "roleKo": "보아스가 기업 무를 책임을 맡아 룻과 혼인했고, 룻이 낳은 오벳은 이새의 아버지이자 다윗의 할아버지가 되었습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-ruth"
+      ],
+      "shortLabelKo": "보아스의 기업 무름과 오벳 출생 (시기 미상)"
     },
     {
       "id": "event-saul-anointed",
