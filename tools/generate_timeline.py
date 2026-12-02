@@ -361,6 +361,7 @@ def add_dated_item(
     precision: str = "estimated",
     display_period: str | None = None,
     role_label: str | None = None,
+    short_label: str | None = None,
     record: str = "biblical_record",
     secondary: list[tuple[str, str]] | None = None,
     hypotheses: str | None = None,
@@ -400,6 +401,8 @@ def add_dated_item(
         "passages": [passage(r, desc) for r, desc in passages_list],
         "sourceIds": EXTERNAL_SRC if record == "external_history" else BIBLE_CHRONO,
     }
+    if short_label:
+        row["shortLabelKo"] = short_label
     if secondary:
         row["secondaryPeriods"] = [{"periodKind": k, "displayKo": d} for k, d in secondary]
     if hypotheses:
@@ -2579,16 +2582,20 @@ for item_id, name, start, end, ref, summary, related_ids, basis in [
     ("event-asa-covenant", "아사의 개혁과 언약 갱신", -897, -897, "2CHR.15.8-15", "아사가 우상을 없애고 제단을 재건했으며, 백성은 예루살렘에 모여 마음을 다하여 여호와를 찾기로 언약했습니다.", ["item-asa"], "아사 제15년의 언약 집회를 기존 추정 재위 연대에 대조한 배치입니다."),
     ("event-jehoshaphat-teaching", "여호사밧의 율법 교육", -870, -870, "2CHR.17.7-9", "여호사밧이 방백과 레위인과 제사장들을 보내 유다의 성읍들을 돌며 율법책으로 백성을 가르치게 했습니다.", ["item-jehoshaphat"], "여호사밧 제3년을 기존 추정 재위 연대에 대조한 배치입니다. 공동 섭정과 단독 재위의 기산에 따라 환산 연도는 달라질 수 있습니다."),
     ("event-ramoth-gilead", "아합·여호사밧의 길르앗 라못 전투", -853, -853, "1KGS.22.29-38", "아합과 여호사밧이 함께 아람과 싸웠으나 아합은 전사하고 여호사밧은 추격을 벗어났습니다.", ["item-ahab", "item-jehoshaphat"], "아합의 마지막 해를 기존 추정 재위 연대에 대조한 배치입니다."),
-    ("event-jehoshaphat-deliverance", "여호사밧과 모압·암몬 연합군 격파", -872, -848, "2CHR.20.20-26", "유다 백성이 찬양하며 나아갈 때 침공한 모압·암몬·세일 연합군이 서로 싸워 무너졌고, 백성은 브라가 골짜기에서 여호와를 송축했습니다.", ["item-jehoshaphat"], "본문에 정확한 사건 연도가 없어 여호사밧의 추정 재위 전체를 발생 가능 범위로 표시합니다. 전쟁이 이 기간 내내 지속되었다는 뜻은 아닙니다."),
+    ("event-jehoshaphat-deliverance", "여호사밧과 모압·암몬 연합군 격파", -852, -852, "2CHR.20.20-26", "유다 백성이 찬양하며 나아갈 때 침공한 모압·암몬·세일 연합군이 서로 싸워 무너졌고, 백성은 브라가 골짜기에서 여호와를 송축했습니다.", ["item-jehoshaphat"], "본문에 정확한 사건 연도는 없습니다. 대하 18–20장의 서사 순서에 따라 길르앗 라못 전투(약 BC 853년)와 귀환·개혁 이후, 아하시야와의 선박 동맹(대하 20:35-37) 이전에 놓이도록 약 BC 852년을 차트의 대표 추정 시점으로 사용합니다. 확정 연도가 아닙니다."),
     ("event-athaliah-coup", "아달랴의 왕위 찬탈과 요아스 구출", -841, -841, "2KGS.11.1-3", "아하시야가 죽자 아달랴가 왕족을 죽이고 권력을 잡았으나, 여호세바가 어린 요아스를 구하여 성전에 숨겼습니다.", ["item-ahaziah-judah", "item-athaliah", "item-joash-judah"], "아하시야의 죽음과 아달랴의 통치 시작을 기존 추정 재위 연대에 대조한 배치입니다."),
     ("event-joash-crowned", "요아스 즉위와 여호야다의 언약 갱신", -835, -835, "2KGS.11.12-20", "여호야다가 요아스를 왕으로 세우고 아달랴를 몰아냈습니다. 왕과 백성은 여호와의 백성이 되기로 언약하고 바알 신당을 허물었습니다.", ["item-athaliah", "item-joash-judah"], "아달랴의 6년 통치 후 요아스가 즉위한 시점을 기존 추정 재위 연대에 대조한 배치입니다."),
-    ("event-amaziah-beth-shemesh", "아마샤의 벧세메스 패배와 성벽 훼손", -796, -782, "2KGS.14.8-14", "유다 왕 아마샤가 북이스라엘 왕 요아스와 싸우다 패하여 사로잡혔고, 예루살렘 성벽 일부와 성전·왕궁의 재물이 훼손되거나 약탈되었습니다.", ["item-amaziah", "item-joash-israel"], "본문에 정확한 사건 연도가 없어 두 왕의 기존 추정 재위가 겹치는 기간을 발생 가능 범위로 표시합니다. 전쟁의 지속 기간이 아닙니다."),
+    ("event-amaziah-beth-shemesh", "아마샤의 벧세메스 패배와 성벽 훼손", -790, -790, "2KGS.14.8-14", "유다 왕 아마샤가 북이스라엘 왕 요아스와 싸우다 패하여 사로잡혔고, 예루살렘 성벽 일부와 성전·왕궁의 재물이 훼손되거나 약탈되었습니다.", ["item-amaziah", "item-joash-israel"], "본문에 정확한 사건 연도는 없습니다. 왕하 14:7-17의 순서에 따라 아마샤의 에돔 원정 이후, 북이스라엘 요아스의 죽음(기존 추정 BC 782년) 이전이며 두 왕의 재위가 겹치는 시기 안에서 약 BC 790년을 차트의 대표 추정 시점으로 사용합니다. 확정 연도가 아닙니다."),
     ("event-isaiah-call", "웃시야 사망과 이사야의 소명", -740, -740, "ISA.6.1-8", "웃시야 왕이 죽던 해 이사야가 성전에서 주의 영광을 보고 정결함을 받은 뒤 부르심에 응답했습니다.", ["item-uzziah", "item-isaiah"], "이사야 6장의 웃시야 사망 연도를 기존 추정 재위 연대에 대조한 배치입니다."),
 ]:
     add_dated_item(
         item_id, name, "event", "divided_kingdom", start, end, [(ref, summary)], summary,
-        precision="estimated" if start == end else "range",
-        scale="point_or_brief" if start == end else "uncertainty_window",
+        precision="estimated",
+        scale="point_or_brief",
+        short_label={
+            "event-athaliah-coup": "아달랴의 왕위 찬탈",
+            "event-joash-crowned": "요아스의 즉위",
+        }.get(item_id),
         related=related_ids,
         hypotheses=basis,
     )
@@ -3509,7 +3516,7 @@ OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(
     json.dumps(
         {
-            "contentVersion": "2026.12-v1",
+            "contentVersion": "2026.12-v2",
             "overviewNoticeKo": (
                 "왕정 이전(원역사·족장·출애굽·사사) 구간은 확정할 수 없는 개인 BC 연도 대신 성경 본문의 상대 순서와 기록 연수를 표시하며, "
                 "통일왕국 이후 구간은 사료 대조 비례 연도축(BC/AD 사이 0년 없음)으로 표시합니다. 발생 가능 연대 범위와 실제 활동 기간은 구분해 확인하세요."

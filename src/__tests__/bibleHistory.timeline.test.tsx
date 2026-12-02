@@ -527,6 +527,8 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
         'item-joash-judah': '요아스',
         'item-joash-israel': '요아스',
         'item-abijah-judah': '아비야 (아비얌)',
+        'event-athaliah-coup': '아달랴의 왕위 찬탈',
+        'event-joash-crowned': '요아스의 즉위',
       }],
       ['judah_alone', { 'item-jehoahaz-judah': '여호아하스' }],
     ] as const) {
@@ -539,6 +541,10 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     }
     expect(REAL_HISTORY_DATASET.items.find((item) => item.id === 'item-jehoahaz-judah')?.nameKo)
       .toBe('여호아하스 (남유다)');
+    expect(REAL_HISTORY_DATASET.items.find((item) => item.id === 'event-athaliah-coup')?.nameKo)
+      .toBe('아달랴의 왕위 찬탈과 요아스 구출');
+    expect(REAL_HISTORY_DATASET.items.find((item) => item.id === 'event-joash-crowned')?.nameKo)
+      .toBe('요아스 즉위와 여호야다의 언약 갱신');
   });
 
   it('9. 시대별 전용 차트 엔진 검증: 12시대 맞춤 행 분리(북이스라엘/남유다 왕, 족장 4대, 바울서신 등), 가변 축척(≈) 및 전 배율 비겹침 보장', () => {
@@ -718,8 +724,9 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
 
     for (const id of ['event-jehoshaphat-deliverance', 'event-amaziah-beth-shemesh']) {
       const event = REAL_HISTORY_DATASET.items.find((item) => item.id === id)!;
-      expect(event.periodScale).toBe('uncertainty_window');
-      expect(event.datePrecision).toBe('range');
+      expect(event.periodScale).toBe('point_or_brief');
+      expect(event.datePrecision).toBe('estimated');
+      expect(event.startYear).toBe(event.endYear);
       expect(event.dateHypothesesKo).toContain('정확한 사건 연도');
       expect(event.passages.length).toBeGreaterThan(0);
       for (const relatedId of event.relatedItemIds ?? []) {
@@ -727,7 +734,16 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
         expect(event.startYear!).toBeGreaterThanOrEqual(ruler.startYear!);
         expect(event.endYear!).toBeLessThanOrEqual(ruler.endYear!);
       }
+      const packed = dividedLayout.tracks[0].items.find((entry) => entry.item.id === id)!;
+      expect(packed.hasUncertaintyWhisker).toBe(false);
+      expect(packed.barWidth).toBeLessThanOrEqual(26);
     }
+    const byId = new Map(REAL_HISTORY_DATASET.items.map((item) => [item.id, item]));
+    const deliveranceYear = byId.get('event-jehoshaphat-deliverance')!.startYear!;
+    expect(deliveranceYear).toBeGreaterThan(byId.get('event-ramoth-gilead')!.endYear!);
+    expect(deliveranceYear).toBeLessThanOrEqual(byId.get('item-ahaziah-israel')!.endYear!);
+    expect(byId.get('event-amaziah-beth-shemesh')!.startYear!)
+      .toBeLessThan(byId.get('item-joash-israel')!.endYear!);
 
     // 예수님 생애·중간기·초대교회: 공백 구간 가변 축척 압축 마커(≈) 생성 검증
     const jesusEra = REAL_HISTORY_DATASET.eras.find((e) => e.id === 'jesus_life')!;

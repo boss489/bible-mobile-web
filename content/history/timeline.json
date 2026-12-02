@@ -1,5 +1,5 @@
 {
-  "contentVersion": "2026.12-v1",
+  "contentVersion": "2026.12-v2",
   "overviewNoticeKo": "왕정 이전(원역사·족장·출애굽·사사) 구간은 확정할 수 없는 개인 BC 연도 대신 성경 본문의 상대 순서와 기록 연수를 표시하며, 통일왕국 이후 구간은 사료 대조 비례 연도축(BC/AD 사이 0년 없음)으로 표시합니다. 발생 가능 연대 범위와 실제 활동 기간은 구분해 확인하세요.",
   "eras": [
     {
@@ -8956,11 +8956,11 @@
       ],
       "recordType": "biblical_record",
       "periodKind": "event",
-      "periodScale": "uncertainty_window",
-      "datePrecision": "range",
-      "displayPeriodKo": "약 BC 872–848년",
-      "startYear": -872,
-      "endYear": -848,
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 852년",
+      "startYear": -852,
+      "endYear": -852,
       "summaryKo": "유다 백성이 찬양하며 나아갈 때 침공한 모압·암몬·세일 연합군이 서로 싸워 무너졌고, 백성은 브라가 골짜기에서 여호와를 송축했습니다.",
       "passages": [
         {
@@ -8974,7 +8974,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "본문에 정확한 사건 연도가 없어 여호사밧의 추정 재위 전체를 발생 가능 범위로 표시합니다. 전쟁이 이 기간 내내 지속되었다는 뜻은 아닙니다.",
+      "dateHypothesesKo": "본문에 정확한 사건 연도는 없습니다. 대하 18–20장의 서사 순서에 따라 길르앗 라못 전투(약 BC 853년)와 귀환·개혁 이후, 아하시야와의 선박 동맹(대하 20:35-37) 이전에 놓이도록 약 BC 852년을 차트의 대표 추정 시점으로 사용합니다. 확정 연도가 아닙니다.",
       "relatedItemIds": [
         "item-jehoshaphat"
       ]
@@ -9007,6 +9007,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
+      "shortLabelKo": "아달랴의 왕위 찬탈",
       "dateHypothesesKo": "아하시야의 죽음과 아달랴의 통치 시작을 기존 추정 재위 연대에 대조한 배치입니다.",
       "relatedItemIds": [
         "item-ahaziah-judah",
@@ -9042,6 +9043,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
+      "shortLabelKo": "요아스의 즉위",
       "dateHypothesesKo": "아달랴의 6년 통치 후 요아스가 즉위한 시점을 기존 추정 재위 연대에 대조한 배치입니다.",
       "relatedItemIds": [
         "item-athaliah",
@@ -9058,11 +9060,11 @@
       ],
       "recordType": "biblical_record",
       "periodKind": "event",
-      "periodScale": "uncertainty_window",
-      "datePrecision": "range",
-      "displayPeriodKo": "약 BC 796–782년",
-      "startYear": -796,
-      "endYear": -782,
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 790년",
+      "startYear": -790,
+      "endYear": -790,
       "summaryKo": "유다 왕 아마샤가 북이스라엘 왕 요아스와 싸우다 패하여 사로잡혔고, 예루살렘 성벽 일부와 성전·왕궁의 재물이 훼손되거나 약탈되었습니다.",
       "passages": [
         {
@@ -9076,7 +9078,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "본문에 정확한 사건 연도가 없어 두 왕의 기존 추정 재위가 겹치는 기간을 발생 가능 범위로 표시합니다. 전쟁의 지속 기간이 아닙니다.",
+      "dateHypothesesKo": "본문에 정확한 사건 연도는 없습니다. 왕하 14:7-17의 순서에 따라 아마샤의 에돔 원정 이후, 북이스라엘 요아스의 죽음(기존 추정 BC 782년) 이전이며 두 왕의 재위가 겹치는 시기 안에서 약 BC 790년을 차트의 대표 추정 시점으로 사용합니다. 확정 연도가 아닙니다.",
       "relatedItemIds": [
         "item-amaziah",
         "item-joash-israel"
