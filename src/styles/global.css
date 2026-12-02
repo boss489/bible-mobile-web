@@ -3142,6 +3142,23 @@ input {
   border-bottom: 1px solid #ebe4d7;
 }
 
+.timeline-patriarch-row .timeline-track-label-cell {
+  background: #f4f0e7;
+}
+
+.timeline-patriarch-life .timeline-bar-shape {
+  border-radius: 16px;
+  height: 24px;
+}
+
+.timeline-patriarch-event .timeline-bar-shape {
+  height: 14px;
+  padding: 0;
+  border: 2px solid #fffaf0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px currentColor;
+}
+
 .timeline-track-row:last-child {
   border-bottom: none;
 }

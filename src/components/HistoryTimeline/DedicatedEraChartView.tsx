@@ -79,6 +79,7 @@ export function DedicatedEraChartView({
       : specialChronicle?.color ?? '#2c4a3e';
   const hasScaleBreaks = Boolean(mode === 'era' && eraLayout && eraLayout.scaleBreaks.length > 0);
   const isJesusChart = mode === 'era' && eraLayout?.era.id === 'jesus_life';
+  const isPatriarchChart = mode === 'era' && eraLayout?.era.id === 'patriarchs';
   const rulerHeight = isJesusChart ? 76 : 54;
   const dayColumns = specialChronicle?.layout === 'day_columns'
     ? specialChronicle.groups.map((group) => ({
@@ -125,6 +126,13 @@ export function DedicatedEraChartView({
         </div>
 
         <div className="era-chronicle-legend" aria-label="차트 기호 범례">
+          {isPatriarchChart ? (
+            <>
+              <span className="tl-legend-item">━ 생애 · 본문 수명</span>
+              <span className="tl-legend-item">○ 주요 사건</span>
+            </>
+          ) : (
+            <>
           <span className="tl-legend-item">
             <i className="tl-legend-swatch tl-legend-solid" aria-hidden="true" />
             확정 연대
@@ -148,11 +156,19 @@ export function DedicatedEraChartView({
               <strong aria-hidden="true">≈</strong> {isJesusChart ? '축척 전환점' : '공백 구간 축척 압축'}
             </span>
           ) : null}
+            </>
+          )}
         </div>
         {isJesusChart ? (
           <p className="timeline-scale-notice">
             성장기(BC 2–AD 24년) 압축 · 공생애(AD 27–30년) 확대 · AD 31년 이후 압축.
             공생애의 1년 간격은 주변 기본 구간보다 5배 넓습니다.
+          </p>
+        ) : null}
+        {isPatriarchChart ? (
+          <p className="timeline-scale-notice">
+            아브라함 출생을 기준으로 성경의 나이·연수를 연결한 상대 연대입니다. BC 연도가 아닙니다.
+            막대는 생애, 원은 주요 사건을 나타냅니다.
           </p>
         ) : null}
       </div>
@@ -175,7 +191,7 @@ export function DedicatedEraChartView({
             style={{ width: `calc(var(--tl-label-col-w) + ${eraLayout.canvasWidth}px)` }}
           >
             <div className="timeline-sticky-header">
-              <div className="timeline-corner-cell">맞춤 행 · 축</div>
+              <div className="timeline-corner-cell">{isPatriarchChart ? '인물 · 세대' : '맞춤 행 · 축'}</div>
               <div
                 className="timeline-ruler-cell"
                 style={{ width: `${eraLayout.canvasWidth}px`, height: `${rulerHeight}px` }}
@@ -271,12 +287,13 @@ export function DedicatedEraChartView({
             {eraLayout.tracks.map((track) => {
               const isJesusEventTrack = eraLayout.era.id === 'jesus_life' && track.items.some((entry) => entry.item.category === 'event');
               const laneHeight = track.subLaneCount * SUB_LANE_HEIGHT_PX + TRACK_PAD_Y_PX * 2;
+              const life = isPatriarchChart ? track.items.find((entry) => entry.item.category === 'person') : undefined;
               return (
-                <div key={track.key} className="timeline-track-row">
+                <div key={track.key} className={`timeline-track-row${isPatriarchChart ? ' timeline-patriarch-row' : ''}`}>
                   <div className="timeline-track-label-cell">
                     <span className="timeline-track-name">{track.labelKo}</span>
                     <span className="timeline-track-sublabel">{track.subLabelKo}</span>
-                    <span className="timeline-track-count">{track.items.length}개</span>
+                    <span className="timeline-track-count">{isPatriarchChart ? `${track.items.filter((entry) => entry.item.category === 'event').length}개 사건` : `${track.items.length}개`}</span>
                   </div>
 
                   <div
@@ -305,6 +322,9 @@ export function DedicatedEraChartView({
                           strokeWidth={tick.isBoundary ? 1.5 : 1}
                         />
                       ))}
+                      {life ? track.items.filter((entry) => entry.item.category === 'event').map((entry) => (
+                        <line key={`event-${entry.item.id}`} x1={entry.barX} x2={entry.barX} y1={39} y2={TRACK_PAD_Y_PX + entry.subLane * SUB_LANE_HEIGHT_PX + 15} stroke={track.defaultColor} strokeWidth="1" opacity="0.65" />
+                      )) : null}
 
                       {eraLayout.scaleBreaks.map((brk, idx) => (
                         <line
@@ -363,13 +383,13 @@ export function DedicatedEraChartView({
                           type="button"
                           data-item-id={item.id}
                           data-sub-lane={packed.subLane}
-                          className={`timeline-item-hit ${
+                          className={`timeline-item-hit ${isPatriarchChart ? isEvent ? 'timeline-patriarch-event' : 'timeline-patriarch-life' : ''} ${
                             isSelected ? 'timeline-item-hit-selected' : ''
                           } ${isPrimary ? 'timeline-item-hit-primary' : ''} ${
                             isRelated && !isPrimary ? 'timeline-item-hit-related' : ''
                           } ${packed.hasUncertaintyWhisker ? 'timeline-item-has-whisker' : ''}`}
                           style={{
-                            left: `${packed.barX}px`,
+                            left: `${packed.barX - (isPatriarchChart && isEvent ? 7 : 0)}px`,
                             top: `${topPx}px`,
                             width: `${packed.visualWidth}px`,
                           }}
@@ -394,7 +414,7 @@ export function DedicatedEraChartView({
                                   : baseColor,
                             }}
                           >
-                            {isEvent && packed.barWidth < 26 ? (
+                            {isEvent && packed.barWidth < 26 && !isPatriarchChart ? (
                               <span className="timeline-event-diamond" aria-hidden="true">
                                 ◆
                               </span>

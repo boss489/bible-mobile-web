@@ -505,11 +505,10 @@ export const ERA_CUSTOM_TRACKS: Readonly<Record<HistoryEraId, readonly EraCustom
     { key: 'prim_babel', labelKo: '바벨 · 열방 분화', subLabelKo: '창 10–11장', color: '#8f6b3e' },
   ],
   patriarchs: [
-    { key: 'pat_events', labelKo: '족장기 중요 사건', subLabelKo: '소명·언약·이주', color: '#9a4d24' },
-    { key: 'pat_abraham', labelKo: '아브라함 (1대)', subLabelKo: '언약의 시조', color: '#8b5e34' },
-    { key: 'pat_isaac', labelKo: '이삭 (2대)', subLabelKo: '언약 계승', color: '#6f6544' },
-    { key: 'pat_jacob', labelKo: '야곱 · 이스라엘', subLabelKo: '12지파 조상', color: '#2c6252' },
-    { key: 'pat_joseph', labelKo: '요셉 (4대)', subLabelKo: '애굽 총리', color: '#4c6f94' },
+    { key: 'pat_abraham', labelKo: '아브라함 (1대)', subLabelKo: '언약의 시조 · 창 12–25장', color: '#8b5e34' },
+    { key: 'pat_isaac', labelKo: '이삭 (2대)', subLabelKo: '언약 계승 · 창 21–35장', color: '#9a713e' },
+    { key: 'pat_jacob', labelKo: '야곱 · 이스라엘', subLabelKo: '3대 · 12지파 조상 · 창 25–50장', color: '#517555' },
+    { key: 'pat_joseph', labelKo: '요셉 (4대)', subLabelKo: '애굽 총리 · 창 30–50장', color: '#4c6f94' },
   ],
   exodus: [
     { key: 'exo_events', labelKo: '출애굽 중요 사건', subLabelKo: '구원·언약·광야', color: '#9a4d24' },
@@ -611,11 +610,7 @@ export function resolveEraCustomTrackDef(
       return byKey('prim_creation');
     }
     case 'patriarchs': {
-      if (item.id === 'item-abraham') return byKey('pat_abraham');
-      if (item.id === 'item-isaac') return byKey('pat_isaac');
-      if (item.id === 'item-jacob') return byKey('pat_jacob');
-      if (item.id === 'item-joseph') return byKey('pat_joseph');
-      return byKey('pat_events');
+      return byKey(PATRIARCH_CHRONOLOGY[item.id]?.trackKey ?? 'pat_abraham');
     }
     case 'exodus': {
       if (item.id === 'item-moses' || item.category === 'person') return byKey('exo_moses');
@@ -855,6 +850,39 @@ export interface DedicatedEraChartLayout {
 }
 
 const ERA_ZOOM_FACTORS = [0.76, 1.0, 1.32, 1.72, 2.25] as const;
+
+// 창 21:5; 25:26; 41:46; 45:6; 47:9의 나이·연수를 아브라함 출생 기준으로 연결한다.
+const PATRIARCH_CHRONOLOGY: Record<string, { start: number; end: number; trackKey: string }> = {
+  'item-abraham': { start: 0, end: 175, trackKey: 'pat_abraham' },
+  'item-isaac': { start: 100, end: 280, trackKey: 'pat_isaac' },
+  'item-jacob': { start: 160, end: 307, trackKey: 'pat_jacob' },
+  'item-joseph': { start: 251, end: 361, trackKey: 'pat_joseph' },
+  'event-abraham-call': { start: 75, end: 75, trackKey: 'pat_abraham' },
+  'event-ishmael-birth': { start: 86, end: 86, trackKey: 'pat_abraham' },
+  'event-abraham-covenant': { start: 99, end: 99, trackKey: 'pat_abraham' },
+  'event-isaac-birth': { start: 100, end: 100, trackKey: 'pat_abraham' },
+  'event-sarah-death': { start: 137, end: 137, trackKey: 'pat_abraham' },
+  'event-abraham-death': { start: 175, end: 175, trackKey: 'pat_abraham' },
+  'event-isaac-marriage': { start: 140, end: 140, trackKey: 'pat_isaac' },
+  'event-jacob-birth': { start: 160, end: 160, trackKey: 'pat_isaac' },
+  'event-esau-marriage': { start: 200, end: 200, trackKey: 'pat_isaac' },
+  'event-isaac-death': { start: 280, end: 280, trackKey: 'pat_isaac' },
+  'event-jacob-bethel': { start: 237, end: 237, trackKey: 'pat_jacob' },
+  'event-jacob-marriage': { start: 244, end: 244, trackKey: 'pat_jacob' },
+  'event-joseph-birth': { start: 251, end: 251, trackKey: 'pat_jacob' },
+  'event-jacob-israel': { start: 257, end: 257, trackKey: 'pat_jacob' },
+  'event-jacob-esau-reunion': { start: 257, end: 257, trackKey: 'pat_jacob' },
+  'event-jacob-mourns-joseph': { start: 268, end: 268, trackKey: 'pat_jacob' },
+  'event-jacob-egypt': { start: 290, end: 290, trackKey: 'pat_jacob' },
+  'event-jacob-death': { start: 307, end: 307, trackKey: 'pat_jacob' },
+  'event-joseph-sold': { start: 268, end: 268, trackKey: 'pat_joseph' },
+  'event-joseph-prison-dreams': { start: 279, end: 279, trackKey: 'pat_joseph' },
+  'event-joseph-ruler': { start: 281, end: 281, trackKey: 'pat_joseph' },
+  'event-egypt-famine': { start: 288, end: 288, trackKey: 'pat_joseph' },
+  'event-joseph-reunion': { start: 290, end: 290, trackKey: 'pat_joseph' },
+  'event-joseph-death': { start: 361, end: 361, trackKey: 'pat_joseph' },
+};
+
 export const JESUS_EVENT_ORDER = [
   'event-jesus-birth', 'event-jesus-temple-child',
   'event-jesus-baptism', 'event-jesus-temptation', 'event-first-disciples', 'event-cana',
@@ -890,7 +918,20 @@ export function buildDedicatedEraChartLayout(
 
   const numericSpec = ERA_NUMERIC_SPECS[era.id];
 
-  if (!numericSpec && era.relativeRange) {
+  if (era.id === 'patriarchs') {
+    innerWidth = Math.round(600 * zFactor);
+    const toX = (relativeYear: number) => leftPad + relativeYear / 370 * innerWidth;
+    const slotYears: Record<number, number> = { 5: 75, 6: 100, 7: 160, 8: 257, 9: 251, 10: 281, 11: 290, 12: 361 };
+    ticks = [0, 50, 100, 150, 200, 250, 300, 350].map((year) => ({
+      year, x: toX(year), label: year === 0 ? '출생 기준' : `+${year}년`,
+    }));
+    mapPoint = (relativeYear, relativeOrder) => toX(relativeYear ?? slotYears[relativeOrder ?? 5] ?? 0);
+    mapSpan = (start, end, relativeOrder, relativeSpan) => {
+      const first = start ?? slotYears[relativeOrder ?? 5] ?? 0;
+      const last = end ?? slotYears[(relativeOrder ?? 5) + (relativeSpan ?? 1) - 1] ?? first;
+      return { x: toX(first), width: Math.max(MIN_BAR_VISUAL_PX, toX(last) - toX(first)), clippedLeft: false, clippedRight: false };
+    };
+  } else if (!numericSpec && era.relativeRange) {
     const [slotMin, slotMax] = era.relativeRange;
     const slotCount = Math.max(1, slotMax - slotMin + 1);
     const pxPerSlot = Math.max(92, Math.round(118 * zFactor));
@@ -1049,13 +1090,16 @@ export function buildDedicatedEraChartLayout(
   const packedTracks: PackedEraCustomTrack[] = effectiveDefs.map((def) => {
     const groupItems = bucketMap.get(def.key) ?? [];
     const measured = groupItems.map((item) => {
-      const label = item.shortLabelKo ?? item.nameKo;
+      const genealogy = era.id === 'patriarchs' ? PATRIARCH_CHRONOLOGY[item.id] : undefined;
+      const label = genealogy && item.category === 'person'
+        ? `${item.nameKo} (${genealogy.end - genealogy.start}세)`
+        : item.shortLabelKo ?? item.nameKo;
       const displayLabel = ['dk_israel', 'dk_judah', 'ja_judah'].includes(def.key)
         ? label.replace(/^(?:남유다|유다|북이스라엘)\s+|\s*\((?:남유다|북이스라엘)(?: 왕)?\)$/g, '')
         : label;
       const geom = mapSpan(
-        item.startYear,
-        item.endYear,
+        genealogy?.start ?? item.startYear,
+        genealogy?.end ?? item.endYear,
         item.relativeOrder,
         item.relativeSpan,
       );
@@ -1077,11 +1121,11 @@ export function buildDedicatedEraChartLayout(
         : geom.x;
       const barWidth =
         (era.id === 'jesus_life' && item.category === 'event') ||
-        item.periodScale === 'point_or_brief' ||
+        (genealogy && item.category === 'event') || item.periodScale === 'point_or_brief' ||
         (item.category === 'event' &&
           item.datePrecision === 'undetermined' &&
           (item.relativeSpan ?? 1) <= 1)
-          ? Math.min(26, Math.max(MIN_BAR_VISUAL_PX, geom.width))
+          ? genealogy ? 14 : Math.min(26, Math.max(MIN_BAR_VISUAL_PX, geom.width))
           : Math.max(MIN_BAR_VISUAL_PX, geom.width);
 
       const prefixExtra = (geom.clippedLeft ? 12 : 0) + (geom.clippedRight ? 12 : 0);
@@ -1184,11 +1228,14 @@ export function buildVerticalEraSections(
     );
 
     const sorted = [...rawItems].sort((a, b) => {
+      if (era.id === 'patriarchs') {
+        return (PATRIARCH_CHRONOLOGY[a.id]?.start ?? 0) - (PATRIARCH_CHRONOLOGY[b.id]?.start ?? 0);
+      }
       const aRel = a.relativeOrder;
       const bRel = b.relativeOrder;
       if (aRel !== undefined && bRel !== undefined) {
         if (aRel !== bRel) return aRel - bRel;
-        if ((era.id === 'patriarchs' || era.id === 'exodus' || era.id === 'conquest_judges') && a.category !== b.category) {
+        if ((era.id === 'exodus' || era.id === 'conquest_judges') && a.category !== b.category) {
           if (a.category === 'event') return -1;
           if (b.category === 'event') return 1;
         }

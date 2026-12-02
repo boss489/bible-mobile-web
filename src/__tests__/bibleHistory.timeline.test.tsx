@@ -564,7 +564,9 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
           'ALL',
         );
         // 0년 눈금 금지 검증
-        expect(layout.ticks.some((tk) => tk.year === 0 || tk.label.includes(' 0'))).toBe(false);
+        if (era.id !== 'patriarchs') {
+          expect(layout.ticks.some((tk) => tk.year === 0 || tk.label.includes(' 0'))).toBe(false);
+        }
 
         // 누락 항목 0건 검증
         const packedCount = layout.tracks.reduce((acc, tr) => acc + tr.items.length, 0);
@@ -623,17 +625,16 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     );
     expect(buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'early_church')[0].entries.some((entry) => hiddenEarlyChurchPeople.has(entry.item.id))).toBe(false);
 
-    // 족장 시대: 핵심 사건을 먼저 보여 주고 인물 생애는 이어서 표시
+    // 족장 시대: 상대 연대에 맞춘 네 생애 행에 주요 사건을 연결
     const patEra = REAL_HISTORY_DATASET.eras.find((e) => e.id === 'patriarchs')!;
     const patLayout = buildDedicatedEraChartLayout(patEra, REAL_HISTORY_DATASET.items, 2, 'ALL');
     expect(patLayout.tracks.map((t) => t.labelKo)).toEqual([
-      '족장기 중요 사건',
       '아브라함 (1대)',
       '이삭 (2대)',
       '야곱 · 이스라엘',
       '요셉 (4대)',
     ]);
-    expect(patLayout.tracks[0].items.map((p) => p.item.id)).toEqual(
+    expect(patLayout.tracks.flatMap((track) => track.items.map((p) => p.item.id))).toEqual(
       expect.arrayContaining([
         'event-abraham-call',
         'event-isaac-birth',
@@ -643,8 +644,35 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       ]),
     );
     const patVertical = buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'patriarchs')[0];
-    expect(patVertical.entries[0].item.id).toBe('event-abraham-call');
-    expect(patVertical.entries[2].item.id).toBe('event-isaac-birth');
+    expect(patVertical.entries.map((entry) => entry.item.id)).toEqual(expect.arrayContaining(['event-abraham-call', 'event-isaac-birth']));
+    for (const preset of TIMELINE_ZOOM_PRESETS) {
+      const layout = buildDedicatedEraChartLayout(patEra, REAL_HISTORY_DATASET.items, preset.index, 'ALL');
+      const entries = layout.tracks.flatMap((track) => track.items);
+      const x = layout.yearOrOrderToX;
+      expect(layout.tracks).toHaveLength(4);
+      for (const [id, start, age] of [
+        ['item-abraham', 0, 175], ['item-isaac', 100, 180],
+        ['item-jacob', 160, 147], ['item-joseph', 251, 110],
+      ] as const) {
+        const life = entries.find((entry) => entry.item.id === id)!;
+        expect(life.barX).toBeCloseTo(x(start));
+        expect(life.barWidth).toBeCloseTo(x(start + age) - x(start));
+        expect(life.subLane).toBe(0);
+        expect(life.item.startYear).toBeNull();
+      }
+      expect(x(175)).toBeLessThan(x(251));
+      expect(entries.find((entry) => entry.item.id === 'event-jacob-egypt')!.barX)
+        .toBeCloseTo(entries.find((entry) => entry.item.id === 'event-joseph-reunion')!.barX);
+      for (const track of layout.tracks) {
+        const life = track.items.find((entry) => entry.item.category === 'person')!;
+        for (const event of track.items.filter((entry) => entry.item.category === 'event')) {
+          expect(event.barX).toBeGreaterThanOrEqual(life.barX);
+          expect(event.barX).toBeLessThanOrEqual(life.barX + life.barWidth);
+          expect(event.subLane).toBeGreaterThan(0);
+        }
+      }
+      expect(layout.ticks.every((tick) => !/BC|AD/.test(tick.label))).toBe(true);
+    }
 
     const exodusEra = REAL_HISTORY_DATASET.eras.find((e) => e.id === 'exodus')!;
     const exodusLayout = buildDedicatedEraChartLayout(exodusEra, REAL_HISTORY_DATASET.items, 2, 'ALL');
@@ -900,6 +928,16 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     await user.click(jumpBtns[1]); // 제2시대: 족장
     expect(screen.getByRole('region', { name: '족장 전용 역사 시간축' })).toBeInTheDocument();
     expect(screen.getByText('아브라함 (1대)')).toBeInTheDocument();
+    const patriarchChart = screen.getByRole('region', { name: '족장 전용 역사 시간축' });
+    expect(patriarchChart.querySelectorAll('.timeline-patriarch-row')).toHaveLength(4);
+    expect(patriarchChart.querySelectorAll('.timeline-patriarch-life')).toHaveLength(4);
+    expect(patriarchChart.querySelectorAll('.timeline-patriarch-event')).toHaveLength(24);
+    expect(within(patriarchChart).queryByText('아들')).not.toBeInTheDocument();
+    expect(screen.getByText(/아브라함 출생을 기준으로/)).toBeInTheDocument();
+    await user.click(within(patriarchChart).getByRole('button', { name: /리브가와 결혼/ }));
+    const patriarchDetail = screen.getByRole('article', { name: '선택된 역사 항목 상세 정보' });
+    expect(within(patriarchDetail).getByText('창세기 25:20')).toBeInTheDocument();
+    await user.click(within(patriarchDetail).getByRole('button', { name: '상세 시트 닫기' }));
 
     // 5) '📱 세로 읽기' 전환 -> 분열왕국 선택 -> 아모스 1:1 말씀 이동 -> '← 연대표' 복귀 시 세로 읽기 상태 그대로 유지!
     await user.click(screen.getByRole('button', { name: '📱 세로 읽기' }));

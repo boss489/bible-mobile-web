@@ -95,7 +95,7 @@ eras: list[dict] = [
         "shortNameKo": "족장",
         "summaryKo": "아브라함의 부르심과 이삭의 탄생, 야곱의 새 이름, 요셉의 애굽 통치와 가족의 이주로 이어지는 언약의 역사입니다.",
         "datePrecision": "undetermined",
-        "displayPeriodKo": "본문 계보 순서 (중기 청동기 배경 논의)",
+        "displayPeriodKo": "성경 나이·세대 기준 상대 연대",
         "startYear": None,
         "endYear": None,
         "relativeRange": [5, 12],
@@ -473,6 +473,29 @@ add_relative_item(
 # =====================================================================
 # 2B. 족장 시대 (Slots 5..12) — 본문 내 세대 연수·순서 반영 (아브라함 [5..8) ↔ 요셉 [9..12) 완전 분리!)
 # =====================================================================
+for item_id, name, slot, timing, ref, summary, related_ids in [
+    ("event-ishmael-birth", "이스마엘 출생", 5, "아브라함 86세", "GEN.16.15-16", "하갈이 이스마엘을 낳았을 때 아브람은 86세였습니다.", ["item-abraham"]),
+    ("event-sarah-death", "사라의 죽음과 막벨라 매입", 6, "아브라함 137세 (사라 127세)", "GEN.23.1-20", "사라가 127세에 죽자 아브라함이 막벨라 굴과 밭을 사서 사라를 장사했습니다.", ["item-abraham"]),
+    ("event-abraham-death", "아브라함의 죽음", 7, "아브라함 175세", "GEN.25.7-10", "아브라함이 175세에 죽자 이삭과 이스마엘이 막벨라 굴에 장사했습니다.", ["item-abraham", "item-isaac"]),
+    ("event-esau-marriage", "에서의 혼인과 부모의 근심", 7, "이삭 100세 (에서 40세)", "GEN.26.34-35", "에서가 40세에 헷 사람의 딸들과 혼인하여 이삭과 리브가의 마음에 근심이 되었습니다.", ["item-isaac", "item-jacob"]),
+    ("event-isaac-death", "이삭의 죽음", 9, "이삭 180세", "GEN.35.27-29", "이삭이 180세에 죽자 에서와 야곱이 장사했습니다.", ["item-isaac", "item-jacob"]),
+    ("event-jacob-marriage", "레아·라헬과 결혼", 7, "야곱 약 84세 (본문 연수 역산)", "GEN.29.21-30", "라반을 위해 7년을 일한 야곱이 레아와 혼인하고, 혼인 잔치 기간을 채운 뒤 라헬도 아내로 맞았습니다.", ["item-jacob"]),
+    ("event-jacob-esau-reunion", "에서와 재회", 8, "야곱 약 97세 (본문 연수 역산)", "GEN.33.1-11", "고향으로 돌아오는 야곱을 에서가 달려와 안고 입맞추었으며, 두 형제가 함께 울었습니다.", ["item-jacob"]),
+    ("event-jacob-mourns-joseph", "요셉을 잃었다고 슬퍼함", 9, "야곱 약 108세 (요셉 17세 무렵)", "GEN.37.31-35", "아들들이 가져온 피 묻은 옷을 본 야곱은 요셉이 짐승에게 잡아먹혔다고 생각하며 오래 슬퍼했습니다.", ["item-jacob", "item-joseph"]),
+    ("event-jacob-death", "야곱의 죽음", 12, "야곱 147세", "GEN.49.28-33", "야곱이 아들들을 축복하고 막벨라 굴에 장사해 달라고 부탁한 뒤 숨을 거두었습니다.", ["item-jacob", "item-joseph"]),
+    ("event-joseph-prison-dreams", "옥중에서 꿈 해석", 9, "요셉 약 28세 (본문 연수 역산)", "GEN.40.5-23", "요셉이 감옥에 갇힌 술 맡은 관원장과 떡 굽는 관원장의 꿈을 해석했고, 말한 대로 이루어졌습니다.", ["item-joseph"]),
+    ("event-egypt-famine", "풍년 7년 뒤 기근 시작", 10, "요셉 약 37세", "GEN.41.53-57", "풍년 7년이 끝나고 기근이 시작되자 요셉이 창고를 열어 곡식을 팔았으며, 여러 나라의 사람들이 애굽으로 곡식을 사러 왔습니다.", ["item-joseph"]),
+    ("event-joseph-death", "요셉의 유언과 죽음", 12, "요셉 110세", "GEN.50.22-26", "요셉이 하나님이 후손들을 약속의 땅으로 인도하실 것을 말하며 자신의 유골을 가지고 올라가라고 당부하고 110세에 죽었습니다.", ["item-joseph"]),
+    ("event-abraham-covenant", "언약과 이름 변경", 5, "아브라함 99세", "GEN.17.1-8", "하나님이 아브람에게 언약을 세우시고 이름을 아브라함으로 바꾸셨습니다.", ["item-abraham"]),
+    ("event-isaac-marriage", "리브가와 결혼", 6, "이삭 40세", "GEN.25.20", "이삭이 40세에 리브가를 아내로 맞았습니다.", ["item-isaac"]),
+    ("event-jacob-birth", "에서·야곱 출생", 7, "이삭 60세", "GEN.25.24-26", "이삭이 60세일 때 리브가가 쌍둥이 에서와 야곱을 낳았습니다.", ["item-isaac", "item-jacob"]),
+    ("event-jacob-bethel", "벧엘의 꿈", 7, "야곱 약 77세 (본문 연수 역산)", "GEN.28.10-22", "야곱이 하란으로 가던 길에 벧엘에서 꿈을 꾸고 하나님의 약속을 받았습니다.", ["item-jacob"]),
+    ("event-joseph-birth", "요셉 출생", 8, "야곱 약 91세 (본문 연수 역산)", "GEN.30.22-25", "하나님이 라헬을 생각하시고 그의 기도를 들으셔서 라헬이 요셉을 낳았습니다.", ["item-jacob", "item-joseph"]),
+    ("event-joseph-sold", "형들에게 팔림", 9, "요셉 17세 무렵", "GEN.37.23-28", "형들이 요셉의 옷을 벗기고 구덩이에 넣었다가 애굽으로 가는 상인들에게 팔았습니다. 창 37:2는 이 서사의 요셉을 17세로 소개합니다.", ["item-joseph"]),
+    ("event-joseph-reunion", "형제들과 화해", 11, "요셉 약 39세 (본문 연수 역산)", "GEN.45.1-8", "요셉이 형들에게 자신의 정체를 밝히고 가족을 살리기 위해 하나님이 자신을 먼저 보내셨다고 말했습니다.", ["item-joseph", "item-jacob"]),
+]:
+    add_relative_item(item_id, name, "event", "patriarchs", slot, 1, "event", timing, summary, [(ref, summary)], related=related_ids)
+
 add_relative_item(
     "event-abraham-call", "아브라함의 부르심", "event", "patriarchs", 5, 1,
     "event", "본문 서사 순서 · 아브라함 75세",
@@ -3535,7 +3558,7 @@ OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(
     json.dumps(
         {
-            "contentVersion": "2026.12-v3",
+            "contentVersion": "2026.12-v4",
             "overviewNoticeKo": (
                 "왕정 이전(원역사·족장·출애굽·사사) 구간은 확정할 수 없는 개인 BC 연도 대신 성경 본문의 상대 순서와 기록 연수를 표시하며, "
                 "통일왕국 이후 구간은 사료 대조 비례 연도축(BC/AD 사이 0년 없음)으로 표시합니다. 발생 가능 연대 범위와 실제 활동 기간은 구분해 확인하세요."
