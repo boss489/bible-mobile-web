@@ -1,5 +1,5 @@
 {
-  "contentVersion": "2026.12-v6",
+  "contentVersion": "2026.12-v7",
   "overviewNoticeKo": "왕정 이전(원역사·족장·출애굽·사사) 구간은 확정할 수 없는 개인 BC 연도 대신 성경 본문의 상대 순서와 기록 연수를 표시하며, 통일왕국 이후 구간은 사료 대조 비례 연도축(BC/AD 사이 0년 없음)으로 표시합니다. 발생 가능 연대 범위와 실제 활동 기간은 구분해 확인하세요.",
   "eras": [
     {
@@ -9931,7 +9931,7 @@
       "periodKind": "event",
       "periodScale": "uncertainty_window",
       "datePrecision": "range",
-      "displayPeriodKo": "느부갓네살 재위 중 · 연도 미상",
+      "displayPeriodKo": "느부갓네살 재위 중 · 함락 전후 미정",
       "startYear": -605,
       "endYear": -562,
       "summaryKo": "사드락과 메삭과 아벳느고가 금 신상에게 절하기를 거부해 풀무불에 던져졌으나, 하나님이 그들을 지키셨습니다.",
@@ -9947,6 +9947,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
+      "shortLabelKo": "세 친구와 풀무불 (시기 미상)",
       "dateHypothesesKo": "본문에 사건 연도가 없습니다. 통치자 재위 또는 선지자 사역 범위는 배치 가능한 범위이며 사건이 지속된 기간이 아닙니다.",
       "relatedItemIds": [
         "item-daniel",
@@ -9965,7 +9966,7 @@
       "periodKind": "event",
       "periodScale": "uncertainty_window",
       "datePrecision": "range",
-      "displayPeriodKo": "느부갓네살 재위 중 · 연도 미상",
+      "displayPeriodKo": "느부갓네살 재위 중 · 함락 전후 미정",
       "startYear": -605,
       "endYear": -562,
       "summaryKo": "교만하던 느부갓네살이 낮아졌다가 지극히 높으신 하나님의 주권을 인정하고 왕위를 회복했습니다.",
@@ -9981,6 +9982,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
+      "shortLabelKo": "느부갓네살의 낮아짐과 회복 (시기 미상)",
       "dateHypothesesKo": "본문에 사건 연도가 없습니다. 통치자 재위 또는 선지자 사역 범위는 배치 가능한 범위이며 사건이 지속된 기간이 아닙니다.",
       "relatedItemIds": [
         "item-daniel",
@@ -9999,8 +10001,8 @@
       "periodKind": "event",
       "periodScale": "uncertainty_window",
       "datePrecision": "range",
-      "displayPeriodKo": "에스겔의 포로기 사역 중 · 연도 미상",
-      "startYear": -593,
+      "displayPeriodKo": "예루살렘 함락 이후 · 에스겔 사역 중",
+      "startYear": -586,
       "endYear": -571,
       "summaryKo": "하나님이 마른 뼈들이 살아나는 환상을 보여 주시며, 소망을 잃은 이스라엘을 회복하고 그 땅으로 인도하실 것을 약속하셨습니다.",
       "passages": [
@@ -10008,6 +10010,11 @@
           "verseId": "EZEK.37.1-14",
           "titleKo": "에스겔",
           "roleKo": "하나님이 마른 뼈들이 살아나는 환상을 보여 주시며, 소망을 잃은 이스라엘을 회복하고 그 땅으로 인도하실 것을 약속하셨습니다."
+        },
+        {
+          "verseId": "EZEK.33.21-22",
+          "titleKo": "에스겔",
+          "roleKo": "예루살렘 함락 소식을 들은 뒤 회복을 선포하는 본문 흐름의 기준입니다."
         }
       ],
       "sourceIds": [
@@ -10015,6 +10022,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
+      "shortLabelKo": "에스겔의 마른 뼈 환상 (함락 이후 · 시기 추정)",
       "dateHypothesesKo": "본문에 사건 연도가 없습니다. 통치자 재위 또는 선지자 사역 범위는 배치 가능한 범위이며 사건이 지속된 기간이 아닙니다.",
       "relatedItemIds": [
         "item-ezekiel"

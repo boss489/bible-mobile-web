@@ -549,9 +549,9 @@ export const ERA_CUSTOM_TRACKS: Readonly<Record<HistoryEraId, readonly EraCustom
   ],
   return_persian: [
     { key: 'ret_events', labelKo: '귀환 · 성전 재건', subLabelKo: '칙령·성전 완공', color: '#9a4d24' },
-    { key: 'ret_persia', labelKo: '페르시아 제국 · 황제', subLabelKo: '고레스~아하수에로', color: '#526b7a' },
     { key: 'ret_leaders', labelKo: '총독 · 귀환 인물', subLabelKo: '스룹바벨·느헤미야', color: '#2c6252' },
     { key: 'ret_prophets', labelKo: '선지자 · 학사', subLabelKo: '학개·에스라·말라기', color: '#8f6b3e' },
+    { key: 'ret_persia', labelKo: '페르시아 제국 · 황제', subLabelKo: '고레스~아하수에로', color: '#526b7a' },
   ],
   intertestamental: [
     { key: 'int_events', labelKo: '역사적 격변 사건', subLabelKo: '원정·마카비·로마', color: '#9a4d24' },
@@ -842,7 +842,6 @@ export interface DedicatedEraChartLayout {
   ticks: AxisTick[];
   scaleBreaks: EraScaleBreakMark[];
   tracks: PackedEraCustomTrack[];
-  undatedItems: TimelineItem[];
   yearOrOrderToX: (year: number | null, relativeOrder?: number) => number;
   spanToGeometry: (
     startYear: number | null,
@@ -922,8 +921,6 @@ const ERA_EVENT_ORDER_GROUPS: Partial<Record<HistoryEraId, readonly (readonly st
   jesus_life: [JESUS_EVENT_ORDER],
   early_church: [['item-council', 'item-second-journey']],
 };
-
-const EXILE_UNDATED_EVENT_IDS = new Set(['event-fiery-furnace', 'event-nebuchadnezzar-restored', 'event-dry-bones']);
 
 function findEventOrder(eraId: HistoryEraId, itemId: string): readonly string[] | undefined {
   return ERA_EVENT_ORDER_GROUPS[eraId]?.find((group) => group.includes(itemId));
@@ -1121,14 +1118,12 @@ export function buildDedicatedEraChartLayout(
     };
   }
 
-  const undatedItems = era.id === 'exile' ? eraItems.filter((item) => EXILE_UNDATED_EVENT_IDS.has(item.id)) : [];
   const canvasWidth = leftPad + innerWidth + rightPad;
   const trackDefs = ERA_CUSTOM_TRACKS[era.id];
   const bucketMap = new Map<string, TimelineItem[]>();
   for (const d of trackDefs) bucketMap.set(d.key, []);
 
   for (const item of eraItems) {
-    if (undatedItems.includes(item)) continue;
     const tDef = resolveEraCustomTrackDef(era.id, item);
     bucketMap.get(era.id === 'exodus' && item.category === 'event' ? 'exo_events' : tDef.key)?.push(item);
   }
@@ -1155,6 +1150,9 @@ export function buildDedicatedEraChartLayout(
         item.relativeOrder,
         item.relativeSpan,
       );
+      const estimatedPosition = era.id === 'exile' && item.category === 'event' && item.periodScale === 'uncertainty_window'
+        ? (geom.x + mapPoint(item.endYear)) / 2
+        : undefined;
       const eventOrder = findEventOrder(era.id, item.id);
       const sameSlotEvents =
         era.id === 'conquest_judges' && item.category === 'event'
@@ -1167,12 +1165,12 @@ export function buildDedicatedEraChartLayout(
                 (!genealogy || PATRIARCH_CHRONOLOGY[candidate.id]?.start === genealogy.start))
                 .sort((a, b) => eventOrder.indexOf(a.id) - eventOrder.indexOf(b.id))
           : [];
-      const barX = sameSlotEvents.length > 1
+      const barX = estimatedPosition ?? (sameSlotEvents.length > 1
         ? geom.x + Math.round(
             (eventOrder ? mapPoint((genealogy?.start ?? item.startYear ?? 0) + 1) - geom.x : geom.width)
             * 0.75 * sameSlotEvents.indexOf(item) / (sameSlotEvents.length - 1),
           )
-        : geom.x;
+        : geom.x);
       // 실제 활동 기간은 종료 연도의 경계에서 끝내어 다음 활동과 겹치지 않는다.
       const durationWidth = numericSpec && item.category === 'event' && item.periodScale === 'actual_duration' &&
         item.startYear !== null && item.endYear !== null && item.endYear > item.startYear
@@ -1249,7 +1247,6 @@ export function buildDedicatedEraChartLayout(
     ticks,
     scaleBreaks,
     tracks: packedTracks,
-    undatedItems,
     yearOrOrderToX: mapPoint,
     spanToGeometry: mapSpan,
   };
@@ -1285,10 +1282,6 @@ export function buildVerticalEraSections(
     );
 
     const sorted = [...rawItems].sort((a, b) => {
-      if (era.id === 'exile') {
-        const undatedDifference = Number(EXILE_UNDATED_EVENT_IDS.has(a.id)) - Number(EXILE_UNDATED_EVENT_IDS.has(b.id));
-        if (undatedDifference) return undatedDifference;
-      }
       const eventOrder = findEventOrder(era.id, a.id);
       const sequence = eventOrder?.includes(b.id) ? eventOrder.indexOf(a.id) - eventOrder.indexOf(b.id) : 0;
       if (era.id === 'exodus') {
@@ -1320,7 +1313,7 @@ export function buildVerticalEraSections(
       const def = resolveEraCustomTrackDef(era.id, item);
       return {
         item,
-        customTrackLabelKo: era.id === 'exile' && EXILE_UNDATED_EVENT_IDS.has(item.id) ? '연도 미상' : def.labelKo,
+        customTrackLabelKo: def.labelKo,
         customTrackColor: def.color,
       };
     });

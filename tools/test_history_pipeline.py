@@ -146,8 +146,11 @@ class HistoryDataPipelineTest(unittest.TestCase):
             self.assertEqual(len(events), count)
             self.assertTrue(all(item["passages"] for item in events))
         for item_id in ["event-fiery-furnace", "event-nebuchadnezzar-restored", "event-dry-bones"]:
-            self.assertIn("연도 미상", by_id[item_id]["displayPeriodKo"])
             self.assertEqual(by_id[item_id]["periodScale"], "uncertainty_window")
+        self.assertGreater(by_id["event-dry-bones"]["startYear"], by_id["item-jerusalem-fall"]["startYear"])
+        self.assertIn("함락 이후", by_id["event-dry-bones"]["displayPeriodKo"])
+        for item_id in ["event-fiery-furnace", "event-nebuchadnezzar-restored"]:
+            self.assertIn("함락 전후 미정", by_id[item_id]["displayPeriodKo"])
         ordered = ["event-cyrus-decree", "event-altar-restored", "event-temple-foundation", "event-temple-work-resumed", "item-temple-complete", "event-ezra-return", "event-nehemiah-return"]
         years = [by_id[item_id]["startYear"] for item_id in ordered]
         self.assertEqual(years, sorted(years))

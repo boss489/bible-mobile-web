@@ -449,21 +449,7 @@ export function DedicatedEraChartView({
                 </div>
               );
             })}
-            {eraLayout.undatedItems.length > 0 ? (
-              <div className="timeline-track-row" role="group" aria-label="연도 미상 사건">
-                <div className="timeline-track-label-cell">
-                  <span className="timeline-track-name">연도 미상</span>
-                </div>
-                <div className="timeline-undated-events" style={{ width: `${eraLayout.canvasWidth}px` }}>
-                  {eraLayout.undatedItems.map((item) => (
-                    <button key={item.id} type="button" className="timeline-undated-event" data-item-id={item.id} aria-pressed={selection?.kind === 'item' && selection.id === item.id} onClick={() => onSelectItem(item)}>
-                      <span className="timeline-undated-dot" aria-hidden="true" />
-                      <span><strong>{item.nameKo}</strong><small>{item.displayPeriodKo}</small></span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ) : null}
+
           </div>
         </div>
       ) : null}

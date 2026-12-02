@@ -571,7 +571,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
 
         // 누락 항목 0건 검증
         const packedCount = layout.tracks.reduce((acc, tr) => acc + tr.items.length, 0);
-        expect(packedCount + layout.undatedItems.length).toBe(expectedEraItems.length);
+        expect(packedCount).toBe(expectedEraItems.length);
         if (era.id === 'return_persian') {
           const entries = layout.tracks.flatMap((track) => track.items);
           const ordered = ['event-nehemiah-return', 'event-wall-complete', 'event-torah-reading', 'event-return-covenant'];
@@ -792,7 +792,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
         expect(layout.tracks[0].items.length).toBeGreaterThanOrEqual(15);
       }
       const events = layout.tracks.flatMap((track) => track.items).filter((entry) => entry.item.category === 'event');
-      expect([...events.map((p) => p.item.id), ...layout.undatedItems.map((item) => item.id)]).toEqual(
+      expect(events.map((p) => p.item.id)).toEqual(
         expect.arrayContaining(newKeyEvents[era.id]),
       );
     }
@@ -881,7 +881,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     expect(verticalAll).toHaveLength(12);
   });
 
-  it('같은 연도의 사건 순서를 가로·세로에서 유지하고 연도 미상 사건을 연도축에서 분리한다', () => {
+  it('같은 연도의 사건 순서를 가로·세로에서 유지하고 포로기 사건을 확인 가능한 범위 안에 배치한다', () => {
     for (const [eraId, ordered] of [
       ['patriarchs', ['event-jacob-israel', 'event-jacob-esau-reunion']],
       ['divided_kingdom', ['event-jehu', 'event-athaliah-coup']],
@@ -912,11 +912,23 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     }
     const era = REAL_HISTORY_DATASET.eras.find((entry) => entry.id === 'exile')!;
     const layout = buildDedicatedEraChartLayout(era, REAL_HISTORY_DATASET.items, 2, 'ALL');
-    const unknownIds = ['event-fiery-furnace', 'event-nebuchadnezzar-restored', 'event-dry-bones'];
-    expect(layout.undatedItems.map((item) => item.id)).toEqual(unknownIds);
-    expect(layout.tracks.flatMap((track) => track.items).some((entry) => unknownIds.includes(entry.item.id))).toBe(false);
+    const entries = layout.tracks.flatMap((track) => track.items);
+    const fall = entries.find((entry) => entry.item.id === 'item-jerusalem-fall')!;
+    const dryBones = entries.find((entry) => entry.item.id === 'event-dry-bones')!;
+    expect(dryBones.barX).toBeGreaterThan(fall.barX);
+    expect(dryBones.barX).toBeLessThan(layout.yearOrOrderToX(-571));
+    expect(dryBones.displayLabel).toContain('시기 추정');
+    for (const id of ['event-fiery-furnace', 'event-nebuchadnezzar-restored']) {
+      const event = entries.find((entry) => entry.item.id === id)!;
+      expect(event.barX).toBeGreaterThan(layout.yearOrOrderToX(-605));
+      expect(event.barX).toBeLessThan(layout.yearOrOrderToX(-562));
+      expect(event.displayLabel).toContain('시기 미상');
+      expect(event.item.displayPeriodKo).toContain('함락 전후 미정');
+    }
     const vertical = buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'exile')[0];
-    expect(vertical.entries.slice(-3).map((entry) => entry.customTrackLabelKo)).toEqual(['연도 미상', '연도 미상', '연도 미상']);
+    expect(vertical.entries.findIndex((entry) => entry.item.id === 'event-dry-bones'))
+      .toBeGreaterThan(vertical.entries.findIndex((entry) => entry.item.id === 'item-jerusalem-fall'));
+
   });
 
   it('10. 3중 뷰 전환(시대별 차트 · 특집 · 모바일 세로 읽기 · 연대 노트) 및 본문 이동 후 뷰 상태 복원', async () => {
@@ -1065,9 +1077,11 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
 
     await user.click(within(screen.getByRole('navigation', { name: '시대 빠른 이동' })).getByRole('button', { name: /포로/ }));
     const exileChart = screen.getByRole('region', { name: '포로 전용 역사 시간축' });
-    const undatedGroup = within(exileChart).getByRole('group', { name: '연도 미상 사건' });
-    expect(within(undatedGroup).getAllByRole('button')).toHaveLength(3);
-    await user.click(within(undatedGroup).getByRole('button', { name: /세 친구와 풀무불/ }));
+    expect(within(exileChart).queryByRole('group', { name: '연도 미상 사건' })).not.toBeInTheDocument();
+    expect(exileChart.querySelectorAll('.timeline-event-point')).toHaveLength(6);
+    expect(exileChart.querySelectorAll('.timeline-event-range')).toHaveLength(0);
+    expect(within(exileChart).getByText('세 친구와 풀무불 (시기 미상)')).toBeInTheDocument();
+    await user.click(within(exileChart).getByRole('button', { name: /세 친구와 풀무불/ }));
     const exileDetail = screen.getByRole('article', { name: '선택된 역사 항목 상세 정보' });
     expect(within(exileDetail).getByRole('button', { name: /다니엘 3:16–28/ })).toBeInTheDocument();
     await user.click(within(exileDetail).getByRole('button', { name: '상세 시트 닫기' }));

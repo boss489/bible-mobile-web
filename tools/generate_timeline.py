@@ -2649,18 +2649,23 @@ for item_id, name, era, year, ref, summary in [
         hypotheses="본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다." if era == "united_kingdom" else None,
     )
 
-# 포로기의 연도 미상 사건은 해당 통치·사역 범위를 보존한다.
+# 포로기 사건은 확인 가능한 통치 기간과 함락 이후의 본문 흐름으로 범위를 제한한다.
 for item_id, name, start, end, ref, summary, timing, related_ids in [
-    ("event-fiery-furnace", "세 친구와 풀무불", -605, -562, "DAN.3.16-28", "사드락과 메삭과 아벳느고가 금 신상에게 절하기를 거부해 풀무불에 던져졌으나, 하나님이 그들을 지키셨습니다.", "느부갓네살 재위 중 · 연도 미상", ["item-daniel", "item-nebuchadnezzar"]),
-    ("event-nebuchadnezzar-restored", "느부갓네살의 낮아짐과 회복", -605, -562, "DAN.4.28-37", "교만하던 느부갓네살이 낮아졌다가 지극히 높으신 하나님의 주권을 인정하고 왕위를 회복했습니다.", "느부갓네살 재위 중 · 연도 미상", ["item-daniel", "item-nebuchadnezzar"]),
-    ("event-dry-bones", "에스겔의 마른 뼈 환상", -593, -571, "EZEK.37.1-14", "하나님이 마른 뼈들이 살아나는 환상을 보여 주시며, 소망을 잃은 이스라엘을 회복하고 그 땅으로 인도하실 것을 약속하셨습니다.", "에스겔의 포로기 사역 중 · 연도 미상", ["item-ezekiel"]),
+    ("event-fiery-furnace", "세 친구와 풀무불", -605, -562, "DAN.3.16-28", "사드락과 메삭과 아벳느고가 금 신상에게 절하기를 거부해 풀무불에 던져졌으나, 하나님이 그들을 지키셨습니다.", "느부갓네살 재위 중 · 함락 전후 미정", ["item-daniel", "item-nebuchadnezzar"]),
+    ("event-nebuchadnezzar-restored", "느부갓네살의 낮아짐과 회복", -605, -562, "DAN.4.28-37", "교만하던 느부갓네살이 낮아졌다가 지극히 높으신 하나님의 주권을 인정하고 왕위를 회복했습니다.", "느부갓네살 재위 중 · 함락 전후 미정", ["item-daniel", "item-nebuchadnezzar"]),
+    ("event-dry-bones", "에스겔의 마른 뼈 환상", -586, -571, "EZEK.37.1-14", "하나님이 마른 뼈들이 살아나는 환상을 보여 주시며, 소망을 잃은 이스라엘을 회복하고 그 땅으로 인도하실 것을 약속하셨습니다.", "예루살렘 함락 이후 · 에스겔 사역 중", ["item-ezekiel"]),
 ]:
     add_dated_item(
         item_id, name, "event", "exile", start, end, [(ref, summary)], summary,
         scale="uncertainty_window", precision="range", display_period=timing,
+        short_label=f"{name} ({'함락 이후 · 시기 추정' if item_id == 'event-dry-bones' else '시기 미상'})",
         hypotheses="본문에 사건 연도가 없습니다. 통치자 재위 또는 선지자 사역 범위는 배치 가능한 범위이며 사건이 지속된 기간이 아닙니다.",
         related=related_ids,
     )
+
+next(item for item in items if item["id"] == "event-dry-bones")["passages"].append(
+    passage("EZEK.33.21-22", "예루살렘 함락 소식을 들은 뒤 회복을 선포하는 본문 흐름의 기준입니다.")
+)
 
 for item_id, name, year, ref, summary, related_ids in [
     ("event-altar-restored", "제단 재건과 제사 회복", -537, "EZRA.3.1-6", "귀환한 백성이 예수아와 스룹바벨의 인도로 제단을 세우고, 두려움 가운데서도 번제를 드리며 초막절을 지켰습니다.", ["item-return", "item-zerubbabel"]),
@@ -3652,7 +3657,7 @@ OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(
     json.dumps(
         {
-            "contentVersion": "2026.12-v6",
+            "contentVersion": "2026.12-v7",
             "overviewNoticeKo": (
                 "왕정 이전(원역사·족장·출애굽·사사) 구간은 확정할 수 없는 개인 BC 연도 대신 성경 본문의 상대 순서와 기록 연수를 표시하며, "
                 "통일왕국 이후 구간은 사료 대조 비례 연도축(BC/AD 사이 0년 없음)으로 표시합니다. 발생 가능 연대 범위와 실제 활동 기간은 구분해 확인하세요."
