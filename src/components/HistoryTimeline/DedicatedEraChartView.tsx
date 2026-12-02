@@ -335,9 +335,14 @@ export function DedicatedEraChartView({
                           strokeWidth={tick.isBoundary ? 1.5 : 1}
                         />
                       ))}
-                      {life ? track.items.filter((entry) => entry.item.category === 'event').map((entry) => (
-                        <line key={`event-${entry.item.id}`} className="timeline-event-connector" x1={entry.barX} x2={entry.barX} y1={39} y2={TRACK_PAD_Y_PX + entry.subLane * SUB_LANE_HEIGHT_PX + 15} stroke={track.defaultColor} strokeWidth="1" opacity="0.65" />
-                      )) : null}
+                      {life ? track.items.filter((entry) => entry.item.category === 'event').map((entry) => {
+                        const connectedLife = isJudgesChart
+                          ? track.items.find((candidate) => candidate.item.category !== 'event' && entry.barX >= candidate.barX && entry.barX <= candidate.barX + candidate.barWidth) ?? life
+                          : life;
+                        return (
+                          <line key={`event-${entry.item.id}`} className="timeline-event-connector" x1={entry.barX} x2={entry.barX} y1={TRACK_PAD_Y_PX + connectedLife.subLane * SUB_LANE_HEIGHT_PX + 30} y2={TRACK_PAD_Y_PX + entry.subLane * SUB_LANE_HEIGHT_PX + 15} stroke={track.defaultColor} strokeWidth="1" opacity="0.65" />
+                        );
+                      }) : null}
 
                       {eraLayout.scaleBreaks.map((brk, idx) => (
                         <line

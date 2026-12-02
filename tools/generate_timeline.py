@@ -2600,6 +2600,14 @@ for item_id, name, slot, ref, summary in [
 ]:
     add_relative_item(item_id, name, "event", "conquest_judges", slot, 1, "event", "본문 사건 순서", summary, [(ref, summary)])
 
+# 사사기 17–21장은 연대순 결말이 아닌 부록으로, 초기 사사 이전의 별도 사건 카드로 둔다.
+for item_id, name, ref, summary in [
+    ("event-micah-idol", "미가의 신상과 제사장", "JUDG.17.5-6", "미가가 신상과 에봇을 만들고 레위인을 자기 집의 제사장으로 세웠습니다."),
+    ("event-levite-concubine", "레위인의 첩 사건과 베냐민 내전", "JUDG.19.1-3", "레위인의 첩 사건에서 비롯된 기브아의 죄악과 지파 간 내전으로 이스라엘의 깊은 혼란이 드러났습니다."),
+]:
+    add_relative_item(item_id, name, "event", "conquest_judges", 18, 1, "event", "사사 시대 · 연대순 부록", summary, [(ref, summary)])
+    items[-1]["shortLabelKo"] = name
+
 # 정복·사사 인물별 본문 흐름을 잇는 주요 사건.
 for item_id, name, slot, ref, summary, related_id in [
     ("event-ai-defeat", "아간의 범죄와 아이 성 패배", 17, "JOSH.7.1-12", "이스라엘이 바친 물건을 범한 아간의 죄 때문에 아이 성 전투에서 패했고, 하나님은 공동체의 죄를 드러내셨습니다.", "item-joshua"),
@@ -3693,7 +3701,7 @@ OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(
     json.dumps(
         {
-            "contentVersion": "2026.12-v8",
+            "contentVersion": "2026.12-v9",
             "overviewNoticeKo": (
                 "왕정 이전(원역사·족장·출애굽·사사) 구간은 확정할 수 없는 개인 BC 연도 대신 성경 본문의 상대 순서와 기록 연수를 표시하며, "
                 "통일왕국 이후 구간은 사료 대조 비례 연도축(BC/AD 사이 0년 없음)으로 표시합니다. 발생 가능 연대 범위와 실제 활동 기간은 구분해 확인하세요."

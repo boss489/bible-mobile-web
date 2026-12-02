@@ -1106,10 +1106,17 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     const conquestDetail = screen.getByRole('article', { name: '선택된 역사 항목 상세 정보' });
     expect(within(conquestDetail).getByText('정복기 지도자 · 정복·사사')).toBeInTheDocument();
     await user.click(within(conquestDetail).getByRole('button', { name: '상세 시트 닫기' }));
-    expect(conquestChart.querySelectorAll('.timeline-track-row')).toHaveLength(9);
+    expect(conquestChart.querySelectorAll('.timeline-track-row')).toHaveLength(4);
     expect(conquestChart.querySelectorAll('.timeline-ministry')).toHaveLength(9);
-    expect(conquestChart.querySelectorAll('.timeline-event-point')).toHaveLength(40);
+    expect(conquestChart.querySelectorAll('.timeline-event-point')).toHaveLength(42);
     expect(conquestChart.querySelectorAll('.timeline-event-connector')).toHaveLength(40);
+    for (const id of ['event-micah-idol', 'event-levite-concubine']) {
+      expect(conquestChart.querySelector(`[data-item-id="${id}"]`)).toHaveClass('timeline-event-point');
+    }
+    expect(within(conquestChart).getByText('선지자')).toBeInTheDocument();
+    for (const phase of ['가나안 정복', '정착·분배', '사사 시대', '왕정 전환']) {
+      expect(within(conquestChart).getByText(phase)).toBeInTheDocument();
+    }
     await user.click(within(conquestChart).getByRole('button', { name: /기드온을 부르심/ }));
     const gideonDetail = screen.getByRole('article', { name: '선택된 역사 항목 상세 정보' });
     expect(within(gideonDetail).getByRole('button', { name: /사사기 6:11–16/ })).toBeInTheDocument();
