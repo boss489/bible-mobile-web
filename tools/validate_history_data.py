@@ -461,6 +461,11 @@ def validate_and_compile_history_data(
         }
         if item.get("shortLabelKo"):
             compiled_item["shortLabelKo"] = item["shortLabelKo"].strip()
+        if "reflectionQuestionKo" in item:
+            question = item["reflectionQuestionKo"]
+            if not isinstance(question, str) or not question.strip():
+                raise ValueError(f"[{i_ctx}] reflectionQuestionKo는 비어 있지 않은 문자열이어야 합니다.")
+            compiled_item["reflectionQuestionKo"] = question.strip()
         if item.get("relativeOrder") is not None:
             compiled_item["relativeOrder"] = int(item["relativeOrder"])
         if item.get("relativeSpan") is not None:

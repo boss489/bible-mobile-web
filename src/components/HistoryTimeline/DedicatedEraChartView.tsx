@@ -80,7 +80,8 @@ export function DedicatedEraChartView({
   const hasScaleBreaks = Boolean(mode === 'era' && eraLayout && eraLayout.scaleBreaks.length > 0);
   const isJesusChart = mode === 'era' && eraLayout?.era.id === 'jesus_life';
   const isPatriarchChart = mode === 'era' && eraLayout?.era.id === 'patriarchs';
-  const rulerHeight = isJesusChart ? 76 : 54;
+  const isExodusChart = mode === 'era' && eraLayout?.era.id === 'exodus';
+  const rulerHeight = isJesusChart || isExodusChart ? 76 : 54;
   const dayColumns = specialChronicle?.layout === 'day_columns'
     ? specialChronicle.groups.map((group) => ({
         ...group,
@@ -126,36 +127,37 @@ export function DedicatedEraChartView({
         </div>
 
         <div className="era-chronicle-legend" aria-label="차트 기호 범례">
-          {isPatriarchChart ? (
+          {isPatriarchChart || isExodusChart ? (
             <>
-              <span className="tl-legend-item">━ 생애 · 본문 수명</span>
+              <span className="tl-legend-item">{isExodusChart ? '━ 여정에서의 활동' : '━ 생애 · 본문 수명'}</span>
               <span className="tl-legend-item">○ 주요 사건</span>
+              {isExodusChart ? <span className="tl-legend-item">≈ 광야 구간 압축</span> : null}
             </>
           ) : (
             <>
-          <span className="tl-legend-item">
-            <i className="tl-legend-swatch tl-legend-solid" aria-hidden="true" />
-            확정 연대
-          </span>
-          <span className="tl-legend-item">
-            <i className="tl-legend-swatch tl-legend-dashed" aria-hidden="true" />
-            추정 연대
-          </span>
-          <span className="tl-legend-item">
-            <i className="tl-legend-whisker" aria-hidden="true" />
-            가능 범위
-          </span>
-          <span className="tl-legend-item">
-            <span className="tl-legend-diamond" aria-hidden="true">
-              ◆
-            </span>
-            사건·서신
-          </span>
-          {hasScaleBreaks ? (
-            <span className="tl-legend-item tl-legend-break">
-              <strong aria-hidden="true">≈</strong> {isJesusChart ? '축척 전환점' : '공백 구간 축척 압축'}
-            </span>
-          ) : null}
+              <span className="tl-legend-item">
+                <i className="tl-legend-swatch tl-legend-solid" aria-hidden="true" />
+                확정 연대
+              </span>
+              <span className="tl-legend-item">
+                <i className="tl-legend-swatch tl-legend-dashed" aria-hidden="true" />
+                추정 연대
+              </span>
+              <span className="tl-legend-item">
+                <i className="tl-legend-whisker" aria-hidden="true" />
+                가능 범위
+              </span>
+              <span className="tl-legend-item">
+                <span className="tl-legend-diamond" aria-hidden="true">
+                  ○
+                </span>
+                사건·서신
+              </span>
+              {hasScaleBreaks ? (
+                <span className="tl-legend-item tl-legend-break">
+                  <strong aria-hidden="true">≈</strong> {isJesusChart ? '축척 전환점' : '공백 구간 축척 압축'}
+                </span>
+              ) : null}
             </>
           )}
         </div>
@@ -169,6 +171,12 @@ export function DedicatedEraChartView({
           <p className="timeline-scale-notice">
             아브라함 출생을 기준으로 성경의 나이·연수를 연결한 상대 연대입니다. BC 연도가 아닙니다.
             막대는 생애, 원은 주요 사건을 나타냅니다.
+          </p>
+        ) : null}
+        {isExodusChart ? (
+          <p className="timeline-scale-notice">
+            본문의 여정 순서로 표시합니다. 초기와 마지막 구간을 넓히고 긴 광야 여정은 압축했으므로 구간의 폭은 실제 연수와 비례하지 않습니다.
+            인물 막대는 이 여정에서의 활동을 나타냅니다.
           </p>
         ) : null}
       </div>
@@ -191,7 +199,7 @@ export function DedicatedEraChartView({
             style={{ width: `calc(var(--tl-label-col-w) + ${eraLayout.canvasWidth}px)` }}
           >
             <div className="timeline-sticky-header">
-              <div className="timeline-corner-cell">{isPatriarchChart ? '인물 · 세대' : '맞춤 행 · 축'}</div>
+              <div className="timeline-corner-cell">{isExodusChart ? '여정 단계' : isPatriarchChart ? '인물 · 세대' : '맞춤 행 · 축'}</div>
               <div
                 className="timeline-ruler-cell"
                 style={{ width: `${eraLayout.canvasWidth}px`, height: `${rulerHeight}px` }}
@@ -260,7 +268,7 @@ export function DedicatedEraChartView({
                       <title>{brk.labelKo}</title>
                       <rect
                         x={brk.x - 13}
-                        y={isJesusChart ? 55 : 28}
+                        y={rulerHeight > 54 ? 55 : 28}
                         width={26}
                         height={18}
                         rx={4}
@@ -270,7 +278,7 @@ export function DedicatedEraChartView({
                       />
                       <text
                         x={brk.x}
-                        y={isJesusChart ? 68 : 41}
+                        y={rulerHeight > 54 ? 68 : 41}
                         textAnchor="middle"
                         fill="#9a4d24"
                         fontSize="11.5"
@@ -281,6 +289,7 @@ export function DedicatedEraChartView({
                     </g>
                   ))}
                 </svg>
+
               </div>
             </div>
 
@@ -293,18 +302,18 @@ export function DedicatedEraChartView({
                   <div className="timeline-track-label-cell">
                     <span className="timeline-track-name">{track.labelKo}</span>
                     <span className="timeline-track-sublabel">{track.subLabelKo}</span>
-                    <span className="timeline-track-count">{isPatriarchChart ? `${track.items.filter((entry) => entry.item.category === 'event').length}개 사건` : `${track.items.length}개`}</span>
+                    {!isExodusChart || track.key === 'exo_events' ? <span className="timeline-track-count">{isPatriarchChart || isExodusChart ? `${track.items.filter((entry) => entry.item.category === 'event').length}개 사건` : `${track.items.length}개`}</span> : null}
                   </div>
 
                   <div
                     className="timeline-track-canvas"
-                    style={{ width: `${eraLayout.canvasWidth}px`, height: `${laneHeight}px` }}
+                    style={{ width: `${eraLayout.canvasWidth}px`, height: isExodusChart ? undefined : `${laneHeight}px`, minHeight: isExodusChart ? `${laneHeight}px` : undefined }}
                   >
                     <svg
                       className="timeline-track-bg-svg"
                       width={eraLayout.canvasWidth}
-                      height={laneHeight}
-                      viewBox={`0 0 ${eraLayout.canvasWidth} ${laneHeight}`}
+                      height={isExodusChart ? '100%' : laneHeight}
+                      viewBox={isExodusChart ? undefined : `0 0 ${eraLayout.canvasWidth} ${laneHeight}`}
                       aria-hidden="true"
                     >
                       {eraLayout.ticks.map((tick) => (
@@ -313,7 +322,7 @@ export function DedicatedEraChartView({
                           x1={tick.x}
                           y1={0}
                           x2={tick.x}
-                          y2={laneHeight}
+                          y2={isExodusChart ? '100%' : laneHeight}
                           stroke={
                             tick.isBoundary
                               ? 'rgba(154, 77, 36, 0.35)'
@@ -323,7 +332,7 @@ export function DedicatedEraChartView({
                         />
                       ))}
                       {life ? track.items.filter((entry) => entry.item.category === 'event').map((entry) => (
-                        <line key={`event-${entry.item.id}`} x1={entry.barX} x2={entry.barX} y1={39} y2={TRACK_PAD_Y_PX + entry.subLane * SUB_LANE_HEIGHT_PX + 15} stroke={track.defaultColor} strokeWidth="1" opacity="0.65" />
+                        <line key={`event-${entry.item.id}`} className="timeline-event-connector" x1={entry.barX} x2={entry.barX} y1={39} y2={TRACK_PAD_Y_PX + entry.subLane * SUB_LANE_HEIGHT_PX + 15} stroke={track.defaultColor} strokeWidth="1" opacity="0.65" />
                       )) : null}
 
                       {eraLayout.scaleBreaks.map((brk, idx) => (
@@ -332,7 +341,7 @@ export function DedicatedEraChartView({
                           x1={brk.x}
                           y1={0}
                           x2={brk.x}
-                          y2={laneHeight}
+                          y2={isExodusChart ? '100%' : laneHeight}
                           stroke="rgba(194, 89, 10, 0.42)"
                           strokeWidth={1.3}
                           strokeDasharray="3 3"
@@ -345,14 +354,14 @@ export function DedicatedEraChartView({
                             x={anchorXRange.x}
                             y={0}
                             width={anchorXRange.width}
-                            height={laneHeight}
+                            height={isExodusChart ? '100%' : laneHeight}
                             fill="rgba(217, 119, 6, 0.13)"
                           />
                           <line
                             x1={anchorXRange.centerX}
                             y1={0}
                             x2={anchorXRange.centerX}
-                            y2={laneHeight}
+                            y2={isExodusChart ? '100%' : laneHeight}
                             stroke="#d97706"
                             strokeWidth={1.8}
                           />
@@ -369,10 +378,10 @@ export function DedicatedEraChartView({
                       const baseColor = item.accentColor ?? track.defaultColor;
                       const topPx = TRACK_PAD_Y_PX + packed.subLane * SUB_LANE_HEIGHT_PX;
                       const isEvent = item.category === 'event';
-                      const isWindow = item.periodScale === 'uncertainty_window' && !isJesusEventTrack;
-                      const isManassehEstimate = item.id.startsWith('event-manasseh-');
+                      const isPointEvent = isEvent && item.periodScale !== 'actual_duration';
+                      const isWindow = !isPointEvent && item.periodScale === 'uncertainty_window';
                       const isUncertain =
-                        item.datePrecision === 'estimated' || item.datePrecision === 'range';
+                        !isPointEvent && (item.datePrecision === 'estimated' || item.datePrecision === 'range');
                       const isExternal = item.recordType === 'external_history';
                       const clipPrefix = packed.clippedLeft ? '◀ ' : '';
                       const clipSuffix = packed.clippedRight ? ' ▶' : '';
@@ -383,13 +392,13 @@ export function DedicatedEraChartView({
                           type="button"
                           data-item-id={item.id}
                           data-sub-lane={packed.subLane}
-                          className={`timeline-item-hit ${isPatriarchChart ? isEvent ? 'timeline-patriarch-event' : 'timeline-patriarch-life' : ''} ${
+                          className={`timeline-item-hit ${isPointEvent ? 'timeline-event-point' : ''} ${isPatriarchChart ? isEvent ? 'timeline-patriarch-event' : 'timeline-patriarch-life' : ''} ${isExodusChart ? isEvent ? 'timeline-journey-event' : 'timeline-ministry' : ''} ${
                             isSelected ? 'timeline-item-hit-selected' : ''
                           } ${isPrimary ? 'timeline-item-hit-primary' : ''} ${
                             isRelated && !isPrimary ? 'timeline-item-hit-related' : ''
                           } ${packed.hasUncertaintyWhisker ? 'timeline-item-has-whisker' : ''}`}
                           style={{
-                            left: `${packed.barX - (isPatriarchChart && isEvent ? 7 : 0)}px`,
+                            left: `${packed.barX - (isPointEvent ? 7 : 0)}px`,
                             top: `${topPx}px`,
                             width: `${packed.visualWidth}px`,
                           }}
@@ -402,27 +411,25 @@ export function DedicatedEraChartView({
                               isEvent ? 'timeline-bar-event' : ''
                             } ${isWindow ? 'timeline-bar-window' : ''} ${
                               isUncertain ? 'timeline-bar-uncertain' : ''
-                            } ${isManassehEstimate ? 'timeline-bar-manasseh-estimate' : ''} ${isExternal ? 'timeline-bar-external' : ''} ${
+                            } ${isExternal ? 'timeline-bar-external' : ''} ${
                               packed.hasUncertaintyWhisker ? 'timeline-bar-whiskered' : ''
                             }`}
                             style={{
                               width: `${packed.barWidth}px`,
-                              backgroundColor: isSelected
+                              minWidth: isEvent && item.periodScale === 'actual_duration' ? `${packed.barWidth}px` : undefined,
+                              backgroundColor: isExodusChart && isEvent
+                                ? track.defaultColor
+                                : isSelected
                                 ? '#c2590a'
                                 : isPrimary
                                   ? '#b45309'
                                   : baseColor,
                             }}
                           >
-                            {isEvent && packed.barWidth < 26 && !isPatriarchChart ? (
-                              <span className="timeline-event-diamond" aria-hidden="true">
-                                ◆
-                              </span>
-                            ) : null}
                             {packed.labelInside ? (
                               <span className="timeline-bar-label-inside">
                                 {clipPrefix}
-                                {isEvent ? `◆ ${packed.displayLabel}` : packed.displayLabel}
+                                {packed.displayLabel}
                                 {clipSuffix}
                               </span>
                             ) : null}
@@ -442,6 +449,21 @@ export function DedicatedEraChartView({
                 </div>
               );
             })}
+            {eraLayout.undatedItems.length > 0 ? (
+              <div className="timeline-track-row" role="group" aria-label="연도 미상 사건">
+                <div className="timeline-track-label-cell">
+                  <span className="timeline-track-name">연도 미상</span>
+                </div>
+                <div className="timeline-undated-events" style={{ width: `${eraLayout.canvasWidth}px` }}>
+                  {eraLayout.undatedItems.map((item) => (
+                    <button key={item.id} type="button" className="timeline-undated-event" data-item-id={item.id} aria-pressed={selection?.kind === 'item' && selection.id === item.id} onClick={() => onSelectItem(item)}>
+                      <span className="timeline-undated-dot" aria-hidden="true" />
+                      <span><strong>{item.nameKo}</strong><small>{item.displayPeriodKo}</small></span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
           </div>
         </div>
       ) : null}

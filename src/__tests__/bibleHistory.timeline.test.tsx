@@ -553,6 +553,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       const expectedEraItems = REAL_HISTORY_DATASET.items.filter((it) =>
         it.eraIds.includes(era.id) &&
         !(era.id === 'jesus_life' && (it.category === 'person' || it.category === 'prophet_priest')) &&
+        !(era.id === 'exodus' && (it.id === 'item-miriam' || it.id === 'item-caleb')) &&
         !(era.id === 'early_church' && hiddenEarlyChurchPeople.has(it.id)),
       );
 
@@ -570,7 +571,30 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
 
         // 누락 항목 0건 검증
         const packedCount = layout.tracks.reduce((acc, tr) => acc + tr.items.length, 0);
-        expect(packedCount).toBe(expectedEraItems.length);
+        expect(packedCount + layout.undatedItems.length).toBe(expectedEraItems.length);
+        if (era.id === 'return_persian') {
+          const entries = layout.tracks.flatMap((track) => track.items);
+          const ordered = ['event-nehemiah-return', 'event-wall-complete', 'event-torah-reading', 'event-return-covenant'];
+          const positions = ordered.map((id) => entries.find((entry) => entry.item.id === id)!.barX);
+          for (let index = 1; index < positions.length; index += 1) {
+            expect(positions[index]).toBeGreaterThan(positions[index - 1]);
+          }
+          expect(positions[0]).toBeGreaterThanOrEqual(layout.yearOrOrderToX(-445));
+          expect(positions[3]).toBeLessThan(layout.yearOrOrderToX(-444));
+        }
+        if (era.id === 'early_church') {
+          const entries = layout.tracks.flatMap((track) => track.items);
+          const journey = entries.find((entry) => entry.item.id === 'item-rome-journey')!;
+          const custody = entries.find((entry) => entry.item.id === 'item-rome-custody')!;
+          expect(journey.barX + journey.barWidth).toBeCloseTo(custody.barX);
+          expect(journey.barX + journey.barWidth).toBeCloseTo(layout.yearOrOrderToX(60));
+          expect(custody.barX + custody.barWidth).toBeCloseTo(layout.yearOrOrderToX(62));
+        }
+        for (const event of layout.tracks.flatMap((track) => track.items).filter((entry) => entry.item.category === 'event' && entry.item.periodScale !== 'actual_duration')) {
+          expect(event.barWidth).toBe(14);
+          expect(event.labelInside).toBe(false);
+          expect(event.hasUncertaintyWhisker).toBe(false);
+        }
 
         // 모든 맞춤 행 내 하위 레인별 수평 비겹침 검증
         for (const track of layout.tracks) {
@@ -676,15 +700,39 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
 
     const exodusEra = REAL_HISTORY_DATASET.eras.find((e) => e.id === 'exodus')!;
     const exodusLayout = buildDedicatedEraChartLayout(exodusEra, REAL_HISTORY_DATASET.items, 2, 'ALL');
-    expect(exodusLayout.tracks[0].labelKo).toBe('출애굽 중요 사건');
-    expect(exodusLayout.tracks[0].items.map((p) => p.item.id)).toEqual(
+    expect(exodusLayout.tracks[0].labelKo).toBe('주요 사건');
+    expect(exodusLayout.tracks.flatMap((track) => track.items).map((p) => p.item.id)).toEqual(
       expect.arrayContaining([
         'item-exodus', 'item-sinai', 'event-manna', 'event-golden-calf',
         'event-spies', 'event-bronze-serpent', 'event-moses-farewell',
       ]),
     );
     const exodusVertical = buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'exodus')[0];
-    expect(exodusVertical.entries[0].item.id).toBe('item-exodus');
+    expect(exodusVertical.entries[0].item.id).toBe('event-moses-call');
+    expect(exodusLayout.tracks.map((track) => track.labelKo)).toEqual(['주요 사건', '모세', '아론', '여호수아']);
+    expect(exodusLayout.tracks.map((track) => track.items.filter((entry) => entry.item.category === 'event').length)).toEqual([17, 0, 0, 0]);
+    for (const preset of TIMELINE_ZOOM_PRESETS) {
+      const layout = buildDedicatedEraChartLayout(exodusEra, REAL_HISTORY_DATASET.items, preset.index, 'ALL');
+      const events = layout.tracks.flatMap((track) => track.items).filter((entry) => entry.item.category === 'event');
+      const ordered = ['event-moses-call', 'event-passover', 'item-exodus', 'event-red-sea', 'event-manna', 'event-amalek', 'item-sinai', 'event-golden-calf', 'event-tabernacle', 'event-aaron-ordination', 'event-spies', 'event-miriam-death', 'event-aaron-death', 'event-bronze-serpent', 'event-joshua-commissioned', 'event-moses-farewell', 'event-moses-death'];
+      const positions = ordered.map((id) => events.find((entry) => entry.item.id === id)!.barX);
+      expect(positions).toEqual([...positions].sort((a, b) => a - b));
+      expect(new Set(positions).size).toBe(ordered.length);
+      expect(events.every((entry) => entry.barWidth === 14 && entry.item.startYear === null)).toBe(true);
+      expect(layout.ticks.every((tick) => !/BC|AD/.test(tick.label))).toBe(true);
+      expect(layout.scaleBreaks).toHaveLength(1);
+      for (const track of layout.tracks.slice(1)) {
+        const ministry = track.items.find((entry) => entry.item.category !== 'event')!;
+        expect(ministry.subLane).toBe(0);
+        for (const event of events.filter((entry) => entry.customTrackKey === track.key)) {
+          expect(event.subLane).toBeGreaterThanOrEqual(0);
+          expect(event.barX).toBeGreaterThanOrEqual(ministry.barX);
+          expect(event.barX).toBeLessThanOrEqual(ministry.barX + ministry.barWidth);
+          expect(event.item.passages.length).toBeGreaterThan(0);
+        }
+      }
+      expect(layout.tracks.find((track) => track.key === 'exo_joshua')!.items[0].clippedRight).toBe(false);
+    }
 
     for (const [eraId, orderedIds] of [
       ['exodus', ['item-exodus', 'event-manna']],
@@ -696,7 +744,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     ] as const) {
       const era = REAL_HISTORY_DATASET.eras.find((entry) => entry.id === eraId)!;
       const layout = buildDedicatedEraChartLayout(era, REAL_HISTORY_DATASET.items, 2, 'ALL');
-      const positions = orderedIds.map((id) => layout.tracks[0].items.find((entry) => entry.item.id === id)!.barX);
+      const positions = orderedIds.map((id) => layout.tracks.flatMap((track) => track.items).find((entry) => entry.item.id === id)!.barX);
       expect(positions).toEqual([...positions].sort((a, b) => a - b));
       expect(new Set(positions).size).toBe(orderedIds.length);
     }
@@ -725,8 +773,8 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
         'event-jeremiah-call', 'event-josiah-reform', 'event-josiah-death',
         'event-first-deportation', 'event-second-deportation', 'item-jerusalem-fall',
       ],
-      exile: ['event-jehoiachin-release', 'event-babylon-fall'],
-      return_persian: ['event-esther-deliverance', 'event-wall-complete', 'event-torah-reading'],
+      exile: ['event-jehoiachin-release', 'event-babylon-fall', 'event-fiery-furnace', 'event-nebuchadnezzar-restored', 'event-dry-bones'],
+      return_persian: ['event-esther-deliverance', 'event-wall-complete', 'event-torah-reading', 'event-cyrus-decree', 'event-altar-restored', 'event-temple-foundation', 'event-temple-work-resumed', 'event-ezra-return', 'event-nehemiah-return', 'event-return-covenant'],
       intertestamental: ['external-temple-rededication', 'external-judean-independence'],
       jesus_life: [
         'event-jesus-birth', 'event-jesus-baptism', 'event-jesus-temptation',
@@ -744,7 +792,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
         expect(layout.tracks[0].items.length).toBeGreaterThanOrEqual(15);
       }
       const events = layout.tracks.flatMap((track) => track.items).filter((entry) => entry.item.category === 'event');
-      expect(events.map((p) => p.item.id)).toEqual(
+      expect([...events.map((p) => p.item.id), ...layout.undatedItems.map((item) => item.id)]).toEqual(
         expect.arrayContaining(newKeyEvents[era.id]),
       );
     }
@@ -831,6 +879,44 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     // 세로 읽기 섹션 정렬 검증
     const verticalAll = buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'ALL');
     expect(verticalAll).toHaveLength(12);
+  });
+
+  it('같은 연도의 사건 순서를 가로·세로에서 유지하고 연도 미상 사건을 연도축에서 분리한다', () => {
+    for (const [eraId, ordered] of [
+      ['patriarchs', ['event-jacob-israel', 'event-jacob-esau-reunion']],
+      ['divided_kingdom', ['event-jehu', 'event-athaliah-coup']],
+      ['return_persian', ['event-cyrus-decree', 'item-return']],
+      ['early_church', ['item-council', 'item-second-journey']],
+      ['jesus_life', ['event-jesus-baptism', 'event-jesus-temptation', 'event-first-disciples', 'event-cana']],
+      ['jesus_life', ['event-lazarus', 'event-triumphal-entry', 'event-last-supper', 'event-gethsemane-arrest', 'event-pilate-trial', 'item-crucifixion', 'event-resurrection', 'event-emmaus', 'event-ascension']],
+    ] as const) {
+      const era = REAL_HISTORY_DATASET.eras.find((entry) => entry.id === eraId)!;
+      const reversedItems = [...REAL_HISTORY_DATASET.items].reverse();
+      for (const preset of TIMELINE_ZOOM_PRESETS) {
+        const layout = buildDedicatedEraChartLayout(era, reversedItems, preset.index, 'ALL');
+        const entries = layout.tracks.flatMap((track) => track.items);
+        const positions = ordered.map((id) => entries.find((entry) => entry.item.id === id)!.barX);
+        for (let index = 1; index < positions.length; index += 1) {
+          expect(positions[index]).toBeGreaterThan(positions[index - 1]);
+        }
+        if (eraId === 'early_church') {
+          const secondJourney = entries.find((entry) => entry.item.id === 'item-second-journey')!;
+          expect(secondJourney.barX + secondJourney.barWidth).toBeCloseTo(layout.yearOrOrderToX(52));
+        }
+      }
+      const vertical = buildVerticalEraSections({ ...REAL_HISTORY_DATASET, items: reversedItems }, 'ALL', eraId)[0];
+      const positions = ordered.map((id) => vertical.entries.findIndex((entry) => entry.item.id === id));
+      for (let index = 1; index < positions.length; index += 1) {
+        expect(positions[index]).toBeGreaterThan(positions[index - 1]);
+      }
+    }
+    const era = REAL_HISTORY_DATASET.eras.find((entry) => entry.id === 'exile')!;
+    const layout = buildDedicatedEraChartLayout(era, REAL_HISTORY_DATASET.items, 2, 'ALL');
+    const unknownIds = ['event-fiery-furnace', 'event-nebuchadnezzar-restored', 'event-dry-bones'];
+    expect(layout.undatedItems.map((item) => item.id)).toEqual(unknownIds);
+    expect(layout.tracks.flatMap((track) => track.items).some((entry) => unknownIds.includes(entry.item.id))).toBe(false);
+    const vertical = buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'exile')[0];
+    expect(vertical.entries.slice(-3).map((entry) => entry.customTrackLabelKo)).toEqual(['연도 미상', '연도 미상', '연도 미상']);
   });
 
   it('10. 3중 뷰 전환(시대별 차트 · 특집 · 모바일 세로 읽기 · 연대 노트) 및 본문 이동 후 뷰 상태 복원', async () => {
@@ -938,6 +1024,62 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     const patriarchDetail = screen.getByRole('article', { name: '선택된 역사 항목 상세 정보' });
     expect(within(patriarchDetail).getByText('창세기 25:20')).toBeInTheDocument();
     await user.click(within(patriarchDetail).getByRole('button', { name: '상세 시트 닫기' }));
+
+    await user.click(within(screen.getByRole('navigation', { name: '시대 빠른 이동' })).getByRole('button', { name: /출애굽/ }));
+    const journeyChart = screen.getByRole('region', { name: '출애굽 전용 역사 시간축' });
+    expect(journeyChart.querySelector('.exodus-journey-stages')).not.toBeInTheDocument();
+    expect(within(journeyChart).getByText('여정 단계')).toBeInTheDocument();
+    const journeyRuler = journeyChart.querySelector('.timeline-ruler-svg')!;
+    for (const label of ['애굽 · 부르심', '출애굽 · 구원', '시내산 · 언약', '광야 · 훈련', '모압 · 계승']) {
+      expect(within(journeyRuler as HTMLElement).getByText(label)).toBeInTheDocument();
+    }
+    expect(within(journeyRuler as HTMLElement).queryByText('첫해–둘째 해')).not.toBeInTheDocument();
+    expect(journeyChart.querySelectorAll('.timeline-track-row')).toHaveLength(4);
+    expect(journeyChart.querySelectorAll('.timeline-journey-event')).toHaveLength(17);
+    expect(within(journeyChart).getByText('주요 사건')).toBeInTheDocument();
+    expect(journeyChart.querySelectorAll('.timeline-event-connector')).toHaveLength(0);
+    const journeyDots = journeyChart.querySelectorAll<HTMLElement>('.timeline-journey-event .timeline-bar-shape');
+    expect(new Set(Array.from(journeyDots, (dot) => dot.style.backgroundColor)).size).toBe(1);
+    expect(journeyChart.querySelectorAll('.timeline-ministry')).toHaveLength(3);
+    expect(within(journeyChart).queryByText('함께한 인물')).not.toBeInTheDocument();
+    expect(journeyChart.querySelector('[data-item-id="item-miriam"]')).not.toBeInTheDocument();
+    expect(journeyChart.querySelector('[data-item-id="item-caleb"]')).not.toBeInTheDocument();
+    expect(journeyChart.querySelector('.timeline-journey-event small')).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: '말씀을 살피는 질문' })).not.toBeInTheDocument();
+    await user.click(within(journeyChart).getByRole('button', { name: /^홍해를 건넘,/ }));
+    const journeyDetail = screen.getByRole('article', { name: '선택된 역사 항목 상세 정보' });
+    expect(within(journeyDetail).queryByRole('heading', { name: '말씀을 살피는 질문' })).not.toBeInTheDocument();
+    expect(within(journeyDetail).queryByText('두려움 속에서 백성은 어떻게 반응하며, 모세는 하나님의 구원을 어떻게 바라보게 합니까?')).not.toBeInTheDocument();
+    expect(within(journeyDetail).getByRole('button', { name: /출애굽기 14:10–31/ })).toBeInTheDocument();
+    await user.click(within(journeyDetail).getByRole('button', { name: '상세 시트 닫기' }));
+    await user.click(within(journeyChart).getByRole('button', { name: /^여호수아,/ }));
+    const joshuaDetail = screen.getByRole('article', { name: '선택된 역사 항목 상세 정보' });
+    expect(within(joshuaDetail).getByText('정복기 지도자 · 출애굽')).toBeInTheDocument();
+    await user.click(within(joshuaDetail).getByRole('button', { name: '상세 시트 닫기' }));
+    await user.click(within(screen.getByRole('navigation', { name: '시대 빠른 이동' })).getByRole('button', { name: /정복·사사/ }));
+    const conquestChart = screen.getByRole('region', { name: '정복·사사 전용 역사 시간축' });
+    await user.click(within(conquestChart).getByRole('button', { name: /^여호수아,/ }));
+    const conquestDetail = screen.getByRole('article', { name: '선택된 역사 항목 상세 정보' });
+    expect(within(conquestDetail).getByText('정복기 지도자 · 정복·사사')).toBeInTheDocument();
+    await user.click(within(conquestDetail).getByRole('button', { name: '상세 시트 닫기' }));
+
+    await user.click(within(screen.getByRole('navigation', { name: '시대 빠른 이동' })).getByRole('button', { name: /포로/ }));
+    const exileChart = screen.getByRole('region', { name: '포로 전용 역사 시간축' });
+    const undatedGroup = within(exileChart).getByRole('group', { name: '연도 미상 사건' });
+    expect(within(undatedGroup).getAllByRole('button')).toHaveLength(3);
+    await user.click(within(undatedGroup).getByRole('button', { name: /세 친구와 풀무불/ }));
+    const exileDetail = screen.getByRole('article', { name: '선택된 역사 항목 상세 정보' });
+    expect(within(exileDetail).getByRole('button', { name: /다니엘 3:16–28/ })).toBeInTheDocument();
+    await user.click(within(exileDetail).getByRole('button', { name: '상세 시트 닫기' }));
+
+    await user.click(within(screen.getByRole('navigation', { name: '시대 빠른 이동' })).getByRole('button', { name: /초대교회/ }));
+    const churchChart = screen.getByRole('region', { name: '초대교회 전용 역사 시간축' });
+    for (const id of ['item-first-journey', 'item-second-journey', 'item-third-journey', 'item-rome-journey', 'item-rome-custody']) {
+      const duration = churchChart.querySelector(`[data-item-id="${id}"]`)!;
+      expect(duration).not.toHaveClass('timeline-event-point');
+      expect(parseFloat((duration.querySelector('.timeline-bar-shape') as HTMLElement).style.width)).toBeGreaterThan(14);
+    }
+    expect(churchChart.querySelector('[data-item-id="event-pentecost"]')).toHaveClass('timeline-event-point');
 
     // 5) '📱 세로 읽기' 전환 -> 분열왕국 선택 -> 아모스 1:1 말씀 이동 -> '← 연대표' 복귀 시 세로 읽기 상태 그대로 유지!
     await user.click(screen.getByRole('button', { name: '📱 세로 읽기' }));

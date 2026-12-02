@@ -127,12 +127,40 @@ class HistoryDataPipelineTest(unittest.TestCase):
                     pathlib.Path(tf.name), self.sources, self.max_verses
                 )
 
+    def test_rejects_invalid_reflection_questions(self) -> None:
+        raw = json.loads(self.history_path.read_text(encoding="utf-8"))
+        event = next(item for item in raw["items"] if item["id"] == "event-red-sea")
+        for invalid in (" ", 1, None):
+            event["reflectionQuestionKo"] = invalid
+            with tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8") as tf:
+                json.dump(raw, tf, ensure_ascii=False)
+                tf.flush()
+                with self.assertRaisesRegex(ValueError, "reflectionQuestionKo"):
+                    validate_and_compile_history_data(pathlib.Path(tf.name), self.sources, self.max_verses)
+
+    def test_exile_and_return_events_and_mission_durations(self) -> None:
+        compiled = validate_and_compile_history_data(self.history_path, self.sources, self.max_verses)
+        by_id = {item["id"]: item for item in compiled["items"]}
+        for era, count in [("exile", 6), ("return_persian", 12)]:
+            events = [item for item in compiled["items"] if era in item["eraIds"] and item["category"] == "event"]
+            self.assertEqual(len(events), count)
+            self.assertTrue(all(item["passages"] for item in events))
+        for item_id in ["event-fiery-furnace", "event-nebuchadnezzar-restored", "event-dry-bones"]:
+            self.assertIn("연도 미상", by_id[item_id]["displayPeriodKo"])
+            self.assertEqual(by_id[item_id]["periodScale"], "uncertainty_window")
+        ordered = ["event-cyrus-decree", "event-altar-restored", "event-temple-foundation", "event-temple-work-resumed", "item-temple-complete", "event-ezra-return", "event-nehemiah-return"]
+        years = [by_id[item_id]["startYear"] for item_id in ordered]
+        self.assertEqual(years, sorted(years))
+        for item_id in ["item-first-journey", "item-second-journey", "item-third-journey", "item-rome-journey", "item-rome-custody"]:
+            self.assertEqual(by_id[item_id]["periodScale"], "actual_duration")
+
     def test_enforces_chronological_accuracy_and_duration_semantics(self) -> None:
         base_raw = json.loads(self.history_path.read_text(encoding="utf-8"))
         compiled = validate_and_compile_history_data(
             self.history_path, self.sources, self.max_verses
         )
         by_id = {it["id"]: it for it in compiled["items"]}
+        self.assertIn("두려움", by_id["event-red-sea"]["reflectionQuestionKo"])
 
         # 1) 아브라함과 요셉 동시대 분리 및 상대 슬롯 비겹침 검증
         abr = by_id["item-abraham"]

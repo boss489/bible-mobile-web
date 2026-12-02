@@ -3146,12 +3146,13 @@ input {
   background: #f4f0e7;
 }
 
-.timeline-patriarch-life .timeline-bar-shape {
+.timeline-patriarch-life .timeline-bar-shape,
+.timeline-ministry .timeline-bar-shape {
   border-radius: 16px;
   height: 24px;
 }
 
-.timeline-patriarch-event .timeline-bar-shape {
+.timeline-event-point .timeline-bar-shape {
   height: 14px;
   padding: 0;
   border: 2px solid #fffaf0;
@@ -3161,6 +3162,47 @@ input {
 
 .timeline-track-row:last-child {
   border-bottom: none;
+}
+
+.timeline-undated-events {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 12px 24px;
+  flex-shrink: 0;
+}
+
+.timeline-undated-event {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  font-size: 0.76rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.timeline-undated-event small {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-secondary);
+}
+
+.timeline-undated-event[aria-pressed='true'] {
+  outline: 2px solid var(--accent-primary);
+}
+
+.timeline-undated-dot {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #9a4d24;
 }
 
 .timeline-track-label-cell {

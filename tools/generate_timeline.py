@@ -313,6 +313,7 @@ def add_relative_item(
     divergent: str | None = None,
     contemporaries: list[str] | None = None,
     related: list[str] | None = None,
+    reflection: str | None = None,
 ) -> None:
     row: dict = {
         "id": item_id,
@@ -343,6 +344,8 @@ def add_relative_item(
         row["contemporaryItemIds"] = contemporaries
     if related:
         row["relatedItemIds"] = related
+    if reflection:
+        row["reflectionQuestionKo"] = reflection
     items.append(row)
 
 
@@ -628,21 +631,20 @@ add_relative_item(
 # =====================================================================
 add_relative_item(
     "item-exodus",
-    "출애굽 사건",
+    "애굽에서 나옴",
     "event",
     "exodus",
     13,
     1,
     "event",
     "출애굽 당해 단기 사건",
-    "열 재앙과 유월절 어린양 피로 구원받아 애굽에서 탈출하고 홍해를 건넌 구약 구속사의 중심 사건입니다(지속 기간이 아닌 발생 시점 사건).",
+    "유월절 밤 이후 이스라엘 백성이 애굽을 떠나 하나님이 인도하시는 길로 나섰습니다.",
     [
         ("EXOD.12.31-36", "유월절 밤 이스라엘 자손이 애굽에서 떠나온 출애굽 본문입니다."),
-        ("EXOD.14.21-22", "홍해가 갈라져 마른 땅으로 건넌 구원 사건입니다."),
     ],
     hypotheses="발생 연대 가설: 초기설 약 BC 1446년경(왕상 6:1 문자 역산) · 후기설 약 BC 1260년경(출 1:11 국고성 비정 고고학)",
-    divergent="기존에 BC 1450–1200년으로 넓게 표기되던 구간은 사건이 250년간 지속되었다는 뜻이 아니라 초기설과 후기설 사이의 발생 가능 연대 폭을 뜻합니다.",
     related=["item-moses", "item-aaron", "item-sinai"],
+    reflection="하나님은 백성을 어떤 처지에서 이끌어 내시며, 백성은 어떻게 길을 나섭니까?",
 )
 add_relative_item(
     "item-sinai",
@@ -656,26 +658,30 @@ add_relative_item(
     "출애굽 첫해 셋째 달 시내 광야 도착(출 19:1)부터 둘째 해 둘째 달 스무날 출발(민 10:11)까지 약 1년간 십계명·언약 체결 및 성막을 건립한 사건입니다.",
     [
         ("EXOD.19.1-6", "출애굽 후 셋째 달 시내산에 이르러 언약을 맺은 기록입니다."),
+        ("EXOD.20.1-17", "구원하신 백성에게 십계명을 주신 기록입니다."),
         ("EXOD.40.17", "출애굽 제2년 첫째 달 초하루에 성막이 세워진 기록입니다."),
         ("NUM.10.11-12", "제2년 둘째 달 스무날 시내 광야를 떠난 시점 기록입니다."),
     ],
     hypotheses="발생 연대 가설: 출애굽 시점 직후 약 1년 (초기설 BC 15세기 중엽 / 후기설 BC 13세기 중엽)",
     related=["item-moses", "item-aaron", "item-exodus"],
+    reflection="하나님이 구원하신 백성에게 바라시는 관계와 삶은 무엇입니까?",
 )
 add_relative_item(
     "event-manna", "만나와 메추라기", "event", "exodus", 13, 1,
     "event", "출애굽 후 · 시내산 도착 전",
     "광야에서 먹을 것이 없어 원망하던 백성에게 하나님이 만나와 메추라기를 공급하셨습니다.",
-    [("EXOD.16.13-18", "메추라기가 진을 덮고 아침에는 만나가 내려 백성이 거둔 기록입니다.")],
+    [("EXOD.16.1-18", "먹을 것이 없다는 원망 가운데 하나님이 공급하시고, 백성이 날마다 필요한 만큼 거두게 하신 기록입니다.")],
     related=["item-exodus", "item-moses"],
+    reflection="먹을 것이 없는 상황에서 하나님은 어떻게 공급하시며, 백성에게 무엇을 배우게 하십니까?",
 )
 add_relative_item(
     "event-golden-calf", "금송아지와 언약 갱신", "event", "exodus", 14, 1,
     "event", "시내산 체류 중",
     "백성이 금송아지를 만들었으나 모세의 중보 후 하나님이 언약을 새롭게 하셨습니다.",
-    [("EXOD.32.1-6", "백성이 금송아지를 만들어 제사를 드린 기록입니다."),
+    [("EXOD.32.1-14", "백성의 금송아지 제작과 모세의 중보 기도를 기록합니다."),
      ("EXOD.34.1-10", "새 돌판을 만들고 언약을 다시 세우신 기록입니다.")],
     related=["item-sinai", "item-moses", "item-aaron"],
+    reflection="백성은 기다림 속에서 무엇을 의지했고, 모세는 그들을 위해 어떻게 간구합니까?",
 )
 add_relative_item(
     "event-spies", "정탐꾼과 광야 40년", "event", "exodus", 15, 1,
@@ -684,6 +690,7 @@ add_relative_item(
     [("NUM.13.25-33", "정탐꾼들이 가나안에서 돌아와 보고한 기록입니다."),
      ("NUM.14.26-35", "광야에서 40년을 지내게 된 판결입니다.")],
     related=["item-moses"],
+    reflection="같은 땅을 본 사람들의 반응은 왜 달랐으며, 하나님은 무엇을 말씀하십니까?",
 )
 add_relative_item(
     "event-bronze-serpent", "놋뱀 사건", "event", "exodus", 15, 1,
@@ -691,6 +698,7 @@ add_relative_item(
     "불뱀에 물린 백성이 하나님의 명령에 따라 세운 놋뱀을 바라보고 살아났습니다.",
     [("NUM.21.4-9", "모세가 만든 놋뱀을 바라본 사람이 살아난 기록입니다.")],
     related=["item-moses"],
+    reflection="백성이 죄를 인정한 뒤 하나님은 어떤 살 길을 주시며, 백성에게 어떤 반응을 요구하십니까?",
 )
 add_relative_item(
     "event-moses-farewell", "모세의 고별과 여호수아 위임", "event", "exodus", 16, 1,
@@ -698,6 +706,7 @@ add_relative_item(
     "모세가 백성 앞에서 여호수아를 후계자로 세우고 가나안 입성을 앞둔 세대를 격려했습니다.",
     [("DEUT.31.1-8", "모세가 여호수아에게 담대히 백성을 인도하라고 명한 기록입니다.")],
     related=["item-moses", "item-joshua"],
+    reflection="새로운 길을 앞둔 백성과 여호수아에게 모세는 어떤 약속을 기억하게 합니까?",
 )
 add_relative_item(
     "item-moses",
@@ -747,17 +756,52 @@ add_relative_item(
 # =====================================================================
 # 2D. 정복·사사 시대 (Slots 17..25) — 본문 서사 순서 및 기록 수명·재임 연수 표시 (사사 간 억지 동시대 배제)
 # =====================================================================
+for item_id, name, slot, timing, ref, summary, question in [
+    ("event-moses-call", "모세를 부르심", 13, "출애굽 이전 · 호렙산", "EXOD.3.1-12", "하나님이 떨기나무 가운데서 모세를 부르시고, 고통받는 백성을 애굽에서 이끌어 내라고 보내셨습니다.", "백성의 고통을 보신 하나님은 어떻게 일하시며, 두려워하는 모세에게 무엇을 약속하십니까?"),
+    ("event-passover", "유월절", 13, "첫해 첫째 달 · 출애굽 전날 밤", "EXOD.12.1-14", "이스라엘 백성이 하나님의 말씀에 따라 어린양을 잡고 피를 문설주와 인방에 발랐으며, 하나님이 그 집들을 넘어가셨습니다.", "백성은 무엇을 믿고 행해야 했으며, 하나님은 이 날을 어떻게 기억하라고 하십니까?"),
+    ("event-red-sea", "홍해를 건넘", 13, "출애굽 후 · 시내산 도착 전", "EXOD.14.10-31", "애굽 군대와 바다 사이에서 두려워하던 백성에게 하나님이 길을 여셨고, 백성은 마른 땅으로 바다를 건넜습니다.", "두려움 속에서 백성은 어떻게 반응하며, 모세는 하나님의 구원을 어떻게 바라보게 합니까?"),
+    ("event-amalek", "아말렉과의 전투", 13, "첫해 · 르비딤", "EXOD.17.8-16", "여호수아가 아말렉과 싸우는 동안 모세가 손을 들었고, 아론과 훌이 모세의 손을 붙들었습니다.", "하나님의 도우심을 구하는 일에서 모세와 여호수아, 아론과 훌은 어떻게 함께합니까?"),
+    ("event-tabernacle", "성막을 세움", 14, "둘째 해 첫째 달 초하루", "EXOD.40.17-38", "모세가 성막을 세우자 구름이 회막을 덮고 여호와의 영광이 충만했으며, 구름이 백성의 여정을 인도했습니다.", "하나님이 백성 가운데 거하신다는 사실은 그들의 머묾과 떠남에 어떤 의미가 있습니까?"),
+    ("event-aaron-ordination", "아론과 아들들의 위임", 14, "시내산 · 성막을 세운 뒤", "LEV.8.1-13", "모세가 하나님의 명령에 따라 아론과 아들들을 회막 문에 세우고 씻기며 거룩한 옷을 입혔습니다.", "하나님을 섬기는 직분을 맡을 때 본문은 어떤 준비와 순종을 보여 줍니까?"),
+    ("event-miriam-death", "미리암의 죽음", 15, "광야 여정 말기 · 가데스", "NUM.20.1", "이스라엘 백성이 신 광야 가데스에 머물 때 미리암이 죽어 그곳에 장사되었습니다.", "민수기는 미리암의 죽음을 백성의 여정 가운데 어디에 기록합니까?"),
+    ("event-aaron-death", "아론의 죽음과 직분 계승", 15, "제40년 다섯째 달 · 호르산", "NUM.20.22-29", "모세가 아론의 옷을 벗겨 엘르아살에게 입혔고, 아론은 호르산에서 죽었습니다. 백성은 아론을 위해 애곡했습니다.", "아론의 죽음 앞에서 하나님은 제사장의 직분을 어떻게 다음 사람에게 이어가게 하십니까?"),
+    ("event-moses-death", "모세의 죽음", 16, "제40년 말 · 모압 땅", "DEUT.34.1-12", "모세가 느보산에서 약속의 땅을 바라본 뒤 120세에 죽었고, 백성은 모세를 위해 애곡했습니다.", "모세에게 보여 주신 땅과 여호수아에게 이어지는 사명에서 어떤 약속과 순종을 살필 수 있습니까?"),
+]:
+    add_relative_item(item_id, name, "event", "exodus", slot, 1, "event", timing, summary, [(ref, summary)], reflection=question)
+
+add_relative_item(
+    "event-joshua-commissioned", "여호수아를 후계자로 세움", "event", "exodus", 16, 1, "event", "제40년 · 모압에서",
+    "하나님이 여호수아를 후계자로 세우라고 명령하시자 모세가 제사장 엘르아살과 온 회중 앞에서 그에게 안수하고 사명을 맡겼습니다.",
+    [("NUM.27.18-23", "모세가 여호수아를 회중 앞에 세우고 안수하여 사명을 위임한 본문입니다.")],
+    related=["item-moses", "item-joshua"],
+)
+
+add_relative_item(
+    "item-miriam", "미리암", "prophet_priest", "exodus", 13, 3, "ministry", "출애굽의 찬양 · 광야 여정",
+    "홍해를 건넌 뒤 여인들과 함께 하나님을 찬양한 선지자이며, 광야 가데스에서 죽었습니다.",
+    [("EXOD.15.20-21", "미리암이 소고를 잡고 여인들과 함께 하나님의 승리를 찬양합니다."), ("NUM.20.1", "미리암의 죽음과 장사를 기록합니다.")],
+    role_label="선지자 · 구원의 찬양", related=["event-red-sea", "event-miriam-death"],
+)
+add_relative_item(
+    "item-caleb", "갈렙", "person", "exodus", 15, 2, "ministry", "가데스 정탐 · 약속을 신뢰함",
+    "가나안을 정탐한 뒤 여호수아와 함께 하나님의 약속을 믿고 백성에게 두려워하지 말라고 권했습니다.",
+    [("NUM.13.30", "갈렙이 백성을 안심시키며 그 땅으로 올라가자고 말합니다."), ("NUM.14.6-9", "여호수아와 갈렙이 하나님의 함께하심을 믿으라고 권합니다.")],
+    role_label="정탐꾼 · 약속을 신뢰한 사람", related=["event-spies", "item-joshua"],
+)
+
 add_relative_item(
     "item-joshua",
     "여호수아",
     "person",
-    "conquest_judges",
+    "conquest_judges,exodus",
     17,
     2,
     "ministry",
-    "가나안 정복·분배 영도 (본문 수명 110세)",
+    "출애굽 동역·후계자 위임 → 가나안 정복·분배 (본문 수명 110세)",
     "모세의 수종자로 훈련받은 뒤 요단강 도하, 가나안 정복 전쟁과 열두 지파 땅 분배, 세겜 언약 갱신을 이끌고 110세에 별세했습니다.",
     [
+        ("EXOD.17.8-13", "아말렉과 싸울 때 모세의 지시를 따라 전투를 이끈 기록입니다."),
+        ("NUM.27.18-23", "하나님이 모세에게 여호수아를 세워 회중 앞에서 위임하라고 하신 기록입니다."),
         ("JOSH.1.1-9", "모세 사후 가나안 입성 지도자로 세움받은 본문입니다."),
         ("JOSH.24.14-15", "세겜에서 오직 여호와만 섬기기로 언약을 갱신한 고별 연설입니다."),
         ("JOSH.24.29", "눈의 아들 여호수아가 110세에 별세했음을 기록한 구절입니다."),
@@ -1707,6 +1751,12 @@ add_dated_item(
     related=["item-persian-empire", "item-return"],
 )
 add_dated_item(
+    "event-cyrus-decree", "고레스의 귀환 칙령", "event", "return_persian", -538, -538,
+    [("EZRA.1.1-4", "고레스가 유다 백성의 귀환과 예루살렘 성전 재건을 허락한 칙령입니다.")],
+    "하나님이 고레스의 마음을 감동시키셨고, 고레스는 유다 백성이 예루살렘으로 돌아가 성전을 재건하도록 허락했습니다.",
+    precision="estimated", related=["item-cyrus", "item-return"],
+)
+add_dated_item(
     "item-return",
     "1차 귀환",
     "event",
@@ -2454,7 +2504,7 @@ add_dated_item(
     60,
     [("ACTS.27.22-25", "유라굴로 광풍 한가운데서 안심하라 외치며 하나님의 약속을 믿노라 증언한 항해 본문입니다."), ("ACTS.28.14-16", "멜리데 섬을 거쳐 마침내 로마에 입성한 기사입니다.")],
     "가이사랴를 출발해 유라굴로 태풍 난파와 멜리데 섬 겨울 체류를 거쳐 로마에 도착한 바울과 누가 일행의 항해 여정입니다.",
-    scale="point_or_brief",
+    scale="actual_duration",
     precision="estimated",
     display_period="약 AD 59–60년",
     related=["item-paul", "item-luke", "item-festus", "item-rome-custody"],
@@ -2598,6 +2648,50 @@ for item_id, name, era, year, ref, summary in [
         precision="estimated",
         hypotheses="본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다." if era == "united_kingdom" else None,
     )
+
+# 포로기의 연도 미상 사건은 해당 통치·사역 범위를 보존한다.
+for item_id, name, start, end, ref, summary, timing, related_ids in [
+    ("event-fiery-furnace", "세 친구와 풀무불", -605, -562, "DAN.3.16-28", "사드락과 메삭과 아벳느고가 금 신상에게 절하기를 거부해 풀무불에 던져졌으나, 하나님이 그들을 지키셨습니다.", "느부갓네살 재위 중 · 연도 미상", ["item-daniel", "item-nebuchadnezzar"]),
+    ("event-nebuchadnezzar-restored", "느부갓네살의 낮아짐과 회복", -605, -562, "DAN.4.28-37", "교만하던 느부갓네살이 낮아졌다가 지극히 높으신 하나님의 주권을 인정하고 왕위를 회복했습니다.", "느부갓네살 재위 중 · 연도 미상", ["item-daniel", "item-nebuchadnezzar"]),
+    ("event-dry-bones", "에스겔의 마른 뼈 환상", -593, -571, "EZEK.37.1-14", "하나님이 마른 뼈들이 살아나는 환상을 보여 주시며, 소망을 잃은 이스라엘을 회복하고 그 땅으로 인도하실 것을 약속하셨습니다.", "에스겔의 포로기 사역 중 · 연도 미상", ["item-ezekiel"]),
+]:
+    add_dated_item(
+        item_id, name, "event", "exile", start, end, [(ref, summary)], summary,
+        scale="uncertainty_window", precision="range", display_period=timing,
+        hypotheses="본문에 사건 연도가 없습니다. 통치자 재위 또는 선지자 사역 범위는 배치 가능한 범위이며 사건이 지속된 기간이 아닙니다.",
+        related=related_ids,
+    )
+
+for item_id, name, year, ref, summary, related_ids in [
+    ("event-altar-restored", "제단 재건과 제사 회복", -537, "EZRA.3.1-6", "귀환한 백성이 예수아와 스룹바벨의 인도로 제단을 세우고, 두려움 가운데서도 번제를 드리며 초막절을 지켰습니다.", ["item-return", "item-zerubbabel"]),
+    ("event-temple-foundation", "제2성전 기초를 놓음", -536, "EZRA.3.8-13", "귀환 공동체가 성전 기초를 놓자 백성은 하나님을 찬양했고, 이전 성전을 보았던 이들은 울며 반응했습니다.", ["item-zerubbabel", "item-temple-complete"]),
+    ("event-temple-work-resumed", "성전 재건 재개", -520, "EZRA.5.1-2", "주변의 방해로 중단되었던 성전 공사를 학개와 스가랴의 말씀에 힘입어 스룹바벨과 예수아가 다시 시작했습니다.", ["item-haggai", "item-zechariah", "item-zerubbabel", "item-temple-complete"]),
+    ("event-ezra-return", "에스라의 귀환", -458, "EZRA.7.6-10", "에스라가 아닥사스다 왕의 허락을 받고 공동체와 함께 예루살렘에 도착하여 율법을 연구하고 행하며 가르치는 일에 힘썼습니다.", ["item-ezra"]),
+    ("event-nehemiah-return", "느헤미야의 귀환", -445, "NEH.2.1-11", "느헤미야가 왕의 허락을 받아 예루살렘에 도착하고 무너진 성벽을 재건할 준비를 시작했습니다.", ["item-nehemiah", "event-wall-complete"]),
+    ("event-return-covenant", "백성의 회개와 언약 갱신", -445, "NEH.9.1-3", "율법을 들은 백성이 금식하며 죄를 자복했고, 지도자들과 공동체는 하나님의 율법을 따라 살기로 언약을 세웠습니다.", ["item-ezra", "item-nehemiah", "event-torah-reading"]),
+]:
+    add_dated_item(item_id, name, "event", "return_persian", year, year, [(ref, summary)], summary,
+                   precision="estimated", related=related_ids)
+
+next(item for item in items if item["id"] == "event-temple-work-resumed")["passages"].append(
+    passage("HAG.1.14-15", "다리오 제2년 여섯째 달에 성전 공사를 재개한 기록입니다.")
+)
+next(item for item in items if item["id"] == "event-return-covenant")["passages"].extend([
+    passage("NEH.9.38", "지도자들이 언약을 기록하고 인봉한 기록입니다."),
+    passage("NEH.10.28-39", "백성이 율법과 성전 섬김을 따르기로 약속한 내용입니다."),
+])
+
+# 같은 해의 귀환·완공·율법 낭독도 본문 순서로 나열한다.
+nehemiah_return = next(item for item in items if item["id"] == "event-nehemiah-return")
+items.remove(nehemiah_return)
+items.insert(next(index for index, item in enumerate(items) if item["id"] == "event-wall-complete"), nehemiah_return)
+for item_id, timing in {
+    "event-nehemiah-return": "약 BC 445년 · 니산월의 귀환 허락 이후",
+    "event-wall-complete": "약 BC 445년 · 엘룰월 25일",
+    "event-torah-reading": "약 BC 445년 · 일곱째 달 1일",
+    "event-return-covenant": "약 BC 445년 · 일곱째 달 24일 회개 집회와 뒤이은 언약 갱신",
+}.items():
+    next(item for item in items if item["id"] == item_id)["displayPeriodKo"] = timing
 
 # 남유다의 전환점을 왕 소개와 별개로 사건 행에도 표시한다.
 for item_id, name, start, end, ref, summary, related_ids, basis in [
@@ -3558,7 +3652,7 @@ OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(
     json.dumps(
         {
-            "contentVersion": "2026.12-v4",
+            "contentVersion": "2026.12-v6",
             "overviewNoticeKo": (
                 "왕정 이전(원역사·족장·출애굽·사사) 구간은 확정할 수 없는 개인 BC 연도 대신 성경 본문의 상대 순서와 기록 연수를 표시하며, "
                 "통일왕국 이후 구간은 사료 대조 비례 연도축(BC/AD 사이 0년 없음)으로 표시합니다. 발생 가능 연대 범위와 실제 활동 기간은 구분해 확인하세요."

@@ -1,5 +1,5 @@
 {
-  "contentVersion": "2026.12-v4",
+  "contentVersion": "2026.12-v6",
   "overviewNoticeKo": "왕정 이전(원역사·족장·출애굽·사사) 구간은 확정할 수 없는 개인 BC 연도 대신 성경 본문의 상대 순서와 기록 연수를 표시하며, 통일왕국 이후 구간은 사료 대조 비례 연도축(BC/AD 사이 0년 없음)으로 표시합니다. 발생 가능 연대 범위와 실제 활동 기간은 구분해 확인하세요.",
   "eras": [
     {
@@ -1638,7 +1638,7 @@
     },
     {
       "id": "item-exodus",
-      "nameKo": "출애굽 사건",
+      "nameKo": "애굽에서 나옴",
       "roleLabelKo": "역사적 사건",
       "category": "event",
       "eraIds": [
@@ -1653,17 +1653,12 @@
       "endYear": null,
       "relativeOrder": 13,
       "relativeSpan": 1,
-      "summaryKo": "열 재앙과 유월절 어린양 피로 구원받아 애굽에서 탈출하고 홍해를 건넌 구약 구속사의 중심 사건입니다(지속 기간이 아닌 발생 시점 사건).",
+      "summaryKo": "유월절 밤 이후 이스라엘 백성이 애굽을 떠나 하나님이 인도하시는 길로 나섰습니다.",
       "passages": [
         {
           "verseId": "EXOD.12.31-36",
           "titleKo": "출애굽기",
           "roleKo": "유월절 밤 이스라엘 자손이 애굽에서 떠나온 출애굽 본문입니다."
-        },
-        {
-          "verseId": "EXOD.14.21-22",
-          "titleKo": "출애굽기",
-          "roleKo": "홍해가 갈라져 마른 땅으로 건넌 구원 사건입니다."
         }
       ],
       "sourceIds": [
@@ -1671,12 +1666,12 @@
         "standard-biblical-intro"
       ],
       "dateHypothesesKo": "발생 연대 가설: 초기설 약 BC 1446년경(왕상 6:1 문자 역산) · 후기설 약 BC 1260년경(출 1:11 국고성 비정 고고학)",
-      "divergentViewsKo": "기존에 BC 1450–1200년으로 넓게 표기되던 구간은 사건이 250년간 지속되었다는 뜻이 아니라 초기설과 후기설 사이의 발생 가능 연대 폭을 뜻합니다.",
       "relatedItemIds": [
         "item-moses",
         "item-aaron",
         "item-sinai"
-      ]
+      ],
+      "reflectionQuestionKo": "하나님은 백성을 어떤 처지에서 이끌어 내시며, 백성은 어떻게 길을 나섭니까?"
     },
     {
       "id": "item-sinai",
@@ -1703,6 +1698,11 @@
           "roleKo": "출애굽 후 셋째 달 시내산에 이르러 언약을 맺은 기록입니다."
         },
         {
+          "verseId": "EXOD.20.1-17",
+          "titleKo": "출애굽기",
+          "roleKo": "구원하신 백성에게 십계명을 주신 기록입니다."
+        },
+        {
           "verseId": "EXOD.40.17",
           "titleKo": "출애굽기",
           "roleKo": "출애굽 제2년 첫째 달 초하루에 성막이 세워진 기록입니다."
@@ -1722,7 +1722,8 @@
         "item-moses",
         "item-aaron",
         "item-exodus"
-      ]
+      ],
+      "reflectionQuestionKo": "하나님이 구원하신 백성에게 바라시는 관계와 삶은 무엇입니까?"
     },
     {
       "id": "event-manna",
@@ -1744,9 +1745,9 @@
       "summaryKo": "광야에서 먹을 것이 없어 원망하던 백성에게 하나님이 만나와 메추라기를 공급하셨습니다.",
       "passages": [
         {
-          "verseId": "EXOD.16.13-18",
+          "verseId": "EXOD.16.1-18",
           "titleKo": "출애굽기",
-          "roleKo": "메추라기가 진을 덮고 아침에는 만나가 내려 백성이 거둔 기록입니다."
+          "roleKo": "먹을 것이 없다는 원망 가운데 하나님이 공급하시고, 백성이 날마다 필요한 만큼 거두게 하신 기록입니다."
         }
       ],
       "sourceIds": [
@@ -1756,7 +1757,8 @@
       "relatedItemIds": [
         "item-exodus",
         "item-moses"
-      ]
+      ],
+      "reflectionQuestionKo": "먹을 것이 없는 상황에서 하나님은 어떻게 공급하시며, 백성에게 무엇을 배우게 하십니까?"
     },
     {
       "id": "event-golden-calf",
@@ -1778,9 +1780,9 @@
       "summaryKo": "백성이 금송아지를 만들었으나 모세의 중보 후 하나님이 언약을 새롭게 하셨습니다.",
       "passages": [
         {
-          "verseId": "EXOD.32.1-6",
+          "verseId": "EXOD.32.1-14",
           "titleKo": "출애굽기",
-          "roleKo": "백성이 금송아지를 만들어 제사를 드린 기록입니다."
+          "roleKo": "백성의 금송아지 제작과 모세의 중보 기도를 기록합니다."
         },
         {
           "verseId": "EXOD.34.1-10",
@@ -1796,7 +1798,8 @@
         "item-sinai",
         "item-moses",
         "item-aaron"
-      ]
+      ],
+      "reflectionQuestionKo": "백성은 기다림 속에서 무엇을 의지했고, 모세는 그들을 위해 어떻게 간구합니까?"
     },
     {
       "id": "event-spies",
@@ -1834,7 +1837,8 @@
       ],
       "relatedItemIds": [
         "item-moses"
-      ]
+      ],
+      "reflectionQuestionKo": "같은 땅을 본 사람들의 반응은 왜 달랐으며, 하나님은 무엇을 말씀하십니까?"
     },
     {
       "id": "event-bronze-serpent",
@@ -1867,7 +1871,8 @@
       ],
       "relatedItemIds": [
         "item-moses"
-      ]
+      ],
+      "reflectionQuestionKo": "백성이 죄를 인정한 뒤 하나님은 어떤 살 길을 주시며, 백성에게 어떤 반응을 요구하십니까?"
     },
     {
       "id": "event-moses-farewell",
@@ -1901,7 +1906,8 @@
       "relatedItemIds": [
         "item-moses",
         "item-joshua"
-      ]
+      ],
+      "reflectionQuestionKo": "새로운 길을 앞둔 백성과 여호수아에게 모세는 어떤 약속을 기억하게 합니까?"
     },
     {
       "id": "item-moses",
@@ -2014,24 +2020,426 @@
       ]
     },
     {
-      "id": "item-joshua",
-      "nameKo": "여호수아",
-      "roleLabelKo": "정복기 지도자",
-      "category": "person",
+      "id": "event-moses-call",
+      "nameKo": "모세를 부르심",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
       "eraIds": [
-        "conquest_judges"
+        "exodus"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "출애굽 이전 · 호렙산",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 13,
+      "relativeSpan": 1,
+      "summaryKo": "하나님이 떨기나무 가운데서 모세를 부르시고, 고통받는 백성을 애굽에서 이끌어 내라고 보내셨습니다.",
+      "passages": [
+        {
+          "verseId": "EXOD.3.1-12",
+          "titleKo": "출애굽기",
+          "roleKo": "하나님이 떨기나무 가운데서 모세를 부르시고, 고통받는 백성을 애굽에서 이끌어 내라고 보내셨습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "reflectionQuestionKo": "백성의 고통을 보신 하나님은 어떻게 일하시며, 두려워하는 모세에게 무엇을 약속하십니까?"
+    },
+    {
+      "id": "event-passover",
+      "nameKo": "유월절",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "exodus"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "첫해 첫째 달 · 출애굽 전날 밤",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 13,
+      "relativeSpan": 1,
+      "summaryKo": "이스라엘 백성이 하나님의 말씀에 따라 어린양을 잡고 피를 문설주와 인방에 발랐으며, 하나님이 그 집들을 넘어가셨습니다.",
+      "passages": [
+        {
+          "verseId": "EXOD.12.1-14",
+          "titleKo": "출애굽기",
+          "roleKo": "이스라엘 백성이 하나님의 말씀에 따라 어린양을 잡고 피를 문설주와 인방에 발랐으며, 하나님이 그 집들을 넘어가셨습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "reflectionQuestionKo": "백성은 무엇을 믿고 행해야 했으며, 하나님은 이 날을 어떻게 기억하라고 하십니까?"
+    },
+    {
+      "id": "event-red-sea",
+      "nameKo": "홍해를 건넘",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "exodus"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "출애굽 후 · 시내산 도착 전",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 13,
+      "relativeSpan": 1,
+      "summaryKo": "애굽 군대와 바다 사이에서 두려워하던 백성에게 하나님이 길을 여셨고, 백성은 마른 땅으로 바다를 건넜습니다.",
+      "passages": [
+        {
+          "verseId": "EXOD.14.10-31",
+          "titleKo": "출애굽기",
+          "roleKo": "애굽 군대와 바다 사이에서 두려워하던 백성에게 하나님이 길을 여셨고, 백성은 마른 땅으로 바다를 건넜습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "reflectionQuestionKo": "두려움 속에서 백성은 어떻게 반응하며, 모세는 하나님의 구원을 어떻게 바라보게 합니까?"
+    },
+    {
+      "id": "event-amalek",
+      "nameKo": "아말렉과의 전투",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "exodus"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "첫해 · 르비딤",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 13,
+      "relativeSpan": 1,
+      "summaryKo": "여호수아가 아말렉과 싸우는 동안 모세가 손을 들었고, 아론과 훌이 모세의 손을 붙들었습니다.",
+      "passages": [
+        {
+          "verseId": "EXOD.17.8-16",
+          "titleKo": "출애굽기",
+          "roleKo": "여호수아가 아말렉과 싸우는 동안 모세가 손을 들었고, 아론과 훌이 모세의 손을 붙들었습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "reflectionQuestionKo": "하나님의 도우심을 구하는 일에서 모세와 여호수아, 아론과 훌은 어떻게 함께합니까?"
+    },
+    {
+      "id": "event-tabernacle",
+      "nameKo": "성막을 세움",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "exodus"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "둘째 해 첫째 달 초하루",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 14,
+      "relativeSpan": 1,
+      "summaryKo": "모세가 성막을 세우자 구름이 회막을 덮고 여호와의 영광이 충만했으며, 구름이 백성의 여정을 인도했습니다.",
+      "passages": [
+        {
+          "verseId": "EXOD.40.17-38",
+          "titleKo": "출애굽기",
+          "roleKo": "모세가 성막을 세우자 구름이 회막을 덮고 여호와의 영광이 충만했으며, 구름이 백성의 여정을 인도했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "reflectionQuestionKo": "하나님이 백성 가운데 거하신다는 사실은 그들의 머묾과 떠남에 어떤 의미가 있습니까?"
+    },
+    {
+      "id": "event-aaron-ordination",
+      "nameKo": "아론과 아들들의 위임",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "exodus"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "시내산 · 성막을 세운 뒤",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 14,
+      "relativeSpan": 1,
+      "summaryKo": "모세가 하나님의 명령에 따라 아론과 아들들을 회막 문에 세우고 씻기며 거룩한 옷을 입혔습니다.",
+      "passages": [
+        {
+          "verseId": "LEV.8.1-13",
+          "titleKo": "레위기",
+          "roleKo": "모세가 하나님의 명령에 따라 아론과 아들들을 회막 문에 세우고 씻기며 거룩한 옷을 입혔습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "reflectionQuestionKo": "하나님을 섬기는 직분을 맡을 때 본문은 어떤 준비와 순종을 보여 줍니까?"
+    },
+    {
+      "id": "event-miriam-death",
+      "nameKo": "미리암의 죽음",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "exodus"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "광야 여정 말기 · 가데스",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 15,
+      "relativeSpan": 1,
+      "summaryKo": "이스라엘 백성이 신 광야 가데스에 머물 때 미리암이 죽어 그곳에 장사되었습니다.",
+      "passages": [
+        {
+          "verseId": "NUM.20.1",
+          "titleKo": "민수기",
+          "roleKo": "이스라엘 백성이 신 광야 가데스에 머물 때 미리암이 죽어 그곳에 장사되었습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "reflectionQuestionKo": "민수기는 미리암의 죽음을 백성의 여정 가운데 어디에 기록합니까?"
+    },
+    {
+      "id": "event-aaron-death",
+      "nameKo": "아론의 죽음과 직분 계승",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "exodus"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "제40년 다섯째 달 · 호르산",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 15,
+      "relativeSpan": 1,
+      "summaryKo": "모세가 아론의 옷을 벗겨 엘르아살에게 입혔고, 아론은 호르산에서 죽었습니다. 백성은 아론을 위해 애곡했습니다.",
+      "passages": [
+        {
+          "verseId": "NUM.20.22-29",
+          "titleKo": "민수기",
+          "roleKo": "모세가 아론의 옷을 벗겨 엘르아살에게 입혔고, 아론은 호르산에서 죽었습니다. 백성은 아론을 위해 애곡했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "reflectionQuestionKo": "아론의 죽음 앞에서 하나님은 제사장의 직분을 어떻게 다음 사람에게 이어가게 하십니까?"
+    },
+    {
+      "id": "event-moses-death",
+      "nameKo": "모세의 죽음",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "exodus"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "제40년 말 · 모압 땅",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 16,
+      "relativeSpan": 1,
+      "summaryKo": "모세가 느보산에서 약속의 땅을 바라본 뒤 120세에 죽었고, 백성은 모세를 위해 애곡했습니다.",
+      "passages": [
+        {
+          "verseId": "DEUT.34.1-12",
+          "titleKo": "신명기",
+          "roleKo": "모세가 느보산에서 약속의 땅을 바라본 뒤 120세에 죽었고, 백성은 모세를 위해 애곡했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "reflectionQuestionKo": "모세에게 보여 주신 땅과 여호수아에게 이어지는 사명에서 어떤 약속과 순종을 살필 수 있습니까?"
+    },
+    {
+      "id": "event-joshua-commissioned",
+      "nameKo": "여호수아를 후계자로 세움",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "exodus"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "제40년 · 모압에서",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 16,
+      "relativeSpan": 1,
+      "summaryKo": "하나님이 여호수아를 후계자로 세우라고 명령하시자 모세가 제사장 엘르아살과 온 회중 앞에서 그에게 안수하고 사명을 맡겼습니다.",
+      "passages": [
+        {
+          "verseId": "NUM.27.18-23",
+          "titleKo": "민수기",
+          "roleKo": "모세가 여호수아를 회중 앞에 세우고 안수하여 사명을 위임한 본문입니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "item-moses",
+        "item-joshua"
+      ]
+    },
+    {
+      "id": "item-miriam",
+      "nameKo": "미리암",
+      "roleLabelKo": "선지자 · 구원의 찬양",
+      "category": "prophet_priest",
+      "eraIds": [
+        "exodus"
       ],
       "recordType": "biblical_record",
       "periodKind": "ministry",
       "periodScale": "relative_sequence",
       "datePrecision": "undetermined",
-      "displayPeriodKo": "가나안 정복·분배 영도 (본문 수명 110세)",
+      "displayPeriodKo": "출애굽의 찬양 · 광야 여정",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 13,
+      "relativeSpan": 3,
+      "summaryKo": "홍해를 건넌 뒤 여인들과 함께 하나님을 찬양한 선지자이며, 광야 가데스에서 죽었습니다.",
+      "passages": [
+        {
+          "verseId": "EXOD.15.20-21",
+          "titleKo": "출애굽기",
+          "roleKo": "미리암이 소고를 잡고 여인들과 함께 하나님의 승리를 찬양합니다."
+        },
+        {
+          "verseId": "NUM.20.1",
+          "titleKo": "민수기",
+          "roleKo": "미리암의 죽음과 장사를 기록합니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "event-red-sea",
+        "event-miriam-death"
+      ]
+    },
+    {
+      "id": "item-caleb",
+      "nameKo": "갈렙",
+      "roleLabelKo": "정탐꾼 · 약속을 신뢰한 사람",
+      "category": "person",
+      "eraIds": [
+        "exodus"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "ministry",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "가데스 정탐 · 약속을 신뢰함",
+      "startYear": null,
+      "endYear": null,
+      "relativeOrder": 15,
+      "relativeSpan": 2,
+      "summaryKo": "가나안을 정탐한 뒤 여호수아와 함께 하나님의 약속을 믿고 백성에게 두려워하지 말라고 권했습니다.",
+      "passages": [
+        {
+          "verseId": "NUM.13.30",
+          "titleKo": "민수기",
+          "roleKo": "갈렙이 백성을 안심시키며 그 땅으로 올라가자고 말합니다."
+        },
+        {
+          "verseId": "NUM.14.6-9",
+          "titleKo": "민수기",
+          "roleKo": "여호수아와 갈렙이 하나님의 함께하심을 믿으라고 권합니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro"
+      ],
+      "relatedItemIds": [
+        "event-spies",
+        "item-joshua"
+      ]
+    },
+    {
+      "id": "item-joshua",
+      "nameKo": "여호수아",
+      "roleLabelKo": "정복기 지도자",
+      "category": "person",
+      "eraIds": [
+        "conquest_judges",
+        "exodus"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "ministry",
+      "periodScale": "relative_sequence",
+      "datePrecision": "undetermined",
+      "displayPeriodKo": "출애굽 동역·후계자 위임 → 가나안 정복·분배 (본문 수명 110세)",
       "startYear": null,
       "endYear": null,
       "relativeOrder": 17,
       "relativeSpan": 2,
       "summaryKo": "모세의 수종자로 훈련받은 뒤 요단강 도하, 가나안 정복 전쟁과 열두 지파 땅 분배, 세겜 언약 갱신을 이끌고 110세에 별세했습니다.",
       "passages": [
+        {
+          "verseId": "EXOD.17.8-13",
+          "titleKo": "출애굽기",
+          "roleKo": "아말렉과 싸울 때 모세의 지시를 따라 전투를 이끈 기록입니다."
+        },
+        {
+          "verseId": "NUM.27.18-23",
+          "titleKo": "민수기",
+          "roleKo": "하나님이 모세에게 여호수아를 세워 회중 앞에서 위임하라고 하신 기록입니다."
+        },
         {
           "verseId": "JOSH.1.1-9",
           "titleKo": "여호수아",
@@ -4952,6 +5360,39 @@
       ]
     },
     {
+      "id": "event-cyrus-decree",
+      "nameKo": "고레스의 귀환 칙령",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "return_persian"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 538년",
+      "startYear": -538,
+      "endYear": -538,
+      "summaryKo": "하나님이 고레스의 마음을 감동시키셨고, 고레스는 유다 백성이 예루살렘으로 돌아가 성전을 재건하도록 허락했습니다.",
+      "passages": [
+        {
+          "verseId": "EZRA.1.1-4",
+          "titleKo": "에스라",
+          "roleKo": "고레스가 유다 백성의 귀환과 예루살렘 성전 재건을 허락한 칙령입니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "relatedItemIds": [
+        "item-cyrus",
+        "item-return"
+      ]
+    },
+    {
       "id": "item-return",
       "nameKo": "1차 귀환",
       "roleLabelKo": "역사적 사건",
@@ -6863,7 +7304,7 @@
       ],
       "recordType": "biblical_record",
       "periodKind": "event",
-      "periodScale": "point_or_brief",
+      "periodScale": "actual_duration",
       "datePrecision": "estimated",
       "displayPeriodKo": "약 AD 59–60년",
       "startYear": 59,
@@ -9214,6 +9655,39 @@
       ]
     },
     {
+      "id": "event-nehemiah-return",
+      "nameKo": "느헤미야의 귀환",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "return_persian"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 445년 · 니산월의 귀환 허락 이후",
+      "startYear": -445,
+      "endYear": -445,
+      "summaryKo": "느헤미야가 왕의 허락을 받아 예루살렘에 도착하고 무너진 성벽을 재건할 준비를 시작했습니다.",
+      "passages": [
+        {
+          "verseId": "NEH.2.1-11",
+          "titleKo": "느헤미야",
+          "roleKo": "느헤미야가 왕의 허락을 받아 예루살렘에 도착하고 무너진 성벽을 재건할 준비를 시작했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "relatedItemIds": [
+        "item-nehemiah",
+        "event-wall-complete"
+      ]
+    },
+    {
       "id": "event-wall-complete",
       "nameKo": "예루살렘 성벽 완공",
       "roleLabelKo": "역사적 사건",
@@ -9225,7 +9699,7 @@
       "periodKind": "event",
       "periodScale": "point_or_brief",
       "datePrecision": "estimated",
-      "displayPeriodKo": "약 BC 445년",
+      "displayPeriodKo": "약 BC 445년 · 엘룰월 25일",
       "startYear": -445,
       "endYear": -445,
       "summaryKo": "느헤미야가 이끈 공동체가 52일 만에 성벽을 완공했습니다.",
@@ -9254,7 +9728,7 @@
       "periodKind": "event",
       "periodScale": "point_or_brief",
       "datePrecision": "estimated",
-      "displayPeriodKo": "약 BC 445년",
+      "displayPeriodKo": "약 BC 445년 · 일곱째 달 1일",
       "startYear": -445,
       "endYear": -445,
       "summaryKo": "에스라가 율법을 낭독하고 레위인들이 백성에게 그 뜻을 설명했습니다.",
@@ -9443,6 +9917,289 @@
         "biblical-internal-text",
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
+      ]
+    },
+    {
+      "id": "event-fiery-furnace",
+      "nameKo": "세 친구와 풀무불",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "exile"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "uncertainty_window",
+      "datePrecision": "range",
+      "displayPeriodKo": "느부갓네살 재위 중 · 연도 미상",
+      "startYear": -605,
+      "endYear": -562,
+      "summaryKo": "사드락과 메삭과 아벳느고가 금 신상에게 절하기를 거부해 풀무불에 던져졌으나, 하나님이 그들을 지키셨습니다.",
+      "passages": [
+        {
+          "verseId": "DAN.3.16-28",
+          "titleKo": "다니엘",
+          "roleKo": "사드락과 메삭과 아벳느고가 금 신상에게 절하기를 거부해 풀무불에 던져졌으나, 하나님이 그들을 지키셨습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "dateHypothesesKo": "본문에 사건 연도가 없습니다. 통치자 재위 또는 선지자 사역 범위는 배치 가능한 범위이며 사건이 지속된 기간이 아닙니다.",
+      "relatedItemIds": [
+        "item-daniel",
+        "item-nebuchadnezzar"
+      ]
+    },
+    {
+      "id": "event-nebuchadnezzar-restored",
+      "nameKo": "느부갓네살의 낮아짐과 회복",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "exile"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "uncertainty_window",
+      "datePrecision": "range",
+      "displayPeriodKo": "느부갓네살 재위 중 · 연도 미상",
+      "startYear": -605,
+      "endYear": -562,
+      "summaryKo": "교만하던 느부갓네살이 낮아졌다가 지극히 높으신 하나님의 주권을 인정하고 왕위를 회복했습니다.",
+      "passages": [
+        {
+          "verseId": "DAN.4.28-37",
+          "titleKo": "다니엘",
+          "roleKo": "교만하던 느부갓네살이 낮아졌다가 지극히 높으신 하나님의 주권을 인정하고 왕위를 회복했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "dateHypothesesKo": "본문에 사건 연도가 없습니다. 통치자 재위 또는 선지자 사역 범위는 배치 가능한 범위이며 사건이 지속된 기간이 아닙니다.",
+      "relatedItemIds": [
+        "item-daniel",
+        "item-nebuchadnezzar"
+      ]
+    },
+    {
+      "id": "event-dry-bones",
+      "nameKo": "에스겔의 마른 뼈 환상",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "exile"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "uncertainty_window",
+      "datePrecision": "range",
+      "displayPeriodKo": "에스겔의 포로기 사역 중 · 연도 미상",
+      "startYear": -593,
+      "endYear": -571,
+      "summaryKo": "하나님이 마른 뼈들이 살아나는 환상을 보여 주시며, 소망을 잃은 이스라엘을 회복하고 그 땅으로 인도하실 것을 약속하셨습니다.",
+      "passages": [
+        {
+          "verseId": "EZEK.37.1-14",
+          "titleKo": "에스겔",
+          "roleKo": "하나님이 마른 뼈들이 살아나는 환상을 보여 주시며, 소망을 잃은 이스라엘을 회복하고 그 땅으로 인도하실 것을 약속하셨습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "dateHypothesesKo": "본문에 사건 연도가 없습니다. 통치자 재위 또는 선지자 사역 범위는 배치 가능한 범위이며 사건이 지속된 기간이 아닙니다.",
+      "relatedItemIds": [
+        "item-ezekiel"
+      ]
+    },
+    {
+      "id": "event-altar-restored",
+      "nameKo": "제단 재건과 제사 회복",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "return_persian"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 537년",
+      "startYear": -537,
+      "endYear": -537,
+      "summaryKo": "귀환한 백성이 예수아와 스룹바벨의 인도로 제단을 세우고, 두려움 가운데서도 번제를 드리며 초막절을 지켰습니다.",
+      "passages": [
+        {
+          "verseId": "EZRA.3.1-6",
+          "titleKo": "에스라",
+          "roleKo": "귀환한 백성이 예수아와 스룹바벨의 인도로 제단을 세우고, 두려움 가운데서도 번제를 드리며 초막절을 지켰습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "relatedItemIds": [
+        "item-return",
+        "item-zerubbabel"
+      ]
+    },
+    {
+      "id": "event-temple-foundation",
+      "nameKo": "제2성전 기초를 놓음",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "return_persian"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 536년",
+      "startYear": -536,
+      "endYear": -536,
+      "summaryKo": "귀환 공동체가 성전 기초를 놓자 백성은 하나님을 찬양했고, 이전 성전을 보았던 이들은 울며 반응했습니다.",
+      "passages": [
+        {
+          "verseId": "EZRA.3.8-13",
+          "titleKo": "에스라",
+          "roleKo": "귀환 공동체가 성전 기초를 놓자 백성은 하나님을 찬양했고, 이전 성전을 보았던 이들은 울며 반응했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "relatedItemIds": [
+        "item-zerubbabel",
+        "item-temple-complete"
+      ]
+    },
+    {
+      "id": "event-temple-work-resumed",
+      "nameKo": "성전 재건 재개",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "return_persian"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 520년",
+      "startYear": -520,
+      "endYear": -520,
+      "summaryKo": "주변의 방해로 중단되었던 성전 공사를 학개와 스가랴의 말씀에 힘입어 스룹바벨과 예수아가 다시 시작했습니다.",
+      "passages": [
+        {
+          "verseId": "EZRA.5.1-2",
+          "titleKo": "에스라",
+          "roleKo": "주변의 방해로 중단되었던 성전 공사를 학개와 스가랴의 말씀에 힘입어 스룹바벨과 예수아가 다시 시작했습니다."
+        },
+        {
+          "verseId": "HAG.1.14-15",
+          "titleKo": "학개",
+          "roleKo": "다리오 제2년 여섯째 달에 성전 공사를 재개한 기록입니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "relatedItemIds": [
+        "item-haggai",
+        "item-zechariah",
+        "item-zerubbabel",
+        "item-temple-complete"
+      ]
+    },
+    {
+      "id": "event-ezra-return",
+      "nameKo": "에스라의 귀환",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "return_persian"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 458년",
+      "startYear": -458,
+      "endYear": -458,
+      "summaryKo": "에스라가 아닥사스다 왕의 허락을 받고 공동체와 함께 예루살렘에 도착하여 율법을 연구하고 행하며 가르치는 일에 힘썼습니다.",
+      "passages": [
+        {
+          "verseId": "EZRA.7.6-10",
+          "titleKo": "에스라",
+          "roleKo": "에스라가 아닥사스다 왕의 허락을 받고 공동체와 함께 예루살렘에 도착하여 율법을 연구하고 행하며 가르치는 일에 힘썼습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "relatedItemIds": [
+        "item-ezra"
+      ]
+    },
+    {
+      "id": "event-return-covenant",
+      "nameKo": "백성의 회개와 언약 갱신",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "return_persian"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 445년 · 일곱째 달 24일 회개 집회와 뒤이은 언약 갱신",
+      "startYear": -445,
+      "endYear": -445,
+      "summaryKo": "율법을 들은 백성이 금식하며 죄를 자복했고, 지도자들과 공동체는 하나님의 율법을 따라 살기로 언약을 세웠습니다.",
+      "passages": [
+        {
+          "verseId": "NEH.9.1-3",
+          "titleKo": "느헤미야",
+          "roleKo": "율법을 들은 백성이 금식하며 죄를 자복했고, 지도자들과 공동체는 하나님의 율법을 따라 살기로 언약을 세웠습니다."
+        },
+        {
+          "verseId": "NEH.9.38",
+          "titleKo": "느헤미야",
+          "roleKo": "지도자들이 언약을 기록하고 인봉한 기록입니다."
+        },
+        {
+          "verseId": "NEH.10.28-39",
+          "titleKo": "느헤미야",
+          "roleKo": "백성이 율법과 성전 섬김을 따르기로 약속한 내용입니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "relatedItemIds": [
+        "item-ezra",
+        "item-nehemiah",
+        "event-torah-reading"
       ]
     },
     {

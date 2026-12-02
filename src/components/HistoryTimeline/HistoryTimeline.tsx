@@ -744,14 +744,16 @@ export function HistoryTimeline({
   const handleSelectItem = (item: TimelineItem, shouldScroll = false) => {
     setSelection({ kind: 'item', id: item.id });
     setIsDetailSheetOpen(true);
-    if (item.eraIds[0]) {
-      setActiveEraId(item.eraIds[0]);
+    const itemEraId = activeChronicle.kind === 'era' && item.eraIds.includes(activeChronicle.id)
+      ? activeChronicle.id : item.eraIds[0];
+    if (itemEraId) {
+      setActiveEraId(itemEraId);
       if (
         displayMode === 'era' &&
         activeChronicle.kind === 'era' &&
         !item.eraIds.includes(activeChronicle.id)
       ) {
-        setActiveChronicle({ kind: 'era', id: item.eraIds[0] });
+        setActiveChronicle({ kind: 'era', id: itemEraId });
       }
     }
     if (shouldScroll && displayMode === 'all') {
@@ -803,7 +805,7 @@ export function HistoryTimeline({
     selection?.kind === 'era'
       ? erasById.get(selection.id) ?? null
       : selectedItem?.eraIds[0]
-        ? erasById.get(selectedItem.eraIds[0]) ?? null
+        ? erasById.get(activeEraId && selectedItem.eraIds.includes(activeEraId) ? activeEraId : selectedItem.eraIds[0]) ?? null
         : activeChronicle.kind === 'era'
           ? erasById.get(activeChronicle.id) ?? null
           : null;

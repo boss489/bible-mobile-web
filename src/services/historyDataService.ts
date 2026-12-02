@@ -511,9 +511,10 @@ export const ERA_CUSTOM_TRACKS: Readonly<Record<HistoryEraId, readonly EraCustom
     { key: 'pat_joseph', labelKo: '요셉 (4대)', subLabelKo: '애굽 총리 · 창 30–50장', color: '#4c6f94' },
   ],
   exodus: [
-    { key: 'exo_events', labelKo: '출애굽 중요 사건', subLabelKo: '구원·언약·광야', color: '#9a4d24' },
-    { key: 'exo_moses', labelKo: '모세 (인도자)', subLabelKo: '광야 40년', color: '#2c6252' },
-    { key: 'exo_aaron', labelKo: '아론 · 제사장', subLabelKo: '초대 대제사장', color: '#8f6b3e' },
+    { key: 'exo_events', labelKo: '주요 사건', subLabelKo: '구원 · 언약 · 광야 여정', color: '#9a4d24' },
+    { key: 'exo_moses', labelKo: '모세', subLabelKo: '백성의 인도자 · 약 80–120세', color: '#2c6252' },
+    { key: 'exo_aaron', labelKo: '아론', subLabelKo: '대변자 · 초대 대제사장', color: '#8f6b3e' },
+    { key: 'exo_joshua', labelKo: '여호수아', subLabelKo: '동역자에서 후계자로', color: '#4c6f94' },
   ],
   conquest_judges: [
     { key: 'jud_events', labelKo: '정복·사사 중요 사건', subLabelKo: '입성·정복·회복', color: '#9a4d24' },
@@ -587,6 +588,7 @@ const EARLY_CHURCH_PERSON_TRACKS: Record<string, string> = {
 };
 
 function isVisibleEraItem(eraId: HistoryEraId, item: TimelineItem): boolean {
+  if (eraId === 'exodus' && (item.id === 'item-miriam' || item.id === 'item-caleb')) return false;
   if (eraId === 'jesus_life') {
     return item.category === 'event' || item.category === 'ruler' || item.category === 'polity';
   }
@@ -613,9 +615,9 @@ export function resolveEraCustomTrackDef(
       return byKey(PATRIARCH_CHRONOLOGY[item.id]?.trackKey ?? 'pat_abraham');
     }
     case 'exodus': {
-      if (item.id === 'item-moses' || item.category === 'person') return byKey('exo_moses');
-      if (item.category === 'prophet_priest') return byKey('exo_aaron');
-      return byKey('exo_events');
+      if (['item-aaron', 'event-golden-calf', 'event-aaron-ordination', 'event-aaron-death'].includes(item.id)) return byKey('exo_aaron');
+      if (['item-joshua', 'event-amalek', 'event-spies', 'event-joshua-commissioned'].includes(item.id)) return byKey('exo_joshua');
+      return byKey('exo_moses');
     }
     case 'conquest_judges': {
       if (item.category === 'event') return byKey('jud_events');
@@ -840,6 +842,7 @@ export interface DedicatedEraChartLayout {
   ticks: AxisTick[];
   scaleBreaks: EraScaleBreakMark[];
   tracks: PackedEraCustomTrack[];
+  undatedItems: TimelineItem[];
   yearOrOrderToX: (year: number | null, relativeOrder?: number) => number;
   spanToGeometry: (
     startYear: number | null,
@@ -850,6 +853,23 @@ export interface DedicatedEraChartLayout {
 }
 
 const ERA_ZOOM_FACTORS = [0.76, 1.0, 1.32, 1.72, 2.25] as const;
+
+const EXODUS_JOURNEY_STAGES = ['애굽 · 부르심', '출애굽 · 구원', '시내산 · 언약', '광야 · 훈련', '모압 · 계승'] as const;
+
+// 여정 단계 안의 서사 위치이며, 실제 경과 연수나 인물의 전체 생애 길이가 아니다.
+const EXODUS_JOURNEY_POSITIONS: Record<string, readonly [number, number]> = {
+  'event-moses-call': [0.35, 0.35], 'event-passover': [1.1, 1.1],
+  'item-exodus': [1.3, 1.3], 'event-red-sea': [1.5, 1.5],
+  'event-manna': [1.7, 1.7], 'event-amalek': [1.88, 1.88],
+  'item-sinai': [2.1, 2.1], 'event-golden-calf': [2.35, 2.35],
+  'event-tabernacle': [2.7, 2.7], 'event-aaron-ordination': [2.85, 2.85],
+  'event-spies': [3.1, 3.1], 'event-miriam-death': [3.65, 3.65],
+  'event-aaron-death': [3.8, 3.8], 'event-bronze-serpent': [3.93, 3.93],
+  'event-moses-farewell': [4.35, 4.35], 'event-moses-death': [4.8, 4.8],
+  'event-joshua-commissioned': [4.15, 4.15],
+  'item-moses': [0.35, 4.8], 'item-aaron': [0.55, 3.8],
+  'item-joshua': [1.88, 5],
+};
 
 // 창 21:5; 25:26; 41:46; 45:6; 47:9의 나이·연수를 아브라함 출생 기준으로 연결한다.
 const PATRIARCH_CHRONOLOGY: Record<string, { start: number; end: number; trackKey: string }> = {
@@ -892,6 +912,23 @@ export const JESUS_EVENT_ORDER = [
   'event-pilate-trial', 'item-crucifixion', 'event-resurrection', 'event-emmaus', 'event-ascension',
 ];
 
+const ERA_EVENT_ORDER_GROUPS: Partial<Record<HistoryEraId, readonly (readonly string[])[]>> = {
+  patriarchs: [['event-jacob-israel', 'event-jacob-esau-reunion']],
+  divided_kingdom: [['event-jehu', 'event-athaliah-coup']],
+  return_persian: [
+    ['event-cyrus-decree', 'item-return'],
+    ['event-nehemiah-return', 'event-wall-complete', 'event-torah-reading', 'event-return-covenant'],
+  ],
+  jesus_life: [JESUS_EVENT_ORDER],
+  early_church: [['item-council', 'item-second-journey']],
+};
+
+const EXILE_UNDATED_EVENT_IDS = new Set(['event-fiery-furnace', 'event-nebuchadnezzar-restored', 'event-dry-bones']);
+
+function findEventOrder(eraId: HistoryEraId, itemId: string): readonly string[] | undefined {
+  return ERA_EVENT_ORDER_GROUPS[eraId]?.find((group) => group.includes(itemId));
+}
+
 export function buildDedicatedEraChartLayout(
   era: TimelineEra,
   allItems: readonly TimelineItem[],
@@ -931,6 +968,17 @@ export function buildDedicatedEraChartLayout(
       const last = end ?? slotYears[(relativeOrder ?? 5) + (relativeSpan ?? 1) - 1] ?? first;
       return { x: toX(first), width: Math.max(MIN_BAR_VISUAL_PX, toX(last) - toX(first)), clippedLeft: false, clippedRight: false };
     };
+  } else if (era.id === 'exodus') {
+    innerWidth = Math.round(1080 * zFactor);
+    const toX = (position: number) => leftPad + position / 5 * innerWidth;
+    ticks = EXODUS_JOURNEY_STAGES.map((stage, index) => ({ year: index + 13, x: toX(index + 0.5), label: stage }));
+    mapPoint = (position, relativeOrder) => toX(position ?? Math.max(0, Math.min(4, (relativeOrder ?? 13) - 12)));
+    mapSpan = (start, end, relativeOrder, relativeSpan) => {
+      const first = start ?? Math.max(0, Math.min(4, (relativeOrder ?? 13) - 12));
+      const last = end ?? Math.min(5, first + (relativeSpan ?? 1));
+      return { x: toX(first), width: Math.max(MIN_BAR_VISUAL_PX, toX(last) - toX(first)), clippedLeft: false, clippedRight: false };
+    };
+    scaleBreaks.push({ x: toX(3.5), labelKo: '긴 광야 여정 압축 · 실제 연수와 비례하지 않음' });
   } else if (!numericSpec && era.relativeRange) {
     const [slotMin, slotMax] = era.relativeRange;
     const slotCount = Math.max(1, slotMax - slotMin + 1);
@@ -1073,14 +1121,16 @@ export function buildDedicatedEraChartLayout(
     };
   }
 
+  const undatedItems = era.id === 'exile' ? eraItems.filter((item) => EXILE_UNDATED_EVENT_IDS.has(item.id)) : [];
   const canvasWidth = leftPad + innerWidth + rightPad;
   const trackDefs = ERA_CUSTOM_TRACKS[era.id];
   const bucketMap = new Map<string, TimelineItem[]>();
   for (const d of trackDefs) bucketMap.set(d.key, []);
 
   for (const item of eraItems) {
+    if (undatedItems.includes(item)) continue;
     const tDef = resolveEraCustomTrackDef(era.id, item);
-    bucketMap.get(tDef.key)?.push(item);
+    bucketMap.get(era.id === 'exodus' && item.category === 'event' ? 'exo_events' : tDef.key)?.push(item);
   }
 
   // 항목이 존재하는 맞춤 행만 노출하되, 필터로 인해 모두 비었으면 첫 행 유지
@@ -1090,7 +1140,9 @@ export function buildDedicatedEraChartLayout(
   const packedTracks: PackedEraCustomTrack[] = effectiveDefs.map((def) => {
     const groupItems = bucketMap.get(def.key) ?? [];
     const measured = groupItems.map((item) => {
+      const itemTrack = era.id === 'exodus' ? resolveEraCustomTrackDef(era.id, item) : def;
       const genealogy = era.id === 'patriarchs' ? PATRIARCH_CHRONOLOGY[item.id] : undefined;
+      const journey = era.id === 'exodus' ? EXODUS_JOURNEY_POSITIONS[item.id] : undefined;
       const label = genealogy && item.category === 'person'
         ? `${item.nameKo} (${genealogy.end - genealogy.start}세)`
         : item.shortLabelKo ?? item.nameKo;
@@ -1098,35 +1150,39 @@ export function buildDedicatedEraChartLayout(
         ? label.replace(/^(?:남유다|유다|북이스라엘)\s+|\s*\((?:남유다|북이스라엘)(?: 왕)?\)$/g, '')
         : label;
       const geom = mapSpan(
-        genealogy?.start ?? item.startYear,
-        genealogy?.end ?? item.endYear,
+        genealogy?.start ?? journey?.[0] ?? item.startYear,
+        genealogy?.end ?? journey?.[1] ?? item.endYear,
         item.relativeOrder,
         item.relativeSpan,
       );
+      const eventOrder = findEventOrder(era.id, item.id);
       const sameSlotEvents =
-        (era.id === 'exodus' || era.id === 'conquest_judges') && item.category === 'event'
+        era.id === 'conquest_judges' && item.category === 'event'
           ? groupItems.filter((candidate) =>
               candidate.category === 'event' && candidate.relativeOrder === item.relativeOrder,
             )
-          : era.id === 'jesus_life' && item.category === 'event' && item.startYear !== null
-            ? eraItems
-                .filter((candidate) => candidate.category === 'event' && candidate.startYear === item.startYear)
-                .sort((a, b) => JESUS_EVENT_ORDER.indexOf(a.id) - JESUS_EVENT_ORDER.indexOf(b.id))
+          : eventOrder
+            ? eraItems.filter((candidate) => eventOrder.includes(candidate.id) &&
+                candidate.startYear === item.startYear &&
+                (!genealogy || PATRIARCH_CHRONOLOGY[candidate.id]?.start === genealogy.start))
+                .sort((a, b) => eventOrder.indexOf(a.id) - eventOrder.indexOf(b.id))
           : [];
       const barX = sameSlotEvents.length > 1
         ? geom.x + Math.round(
-            (era.id === 'jesus_life' ? mapPoint((item.startYear ?? 0) + 1) - geom.x : geom.width)
+            (eventOrder ? mapPoint((genealogy?.start ?? item.startYear ?? 0) + 1) - geom.x : geom.width)
             * 0.75 * sameSlotEvents.indexOf(item) / (sameSlotEvents.length - 1),
           )
         : geom.x;
-      const barWidth =
-        (era.id === 'jesus_life' && item.category === 'event') ||
-        (genealogy && item.category === 'event') || item.periodScale === 'point_or_brief' ||
-        (item.category === 'event' &&
-          item.datePrecision === 'undetermined' &&
-          (item.relativeSpan ?? 1) <= 1)
-          ? genealogy ? 14 : Math.min(26, Math.max(MIN_BAR_VISUAL_PX, geom.width))
-          : Math.max(MIN_BAR_VISUAL_PX, geom.width);
+      // 실제 활동 기간은 종료 연도의 경계에서 끝내어 다음 활동과 겹치지 않는다.
+      const durationWidth = numericSpec && item.category === 'event' && item.periodScale === 'actual_duration' &&
+        item.startYear !== null && item.endYear !== null && item.endYear > item.startYear
+        ? Math.max(1, mapPoint(Math.min(item.endYear, numericSpec.domainEndYear + 1)) - barX)
+        : null;
+      const barWidth = durationWidth ?? (item.category === 'event' && item.periodScale !== 'actual_duration'
+        ? 14
+        : item.periodScale === 'point_or_brief'
+          ? Math.min(26, Math.max(MIN_BAR_VISUAL_PX, geom.width))
+          : Math.max(MIN_BAR_VISUAL_PX, geom.width));
 
       const prefixExtra = (geom.clippedLeft ? 12 : 0) + (geom.clippedRight ? 12 : 0);
       const labelPx = estimateLabelWidthPx(displayLabel) + prefixExtra;
@@ -1146,10 +1202,10 @@ export function buildDedicatedEraChartLayout(
         clippedLeft: geom.clippedLeft,
         clippedRight: geom.clippedRight,
         hasUncertaintyWhisker:
-          (era.id !== 'jesus_life' || item.category !== 'event') &&
+          item.category !== 'event' &&
           (item.periodScale === 'uncertainty_window' || item.datePrecision === 'range'),
-        customTrackKey: def.key,
-        customTrackLabelKo: def.labelKo,
+        customTrackKey: itemTrack.key,
+        customTrackLabelKo: itemTrack.labelKo,
       };
     });
 
@@ -1193,6 +1249,7 @@ export function buildDedicatedEraChartLayout(
     ticks,
     scaleBreaks,
     tracks: packedTracks,
+    undatedItems,
     yearOrOrderToX: mapPoint,
     spanToGeometry: mapSpan,
   };
@@ -1228,14 +1285,24 @@ export function buildVerticalEraSections(
     );
 
     const sorted = [...rawItems].sort((a, b) => {
+      if (era.id === 'exile') {
+        const undatedDifference = Number(EXILE_UNDATED_EVENT_IDS.has(a.id)) - Number(EXILE_UNDATED_EVENT_IDS.has(b.id));
+        if (undatedDifference) return undatedDifference;
+      }
+      const eventOrder = findEventOrder(era.id, a.id);
+      const sequence = eventOrder?.includes(b.id) ? eventOrder.indexOf(a.id) - eventOrder.indexOf(b.id) : 0;
+      if (era.id === 'exodus') {
+        const order = (EXODUS_JOURNEY_POSITIONS[a.id]?.[0] ?? 0) - (EXODUS_JOURNEY_POSITIONS[b.id]?.[0] ?? 0);
+        return order || Number(b.category === 'event') - Number(a.category === 'event');
+      }
       if (era.id === 'patriarchs') {
-        return (PATRIARCH_CHRONOLOGY[a.id]?.start ?? 0) - (PATRIARCH_CHRONOLOGY[b.id]?.start ?? 0);
+        return (PATRIARCH_CHRONOLOGY[a.id]?.start ?? 0) - (PATRIARCH_CHRONOLOGY[b.id]?.start ?? 0) || sequence;
       }
       const aRel = a.relativeOrder;
       const bRel = b.relativeOrder;
       if (aRel !== undefined && bRel !== undefined) {
         if (aRel !== bRel) return aRel - bRel;
-        if ((era.id === 'exodus' || era.id === 'conquest_judges') && a.category !== b.category) {
+        if (era.id === 'conquest_judges' && a.category !== b.category) {
           if (a.category === 'event') return -1;
           if (b.category === 'event') return 1;
         }
@@ -1246,14 +1313,14 @@ export function buildVerticalEraSections(
       const aStart = a.startYear ?? 0;
       const bStart = b.startYear ?? 0;
       if (aStart !== bStart) return aStart - bStart;
-      return (a.endYear ?? aStart) - (b.endYear ?? bStart);
+      return sequence || (a.endYear ?? aStart) - (b.endYear ?? bStart);
     });
 
     const entries: VerticalEraCardEntry[] = sorted.map((item) => {
       const def = resolveEraCustomTrackDef(era.id, item);
       return {
         item,
-        customTrackLabelKo: def.labelKo,
+        customTrackLabelKo: era.id === 'exile' && EXILE_UNDATED_EVENT_IDS.has(item.id) ? '연도 미상' : def.labelKo,
         customTrackColor: def.color,
       };
     });

@@ -100,6 +100,7 @@ export interface TimelineItem {
   summaryKo: string;
   divergentViewsKo?: string;
   externalHistoryNoteKo?: string;
+  reflectionQuestionKo?: string;
   contemporaryItemIds?: string[];
   relatedItemIds?: string[];
   passages: HistoryPassageLink[];
