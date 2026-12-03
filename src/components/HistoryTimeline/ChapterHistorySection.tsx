@@ -20,7 +20,6 @@ interface ChapterHistorySectionProps {
   chapterKey: string;
   onSelectPassage?: (ref: ScriptureRef) => void;
   onOpenTimelineModal: () => void;
-  onOpenFullTimeline?: () => void;
 }
 
 export function ChapterHistorySection({
@@ -30,7 +29,6 @@ export function ChapterHistorySection({
   chapterKey,
   onSelectPassage,
   onOpenTimelineModal,
-  onOpenFullTimeline,
 }: ChapterHistorySectionProps) {
   const [isHistoryOpen, setIsHistoryOpen] = useState<boolean>(false);
   const [previewItemId, setPreviewItemId] = useState<string | null>(null);
@@ -276,7 +274,7 @@ export function ChapterHistorySection({
             </div>
           ) : null}
 
-          {/* 4. 연대표 크게 열기(모달) & 전체 역사 연대표 화면 이동 */}
+          {/* 4. 현재 시점의 연대표 크게 열기 */}
           <div className="chapter-history-action-row">
             <button
               type="button"
@@ -286,16 +284,6 @@ export function ChapterHistorySection({
               <span>⤢ 이 시점 연대표 크게 열기</span>
             </button>
 
-            {onOpenFullTimeline ? (
-              <button
-                type="button"
-                className="timeline-open-full-btn"
-                onClick={onOpenFullTimeline}
-              >
-                <span>전체 역사 연대표 보기</span>
-                <span aria-hidden="true">→</span>
-              </button>
-            ) : null}
           </div>
         </div>
       ) : null}

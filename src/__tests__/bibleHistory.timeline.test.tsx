@@ -461,14 +461,15 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     const historyToggle = await screen.findByRole('button', { name: /역사적 배경.*분열왕국/ });
     expect(historyToggle).toHaveAttribute('aria-expanded', 'false');
 
-    // 펼치면 공통 연대표 및 동시대 인물, 전체 연대표 이동 버튼이 표시됨
+    // 펼치면 동시대 인물과 현재 시점 연대표 버튼만 표시됨
     await user.click(historyToggle);
     expect(historyToggle).toHaveAttribute('aria-expanded', 'true');
     const drawer = screen.getByRole('region', { name: '현재 본문의 역사적 배경' });
     expect(within(drawer).getByText('동시대 인물:')).toBeInTheDocument();
     expect(
-      within(drawer).getByRole('button', { name: /전체 역사 연대표 보기/ }),
-    ).toBeInTheDocument();
+      within(drawer).queryByRole('button', { name: /전체 역사 연대표 보기/ }),
+    ).not.toBeInTheDocument();
+    expect(within(drawer).getByRole('button', { name: /이 시점 연대표 크게 열기/ })).toBeInTheDocument();
 
     // 다시 접으면 본문 읽기 상태(아모스 1장) 그대로 유지
     await user.click(historyToggle);

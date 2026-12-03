@@ -680,7 +680,7 @@ export function App() {
     [historyDataset, book, chapter, selectedVerse, activeVerse],
   );
 
-  // 본문 화면의 역사적 배경 -> '전체 역사 연대표 보기' 클릭 시
+  // 역사 연대표 모달에서 전체 화면으로 이동
   const handleOpenFullTimelineFromReader = () => {
     setIsHistoryModalOpen(false);
     setTimelineBackToReader({
@@ -1002,7 +1002,6 @@ export function App() {
             onOpenCommentary={() => setIsCommentaryOpen(true)}
             onSelectHistoryPassage={(ref) => handleReadFullRelatedChapter(ref)}
             onOpenHistoryModal={() => setIsHistoryModalOpen(true)}
-            onOpenFullHistoryTimeline={handleOpenFullTimelineFromReader}
             onNavigateChapter={(nextB, nextC, nextV) =>
               navigateTo(translation, nextB, nextC, nextV, { highlight: false })
             }

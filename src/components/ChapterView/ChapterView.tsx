@@ -53,7 +53,6 @@ interface ChapterViewProps {
   onOpenCommentary?: () => void;
   onSelectHistoryPassage?: (ref: ScriptureRef) => void;
   onOpenHistoryModal?: () => void;
-  onOpenFullHistoryTimeline?: () => void;
   onNavigateChapter: (book: number, chapter: number, verse: number) => void;
   onReturnToOrigin: () => void;
 }
@@ -82,7 +81,6 @@ export function ChapterView({
   onOpenCommentary,
   onSelectHistoryPassage,
   onOpenHistoryModal,
-  onOpenFullHistoryTimeline,
   onNavigateChapter,
   onReturnToOrigin,
 }: ChapterViewProps) {
@@ -199,7 +197,6 @@ export function ChapterView({
           chapterKey={`${chapterData.book}_${chapterData.chapter}`}
           onSelectPassage={onSelectHistoryPassage}
           onOpenTimelineModal={() => onOpenHistoryModal?.()}
-          onOpenFullTimeline={onOpenFullHistoryTimeline}
         />
       ) : null}
 
