@@ -14,7 +14,7 @@ import {
   shareOrCopyVerse,
 } from '../../services/studyDataService';
 import type {
-  BookOverview,
+  BibleMapMeta,
   ChapterCommentary,
   ChapterData,
   FontSizeLevel,
@@ -25,6 +25,7 @@ import type {
   VerseItem,
 } from '../../types/bible';
 import type { BibleHistoryDataset, ChapterHistoryMapping } from '../../types/history';
+import { CommentarySheet } from '../CommentarySheet/CommentarySheet';
 import { ChapterHistorySection } from '../HistoryTimeline/ChapterHistorySection';
 
 export type VerseStudyOpenMode = 'default' | 'translations';
@@ -41,7 +42,9 @@ interface ChapterViewProps {
   recordIds: ReadonlySet<string>;
   studyVersesInChapter?: ReadonlySet<number>;
   chapterCommentary?: ChapterCommentary | null;
-  bookOverview?: BookOverview | null;
+  commentaryMaps: Record<string, BibleMapMeta>;
+  isChapterExplanationOpen: boolean;
+  onChapterExplanationOpenChange: (open: boolean) => void;
   readingFact?: ReadingFact;
   historyDataset?: BibleHistoryDataset | null;
   chapterHistoryContext?: ChapterHistoryMapping | null;
@@ -50,7 +53,6 @@ interface ChapterViewProps {
   onToggleRecord: (type: PersonalRecordType, verse: number, text: string) => void;
   onAddUnderlines: (verses: readonly VerseItem[]) => void;
   onOpenVerseStudy?: (verse: number, mode: VerseStudyOpenMode, verses?: readonly number[]) => void;
-  onOpenCommentary?: () => void;
   onSelectHistoryPassage?: (ref: ScriptureRef) => void;
   onOpenHistoryModal?: () => void;
   onNavigateChapter: (book: number, chapter: number, verse: number) => void;
@@ -69,7 +71,9 @@ export function ChapterView({
   recordIds,
   studyVersesInChapter,
   chapterCommentary,
-  bookOverview,
+  commentaryMaps,
+  isChapterExplanationOpen,
+  onChapterExplanationOpenChange,
   readingFact,
   historyDataset = null,
   chapterHistoryContext = null,
@@ -78,7 +82,6 @@ export function ChapterView({
   onToggleRecord,
   onAddUnderlines,
   onOpenVerseStudy,
-  onOpenCommentary,
   onSelectHistoryPassage,
   onOpenHistoryModal,
   onNavigateChapter,
@@ -133,6 +136,9 @@ export function ChapterView({
   const keyVerse = chapterCommentary?.summary?.reviewed
     ? chapterCommentary.summary.keyVerses[0]
     : null;
+  const hasChapterCommentary = [chapterCommentary?.summary, chapterCommentary?.background,
+    chapterCommentary?.mapTimeline, chapterCommentary?.characters, chapterCommentary?.relatedPassages]
+    .some((section) => section?.reviewed);
   const selectedItems = chapterData.verses.filter((verse) => !verse.isOmitted && multiSelected.has(verse.verse));
   const singleSelected = selectedItems.length === 1 ? selectedItems[0] : null;
   const singleBookmarked = singleSelected !== null && recordIds.has(
@@ -188,24 +194,32 @@ export function ChapterView({
         <span className="chapter-heading-tr">{getTranslationLabel(chapterData.translation)}</span>
       </div>
 
-      {/* 역사적 배경이 검증된 본문에만 버튼 제공 (기본 접힘 상태 권장 · 비역사 본문에는 임의 연대 미표시) */}
-      {historyDataset && chapterHistoryContext ? (
+      {(historyDataset && chapterHistoryContext) || hasChapterCommentary ? (
         <ChapterHistorySection
           dataset={historyDataset}
           context={chapterHistoryContext}
           translation={chapterData.translation}
           chapterKey={`${chapterData.book}_${chapterData.chapter}`}
+          isOpen={isChapterExplanationOpen}
+          onOpenChange={onChapterExplanationOpenChange}
           onSelectPassage={onSelectHistoryPassage}
           onOpenTimelineModal={() => onOpenHistoryModal?.()}
-        />
-      ) : null}
-
-      {!keyVerse && !readingFact && chapterData.chapter === 1 && bookOverview?.reviewed && onOpenCommentary ? (
-        <button type="button" className="reading-context-cue" onClick={onOpenCommentary}>
-          <span className="reading-context-label">이 책의 배경</span>
-          <span className="reading-context-text">{bookOverview.statedFacts}</span>
-          <span aria-hidden="true">›</span>
-        </button>
+        >
+          {hasChapterCommentary ? (
+            <CommentarySheet
+              inline
+              isOpen
+              book={chapterData.book}
+              chapter={chapterData.chapter}
+              translation={chapterData.translation}
+              chapterCommentary={chapterCommentary ?? null}
+              bookOverview={null}
+              maps={commentaryMaps}
+              onReadFullRelatedChapter={(ref) => onSelectHistoryPassage?.(ref)}
+              onClose={() => onChapterExplanationOpenChange(false)}
+            />
+          ) : null}
+        </ChapterHistorySection>
       ) : null}
 
       <div className="verses-list" role="list">
@@ -264,13 +278,6 @@ export function ChapterView({
                 </span>
               </button>
 
-              {keyVerse?.verseStart === v.verse && onOpenCommentary ? (
-                <button type="button" className="reading-context-cue" onClick={onOpenCommentary}>
-                  <span className="reading-context-label">이 장의 흐름</span>
-                  <span className="reading-context-text">{keyVerse.reason}</span>
-                  <span aria-hidden="true">›</span>
-                </button>
-              ) : null}
               {!keyVerse && chapterData.translation === 'kr' && readingFact?.verse === v.verse ? (
                 <aside className="reading-fact" aria-label={`${readingFact.term} 설명`}>
                   <strong>{readingFact.term}</strong>

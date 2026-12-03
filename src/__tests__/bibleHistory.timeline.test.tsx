@@ -458,13 +458,13 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     expect(await screen.findByRole('heading', { name: '아모스 1장' })).toBeInTheDocument();
 
     // 기본 접힘(aria-expanded="false") 상태 확인
-    const historyToggle = await screen.findByRole('button', { name: /역사적 배경.*분열왕국/ });
+    const historyToggle = await screen.findByRole('button', { name: /이 장의 해설.*분열왕국/ });
     expect(historyToggle).toHaveAttribute('aria-expanded', 'false');
 
     // 펼치면 동시대 인물과 현재 시점 연대표 버튼만 표시됨
     await user.click(historyToggle);
     expect(historyToggle).toHaveAttribute('aria-expanded', 'true');
-    const drawer = screen.getByRole('region', { name: '현재 본문의 역사적 배경' });
+    const drawer = screen.getByRole('region', { name: '현재 장의 해설' });
     expect(within(drawer).getByText('동시대 인물:')).toBeInTheDocument();
     expect(
       within(drawer).queryByRole('button', { name: /전체 역사 연대표 보기/ }),
@@ -485,7 +485,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
 
     expect(await screen.findByRole('heading', { name: '잠언 1장' })).toBeInTheDocument();
     expect(
-      screen.queryByRole('region', { name: '현재 본문의 역사적 배경' }),
+      screen.queryByRole('region', { name: '현재 장의 해설' }),
     ).not.toBeInTheDocument();
   });
 
@@ -553,10 +553,10 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     expect(await screen.findByRole('heading', { name: '아모스 1장' })).toBeInTheDocument();
     window.scrollY = 180;
 
-    const historyToggle = await screen.findByRole('button', { name: /역사적 배경.*분열왕국/ });
+    const historyToggle = await screen.findByRole('button', { name: /이 장의 해설.*분열왕국/ });
     await user.click(historyToggle);
 
-    const drawer = screen.getByRole('region', { name: '현재 본문의 역사적 배경' });
+    const drawer = screen.getByRole('region', { name: '현재 장의 해설' });
     // 본문 드로어 내부에는 무거운 가로 스크롤 타임라인 뷰포트가 바로 렌더링되지 않아 본문 가독성을 해치지 않음
     expect(
       within(drawer).queryByRole('region', { name: '좌우 스크롤 가능한 통합 역사 시간축' }),

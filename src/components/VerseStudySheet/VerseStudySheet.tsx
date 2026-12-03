@@ -46,6 +46,7 @@ interface VerseStudySheetProps {
   onSwitchTranslation: (next: TranslationId) => void;
   onNavigateToRelated: (ref: ScriptureRef, originVerse: number) => void;
   onOpenChapterCommentary: () => void;
+  onOpenBookOverview: () => void;
   onClose: () => void;
 }
 
@@ -80,6 +81,7 @@ export function VerseStudySheet({
   onSwitchTranslation,
   onNavigateToRelated,
   onOpenChapterCommentary,
+  onOpenBookOverview,
   onClose,
 }: VerseStudySheetProps) {
   useBodyScrollLock(isOpen);
@@ -714,10 +716,10 @@ export function VerseStudySheet({
                           className="inline-preview-btn"
                           onClick={() => {
                             onClose();
-                            onOpenChapterCommentary();
-                          }}
-                        >
-                          {bookMeta.nameKo} 전체 개관·지도 열기 →
+                          onOpenBookOverview();
+                        }}
+                      >
+                        {bookMeta.nameKo} 전체 개관·지도 열기 →
                         </button>
                       </div>
                     </div>

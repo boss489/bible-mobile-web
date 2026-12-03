@@ -22,6 +22,7 @@ type CommentaryTabKey =
 
 interface CommentarySheetProps {
   isOpen: boolean;
+  inline?: boolean;
   book: number;
   chapter: number;
   translation: TranslationId;
@@ -41,6 +42,7 @@ interface PreviewState {
 
 export function CommentarySheet({
   isOpen,
+  inline = false,
   book,
   chapter,
   translation,
@@ -50,7 +52,7 @@ export function CommentarySheet({
   onReadFullRelatedChapter,
   onClose,
 }: CommentarySheetProps) {
-  useBodyScrollLock(isOpen);
+  useBodyScrollLock(isOpen && !inline);
 
   const availableTabs = useMemo(() => {
     const tabs: { key: CommentaryTabKey; label: string }[] = [];
@@ -128,21 +130,21 @@ export function CommentarySheet({
 
   return (
     <div
-      className="layer-backdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${getChapterLabel(book, chapter, 'kr')} 본문 이해`}
+      className={inline ? 'chapter-commentary-inline' : 'layer-backdrop'}
+      role={inline ? 'region' : 'dialog'}
+      aria-modal={inline ? undefined : true}
+      aria-label={inline ? `${getChapterLabel(book, chapter, 'kr')} 해설` : `${getBookMeta(book).nameKo} 이해`}
     >
-      <div className="layer-sheet commentary-layer-sheet">
-        <div className="layer-header">
+      <div className={inline ? undefined : 'layer-sheet commentary-layer-sheet'}>
+        {!inline ? <div className="layer-header">
           <div>
-            <h2 className="layer-title">{getChapterLabel(book, chapter, 'kr')} 이해</h2>
-            <p className="layer-subtitle">장별 해설과 시대 배경</p>
+            <h2 className="layer-title">{getBookMeta(book).nameKo} 이해</h2>
+            <p className="layer-subtitle">책 개관과 시대 배경</p>
           </div>
           <button type="button" className="layer-close-btn" onClick={onClose} aria-label="해설 팝업 닫기">
             닫기
           </button>
-        </div>
+        </div> : null}
 
         {availableTabs.length === 0 ? (
           <div className="layer-scroll-body">

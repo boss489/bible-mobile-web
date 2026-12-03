@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { getChapterLabel } from '../../config/books';
+import { getBookMeta, getChapterLabel } from '../../config/books';
 import { FONT_SIZE_OPTIONS } from '../../config/siteConfig';
 import type { FontSizeLevel, TranslationId } from '../../types/bible';
 
@@ -9,7 +9,6 @@ interface ReaderHeaderProps {
   translation: TranslationId;
   fontSize: FontSizeLevel;
   recordsCount: number;
-  hasChapterCommentary: boolean;
   backLabel?: string | null;
   onBack?: (() => void) | null;
   onGoHome?: () => void;
@@ -27,7 +26,6 @@ export function ReaderHeader({
   translation,
   fontSize,
   recordsCount,
-  hasChapterCommentary,
   backLabel,
   onBack,
   onGoHome,
@@ -112,10 +110,7 @@ export function ReaderHeader({
           className="toolbar-action-btn toolbar-commentary-btn"
           onClick={onOpenCommentary}
         >
-          <span>본문 이해</span>
-          {hasChapterCommentary ? (
-            <span className="commentary-dot" title="장별 상세 해설 수록" aria-label="장별 해설 있음" />
-          ) : null}
+          <span>{getBookMeta(book).nameKo} 이해</span>
         </button>
 
         <div className="toolbar-right-group">

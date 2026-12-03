@@ -225,11 +225,25 @@ describe('성경 모바일 웹사이트 핵심 요구사항 검증', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    const cue = await screen.findByRole('button', { name: /이 장의 흐름.*성경의 첫 선언입니다/ });
-    expect(document.getElementById('verse-1')).toContainElement(cue);
-    await user.click(cue);
-    expect(screen.getByRole('dialog', { name: '창세기 1장 본문 이해' })).toBeInTheDocument();
+    const toggle = await screen.findByRole('button', { name: /이 장의 해설/ });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(toggle.compareDocumentPosition(document.getElementById('verse-1')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: '창세기 이해' }));
+    const overview = screen.getByRole('dialog', { name: '창세기 이해' });
+    expect(within(overview).getByRole('tab', { name: '창세기 개관' })).toBeInTheDocument();
+    expect(within(overview).queryByRole('tab', { name: '장별 요약' })).not.toBeInTheDocument();
+    await user.click(within(overview).getByRole('button', { name: '해설 팝업 닫기' }));
+    await user.click(toggle);
+    const explanation = screen.getByRole('region', { name: '창세기 1장 해설' });
+    expect(within(explanation).getByRole('tab', { name: '장별 요약' })).toBeInTheDocument();
+    expect(within(explanation).queryByRole('tab', { name: '창세기 개관' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(JSON.parse(window.localStorage.getItem('bible_web_v1:last_read')!).verse).toBe(1);
+    await user.click(screen.getByRole('button', { name: /다음 장/ }));
+    await screen.findByText('천지와 만물이 다 이루어지니라');
+    expect(screen.queryByRole('button', { name: /이 장의 해설/ })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '창세기 이해' }));
+    expect(screen.getByRole('dialog', { name: '창세기 이해' })).toBeInTheDocument();
   });
 
   it('장별로 연결된 짧은 용어 설명을 해당 절 뒤에만 표시한다', async () => {
@@ -332,7 +346,7 @@ describe('성경 모바일 웹사이트 핵심 요구사항 검증', () => {
     expect(banner).toHaveTextContent("37절 본문이 '(없음)'으로 표기되어 있어 같은 장의 인접 구절(36절)");
   });
 
-  it('4. 해설 레이어 팝업: 검토된 항목만 표시, 배경 스크롤 잠금, 관련 구절 미리보기 시 이어읽기 미갱신, 장 전체 이동 후 원래 번역본·절 복귀', async () => {
+  it('4. 장별 해설 펼치기: 검토된 항목만 표시, 관련 구절 미리보기 시 이어읽기 미갱신, 장 전체 이동 후 원래 번역본·절 복귀', async () => {
     window.localStorage.setItem(
       'bible_web_v1:unlocked_hash',
       '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4',
@@ -353,17 +367,17 @@ describe('성경 모바일 웹사이트 핵심 요구사항 검증', () => {
     });
 
     window.scrollY = 240;
-    await user.click(screen.getByRole('button', { name: /본문 이해/ }));
+    await user.click(screen.getByRole('button', { name: /이 장의 해설/ }));
 
-    // 배경 본문 스크롤 고정 확인
-    expect(document.body.style.position).toBe('fixed');
-    expect(document.body.style.top).toBe('-240px');
+    // 인라인 해설은 본문 스크롤을 잠그지 않는다
+    expect(document.body.style.position).not.toBe('fixed');
+    expect(window.scrollY).toBe(240);
 
-    const dialog = screen.getByRole('dialog', { name: '창세기 1장 본문 이해' });
+    const dialog = screen.getByRole('region', { name: '창세기 1장 해설' });
     // 검토 완료된 장별 요약·관련 장절·창세기 개관은 표시되고, 미검토/미수록 인물 설명 탭은 없어야 함
     expect(within(dialog).getByRole('tab', { name: '장별 요약' })).toBeInTheDocument();
     expect(within(dialog).getByRole('tab', { name: '관련 장절' })).toBeInTheDocument();
-    expect(within(dialog).getByRole('tab', { name: '창세기 개관' })).toBeInTheDocument();
+    expect(within(dialog).queryByRole('tab', { name: '창세기 개관' })).not.toBeInTheDocument();
     expect(within(dialog).queryByRole('tab', { name: '인물 설명' })).not.toBeInTheDocument();
 
     // 관련 장절 탭 -> 팝업에서 미리 읽기
@@ -571,9 +585,9 @@ describe('성경 모바일 웹사이트 핵심 요구사항 검증', () => {
     render(<App />);
 
     expect(await screen.findByText('태초에 하나님이 천지를 창조하시니라')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /본문 이해/ }));
+    await user.click(screen.getByRole('button', { name: '창세기 이해' }));
 
-    const dialog = screen.getByRole('dialog', { name: '창세기 1장 본문 이해' });
+    const dialog = screen.getByRole('dialog', { name: '창세기 이해' });
     await user.click(within(dialog).getByRole('tab', { name: '창세기 개관' }));
 
     const regionLink = within(dialog).getByRole('link', { name: /구글 위성지도로 열기/ });

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   DATE_PRECISION_LABELS_KO,
   PERIOD_KIND_LABELS_KO,
@@ -14,12 +14,15 @@ import type {
 import { canonicalIdToScriptureRef } from '../../utils/verseId';
 
 interface ChapterHistorySectionProps {
-  dataset: BibleHistoryDataset;
-  context: ChapterHistoryMapping;
+  dataset: BibleHistoryDataset | null;
+  context: ChapterHistoryMapping | null;
   translation: TranslationId;
   chapterKey: string;
   onSelectPassage?: (ref: ScriptureRef) => void;
   onOpenTimelineModal: () => void;
+  children?: ReactNode;
+  isOpen: boolean;
+  onOpenChange: (open: boolean) => void;
 }
 
 export function ChapterHistorySection({
@@ -29,30 +32,31 @@ export function ChapterHistorySection({
   chapterKey,
   onSelectPassage,
   onOpenTimelineModal,
+  children,
+  isOpen: isHistoryOpen,
+  onOpenChange,
 }: ChapterHistorySectionProps) {
-  const [isHistoryOpen, setIsHistoryOpen] = useState<boolean>(false);
   const [previewItemId, setPreviewItemId] = useState<string | null>(null);
 
-  // 새 장으로 이동할 때 본문 집중을 위해 역사적 배경 패널은 기본 접힘 상태로 초기화
+  // 새 장에서는 인물 미리보기를 초기화한다.
   useEffect(() => {
-    setIsHistoryOpen(false);
     setPreviewItemId(null);
   }, [chapterKey]);
 
   const itemsById = useMemo(
-    () => new Map<string, TimelineItem>(dataset.items.map((i) => [i.id, i])),
-    [dataset.items],
+    () => new Map<string, TimelineItem>((dataset?.items ?? []).map((i) => [i.id, i])),
+    [dataset?.items],
   );
 
   const historyEra = useMemo(
-    () => dataset.eras.find((e) => e.id === context.eraId) ?? null,
-    [dataset.eras, context.eraId],
+    () => dataset?.eras.find((e) => e.id === context?.eraId) ?? null,
+    [dataset?.eras, context?.eraId],
   );
 
   const contextPeopleAndEvents = useMemo(() => {
     const primaryAndContempIds = [
-      ...context.primaryItemIds,
-      ...(context.contemporaryItemIds ?? []),
+      ...(context?.primaryItemIds ?? []),
+      ...(context?.contemporaryItemIds ?? []),
     ];
     const seen = new Set<string>();
     const people: TimelineItem[] = [];
@@ -68,7 +72,7 @@ export function ChapterHistorySection({
       else if (it.category !== 'polity') people.push(it);
     }
 
-    for (const id of context.relatedItemIds ?? []) {
+    for (const id of context?.relatedItemIds ?? []) {
       if (seen.has(id)) continue;
       seen.add(id);
       const it = itemsById.get(id);
@@ -93,18 +97,18 @@ export function ChapterHistorySection({
   };
 
   return (
-    <section className="chapter-history-section" aria-label="현재 본문의 역사적 배경">
+    <section className="chapter-history-section" aria-label="현재 장의 해설">
       <button
         type="button"
         className={`chapter-history-toggle-btn ${
           isHistoryOpen ? 'chapter-history-toggle-open' : ''
         }`}
         aria-expanded={isHistoryOpen}
-        onClick={() => setIsHistoryOpen((prev) => !prev)}
+        onClick={() => onOpenChange(!isHistoryOpen)}
       >
         <span className="chapter-history-toggle-info">
-          <strong className="chapter-history-badge">역사적 배경</strong>
-          <span className="chapter-history-period">{context.displayPeriodKo}</span>
+          <strong className="chapter-history-badge">이 장의 해설</strong>
+          {context ? <span className="chapter-history-period">{context.displayPeriodKo}</span> : null}
           {historyEra ? (
             <span className="chapter-history-era">· {historyEra.nameKo}</span>
           ) : null}
@@ -116,6 +120,8 @@ export function ChapterHistorySection({
 
       {isHistoryOpen ? (
         <div className="chapter-history-drawer">
+          {children}
+          {dataset && context ? <>
           {/* 1. 12시대 중 현재 본문 시대 위치 미니 스펙트럼 */}
           <div className="chapter-history-spectrum-box">
             <div className="chapter-history-spectrum-head">
@@ -285,6 +291,7 @@ export function ChapterHistorySection({
             </button>
 
           </div>
+          </> : null}
         </div>
       ) : null}
     </section>

@@ -123,6 +123,9 @@ export function App() {
 
   const [isNavigatorOpen, setIsNavigatorOpen] = useState<boolean>(false);
   const [isCommentaryOpen, setIsCommentaryOpen] = useState<boolean>(false);
+  const [isChapterExplanationOpen, setIsChapterExplanationOpen] = useState(false);
+
+  useEffect(() => setIsChapterExplanationOpen(false), [book, chapter]);
   const [isHistoryModalOpen, setIsHistoryModalOpen] = useState<boolean>(false);
   const [isRecordsOpen, setIsRecordsOpen] = useState<boolean>(false);
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
@@ -749,9 +752,6 @@ export function App() {
     );
   }
 
-  const hasChapterCommentary = Boolean(
-    commentaryIndex?.chaptersWithCommentary.includes(`${book}_${chapter}`),
-  );
   const currentBookOverview = commentaryIndex?.bookOverviews[String(book)] ?? null;
 
   // 마지막 읽던 위치 기준의 연대표 기본 앵커 (메인 -> 연대순 읽기 직접 진입 시 '현재 위치 복귀' 기준점 지원)
@@ -947,7 +947,6 @@ export function App() {
             translation={translation}
             fontSize={fontSize}
             recordsCount={records.length}
-            hasChapterCommentary={hasChapterCommentary}
             backLabel={
               readerBackSource === 'timeline'
                 ? '연대표'
@@ -990,7 +989,9 @@ export function App() {
                 ? chapterCommentary
                 : null
             }
-            bookOverview={currentBookOverview}
+            commentaryMaps={commentaryIndex?.maps ?? {}}
+            isChapterExplanationOpen={isChapterExplanationOpen}
+            onChapterExplanationOpenChange={setIsChapterExplanationOpen}
             readingFact={readingFacts[`${book}_${chapter}`]}
             historyDataset={historyDataset}
             chapterHistoryContext={currentChapterHistoryContext}
@@ -999,7 +1000,6 @@ export function App() {
             onToggleRecord={handleToggleRecord}
             onAddUnderlines={handleAddUnderlines}
             onOpenVerseStudy={handleOpenVerseStudy}
-            onOpenCommentary={() => setIsCommentaryOpen(true)}
             onSelectHistoryPassage={(ref) => handleReadFullRelatedChapter(ref)}
             onOpenHistoryModal={() => setIsHistoryModalOpen(true)}
             onNavigateChapter={(nextB, nextC, nextV) =>
@@ -1043,7 +1043,17 @@ export function App() {
             onNavigateToRelated={(ref, originVerse) =>
               handleReadFullRelatedChapter(ref, originVerse)
             }
-            onOpenChapterCommentary={() => setIsCommentaryOpen(true)}
+            onOpenChapterCommentary={() => {
+              setIsChapterExplanationOpen(true);
+              requestAnimationFrame(() => {
+                const section = document.querySelector('.chapter-history-section');
+                const header = document.getElementById('reader-sticky-header');
+                if (section) window.scrollTo(0, Math.max(0,
+                  window.scrollY + section.getBoundingClientRect().top - (header?.getBoundingClientRect().bottom ?? 0) - 12,
+                ));
+              });
+            }}
+            onOpenBookOverview={() => setIsCommentaryOpen(true)}
             onClose={() => setStudyVerse(null)}
           />
 
@@ -1052,7 +1062,7 @@ export function App() {
             book={book}
             chapter={chapter}
             translation={translation}
-            chapterCommentary={chapterCommentary}
+            chapterCommentary={null}
             bookOverview={currentBookOverview}
             maps={commentaryIndex?.maps ?? {}}
             onReadFullRelatedChapter={(ref) => handleReadFullRelatedChapter(ref)}
