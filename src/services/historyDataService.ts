@@ -562,7 +562,8 @@ export const ERA_CUSTOM_TRACKS: Readonly<Record<HistoryEraId, readonly EraCustom
     { key: 'jl_teaching', labelKo: '가르침 · 제자 사역', subLabelKo: '부르심·가르침·신앙 고백', color: '#2c6252' },
     { key: 'jl_signs', labelKo: '표적 · 치유', subLabelKo: '가나·오병이어·나사로', color: '#4c6f94' },
     { key: 'jl_passion', labelKo: '수난 · 부활 · 승천', subLabelKo: '예루살렘 입성부터 승천까지', color: '#9a4d24' },
-    { key: 'jl_rulers', labelKo: '로마 · 유대 통치자', subLabelKo: '아우구스투스·빌라도', color: '#4c6f94' },
+    { key: 'jl_emperors', labelKo: '로마 황제', subLabelKo: '아우구스투스·티베리우스', color: '#4c6f94' },
+    { key: 'jl_judea', labelKo: '유대 통치자', subLabelKo: '헤롯 대왕·헤롯 안티파스·빌라도', color: '#8f6b3e' },
   ],
   early_church: [
     { key: 'ec_journeys', labelKo: '선교여행 · 교회 사건', subLabelKo: '공의회·1~3차 여행', color: '#9a4d24' },
@@ -683,7 +684,9 @@ export function resolveEraCustomTrackDef(
       return byKey('int_events');
     }
     case 'jesus_life': {
-      if (item.category === 'ruler' || item.category === 'polity') return byKey('jl_rulers');
+      if (item.category === 'ruler' || item.category === 'polity') {
+        return byKey(item.roleLabelKo.includes('황제') ? 'jl_emperors' : 'jl_judea');
+      }
       if (['event-jesus-birth', 'event-jesus-temple-child', 'event-jesus-baptism', 'event-jesus-temptation'].includes(item.id)) {
         return byKey('jl_preparation');
       }
@@ -1251,7 +1254,7 @@ export function buildDedicatedEraChartLayout(
             * 0.75 * sameSlotEvents.indexOf(item) / (sameSlotEvents.length - 1),
           )
         : geom.x);
-      const isSuccessiveRuler = ['ret_persia', 'ec_emperors'].includes(def.key) && item.category === 'ruler';
+      const isSuccessiveRuler = ['ret_persia', 'ec_emperors', 'jl_emperors'].includes(def.key) && item.category === 'ruler';
       // 실제 활동 기간은 종료 연도의 경계에서 끝내어 다음 활동과 겹치지 않는다.
       const durationWidth = numericSpec && (isSuccessiveRuler || def.key === 'ec_governors' || (item.category === 'event' && item.periodScale === 'actual_duration')) &&
         item.startYear !== null && item.endYear !== null && item.endYear > item.startYear
@@ -1302,7 +1305,7 @@ export function buildDedicatedEraChartLayout(
 
     for (const m of measured) {
       let chosenLane = -1;
-      const laneGap = ['ret_persia', 'ec_emperors', 'ec_governors'].includes(def.key) && m.item.category === 'ruler' ? 0 : HORIZONTAL_LANE_GAP_PX;
+      const laneGap = ['ret_persia', 'ec_emperors', 'ec_governors', 'jl_emperors'].includes(def.key) && m.item.category === 'ruler' ? 0 : HORIZONTAL_LANE_GAP_PX;
       for (let i = 0; i < laneEnds.length; i += 1) {
         if (laneEnds[i] + laneGap <= m.barX) {
           chosenLane = i;

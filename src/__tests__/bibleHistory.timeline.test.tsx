@@ -223,6 +223,25 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     }
   });
 
+  it('예수님 생애의 통치자는 로마 황제와 유대 통치자 두 행으로 나뉜다', () => {
+    const era = REAL_HISTORY_DATASET.eras.find((entry) => entry.id === 'jesus_life')!;
+    const vertical = buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'jesus_life')[0].entries;
+    for (const preset of TIMELINE_ZOOM_PRESETS) {
+      const layout = buildDedicatedEraChartLayout(era, REAL_HISTORY_DATASET.items, preset.index, 'ALL');
+      const emperors = layout.tracks.find((track) => track.key === 'jl_emperors')!;
+      const judea = layout.tracks.find((track) => track.key === 'jl_judea')!;
+      expect(emperors.items.map((entry) => entry.item.id)).toEqual(['item-augustus', 'item-tiberius']);
+      expect(new Set(emperors.items.map((entry) => entry.subLane)).size).toBe(1);
+      expect(judea.items.map((entry) => entry.item.id)).toEqual(['item-herod-great', 'item-herod-antipas', 'item-pilate']);
+      expect(judea.defaultColor).not.toBe(emperors.defaultColor);
+      for (const track of [emperors, judea]) {
+        for (const { item } of track.items) {
+          expect(vertical.find((entry) => entry.item.id === item.id)?.customTrackColor).toBe(track.defaultColor);
+        }
+      }
+    }
+  });
+
   it('초대교회 통치자는 직책별 행과 색상을 공유하고 유대 총독은 같은 줄에 이어진다', () => {
     const era = REAL_HISTORY_DATASET.eras.find((entry) => entry.id === 'early_church')!;
     const groups = [
@@ -1010,7 +1029,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       expect(mapping.relatedItemIds).toContain('event-resurrection');
     }
     expect(jesusLayout.tracks.map((track) => track.labelKo)).toEqual([
-      '탄생 · 공생애 준비', '가르침 · 제자 사역', '표적 · 치유', '수난 · 부활 · 승천', '로마 · 유대 통치자',
+      '탄생 · 공생애 준비', '가르침 · 제자 사역', '표적 · 치유', '수난 · 부활 · 승천', '로마 황제', '유대 통치자',
     ]);
     expect(jesusEvents.every((entry) => entry.barWidth <= 26 && !entry.hasUncertaintyWhisker)).toBe(true);
     expect(jesusEvents.find((entry) => entry.item.id === 'event-sermon-mount')?.item.displayPeriodKo).toBe('약 AD 27–29년');
@@ -1439,7 +1458,8 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     }
     expect(within(chart).queryByText('성가족 · 선구자 · 제자')).not.toBeInTheDocument();
     expect(within(chart).queryByRole('button', { name: /사건 \d+개 펼치기/ })).not.toBeInTheDocument();
-    expect(within(chart).getByText('로마 · 유대 통치자')).toBeInTheDocument();
+    expect(within(chart).getByText('로마 황제')).toBeInTheDocument();
+    expect(within(chart).getByText('유대 통치자')).toBeInTheDocument();
     await user.click(within(chart).getByRole('button', { name: /중풍병자 치유와 죄 사함/ }));
     const detail = screen.getByRole('article', { name: '선택된 역사 항목 상세 정보' });
     expect(within(detail).queryByText('절대 연대 가설 · 시기 안내')).not.toBeInTheDocument();
