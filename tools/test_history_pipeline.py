@@ -57,7 +57,7 @@ class HistoryDataPipelineTest(unittest.TestCase):
         isaiah_chapters = next(mp for mp in compiled["chapterMappings"] if mp["id"] == "history-23-1-39")
         self.assertEqual(isaiah["endYear"], -701)
         self.assertEqual(isaiah_chapters["focusEndYear"], -701)
-        self.assertIn("사망 연도는 알 수 없습니다", isaiah["dateHypothesesKo"])
+        self.assertIn("사망 연도는 미상", isaiah["dateHypothesesKo"])
 
         # 역사 정보가 없는 지혜서는 임의 매핑 금지 검증
         mapped_books = {mp["book"] for mp in compiled["chapterMappings"]}
@@ -151,7 +151,7 @@ class HistoryDataPipelineTest(unittest.TestCase):
     def test_judges_narrative_events_have_passages_and_relative_dates(self) -> None:
         compiled = validate_and_compile_history_data(self.history_path, self.sources, self.max_verses)
         events = [item for item in compiled["items"] if "conquest_judges" in item["eraIds"] and item["category"] == "event"]
-        self.assertEqual(len(events), 40)
+        self.assertEqual(len(events), 42)
         for event in events:
             self.assertIsNone(event["startYear"])
             self.assertIsNone(event["endYear"])
@@ -180,7 +180,11 @@ class HistoryDataPipelineTest(unittest.TestCase):
             self.assertTrue(all(item["passages"] for item in events))
         for item_id in ["event-fiery-furnace", "event-nebuchadnezzar-restored", "event-dry-bones"]:
             self.assertEqual(by_id[item_id]["periodScale"], "uncertainty_window")
-        self.assertGreater(by_id["event-dry-bones"]["startYear"], by_id["item-jerusalem-fall"]["startYear"])
+        dry_bones = by_id["event-dry-bones"]
+        # 연도 단위의 추정 범위에는 함락이 일어난 해의 이후 시점도 포함된다.
+        self.assertGreaterEqual(dry_bones["startYear"], by_id["item-jerusalem-fall"]["startYear"])
+        self.assertLessEqual(dry_bones["startYear"], dry_bones["endYear"])
+        self.assertLessEqual(dry_bones["endYear"], by_id["item-ezekiel"]["endYear"])
         self.assertIn("함락 이후", by_id["event-dry-bones"]["displayPeriodKo"])
         for item_id in ["event-fiery-furnace", "event-nebuchadnezzar-restored"]:
             self.assertIn("함락 전후 미정", by_id[item_id]["displayPeriodKo"])

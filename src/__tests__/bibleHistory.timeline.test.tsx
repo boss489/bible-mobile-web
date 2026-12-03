@@ -267,7 +267,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
 
     expect(screen.getByText('성경 밖 역사·전승')).toBeInTheDocument();
     expect(
-      screen.getByText(/외부 역사 항목이므로 임의의 성경 장절을 연결하지 않습니다/),
+      screen.getByText(/이 사건은 성경 시대의 외부 역사에 해당합니다/),
     ).toBeInTheDocument();
 
     // 초대교회로 이동 후 로마서 작성 선택 -> '본문 작성 시기' 및 연결된 전도여행 구분 확인
@@ -374,7 +374,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       'aria-expanded',
       'true',
     );
-    expect(screen.getByText(/탐색 편의를 위한 요약 배치/)).toBeInTheDocument();
+    expect(screen.getByText(/왕정 이전은 세대와 사건 순서/)).toBeInTheDocument();
 
     // '⤢ 크게 보기' 클릭 시 전체화면 클래스 및 스크롤 잠금 적용 후 종료 시 복원
     const fullscreenBtn = screen.getByRole('button', { name: '⤢ 크게 보기' });
@@ -460,7 +460,6 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     const exodus = byId.get('item-exodus')!;
     const sinai = byId.get('item-sinai')!;
     const deborah = byId.get('item-deborah')!;
-    const samariaFall = byId.get('item-samaria-fall')!;
     const jesus = byId.get('person-jesus')!;
 
     // 1) 아브라함과 요셉은 동시대 인물에 절대 함께 나오지 않으며, 차트 막대 구간도 겹치지 않는다
@@ -499,8 +498,22 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     // 사사 시대 인물 간 불확실한 범위를 근거로 자동 동시대 판정을 하지 않는다
     expect(resolveContemporaryItems(REAL_HISTORY_DATASET, deborah)).toEqual([]);
 
-    // 3) 단일 연도 표기('BC 722년') 및 예수님 지상 생애(lifespan)/공생애(ministry) 구분 검증
-    expect(samariaFall.displayPeriodKo).toBe('BC 722년');
+    // 3) 왕국 분열·남북왕국 멸망은 지정된 단일 연도와 이름으로 표시
+    for (const [id, name, year] of [
+      ['item-division', '왕국 분열', -930],
+      ['item-samaria-fall', '북이스라엘 멸망', -722],
+      ['item-jerusalem-fall', '남유다 멸망', -586],
+    ] as const) {
+      expect(byId.get(id)).toMatchObject({
+        nameKo: name,
+        startYear: year,
+        endYear: year,
+        displayPeriodKo: `BC ${-year}년`,
+        datePrecision: 'confirmed',
+      });
+    }
+    expect(REAL_HISTORY_DATASET.eras.find((era) => era.id === 'united_kingdom')?.endYear).toBe(-930);
+    expect(REAL_HISTORY_DATASET.eras.find((era) => era.id === 'divided_kingdom')?.startYear).toBe(-930);
     expect(jesus.periodKind).toBe('lifespan');
 
     // 4) 출애굽기·민수기·신명기·창세기 26장·아모스 1장 장별 매핑 검증
@@ -829,7 +842,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       expect(event.periodScale).toBe('point_or_brief');
       expect(event.datePrecision).toBe('estimated');
       expect(event.startYear).toBe(event.endYear);
-      expect(event.dateHypothesesKo).toContain('정확한 사건 연도');
+      expect(event.dateHypothesesKo).toContain('추정');
       expect(event.passages.length).toBeGreaterThan(0);
       for (const relatedId of event.relatedItemIds ?? []) {
         const ruler = REAL_HISTORY_DATASET.items.find((item) => item.id === relatedId)!;
@@ -1040,8 +1053,8 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     expect(screen.getByText('북이스라엘 왕')).toBeInTheDocument();
     expect(screen.getByText('남유다 왕')).toBeInTheDocument();
 
-    // 2) 특집 '✦ 고난주간 (일별)' 클릭 -> 8일 요일별 컬럼 보드 및 4복음서 배지 확인
-    await user.click(screen.getByRole('button', { name: /고난주간 \(일별\)/ }));
+    // 2) 특집 '✦ 고난주간' 클릭 -> 8일 요일별 컬럼 보드 및 4복음서 배지 확인
+    await user.click(screen.getByRole('button', { name: /고난주간/ }));
     const passionBoard = screen.getByRole('region', { name: '고난주간 일별 조화 일별 조화 보드' });
     expect(within(passionBoard).getByText('종려주일')).toBeInTheDocument();
     expect(within(passionBoard).getByText('부활주일')).toBeInTheDocument();
@@ -1079,9 +1092,9 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     // 4) '📖 연대 노트' 뷰에서 족장 시대 차트 바로 열기 동작 확인
     await user.click(screen.getByRole('button', { name: '📖 연대 노트' }));
     const notesRegion = screen.getByRole('region', {
-      name: '성경 연대기 산출 근거 및 연구 노트',
+      name: '성경 역사 해설',
     });
-    expect(within(notesRegion).getByText(/역사적 0년 배제/)).toBeInTheDocument();
+    expect(within(notesRegion).getByText(/기원전과 기원후/)).toBeInTheDocument();
     const jumpBtns = within(notesRegion).getAllByRole('button', { name: '🔍 이 시대 차트 열기' });
     await user.click(jumpBtns[1]); // 제2시대: 족장
     expect(screen.getByRole('region', { name: '족장 전용 역사 시간축' })).toBeInTheDocument();
@@ -1198,7 +1211,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     await user.click(within(eraNav).getByRole('button', { name: /분열왕국/ }));
 
     const verticalView = screen.getByRole('region', { name: '모바일 세로 읽기 연대기' });
-    expect(within(verticalView).getByText('⚖ 분열왕국 연대 산출 노트')).toBeInTheDocument();
+    expect(within(verticalView).getByText('⚖ 분열왕국 역사 해설')).toBeInTheDocument();
 
     const amosVerseChip = within(verticalView).getAllByRole('button', { name: /아모스 1:1.*읽기/ })[0];
     await user.click(amosVerseChip);
@@ -1243,7 +1256,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       if (mode === 'notes') await user.click(screen.getByRole('button', { name: '📖 연대 노트' }));
       expect(container.querySelector('.timeline-peek-bar')).not.toBeInTheDocument();
       const viewport = screen.getByRole('region', {
-        name: mode === 'vertical' ? '모바일 세로 읽기 연대기' : '성경 연대기 산출 근거 및 연구 노트',
+        name: mode === 'vertical' ? '모바일 세로 읽기 연대기' : '성경 역사 해설',
       });
       const viewportRect = vi.spyOn(viewport, 'getBoundingClientRect').mockReturnValue({ top: 100 } as DOMRect);
       for (const [index, era] of REAL_HISTORY_DATASET.eras.entries()) {
@@ -1258,7 +1271,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       viewportRect.mockRestore();
     }
 
-    const notes = screen.getByRole('region', { name: '성경 연대기 산출 근거 및 연구 노트' });
+    const notes = screen.getByRole('region', { name: '성경 역사 해설' });
     const special = REAL_HISTORY_DATASET.specialChronicles![0];
     const specialCard = notes.querySelector<HTMLElement>(`[data-special-id="${special.id}"]`)!;
     const notesRect = vi.spyOn(notes, 'getBoundingClientRect').mockReturnValue({ top: 100 } as DOMRect);
@@ -1280,7 +1293,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
 
     await user.click(screen.getByRole('button', { name: /역사 연대표/ }));
     await user.click(screen.getByRole('button', { name: '📖 연대 노트' }));
-    const notes = screen.getByRole('region', { name: '성경 연대기 산출 근거 및 연구 노트' });
+    const notes = screen.getByRole('region', { name: '성경 역사 해설' });
     await user.click(within(notes).getAllByRole('button', { name: '🔍 이 시대 차트 열기' })[10]);
 
     const chart = screen.getByRole('region', { name: '예수님의 생애 전용 역사 시간축' });

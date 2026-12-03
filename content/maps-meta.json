@@ -3,7 +3,7 @@
     {
       "id": "patriarchs-fertile-crescent",
       "title": "메소포타미아와 족장 시대 비옥한 초승달·가나안 2D 지도",
-      "regionSummary": "유프라테스·티그리스 두 강 유역(갈대아·바벨론·앗수르·밧단아람)에서 가나안과 나일 삼각주에 이르는 비옥한 초승달 권역과 주요 성읍 후보를 옅은 영역 색으로 표시했습니다.",
+      "regionSummary": "유프라테스·티그리스강 유역의 갈대아·바벨론·앗수르·밧단아람에서 가나안과 나일 삼각주에 이르는 비옥한 초승달 지역입니다.",
       "backdropImageUrl": "./assets/maps/patriarchs-fertile-crescent.jpg",
       "modernBordersImageUrl": "./assets/maps/patriarchs-fertile-crescent-modern.png",
       "bbox": [
@@ -117,7 +117,7 @@
           "biblicalNameEn": "Ur of the Chaldeans",
           "placeType": "settlement",
           "locationStatus": "estimated",
-          "statusReason": "남부 메소포타미아 수메르 도시 유적(텔 엘 무카야르)이 주류 학설이나 북부 메소포타미아(우르파·우라) 후보도 제기되어 복수 후보로 표시합니다.",
+          "statusReason": "남부 메소포타미아의 텔 엘 무카야르가 유력하며, 북부의 우르파·우라도 후보지입니다.",
           "historicalBackground": "데라와 아브람 가족이 하란으로 이주하기 전 거주하던 '갈대아인의 우르'입니다. 유프라테스강 하류 고대 도시 우르(텔 엘 무카야르) 동정이 가장 유력하지만 북부 메소포타미아권 후보설도 함께 논의됩니다.",
           "scriptureRef": "창 11:28-31; 15:7",
           "sourceUrl": "https://www.openbible.info/geo/ancient/a6cf75c/ur-1",
@@ -265,7 +265,7 @@
           "biblicalNameEn": "Bethel (Luz)",
           "placeType": "settlement",
           "locationStatus": "estimated",
-          "statusReason": "베이틴(Beitin) 유적이 대표적이나 인근 알 비라·부르즈 베이틴 등 복수 유적 후보가 제시되어 추정 위치로 분류합니다.",
+          "statusReason": "베이틴과 인근 알 비라·부르즈 베이틴 등이 후보지입니다.",
           "historicalBackground": "예루살렘 북쪽 중앙 산지 능선의 성읍(옛 이름 루스)으로, 아브람이 장막과 제단을 두었고 야곱이 하란으로 가던 길에 꿈을 꾼 뒤 '하나님의 집(벧엘)'이라 부른 곳입니다.",
           "scriptureRef": "창 12:8; 28:19",
           "sourceUrl": "https://www.openbible.info/geo/ancient/a64f355/bethel-1",
@@ -343,7 +343,7 @@
           "biblicalNameEn": "Beersheba",
           "placeType": "settlement",
           "locationStatus": "estimated",
-          "statusReason": "고대 성읍 유적 텔 브엘세바(Tel Beer Sheva)와 비르 에스 세바(Bir es-Seba) 두 후보가 함께 논의되어 복수 후보로 표시합니다.",
+          "statusReason": "텔 브엘세바와 비르 에스 세바가 후보지입니다.",
           "historicalBackground": "네겝 북단 분지의 거점으로 아브라함과 이삭이 아비멜렉과 우물을 둘러싼 맹약을 맺은 일화와 연결됩니다.",
           "scriptureRef": "창 21:31; 26:33",
           "sourceUrl": "https://www.openbible.info/geo/ancient/a075d61/beersheba-2",
@@ -392,7 +392,7 @@
     {
       "id": "exodus-sinai",
       "title": "출애굽과 시내산 후보·모압 광야 권역 2D 지도",
-      "regionSummary": "애굽(고센)에서 시내반도·바란 광야·미디안·에돔·모압 권역을 옅은 색으로 구분하고, 시내산 등 미확정 지명은 복수 후보로 표시했습니다.",
+      "regionSummary": "애굽 고센에서 시내반도·바란 광야·미디안·에돔·모압으로 이어지는 출애굽 여정의 배경입니다. 시내산 등의 위치에는 여러 후보가 있습니다.",
       "backdropImageUrl": "./assets/maps/exodus-sinai.jpg",
       "modernBordersImageUrl": "./assets/maps/exodus-sinai-modern.png",
       "bbox": [
@@ -495,7 +495,7 @@
           "biblicalNameEn": "Rameses",
           "placeType": "settlement",
           "locationStatus": "estimated",
-          "statusReason": "나일 삼각주 동부의 피람세스 유적 칸티르(Qantir)와 인접한 아바리스 유적 텔 엘 다바(Tell el-Daba) 등 복수 후보가 있어 단일 지점으로 확정하지 않습니다.",
+          "statusReason": "나일 삼각주 동부 피람세스의 칸티르 유적과 인접한 아바리스의 텔 엘 다바 유적 등이 후보지입니다.",
           "historicalBackground": "이스라엘 자손이 국고성으로 건축했다고 언급되며 출애굽 여정의 출발지로 기록된 동부 삼각주 도시입니다. 고고학계에서는 람세스 2세의 수도 피람세스(칸티르) 일대와 연결합니다.",
           "scriptureRef": "출 1:11; 12:37",
           "sourceUrl": "https://www.openbible.info/geo/ancient/a079b21/rameses",
@@ -581,7 +581,7 @@
           "placeType": "water",
           "locationStatus": "unknown",
           "statusReason": "출애굽기 14장의 정확한 도하 지점은 고고학적으로 미상이며, 수에즈만·쓴 호수(Bitter Lakes)·팀사 호수·발라 호수 등 여러 수역 가설이 병존합니다.",
-          "historicalBackground": "히브리어 '얌 수프(갈대 바다, 칠십인역 홍해)' 도하 사건의 배경 수역입니다. 비하히롯·바알스본 등 주변 진영지의 위치가 확정되지 않아 특정 지점에 사건 핀을 찍지 않습니다.",
+          "historicalBackground": "히브리어 '얌 수프(갈대 바다, 칠십인역 홍해)' 도하 사건의 배경 수역입니다. 비하히롯·바알스본 등 주변 진영지의 위치는 미상입니다.",
           "scriptureRef": "출 13:18; 14:21-22",
           "sourceUrl": "https://www.openbible.info/geo/ancient/a3d18b2/red-sea-1",
           "sourceId": "a3d18b2",
@@ -594,7 +594,7 @@
           "biblicalNameEn": "Marah",
           "placeType": "settlement",
           "locationStatus": "estimated",
-          "statusReason": "아인 하와라(Ain Hawarah), 비르 마라, 우윤 무사 등 여러 오아시스·샘 후보가 제시되어 복수 후보로 표시합니다.",
+          "statusReason": "아인 하와라, 비르 마라, 우윤 무사 등의 오아시스와 샘이 후보지입니다.",
           "historicalBackground": "얌 수프를 건넌 뒤 사흘 길을 걸어 도착해 쓴 물을 마셨다고 기록된 광야 샘터로, 다음 숙영지인 엘림과는 별개의 장소입니다.",
           "scriptureRef": "출 15:23; 민 33:8",
           "sourceUrl": "https://www.openbible.info/geo/ancient/ad3970d/marah",
@@ -652,7 +652,7 @@
           "biblicalNameEn": "Elim",
           "placeType": "settlement",
           "locationStatus": "estimated",
-          "statusReason": "와디 가란달(Wadi Gharandal), 우윤 무사, 엘 토르 등 복수의 오아시스 후보가 있어 단일 위치로 확정하지 않습니다.",
+          "statusReason": "와디 가란달, 우윤 무사, 엘 토르 등의 오아시스가 후보지입니다.",
           "historicalBackground": "물 샘 열둘과 종려나무 일흔 그루가 있었다고 기록된 광야 오아시스 숙영지로, 마라 이후 시내 광야로 나아가는 길목으로 언급됩니다.",
           "scriptureRef": "출 15:27; 민 33:9",
           "sourceUrl": "https://www.openbible.info/geo/ancient/a2410c1/elim",
@@ -858,7 +858,7 @@
           "biblicalNameEn": "Kadesh-barnea",
           "placeType": "settlement",
           "locationStatus": "estimated",
-          "statusReason": "철기 시대 요새가 발굴된 아인 엘 쿠데이라트(Ain el-Qudeirat)와 지명이 보존된 인근 샘 아인 카데스(Ein Qedeis) 두 오아시스 후보를 함께 표시합니다.",
+          "statusReason": "철기 시대 요새가 발굴된 아인 엘 쿠데이라트와 지명이 보존된 인근 샘 아인 카데스가 후보지입니다.",
           "historicalBackground": "바란 광야와 신 광야 경계의 대형 오아시스 거점으로, 정탐꾼 파송과 광야 장기 체류, 모세의 므리바 물 사건이 연결된 핵심 지명입니다.",
           "scriptureRef": "민 13:26; 20:1; 신 1:46",
           "sourceUrl": "https://www.openbible.info/geo/ancient/ac2cef0/kadesh-barnea",
@@ -895,7 +895,7 @@
           "biblicalNameEn": "Ezion-geber",
           "placeType": "island",
           "locationStatus": "estimated",
-          "statusReason": "아카바만 북단의 산호섬 제지라트 파라운(Jezirat Faraun)과 텔 엘 켈레이페(Tell el-Kheleifeh) 등 복수 후보가 논의되어 추정 위치로 분류합니다.",
+          "statusReason": "아카바만 북단의 산호섬 제지라트 파라운과 텔 엘 켈레이페 등이 후보지입니다.",
           "historicalBackground": "홍해(아카바만) 최북단 엘랏 인근의 항구 거점으로, 광야 여정 기착지이자 솔로몬·여호사밧 시대 해상 선단 건조 기지로 기록됩니다.",
           "scriptureRef": "민 33:35; 왕상 9:26",
           "sourceUrl": "https://www.openbible.info/geo/ancient/a8e53d5/ezion-geber",
@@ -966,7 +966,7 @@
     {
       "id": "israel-judah-levant",
       "title": "가나안 정복·사사·통일·분열왕국(이스라엘·유다) 2D 지도",
-      "regionSummary": "이스라엘(북왕국·중앙 산지)과 유다(남왕국), 블레셋·길르앗·암몬·모압·네겝 권역을 옅은 색으로 구분하고 시대별 주요 성읍을 작은 마커로 표시했습니다.",
+      "regionSummary": "북왕국 이스라엘과 남왕국 유다, 주변의 블레셋·길르앗·암몬·모압·네겝 지역입니다.",
       "backdropImageUrl": "./assets/maps/israel-judah-levant.jpg",
       "modernBordersImageUrl": "./assets/maps/israel-judah-levant-modern.png",
       "bbox": [
@@ -1271,7 +1271,7 @@
           "biblicalNameEn": "Bethel",
           "placeType": "settlement",
           "locationStatus": "estimated",
-          "statusReason": "베이틴(Beitin)을 중심으로 알 비라·부르즈 베이틴 등 복수 유적 후보가 논의되어 추정 위치로 표시합니다.",
+          "statusReason": "베이틴과 알 비라·부르즈 베이틴 등이 후보지입니다.",
           "historicalBackground": "남유다와의 접경에 자리한 북이스라엘 남단 왕실 성소로, 선지자 아모스가 제사장 아마샤와 대립하며 공의를 선포한 곳입니다.",
           "scriptureRef": "왕상 12:29; 암 7:13",
           "sourceUrl": "https://www.openbible.info/geo/ancient/a64f355/bethel-1",
@@ -1563,7 +1563,7 @@
     {
       "id": "canaan-kingdoms",
       "title": "앗수르·바벨론 포로기와 바사(페르시아) 제국 권역 2D 지도",
-      "regionSummary": "유다·이스라엘과 앗수르·바벨론·엘람(바사)·메대 제국 권역의 상대적 규모를 옅은 영역 색으로 보여 주고 주요 수도를 표시했습니다.",
+      "regionSummary": "유다·이스라엘과 앗수르·바벨론·엘람(바사)·메대의 권역 및 주요 수도입니다.",
       "backdropImageUrl": "./assets/maps/canaan-kingdoms.jpg",
       "modernBordersImageUrl": "./assets/maps/canaan-kingdoms-modern.png",
       "bbox": [
@@ -1874,7 +1874,7 @@
     {
       "id": "jesus-palestine",
       "title": "예수님 시대(갈릴리·사마리아·유대)와 초대교회 사역 2D 지도",
-      "regionSummary": "로마 통치기 팔레스타인의 갈릴리·사마리아·유대·데가볼리·이두매 권역을 옅은 색으로 구분하고 복음서 및 빌립·베드로 사역 성읍을 표시했습니다.",
+      "regionSummary": "로마 통치기 팔레스타인의 갈릴리·사마리아·유대·데가볼리·이두매와 예수님·빌립·베드로의 사역 성읍입니다.",
       "backdropImageUrl": "./assets/maps/jesus-palestine.jpg",
       "modernBordersImageUrl": "./assets/maps/jesus-palestine-modern.png",
       "bbox": [
@@ -2424,7 +2424,7 @@
           "biblicalNameEn": "Egypt",
           "placeType": "region",
           "locationStatus": "unknown",
-          "statusReason": "가사 남서쪽 나일강 유역의 광역 지명으로, 마태복음 2장에 요셉 가족의 구체적 체류 성읍이 기록되지 않아 점 마커를 표시하지 않습니다.",
+          "statusReason": "가사 남서쪽 나일강 유역을 가리킵니다. 마태복음 2장에 요셉 가족의 구체적인 체류 성읍은 기록되어 있지 않습니다.",
           "historicalBackground": "헤롯 대왕의 박해를 피해 아기 예수와 요셉·마리아가 피신해 머물렀다가 귀환한 가사 남서편 인접 문명권 지역입니다.",
           "scriptureRef": "마 2:13-15",
           "sourceUrl": "https://www.openbible.info/geo/ancient/af301ca/egypt",
@@ -2436,7 +2436,7 @@
     {
       "id": "paul-mediterranean",
       "title": "바울 전도여행과 로마 속주 지중해 권역 2D 지도",
-      "regionSummary": "수리아·길리기아·갈라디아·아시아·비두니아·마게도냐·아가야·이탈리아 등 성경 속 로마 속주 권역을 옅은 색으로 표시하고 주요 선교 거점 도시를 수록했습니다.",
+      "regionSummary": "수리아·길리기아·갈라디아·아시아·비두니아·마게도냐·아가야·이탈리아 등 로마 속주와 주요 선교 거점 도시입니다.",
       "backdropImageUrl": "./assets/maps/paul-mediterranean.jpg",
       "modernBordersImageUrl": "./assets/maps/paul-mediterranean-modern.png",
       "bbox": [
@@ -2941,7 +2941,7 @@
     {
       "id": "seven-churches-asia",
       "title": "요한계시록 밧모섬과 소아시아 일곱 교회 2D 지도",
-      "regionSummary": "로마 아시아 속주와 인접 무시아·브루기아 권역을 옅은 색으로 표시하고, 밧모섬과 일곱 교회 도시를 작은 마커로 수록했습니다.",
+      "regionSummary": "로마 아시아 속주와 인접한 무시아·브루기아, 밧모섬과 일곱 교회 도시입니다.",
       "backdropImageUrl": "./assets/maps/seven-churches-asia.jpg",
       "modernBordersImageUrl": "./assets/maps/seven-churches-asia-modern.png",
       "bbox": [

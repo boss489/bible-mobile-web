@@ -170,18 +170,18 @@ export function DedicatedEraChartView({
         ) : null}
         {isPatriarchChart ? (
           <p className="timeline-scale-notice">
-            아브라함 출생을 기준으로 성경의 나이·연수를 연결한 상대 연대입니다. BC 연도가 아닙니다.
+            아브라함 출생을 기준으로 한 상대 연대입니다.
             막대는 생애, 원은 주요 사건을 나타냅니다.
           </p>
         ) : null}
         {isExodusChart ? (
           <p className="timeline-scale-notice">
-            본문의 여정 순서로 표시합니다. 초기와 마지막 구간을 넓히고 긴 광야 여정은 압축했으므로 구간의 폭은 실제 연수와 비례하지 않습니다.
+            여정 순서 · 광야 구간 압축 · 구간 폭은 실제 연수와 비례하지 않습니다.
             인물 막대는 이 여정에서의 활동을 나타냅니다.
           </p>
         ) : null}
         {isJudgesChart ? (
-          <p className="timeline-scale-notice">본문 순서 기준 · 막대 길이는 실제 연수와 비례하지 않으며, 인물 간 활동 시기의 겹침을 확정하지 않습니다.</p>
+          <p className="timeline-scale-notice">사사기 본문 순서 · 막대 길이는 실제 연수와 비례하지 않습니다.</p>
         ) : null}
       </div>
 

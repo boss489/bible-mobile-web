@@ -694,7 +694,7 @@ describe('P0 통합 및 E2E 사용자 동선 검증 (F01 ~ F04)', () => {
 
     expect(
       await within(dialog).findByText(
-        '이 구절에 대해 검수 완료된 관련 말씀이 아직 등록되지 않았습니다.',
+        '이 구절의 관련 말씀이 아직 없습니다.',
       ),
     ).toBeInTheDocument();
     expect(within(dialog).queryByText('아모스 3:8')).not.toBeInTheDocument();

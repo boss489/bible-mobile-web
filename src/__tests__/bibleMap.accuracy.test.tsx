@@ -134,7 +134,7 @@ describe('성경 2D 지도 지리적 정확성·역사적 신뢰성·모바일 �
 
     // 애굽 선택: 가사와 분리되어 있으며 점 마커나 단일 좌표 확정 링크가 없음
     await user.click(screen.getByRole('button', { name: '애굽' }));
-    expect(screen.getByText(/가사 남서쪽 나일강 유역의 광역 지명/)).toBeInTheDocument();
+    expect(screen.getByText(/가사 남서쪽 나일강 유역을 가리킵니다/)).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /구글 지도에서 ‘애굽’ 열기/ })).not.toBeInTheDocument();
   });
 

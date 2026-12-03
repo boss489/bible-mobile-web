@@ -70,7 +70,7 @@ const DISPLAY_MODE_TABS: readonly {
 }[] = [
   { mode: 'era', labelKo: '🔍 시대별 차트', shortDescKo: '맞춤 행·가변 축척' },
   { mode: 'vertical', labelKo: '📱 세로 읽기', shortDescKo: '모바일 세로 카드' },
-  { mode: 'notes', labelKo: '📖 연대 노트', shortDescKo: '산출 근거·학설' },
+  { mode: 'notes', labelKo: '📖 연대 노트', shortDescKo: '시대별 역사 해설' },
 ];
 
 export function HistoryTimeline({
@@ -970,12 +970,12 @@ export function HistoryTimeline({
           <div className="timeline-scale-meta-row">
             <span className="timeline-scale-short">
               {displayMode === 'era'
-                ? '시대별 전용 축척 · 시대 맞춤형 좌측 행 구성 (공백 구간 ≈ 압축)'
+                ? '시대별 연대표 · ≈ 구간 압축'
                 : displayMode === 'vertical'
-                  ? '모바일 세로 스크롤 카드 뷰 · 말씀 바로 이동 및 시대 노트 통합'
+                  ? '시대별 역사와 관련 말씀'
                   : displayMode === 'notes'
-                    ? '성경 본문 연령·왕년 및 고대 근동·로마 사료 대조 연구 노트'
-                    : '왕정 이전은 본문 상대 순서 · 통일왕국 이후는 연도 비례 (0년 없음)'}
+                    ? '성경 시대별 역사 해설'
+                    : '왕정 이전은 사건 순서 · 통일왕국 이후는 연도'}
             </span>
             <div className="timeline-scale-actions">
               {(displayMode === 'era' || displayMode === 'vertical') && (
@@ -1008,7 +1008,7 @@ export function HistoryTimeline({
 
           {isScaleNoticeOpen ? (
             <p className="timeline-scale-notice">
-              상단 시대 빠른 이동 바는 탐색 편의를 위한 요약 배치입니다. 왕정 이전(원역사·족장·출애굽·정복·사사)은 개인의 절대 BC 연도를 특정할 수 없으므로 성경 본문의 상대 순서와 기록 연수를 표시하며, 통일왕국 이후 시간축은 실제 연도 간격에 비례합니다(BC/AD 사이 0년 없음). {dataset.overviewNoticeKo}
+              {dataset.overviewNoticeKo}
             </p>
           ) : null}
         </div>
@@ -1090,7 +1090,7 @@ export function HistoryTimeline({
                       fontSize="10.5"
                       fontWeight="700"
                     >
-                      왕정 이전 · 성경 본문 상대 순서 (개인 BC 연도 비부여)
+                      왕정 이전 · 성경 본문 순서
                     </text>
 
                     {/* 상대 순서 구간 / 비례 연도축 구분 파선 */}
@@ -1723,7 +1723,7 @@ export function HistoryTimeline({
 
                 {relatedPeopleForSelected.length > 0 ? (
                   <div className="timeline-related-block">
-                    <h4 className="timeline-sub-title">계보 · 시대 연관 인물 (동시대 단정 아님)</h4>
+                    <h4 className="timeline-sub-title">계보 · 시대 연관 인물</h4>
                     <div className="timeline-chip-wrap">
                       {relatedPeopleForSelected.map((person) => (
                         <button
@@ -1761,7 +1761,7 @@ export function HistoryTimeline({
                   <h4 className="timeline-sub-title">{selectedItem.nameKo} · 관련 말씀</h4>
                   {selectedItem.passages.length === 0 ? (
                     <p className="timeline-no-passage-msg">
-                      정경 66권 본문에 직접 기록되지 않은 외부 역사 항목이므로 임의의 성경 장절을 연결하지 않습니다.
+                      이 사건은 성경 시대의 외부 역사에 해당합니다.
                     </p>
                   ) : (
                     <div className="timeline-passage-list">
@@ -1827,14 +1827,14 @@ export function HistoryTimeline({
                 {selectedEra.anchorBasisKo ? (
                   <div className="timeline-secondary-periods">
                     <div>
-                      <strong>연대 기준 구절 · 사료:</strong> {selectedEra.anchorBasisKo}
+                      <strong>관련 구절 · 사료:</strong> {selectedEra.anchorBasisKo}
                     </div>
                   </div>
                 ) : null}
 
                 {selectedEra.studyNotesKo && selectedEra.studyNotesKo.length > 0 ? (
                   <div className="timeline-related-block">
-                    <h4 className="timeline-sub-title">시대 연대 산출 노트</h4>
+                    <h4 className="timeline-sub-title">시대 역사 해설</h4>
                     <ol className="study-note-list">
                       {selectedEra.studyNotesKo.map((note, idx) => (
                         <li key={idx}>{note}</li>
@@ -1864,7 +1864,7 @@ export function HistoryTimeline({
                         setDisplayMode('era');
                       }}
                     >
-                      🔍 {selectedEra.nameKo} 전용 차트(맞춤 행)로 보기
+                      🔍 {selectedEra.nameKo} 연대표 보기
                     </button>
                   </div>
                 ) : null}

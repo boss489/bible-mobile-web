@@ -137,7 +137,7 @@ export function CommentarySheet({
         <div className="layer-header">
           <div>
             <h2 className="layer-title">{getChapterLabel(book, chapter, 'kr')} 이해</h2>
-            <p className="layer-subtitle">사전 검토된 해설 자료만 표시됩니다 (AI 실시간 호출 없음)</p>
+            <p className="layer-subtitle">장별 해설과 시대 배경</p>
           </div>
           <button type="button" className="layer-close-btn" onClick={onClose} aria-label="해설 팝업 닫기">
             닫기
@@ -146,7 +146,7 @@ export function CommentarySheet({
 
         {availableTabs.length === 0 ? (
           <div className="layer-scroll-body">
-            <p className="empty-state-msg">현재 검토 완료된 해설 자료가 없습니다.</p>
+            <p className="empty-state-msg">현재 해설 자료가 없습니다.</p>
           </div>
         ) : (
           <>
@@ -255,7 +255,7 @@ export function CommentarySheet({
               {activeTab === 'background' && chapterCommentary?.background ? (
                 <article className="commentary-section">
                   <div className="comm-card">
-                    <span className="comm-tag comm-tag-fact">본문 내 배경 단서 (사실)</span>
+                    <span className="comm-tag comm-tag-fact">본문 배경</span>
                     <p className="comm-body-text">{chapterCommentary.background.statedFacts}</p>
                   </div>
 
@@ -386,7 +386,7 @@ export function CommentarySheet({
               {activeTab === 'bookOverview' && bookOverview ? (
                 <article className="commentary-section">
                   <div className="comm-card">
-                    <span className="comm-tag comm-tag-fact">권 전체 구성 (본문 사실)</span>
+                    <span className="comm-tag comm-tag-fact">권 전체 구성</span>
                     <p className="comm-body-text">{bookOverview.statedFacts}</p>
                   </div>
 

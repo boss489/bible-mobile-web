@@ -218,10 +218,10 @@ export function TimelineVerticalView({
             );
           })}
 
-          <aside className="vertical-era-notes-box" aria-label="특집 연대 산출 노트">
+          <aside className="vertical-era-notes-box" aria-label="특집 역사 해설">
             <h4 className="vertical-notes-heading">⚖ 성경 근거 및 연대 노트</h4>
             <p className="vertical-notes-anchor">
-              <strong>핵심 기준:</strong> {activeSpecial.anchorBasisKo}
+              <strong>관련 자료:</strong> {activeSpecial.anchorBasisKo}
             </p>
             {activeSpecial.studyNotesKo.map((note, idx) => (
               <p key={idx} className="vertical-notes-item">
@@ -368,10 +368,10 @@ export function TimelineVerticalView({
           {/* 하단 시대 연대 산출 근거 & 학설 비교 박스 */}
           {era.anchorBasisKo || era.studyNotesKo || era.divergentViewsKo ? (
             <aside className="vertical-era-notes-box" aria-label={`${era.nameKo} 연대 노트`}>
-              <h4 className="vertical-notes-heading">⚖ {era.nameKo} 연대 산출 노트</h4>
+              <h4 className="vertical-notes-heading">⚖ {era.nameKo} 역사 해설</h4>
               {era.anchorBasisKo ? (
                 <p className="vertical-notes-anchor">
-                  <strong>기준 좌표:</strong> {era.anchorBasisKo}
+                  <strong>관련 구절 · 사료:</strong> {era.anchorBasisKo}
                 </p>
               ) : null}
               {(era.studyNotesKo ?? []).map((note, idx) => (

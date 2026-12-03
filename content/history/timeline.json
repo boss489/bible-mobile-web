@@ -1,6 +1,6 @@
 {
   "contentVersion": "2026.12-v9",
-  "overviewNoticeKo": "왕정 이전(원역사·족장·출애굽·사사) 구간은 확정할 수 없는 개인 BC 연도 대신 성경 본문의 상대 순서와 기록 연수를 표시하며, 통일왕국 이후 구간은 사료 대조 비례 연도축(BC/AD 사이 0년 없음)으로 표시합니다. 발생 가능 연대 범위와 실제 활동 기간은 구분해 확인하세요.",
+  "overviewNoticeKo": "왕정 이전은 세대와 사건 순서로, 통일왕국 이후는 연도에 따라 읽습니다. BC 1년 다음 해는 AD 1년입니다.",
   "eras": [
     {
       "id": "primeval",
@@ -8,7 +8,7 @@
       "shortNameKo": "원역사",
       "summaryKo": "창조·타락·홍수·바벨탑으로 이어지는 창세기 1–11장의 태초 서사 순서입니다.",
       "datePrecision": "undetermined",
-      "displayPeriodKo": "연대 미확정 · 본문 서사 순서",
+      "displayPeriodKo": "연대 미상",
       "startYear": null,
       "endYear": null,
       "relativeRange": [
@@ -37,10 +37,10 @@
         "biblical-internal-text",
         "standard-biblical-intro"
       ],
-      "anchorBasisKo": "창세기 1–11장 서사 순서 (절대 BC 연도 비부여)",
+      "anchorBasisKo": "창세기 1–11장",
       "studyNotesKo": [
         "창세기 1–11장은 천지 창조, 에덴 타락, 노아 홍수, 바벨탑 사건을 구속사의 기원으로 서술합니다.",
-        "히브리 맛소라 사본·사마리아 오경·70인역(LXX) 간 족보 연수 표기 방식과 신학적 해석 차이가 크므로, 본 연대표는 임의의 BC 연도를 부여하지 않고 본문 서사 순서(1→4단계)로만 배치합니다."
+        "히브리 맛소라 사본·사마리아 오경·70인역은 족보의 연수와 해석에 차이가 있습니다."
       ]
     },
     {
@@ -49,7 +49,7 @@
       "shortNameKo": "족장",
       "summaryKo": "아브라함의 부르심과 이삭의 탄생, 야곱의 새 이름, 요셉의 애굽 통치와 가족의 이주로 이어지는 언약의 역사입니다.",
       "datePrecision": "undetermined",
-      "displayPeriodKo": "성경 나이·세대 기준 상대 연대",
+      "displayPeriodKo": "족장들의 나이와 세대",
       "startYear": null,
       "endYear": null,
       "relativeRange": [
@@ -83,7 +83,7 @@
       "studyNotesKo": [
         "성경은 족장기에 BC 연도 대신 인물 나이를 기록합니다: 아브라함 75세 하란 출발(창 12:4) → 100세 이삭 출생(창 21:5) → 이삭 60세(아브라함 160세) 야곱 출생(창 25:26) → 아브라함 175세 별세(야곱 15세 때, 창 25:7).",
         "요셉은 30세에 총리가 되었고(창 41:46) 풍년 7년·흉년 2년 뒤인 39세에 130세 부친 야곱을 맞았으므로(창 47:9), 야곱 약 91세(아브라함 사후 약 76년)에 태어났습니다. 따라서 아브라함과 요셉은 생존 기간이 겹치지 않습니다.",
-        "절대 BC 연대는 열왕기상 6:1 문자 역산(초기설 약 BC 2166–1805년경)과 중기 청동기 배경 비정(약 BC 2000–1700년경) 등 학설이 갈리므로 상대 세대 슬롯으로 표시합니다."
+        "족장 시대의 연대는 열왕기상 6:1에 따른 BC 2166–1805년경설과 중기 청동기 배경에 따른 BC 2000–1700년경설이 있습니다."
       ]
     },
     {
@@ -126,7 +126,7 @@
       "studyNotesKo": [
         "모세(80–120세)와 아론(83–123세)의 출애굽·광야 인도 기간은 성경 본문상 약 40년 규모입니다(출 7:7; 민 33:38–39; 신 34:7).",
         "성경 본문은 시내산 여정을 월·일 단위로 기록합니다: 제1년 1월 14일 유월절 → 제1년 3월 시내 광야 도착(출 19:1) → 제2년 1월 1일 성막 건립(출 40:17) → 제2년 2월 20일 출발(민 10:11) → 제40년 5월 1일 아론 별세(민 33:38).",
-        "출애굽의 절대 BC 연대에 관해서는 왕상 6:1(솔로몬 제4년 전 480년)에 따른 초기설(약 BC 1446년)과 출 1:11 비돔·라암셋 고고학에 따른 후기설(약 BC 1260년)을 병기해 안내합니다."
+        "출애굽 연대는 솔로몬 제4년 전 480년이라는 왕상 6:1에 따른 BC 1446년경설과 출 1:11의 비돔·라암셋 유적에 따른 BC 1260년경설이 있습니다."
       ]
     },
     {
@@ -135,7 +135,7 @@
       "shortNameKo": "정복·사사",
       "summaryKo": "여호수아의 가나안 정착 이후 왕정 수립 이전까지 사사들이 각 지파를 구원하던 시기입니다.",
       "datePrecision": "undetermined",
-      "displayPeriodKo": "본문 서사 순서 (왕정 수립 약 BC 1050년 이전)",
+      "displayPeriodKo": "BC 1050년경 이전",
       "startYear": null,
       "endYear": null,
       "relativeRange": [
@@ -168,7 +168,7 @@
       "anchorBasisKo": "여호수아·사사기·룻기 서사 및 사사별 통치·평온 연수 (수 24:29 · 삿 2:16–19 · 룻 4:17–22)",
       "studyNotesKo": [
         "사사기에 기록된 압제·구원·평온 연수를 단순 합산하면 400년을 넘기나, 입다와 삼손 시기(삿 10:7 암몬·블레셋 동시 압제)처럼 여러 지파·지역에서 사사들이 부분 중첩 활동한 것으로 해석하는 견해가 유력합니다.",
-        "지역 간 정확한 동시 겹침 범위는 본문만으로 단정할 수 없으므로 사사들 사이에 억지 동시대 관계를 부여하지 않고 서사 순서대로 배열합니다."
+        "사사들의 지역별 활동 시기가 얼마나 겹치는지는 미상입니다."
       ]
     },
     {
@@ -177,9 +177,9 @@
       "shortNameKo": "통일왕국",
       "summaryKo": "사울·다윗·솔로몬 세 왕이 열두 지파 통일 이스라엘을 다스리며 예루살렘 성전을 세운 시기입니다.",
       "datePrecision": "estimated",
-      "displayPeriodKo": "약 BC 1050–931년",
+      "displayPeriodKo": "약 BC 1050–930년",
       "startYear": -1050,
-      "endYear": -931,
+      "endYear": -930,
       "color": "#735c70",
       "keyPassages": [
         {
@@ -206,7 +206,7 @@
       "anchorBasisKo": "사무엘상하·열왕기상 통치 연수 (행 13:21 · 삼하 5:4–5 · 왕상 6:1 · 11:42)",
       "studyNotesKo": [
         "사울(전승 약 40년, 행 13:21), 다윗(헤브론 7년 6개월 + 예루살렘 33년 = 40년, 삼하 5:4–5), 솔로몬(40년, 왕상 11:42) 세 왕의 통일 왕정 시기입니다.",
-        "솔로몬 사후 왕국 분열 시점(약 BC 931/930년)이 후대 앗수르 연대기와 맞물리면서 이 시기부터 비례 연도축 표기가 가능해집니다."
+        "솔로몬 사후 왕국은 BC 930년경에 분열되었으며, 이후 왕들의 재위 연대는 앗수르 연대기와 대조됩니다."
       ]
     },
     {
@@ -215,8 +215,8 @@
       "shortNameKo": "분열왕국",
       "summaryKo": "솔로몬 사후 북이스라엘과 남유다가 나뉘어 공존하다 북왕국이 앗수르에 멸망하기까지의 시기입니다.",
       "datePrecision": "estimated",
-      "displayPeriodKo": "약 BC 931–BC 722년",
-      "startYear": -931,
+      "displayPeriodKo": "BC 930–722년",
+      "startYear": -930,
       "endYear": -722,
       "divergentViewsKo": "남북 왕들의 세부 재위 연대는 공동 섭정(co-regency) 유무와 유다·이스라엘의 즉위년 계산법 차이에 따라 학자별로 1~5년 내외의 편차가 있습니다.",
       "color": "#7b6657",
@@ -284,7 +284,7 @@
       "anchorBasisKo": "산헤립 육각기둥(BC 701) · 바벨론 연대기 점토판(BC 605 · 597 · 586)",
       "studyNotesKo": [
         "북왕국 멸망(BC 722) 이후 남유다 단독기에는 히스기야 제14년 산헤립 침공(BC 701, 왕하 18:13), 요시야의 므깃도 전사(BC 609), 여호야긴 2차 포로(BC 597년 3월, 바벨론 연대기 점토판 일치), 예루살렘 함락(BC 587/586) 등 확정 사료 연대가 집중되어 있습니다.",
-        "나훔 등 선지자의 ‘활동 가능 범위(BC 663 테베 함락 ~ BC 612 니느웨 함락)’는 실제 51년 연속 사역이 아닌 상·하한 창(uncertainty window)으로 구분해 표시합니다."
+        "나훔의 예언은 BC 663년 테베 함락 이후부터 BC 612년 니느웨 함락 이전 사이에 선포되었습니다."
       ]
     },
     {
@@ -382,7 +382,7 @@
       "anchorBasisKo": "그리스·헬레니즘·로마 사료 및 요세푸스 『유대 고대사』 (외부 역사 배경)",
       "studyNotesKo": [
         "말라기 이후 세례 요한 등장 이전 약 400년은 개신교 정경 66권의 직접 서술 공백기이나, 알렉산드로스 원정(BC 334–323)으로 확산된 코이네 헬라어, 프톨레마이오스기의 70인역 번역, 마카비 항쟁(수전절 배경), 로마 정복(BC 63)이 신약 시대의 역사적 토양을 형성했습니다.",
-        "정경 본문에 없는 외부 역사 사건에는 임의의 성경 장절을 억지로 연결하지 않고 ‘외부 역사’로 투명하게 표기합니다."
+        "이 시기의 역사는 그리스·로마 사료와 요세푸스의 『유대 고대사』 등에 전해집니다."
       ]
     },
     {
@@ -420,7 +420,7 @@
       ],
       "anchorBasisKo": "눅 2:1–2(아우구스투스) · 마 2:1(헤롯 대왕 BC 4 사망) · 눅 3:1(디베료 15년) · 빌라도 재임(AD 26–36)",
       "studyNotesKo": [
-        "헤롯 대왕이 BC 4년에 사망했으므로 예수님의 베들레헴 탄생은 약 BC 6–4년경으로 산출됩니다(역사적 연대에는 0년이 없으므로 BC 1년 다음 해는 AD 1년입니다).",
+        "헤롯 대왕이 BC 4년에 사망했으므로 예수님의 베들레헴 탄생은 BC 6–4년경으로 추정됩니다.",
         "디베료 황제 제15년(눅 3:1, 계산법에 따라 AD 27–29년경)에 세례 요한과 예수님의 공생애가 시작되었고, 빌라도 재임기 유월절 준비일 금요일 역산에 따라 십자가·부활 연대는 AD 30년설과 AD 33년설이 학계에 공존합니다."
       ]
     },
@@ -459,7 +459,7 @@
       "anchorBasisKo": "행 11:28 · 18:2(글라우디오 추방령 AD 49) · 18:12(갈리오 총독 비문 AD 51–52) · 벨릭스/베스도 교체기",
       "studyNotesKo": [
         "델포이에서 발견된 클라우디우스 황제 서한 비문을 통해 아가야 총독 갈리오의 재임기(AD 51–52년)가 확정되면서, 바울의 고린도 체류(행 18:11–12)와 1–3차 전도여행 연대의 핵심 기준점이 세워졌습니다.",
-        "신약 서신서 항목은 본문이 다루는 구속사 내용과 책이 기록된 ‘작성 추정 시기(composition_time)’를 구분하고, 연결된 전도여행·투옥 사건을 함께 안내합니다."
+        "신약 서신서는 사도들의 전도여행과 투옥, 초대교회 공동체의 상황을 배경으로 기록되었습니다."
       ]
     }
   ],
@@ -779,7 +779,7 @@
       "periodKind": "event",
       "periodScale": "relative_sequence",
       "datePrecision": "undetermined",
-      "displayPeriodKo": "야곱 약 84세 (본문 연수 역산)",
+      "displayPeriodKo": "야곱 약 84세",
       "startYear": null,
       "endYear": null,
       "relativeOrder": 7,
@@ -812,7 +812,7 @@
       "periodKind": "event",
       "periodScale": "relative_sequence",
       "datePrecision": "undetermined",
-      "displayPeriodKo": "야곱 약 97세 (본문 연수 역산)",
+      "displayPeriodKo": "야곱 약 97세",
       "startYear": null,
       "endYear": null,
       "relativeOrder": 8,
@@ -913,7 +913,7 @@
       "periodKind": "event",
       "periodScale": "relative_sequence",
       "datePrecision": "undetermined",
-      "displayPeriodKo": "요셉 약 28세 (본문 연수 역산)",
+      "displayPeriodKo": "요셉 약 28세",
       "startYear": null,
       "endYear": null,
       "relativeOrder": 9,
@@ -1112,7 +1112,7 @@
       "periodKind": "event",
       "periodScale": "relative_sequence",
       "datePrecision": "undetermined",
-      "displayPeriodKo": "야곱 약 77세 (본문 연수 역산)",
+      "displayPeriodKo": "야곱 약 77세",
       "startYear": null,
       "endYear": null,
       "relativeOrder": 7,
@@ -1145,7 +1145,7 @@
       "periodKind": "event",
       "periodScale": "relative_sequence",
       "datePrecision": "undetermined",
-      "displayPeriodKo": "야곱 약 91세 (본문 연수 역산)",
+      "displayPeriodKo": "야곱 약 91세",
       "startYear": null,
       "endYear": null,
       "relativeOrder": 8,
@@ -1212,7 +1212,7 @@
       "periodKind": "event",
       "periodScale": "relative_sequence",
       "datePrecision": "undetermined",
-      "displayPeriodKo": "요셉 약 39세 (본문 연수 역산)",
+      "displayPeriodKo": "요셉 약 39세",
       "startYear": null,
       "endYear": null,
       "relativeOrder": 11,
@@ -1418,7 +1418,7 @@
       "periodKind": "lifespan",
       "periodScale": "relative_sequence",
       "datePrecision": "undetermined",
-      "displayPeriodKo": "본문 기록 수명 175세 (가나안 100년)",
+      "displayPeriodKo": "수명 175세 (가나안 100년)",
       "startYear": null,
       "endYear": null,
       "relativeOrder": 5,
@@ -1455,7 +1455,7 @@
           "displayKo": "본문 세대 관계: 손자 야곱 15세 때 사망 (증손자 요셉은 아브라함 사후 약 76년 뒤 출생)"
         }
       ],
-      "dateHypothesesKo": "절대 연대 가설: 왕상 6:1 역산 초기설 약 BC 2166–1991년 · 중기 청동기 일반 배경설 약 BC 2000–1825년경",
+      "dateHypothesesKo": "왕상 6:1 역산 초기설 약 BC 2166–1991년 · 중기 청동기 일반 배경설 약 BC 2000–1825년경",
       "contemporaryItemIds": [
         "item-isaac",
         "item-jacob"
@@ -1476,7 +1476,7 @@
       "periodKind": "lifespan",
       "periodScale": "relative_sequence",
       "datePrecision": "undetermined",
-      "displayPeriodKo": "본문 기록 수명 180세",
+      "displayPeriodKo": "수명 180세",
       "startYear": null,
       "endYear": null,
       "relativeOrder": 6,
@@ -1509,7 +1509,7 @@
           "displayKo": "아브라함과 75년, 야곱과 120년, 손자 요셉과 약 29년간 생존 기간이 겹침"
         }
       ],
-      "dateHypothesesKo": "절대 연대 가설: 초기설 약 BC 2066–1886년 · 중기 청동기 일반 비정 BC 20–18세기경",
+      "dateHypothesesKo": "초기설 약 BC 2066–1886년 · 중기 청동기 일반 비정 BC 20–18세기경",
       "contemporaryItemIds": [
         "item-abraham",
         "item-jacob",
@@ -1528,7 +1528,7 @@
       "periodKind": "lifespan",
       "periodScale": "relative_sequence",
       "datePrecision": "undetermined",
-      "displayPeriodKo": "본문 기록 수명 147세 (130세 애굽 이주)",
+      "displayPeriodKo": "수명 147세 (130세 애굽 이주)",
       "startYear": null,
       "endYear": null,
       "relativeOrder": 7,
@@ -1566,7 +1566,7 @@
           "displayKo": "15세까지 조부 아브라함 생존 · 약 91세에 요셉 출생 · 130세 애굽 이주"
         }
       ],
-      "dateHypothesesKo": "절대 연대 가설: 초기설 약 BC 2006–1859년 · 중기 청동기 일반 비정 BC 19–18세기경",
+      "dateHypothesesKo": "초기설 약 BC 2006–1859년 · 중기 청동기 일반 비정 BC 19–18세기경",
       "contemporaryItemIds": [
         "item-abraham",
         "item-isaac",
@@ -1585,7 +1585,7 @@
       "periodKind": "lifespan",
       "periodScale": "relative_sequence",
       "datePrecision": "undetermined",
-      "displayPeriodKo": "본문 기록 수명 110세 (30세 애굽 총리)",
+      "displayPeriodKo": "수명 110세 (30세 애굽 총리)",
       "startYear": null,
       "endYear": null,
       "relativeOrder": 9,
@@ -1600,7 +1600,7 @@
         {
           "verseId": "GEN.41.46",
           "titleKo": "창세기",
-          "roleKo": "30세에 애굽 왕 바로 앞에 서서 총리로 임명된 연대 기준 구절입니다."
+          "roleKo": "30세에 애굽 왕 바로 앞에 서서 총리로 임명된 기록입니다."
         },
         {
           "verseId": "GEN.45.4-8",
@@ -1627,7 +1627,7 @@
           "displayKo": "아브라함 사후 약 76년 뒤 출생 (아브라함과 생존 기간이 겹치지 않음)"
         }
       ],
-      "dateHypothesesKo": "절대 연대 가설: 초기설 약 BC 1915–1805년 · 힉소스/중왕국 말기 비정설 등 학계 논의 존재",
+      "dateHypothesesKo": "초기설 약 BC 1915–1805년 · 힉소스/중왕국 말기 비정설 등 여러 견해",
       "contemporaryItemIds": [
         "item-isaac",
         "item-jacob"
@@ -1665,7 +1665,7 @@
         "biblical-internal-text",
         "standard-biblical-intro"
       ],
-      "dateHypothesesKo": "발생 연대 가설: 초기설 약 BC 1446년경(왕상 6:1 문자 역산) · 후기설 약 BC 1260년경(출 1:11 국고성 비정 고고학)",
+      "dateHypothesesKo": "초기설 약 BC 1446년경(왕상 6:1 문자 역산) · 후기설 약 BC 1260년경(출 1:11 국고성 비정 고고학)",
       "relatedItemIds": [
         "item-moses",
         "item-aaron",
@@ -1717,7 +1717,7 @@
         "biblical-internal-text",
         "standard-biblical-intro"
       ],
-      "dateHypothesesKo": "발생 연대 가설: 출애굽 시점 직후 약 1년 (초기설 BC 15세기 중엽 / 후기설 BC 13세기 중엽)",
+      "dateHypothesesKo": "출애굽 시점 직후 약 1년 (초기설 BC 15세기 중엽 / 후기설 BC 13세기 중엽)",
       "relatedItemIds": [
         "item-moses",
         "item-aaron",
@@ -1951,10 +1951,10 @@
       "secondaryPeriods": [
         {
           "periodKind": "lifespan",
-          "displayKo": "본문 기록 수명 120세 (애굽 40년 · 미디안 40년 · 출애굽·광야 사역 40년, 행 7:23, 30, 36)"
+          "displayKo": "수명 120세 (애굽 40년 · 미디안 40년 · 출애굽·광야 사역 40년, 행 7:23, 30, 36)"
         }
       ],
-      "dateHypothesesKo": "사역 연대 가설: 초기 연대설 약 BC 1446–1406년 · 후기 연대설 약 BC 1260–1220년경",
+      "dateHypothesesKo": "초기 연대설 약 BC 1446–1406년 · 후기 연대설 약 BC 1260–1220년경",
       "contemporaryItemIds": [
         "item-aaron",
         "item-joshua"
@@ -2006,10 +2006,10 @@
       "secondaryPeriods": [
         {
           "periodKind": "lifespan",
-          "displayKo": "본문 기록 수명 123세 (민 33:39)"
+          "displayKo": "수명 123세 (민 33:39)"
         }
       ],
-      "dateHypothesesKo": "사역 연대 가설: 초기 연대설 약 BC 1446–1406년 · 후기 연대설 약 BC 1260–1220년경",
+      "dateHypothesesKo": "초기 연대설 약 BC 1446–1406년 · 후기 연대설 약 BC 1260–1220년경",
       "contemporaryItemIds": [
         "item-moses",
         "item-joshua"
@@ -2463,10 +2463,10 @@
       "secondaryPeriods": [
         {
           "periodKind": "lifespan",
-          "displayKo": "본문 기록 수명 110세 (수 24:29)"
+          "displayKo": "수명 110세 (수 24:29)"
         }
       ],
-      "dateHypothesesKo": "정복 시작 가설: 초기 연대설 약 BC 1406년경 · 후기 연대설 약 BC 1220년경",
+      "dateHypothesesKo": "초기 연대설 약 BC 1406년경 · 후기 연대설 약 BC 1220년경",
       "contemporaryItemIds": [
         "item-moses",
         "item-aaron"
@@ -2487,7 +2487,7 @@
       "periodKind": "ministry",
       "periodScale": "relative_sequence",
       "datePrecision": "undetermined",
-      "displayPeriodKo": "초기 사사 (본문 기록 평온 40년)",
+      "displayPeriodKo": "초기 사사 (평온 40년)",
       "startYear": null,
       "endYear": null,
       "relativeOrder": 19,
@@ -2504,7 +2504,7 @@
         "biblical-internal-text",
         "standard-biblical-intro"
       ],
-      "dateHypothesesKo": "사사기 서사 순서 1번째 사사 (절대 BC 연도는 미확정)",
+      "dateHypothesesKo": "첫 번째 사사 · 연대 미상",
       "relatedItemIds": [
         "item-joshua"
       ]
@@ -2521,7 +2521,7 @@
       "periodKind": "ministry",
       "periodScale": "relative_sequence",
       "datePrecision": "undetermined",
-      "displayPeriodKo": "사사 (본문 기록 평온 80년)",
+      "displayPeriodKo": "사사 (평온 80년)",
       "startYear": null,
       "endYear": null,
       "relativeOrder": 20,
@@ -2538,7 +2538,7 @@
         "biblical-internal-text",
         "standard-biblical-intro"
       ],
-      "dateHypothesesKo": "사사기 서사 순서 2번째 주요 사사 (절대 BC 연도 미확정)"
+      "dateHypothesesKo": "두 번째 주요 사사 · 연대 미상"
     },
     {
       "id": "item-deborah",
@@ -2552,7 +2552,7 @@
       "periodKind": "ministry",
       "periodScale": "relative_sequence",
       "datePrecision": "undetermined",
-      "displayPeriodKo": "사사·여선지자 (본문 기록 평온 40년)",
+      "displayPeriodKo": "사사·여선지자 (평온 40년)",
       "startYear": null,
       "endYear": null,
       "relativeOrder": 21,
@@ -2574,7 +2574,7 @@
         "biblical-internal-text",
         "standard-biblical-intro"
       ],
-      "dateHypothesesKo": "사사기 중기 서사 (절대 연대 및 다른 지역 사사와의 중첩 여부는 미확정)"
+      "dateHypothesesKo": "사사 시대 중기 · 연대 미상"
     },
     {
       "id": "item-gideon",
@@ -2588,7 +2588,7 @@
       "periodKind": "ministry",
       "periodScale": "relative_sequence",
       "datePrecision": "undetermined",
-      "displayPeriodKo": "사사 (본문 기록 평온 40년)",
+      "displayPeriodKo": "사사 (평온 40년)",
       "startYear": null,
       "endYear": null,
       "relativeOrder": 22,
@@ -2615,7 +2615,7 @@
         "biblical-internal-text",
         "standard-biblical-intro"
       ],
-      "dateHypothesesKo": "사사기 중기 서사 (절대 BC 연도 및 타 지역 사사와의 동시대 여부는 확정할 수 없음)"
+      "dateHypothesesKo": "사사 시대 중기 · 연대 미상"
     },
     {
       "id": "item-jephthah",
@@ -2629,7 +2629,7 @@
       "periodKind": "ministry",
       "periodScale": "relative_sequence",
       "datePrecision": "undetermined",
-      "displayPeriodKo": "사사 재임 6년 (본문 기록)",
+      "displayPeriodKo": "사사 재임 6년",
       "startYear": null,
       "endYear": null,
       "relativeOrder": 23,
@@ -2668,7 +2668,7 @@
       "periodKind": "ministry",
       "periodScale": "relative_sequence",
       "datePrecision": "undetermined",
-      "displayPeriodKo": "사사 재임 20년 (본문 기록)",
+      "displayPeriodKo": "사사 재임 20년",
       "startYear": null,
       "endYear": null,
       "relativeOrder": 24,
@@ -2690,7 +2690,7 @@
         "biblical-internal-text",
         "standard-biblical-intro"
       ],
-      "dateHypothesesKo": "사사기 말기 블레셋 압제기 (약 BC 11세기경 추정이나 정확한 개인 BC 연도는 미확정)",
+      "dateHypothesesKo": "사사 시대 말기 블레셋 압제기 · BC 11세기경 추정",
       "relatedItemIds": [
         "item-jephthah",
         "item-samuel"
@@ -2805,7 +2805,7 @@
       "periodKind": "ministry",
       "periodScale": "uncertainty_window",
       "datePrecision": "estimated",
-      "displayPeriodKo": "다윗 재위 ~ 솔로몬 즉위 무렵 (약 BC 1010–970년 범위)",
+      "displayPeriodKo": "다윗 재위 ~ 솔로몬 즉위 무렵 · BC 1010–970년경",
       "startYear": -1010,
       "endYear": -970,
       "summaryKo": "다윗에게 하나님의 언약을 전하고 죄를 책망했으며 솔로몬의 왕위 계승을 도운 선지자입니다.",
@@ -2831,7 +2831,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "본문에 활동 시작·종료 연도가 없어 다윗 재위부터 솔로몬 즉위까지를 배치 가능 범위로 표시합니다. 40년 연속 사역을 뜻하지 않습니다.",
+      "dateHypothesesKo": "다윗 재위부터 솔로몬 즉위 무렵에 활동했으며, 사역 기간은 미상입니다.",
       "contemporaryItemIds": [
         "item-david",
         "item-solomon"
@@ -2849,7 +2849,7 @@
       "periodKind": "ministry",
       "periodScale": "uncertainty_window",
       "datePrecision": "estimated",
-      "displayPeriodKo": "다윗의 도피 ~ 통치 말기 (약 BC 1050–970년 범위)",
+      "displayPeriodKo": "다윗의 도피 ~ 통치 말기 · BC 1050–970년경",
       "startYear": -1050,
       "endYear": -970,
       "summaryKo": "다윗의 도피 시기부터 통치 말기까지 말씀을 전한 선지자이자 다윗의 선견자입니다.",
@@ -2870,7 +2870,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "본문에 활동 시작·종료 연도가 없어 사울·다윗 재위 구간을 배치 가능 범위로 표시합니다. 80년 연속 사역이나 생애를 뜻하지 않습니다.",
+      "dateHypothesesKo": "사울·다윗 시대에 활동했으며, 생애와 사역 기간은 미상입니다.",
       "contemporaryItemIds": [
         "item-david"
       ]
@@ -2887,9 +2887,9 @@
       "periodKind": "ministry",
       "periodScale": "uncertainty_window",
       "datePrecision": "estimated",
-      "displayPeriodKo": "솔로몬 말기 (통일왕국 내 배치 범위: 약 BC 970–931년)",
+      "displayPeriodKo": "솔로몬 말기 · BC 970–930년경",
       "startYear": -970,
-      "endYear": -931,
+      "endYear": -930,
       "summaryKo": "실로 출신으로 솔로몬 말기 여로보암에게 왕국 분열을 예언했고 분열 이후에도 활동한 선지자입니다.",
       "passages": [
         {
@@ -2908,7 +2908,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "본문에 정확한 활동 연도가 없어 솔로몬 재위 구간을 배치 가능 범위로 표시합니다. 39년 연속 사역을 뜻하지 않으며 분열왕국 이후에도 활동했습니다(왕상 14장).",
+      "dateHypothesesKo": "솔로몬 말기부터 분열왕국 시대까지 활동했습니다. 왕상 14장에도 등장하며, 정확한 사역 기간은 미상입니다.",
       "contemporaryItemIds": [
         "item-solomon",
         "item-jeroboam-i"
@@ -2926,9 +2926,9 @@
       "periodKind": "polity_span",
       "periodScale": "actual_duration",
       "datePrecision": "estimated",
-      "displayPeriodKo": "약 BC 1050–931년",
+      "displayPeriodKo": "약 BC 1050–930년",
       "startYear": -1050,
-      "endYear": -931,
+      "endYear": -930,
       "summaryKo": "사울·다윗·솔로몬 세 왕이 열두 지파를 하나로 다스린 약 120년간의 통일 왕정 체제입니다.",
       "passages": [
         {
@@ -3063,9 +3063,9 @@
       "periodKind": "reign",
       "periodScale": "actual_duration",
       "datePrecision": "estimated",
-      "displayPeriodKo": "약 BC 970–931년",
+      "displayPeriodKo": "약 BC 970–930년",
       "startYear": -970,
-      "endYear": -931,
+      "endYear": -930,
       "summaryKo": "다윗의 뒤를 이어 예루살렘 제1성전을 완공하고 지혜와 무역으로 전성기를 누렸으나, 말년 과중한 역역과 우상숭배로 분열의 원인을 남겼습니다.",
       "passages": [
         {
@@ -3076,7 +3076,7 @@
         {
           "verseId": "1KGS.6.1",
           "titleKo": "열왕기상",
-          "roleKo": "솔로몬 즉위 제4년 예루살렘 성전 건축을 시작한 연대 기준 구절입니다."
+          "roleKo": "솔로몬 즉위 제4년 예루살렘 성전 건축을 시작한 기록입니다."
         },
         {
           "verseId": "1KGS.11.9-13",
@@ -3110,9 +3110,9 @@
       "recordType": "biblical_record",
       "periodKind": "event",
       "periodScale": "point_or_brief",
-      "datePrecision": "estimated",
-      "displayPeriodKo": "약 BC 931/930년",
-      "startYear": -931,
+      "datePrecision": "confirmed",
+      "displayPeriodKo": "BC 930년",
+      "startYear": -930,
       "endYear": -930,
       "summaryKo": "솔로몬 사후 르호보암의 강경책에 반발해 북이스라엘(열 지파)과 남유다(유다·베냐민)로 왕국이 나뉜 사건입니다.",
       "passages": [
@@ -3147,8 +3147,8 @@
       "periodKind": "polity_span",
       "periodScale": "actual_duration",
       "datePrecision": "estimated",
-      "displayPeriodKo": "약 BC 931–BC 722년",
-      "startYear": -931,
+      "displayPeriodKo": "약 BC 930–BC 722년",
+      "startYear": -930,
       "endYear": -722,
       "summaryKo": "여로보암 1세부터 마지막 왕 호세아까지 19명의 왕이 9개 왕조 교체를 겪으며 존속하다 BC 722년 앗수르에 멸망한 북왕국입니다.",
       "passages": [
@@ -3187,10 +3187,10 @@
       "periodKind": "polity_span",
       "periodScale": "actual_duration",
       "datePrecision": "estimated",
-      "displayPeriodKo": "약 BC 931–BC 586년",
-      "startYear": -931,
+      "displayPeriodKo": "약 BC 930–BC 586년",
+      "startYear": -930,
       "endYear": -586,
-      "summaryKo": "예루살렘과 성전을 중심으로 다윗 왕조 혈통이 약 345년간 지속되다 BC 586년 신바벨론에 함락된 남왕국입니다.",
+      "summaryKo": "예루살렘과 성전을 중심으로 다윗 왕조 혈통이 약 344년간 지속되다 BC 586년 신바벨론에 함락된 남왕국입니다.",
       "passages": [
         {
           "verseId": "1KGS.12.21",
@@ -3226,8 +3226,8 @@
       "periodKind": "reign",
       "periodScale": "actual_duration",
       "datePrecision": "estimated",
-      "displayPeriodKo": "약 BC 931–910년",
-      "startYear": -931,
+      "displayPeriodKo": "약 BC 930–910년",
+      "startYear": -930,
       "endYear": -910,
       "summaryKo": "분열된 북이스라엘의 초대 왕으로 22년간 통치하며 단과 벧엘에 금송아지 산당을 세웠습니다.",
       "passages": [
@@ -3263,8 +3263,8 @@
       "periodKind": "reign",
       "periodScale": "actual_duration",
       "datePrecision": "estimated",
-      "displayPeriodKo": "약 BC 931–913년",
-      "startYear": -931,
+      "displayPeriodKo": "약 BC 930–913년",
+      "startYear": -930,
       "endYear": -913,
       "summaryKo": "솔로몬의 아들이자 분열 이후 남유다의 첫 왕으로 예루살렘에서 17년간 다스렸습니다.",
       "passages": [
@@ -3948,7 +3948,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "이른 연대설을 따라 약 BC 850년경에 배치하며, 정확한 활동 연도와 사역 기간은 알 수 없습니다.",
+      "dateHypothesesKo": "이른 연대설은 활동 시기를 BC 850년경으로 추정합니다.",
       "divergentViewsKo": "배경 사건을 여호람 시기 블레셋·아라비아 침공(대하 21장, BC 845년경)으로 보는 견해와 바벨론의 예루살렘 함락(BC 587/586년) 직후로 보는 견해(다수설)가 있습니다."
     },
     {
@@ -3989,7 +3989,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "요아스 초기로 보는 이른 연대설을 따라 약 BC 830년경에 배치하며, 정확한 활동 연도와 사역 기간은 알 수 없습니다.",
+      "dateHypothesesKo": "이른 연대설은 활동 시기를 요아스 초기인 BC 830년경으로 추정합니다.",
       "divergentViewsKo": "왕의 이름이 표제에 없어 남유다 요아스 초기(BC 9세기설)와 포로 귀환 후 제2성전기(BC 5–4세기설) 등으로 연대 견해가 다양합니다."
     },
     {
@@ -4636,7 +4636,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "시작점은 웃시야가 죽던 해(사 6:1)를 BC 740년경으로 환산한 추정치입니다. 끝점 BC 701년은 산헤립 침공 때 이사야의 활동이 확인되는 기준점(사 36–37장; 왕하 18:13)이며, 사역 종료와 사망 연도는 알 수 없습니다. 므낫세 치하 순교설은 후대 전승입니다.",
+      "dateHypothesesKo": "이사야는 웃시야가 죽던 BC 740년경에 부름받았고, BC 701년 산헤립 침공 때에도 활동했습니다. 사역 종료와 사망 연도는 미상이며, 므낫세 치하 순교설은 후대 전승입니다.",
       "contemporaryItemIds": [
         "item-uzziah",
         "item-jotham",
@@ -4696,7 +4696,7 @@
     },
     {
       "id": "item-samaria-fall",
-      "nameKo": "사마리아 함락",
+      "nameKo": "북이스라엘 멸망",
       "roleLabelKo": "역사적 사건",
       "category": "event",
       "eraIds": [
@@ -4901,10 +4901,10 @@
       "periodKind": "ministry",
       "periodScale": "uncertainty_window",
       "datePrecision": "range",
-      "displayPeriodKo": "BC 663–612년 사이 (선포 가능 범위)",
+      "displayPeriodKo": "BC 663–612년 사이",
       "startYear": -663,
       "endYear": -612,
-      "summaryKo": "폭력적 압제자 신앗수르 제국의 수도 니느웨의 멸망을 선포한 엘고스 출신 선지자입니다(표시 구간은 51년 연속 활동이 아니라 선포 가능 상·하한 범위).",
+      "summaryKo": "폭력적 압제자 신앗수르 제국의 수도 니느웨의 멸망을 선포한 엘고스 출신 선지자입니다.",
       "passages": [
         {
           "verseId": "NAH.1.7",
@@ -5353,7 +5353,7 @@
     },
     {
       "id": "item-jerusalem-fall",
-      "nameKo": "예루살렘 함락",
+      "nameKo": "남유다 멸망",
       "roleLabelKo": "역사적 사건",
       "category": "event",
       "eraIds": [
@@ -5364,10 +5364,10 @@
       "periodKind": "event",
       "periodScale": "point_or_brief",
       "datePrecision": "confirmed",
-      "displayPeriodKo": "BC 587/586년",
-      "startYear": -587,
+      "displayPeriodKo": "BC 586년",
+      "startYear": -586,
       "endYear": -586,
-      "summaryKo": "신바벨론 군대의 포위 끝에 예루살렘 성벽이 뚫리고 솔로몬 성전이 소실되어 남유다 왕국이 멸망한 사건입니다(역법 기준에 따라 BC 586 또는 587년).",
+      "summaryKo": "신바벨론 군대의 포위 끝에 예루살렘 성벽이 뚫리고 솔로몬 성전이 소실되어 남유다 왕국이 멸망한 사건입니다.",
       "passages": [
         {
           "verseId": "2KGS.25.8-11",
@@ -5848,7 +5848,7 @@
         {
           "verseId": "ESTH.2.16-17",
           "titleKo": "에스더",
-          "roleKo": "아하수에로 왕 제7년(BC 479년) 열째 달에 에스더가 왕후의 자리에 오른 연대 기준 구절입니다."
+          "roleKo": "아하수에로 왕 제7년인 BC 479년 열째 달에 에스더가 왕후의 자리에 오른 기록입니다."
         },
         {
           "verseId": "ESTH.4.14-16",
@@ -6011,7 +6011,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "externalHistoryNoteKo": "정경 66권 본문의 직접 사건 서술이 아닌 신구약 중간기 외부 역사 배경입니다. 임의의 성경 구절을 억지로 연결하지 않습니다.",
+      "externalHistoryNoteKo": "신구약 중간기의 역사적 배경입니다.",
       "relatedItemIds": [
         "item-persian-empire",
         "external-ptolemaic",
@@ -6039,7 +6039,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "externalHistoryNoteKo": "정경 66권 본문의 직접 사건 서술이 아닌 신구약 중간기 외부 역사 배경입니다. 임의의 성경 구절을 억지로 연결하지 않습니다.",
+      "externalHistoryNoteKo": "신구약 중간기의 역사적 배경입니다.",
       "relatedItemIds": [
         "external-alexander",
         "external-seleucid"
@@ -6066,7 +6066,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "externalHistoryNoteKo": "정경 66권 본문의 직접 사건 서술이 아닌 신구약 중간기 외부 역사 배경입니다. 임의의 성경 구절을 억지로 연결하지 않습니다.",
+      "externalHistoryNoteKo": "신구약 중간기의 역사적 배경입니다.",
       "relatedItemIds": [
         "external-antiochus",
         "external-maccabean"
@@ -6093,7 +6093,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "externalHistoryNoteKo": "정경 66권 본문의 직접 사건 서술이 아닌 신구약 중간기 외부 역사 배경입니다. 임의의 성경 구절을 억지로 연결하지 않습니다.",
+      "externalHistoryNoteKo": "신구약 중간기의 역사적 배경입니다.",
       "relatedItemIds": [
         "external-seleucid",
         "external-maccabean"
@@ -6120,7 +6120,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "externalHistoryNoteKo": "정경 66권 본문의 직접 사건 서술이 아닌 신구약 중간기 외부 역사 배경입니다. 임의의 성경 구절을 억지로 연결하지 않습니다.",
+      "externalHistoryNoteKo": "신구약 중간기의 역사적 배경입니다.",
       "relatedItemIds": [
         "external-antiochus",
         "external-hasmonean"
@@ -6147,7 +6147,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "externalHistoryNoteKo": "정경 66권 본문의 직접 사건 서술이 아닌 신구약 중간기 외부 역사 배경입니다. 임의의 성경 구절을 억지로 연결하지 않습니다.",
+      "externalHistoryNoteKo": "신구약 중간기의 역사적 배경입니다.",
       "relatedItemIds": [
         "external-maccabean",
         "external-roman-conquest"
@@ -6174,7 +6174,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "externalHistoryNoteKo": "정경 66권 본문의 직접 사건 서술이 아닌 신구약 중간기 외부 역사 배경입니다. 임의의 성경 구절을 억지로 연결하지 않습니다.",
+      "externalHistoryNoteKo": "신구약 중간기의 역사적 배경입니다.",
       "relatedItemIds": [
         "external-hasmonean",
         "item-herod-great"
@@ -6434,7 +6434,7 @@
         {
           "verseId": "LUKE.3.1",
           "titleKo": "누가복음",
-          "roleKo": "디베료 가이사가 통치한 지 열다섯 해에 하나님의 말씀이 요한에게 임했다는 핵심 연대 기준 구절입니다."
+          "roleKo": "디베료 가이사 제15년에 하나님의 말씀이 요한에게 임한 기록입니다."
         }
       ],
       "sourceIds": [
@@ -9803,7 +9803,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+      "dateHypothesesKo": "사건 연대 추정."
     },
     {
       "id": "event-saul-rejected",
@@ -9833,7 +9833,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+      "dateHypothesesKo": "사건 연대 추정."
     },
     {
       "id": "event-david-anointed",
@@ -9863,7 +9863,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+      "dateHypothesesKo": "사건 연대 추정."
     },
     {
       "id": "event-david-goliath",
@@ -9893,7 +9893,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+      "dateHypothesesKo": "사건 연대 추정."
     },
     {
       "id": "event-saul-gilboa",
@@ -9923,7 +9923,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+      "dateHypothesesKo": "사건 연대 추정."
     },
     {
       "id": "event-david-jerusalem",
@@ -9953,7 +9953,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+      "dateHypothesesKo": "사건 연대 추정."
     },
     {
       "id": "event-ark-jerusalem",
@@ -9983,7 +9983,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+      "dateHypothesesKo": "사건 연대 추정."
     },
     {
       "id": "event-david-covenant",
@@ -10013,7 +10013,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+      "dateHypothesesKo": "사건 연대 추정."
     },
     {
       "id": "event-nathan-rebuke",
@@ -10043,7 +10043,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+      "dateHypothesesKo": "사건 연대 추정."
     },
     {
       "id": "event-absalom-revolt",
@@ -10073,7 +10073,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+      "dateHypothesesKo": "사건 연대 추정."
     },
     {
       "id": "event-solomon-wisdom",
@@ -10103,7 +10103,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+      "dateHypothesesKo": "사건 연대 추정."
     },
     {
       "id": "event-first-temple-start",
@@ -10133,7 +10133,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+      "dateHypothesesKo": "사건 연대 추정."
     },
     {
       "id": "event-first-temple",
@@ -10163,7 +10163,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+      "dateHypothesesKo": "사건 연대 추정."
     },
     {
       "id": "event-queen-sheba",
@@ -10193,7 +10193,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+      "dateHypothesesKo": "사건 연대 추정."
     },
     {
       "id": "event-solomon-idolatry",
@@ -10223,7 +10223,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다."
+      "dateHypothesesKo": "사건 연대 추정."
     },
     {
       "id": "event-golden-calves-dan-bethel",
@@ -11041,7 +11041,7 @@
         "ane-epigraphic-chronology"
       ],
       "shortLabelKo": "세 친구와 풀무불 (시기 미상)",
-      "dateHypothesesKo": "본문에 사건 연도가 없습니다. 통치자 재위 또는 선지자 사역 범위는 배치 가능한 범위이며 사건이 지속된 기간이 아닙니다.",
+      "dateHypothesesKo": "사건 시기 미상.",
       "relatedItemIds": [
         "item-daniel",
         "item-nebuchadnezzar"
@@ -11076,7 +11076,7 @@
         "ane-epigraphic-chronology"
       ],
       "shortLabelKo": "느부갓네살의 낮아짐과 회복 (시기 미상)",
-      "dateHypothesesKo": "본문에 사건 연도가 없습니다. 통치자 재위 또는 선지자 사역 범위는 배치 가능한 범위이며 사건이 지속된 기간이 아닙니다.",
+      "dateHypothesesKo": "사건 시기 미상.",
       "relatedItemIds": [
         "item-daniel",
         "item-nebuchadnezzar"
@@ -11116,7 +11116,7 @@
         "ane-epigraphic-chronology"
       ],
       "shortLabelKo": "에스겔의 마른 뼈 환상 (함락 이후 · 시기 추정)",
-      "dateHypothesesKo": "본문에 사건 연도가 없습니다. 통치자 재위 또는 선지자 사역 범위는 배치 가능한 범위이며 사건이 지속된 기간이 아닙니다.",
+      "dateHypothesesKo": "사건 시기 미상.",
       "relatedItemIds": [
         "item-ezekiel"
       ]
@@ -11331,7 +11331,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "르호보암 제5년을 기존 추정 재위 연대에 대조한 배치입니다.",
+      "dateHypothesesKo": "르호보암 제5년, BC 926년경.",
       "relatedItemIds": [
         "item-rehoboam"
       ]
@@ -11364,7 +11364,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "아사 제15년의 언약 집회를 기존 추정 재위 연대에 대조한 배치입니다.",
+      "dateHypothesesKo": "아사 제15년, BC 897년경.",
       "relatedItemIds": [
         "item-asa"
       ]
@@ -11397,7 +11397,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "여호사밧 제3년을 기존 추정 재위 연대에 대조한 배치입니다. 공동 섭정과 단독 재위의 기산에 따라 환산 연도는 달라질 수 있습니다.",
+      "dateHypothesesKo": "여호사밧 제3년, BC 870년경. 공동 섭정과 단독 재위의 기산에 따라 연대 차이가 있습니다.",
       "relatedItemIds": [
         "item-jehoshaphat"
       ]
@@ -11430,7 +11430,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "아합의 마지막 해를 기존 추정 재위 연대에 대조한 배치입니다.",
+      "dateHypothesesKo": "아합 재위 마지막 해, BC 853년경.",
       "relatedItemIds": [
         "item-ahab",
         "item-jehoshaphat"
@@ -11464,7 +11464,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "본문에 정확한 사건 연도는 없습니다. 대하 18–20장의 서사 순서에 따라 길르앗 라못 전투(약 BC 853년)와 귀환·개혁 이후, 아하시야와의 선박 동맹(대하 20:35-37) 이전에 놓이도록 약 BC 852년을 차트의 대표 추정 시점으로 사용합니다. 확정 연도가 아닙니다.",
+      "dateHypothesesKo": "BC 852년경 추정. 길르앗 라못 전투와 여호사밧의 귀환·개혁 이후, 아하시야와의 선박 동맹 이전의 사건입니다.",
       "relatedItemIds": [
         "item-jehoshaphat"
       ]
@@ -11498,7 +11498,7 @@
         "ane-epigraphic-chronology"
       ],
       "shortLabelKo": "아달랴의 왕위 찬탈",
-      "dateHypothesesKo": "아하시야의 죽음과 아달랴의 통치 시작을 기존 추정 재위 연대에 대조한 배치입니다.",
+      "dateHypothesesKo": "아하시야 사후 아달랴가 통치를 시작한 BC 841년경.",
       "relatedItemIds": [
         "item-ahaziah-judah",
         "item-athaliah",
@@ -11534,7 +11534,7 @@
         "ane-epigraphic-chronology"
       ],
       "shortLabelKo": "요아스의 즉위",
-      "dateHypothesesKo": "아달랴의 6년 통치 후 요아스가 즉위한 시점을 기존 추정 재위 연대에 대조한 배치입니다.",
+      "dateHypothesesKo": "아달랴의 6년 통치 후 요아스가 즉위한 BC 835년경.",
       "relatedItemIds": [
         "item-athaliah",
         "item-joash-judah"
@@ -11568,7 +11568,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "본문에 정확한 사건 연도는 없습니다. 왕하 14:7-17의 순서에 따라 아마샤의 에돔 원정 이후, 북이스라엘 요아스의 죽음(기존 추정 BC 782년) 이전이며 두 왕의 재위가 겹치는 시기 안에서 약 BC 790년을 차트의 대표 추정 시점으로 사용합니다. 확정 연도가 아닙니다.",
+      "dateHypothesesKo": "BC 790년경 추정. 아마샤의 에돔 원정 이후, 북이스라엘 요아스가 죽은 BC 782년경 이전의 사건입니다.",
       "relatedItemIds": [
         "item-amaziah",
         "item-joash-israel"
@@ -11602,7 +11602,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "이사야 6장의 웃시야 사망 연도를 기존 추정 재위 연대에 대조한 배치입니다.",
+      "dateHypothesesKo": "웃시야가 죽던 해, BC 740년경.",
       "relatedItemIds": [
         "item-uzziah",
         "item-isaiah"
@@ -11620,7 +11620,7 @@
       "periodKind": "event",
       "periodScale": "point_or_brief",
       "datePrecision": "estimated",
-      "displayPeriodKo": "므낫세 재위 중 (추정, 연도 미상)",
+      "displayPeriodKo": "므낫세 재위 중 · 연도 미상",
       "startYear": -670,
       "endYear": -669,
       "summaryKo": "므낫세가 앗수르에 사로잡혀 바벨론으로 끌려갔습니다. 정확한 사건 연도는 기록되지 않았습니다.",
@@ -11652,7 +11652,7 @@
       "periodKind": "event",
       "periodScale": "point_or_brief",
       "datePrecision": "estimated",
-      "displayPeriodKo": "므낫세 재위 중 (추정, 연도 미상)",
+      "displayPeriodKo": "므낫세 재위 중 · 연도 미상",
       "startYear": -668,
       "endYear": -667,
       "summaryKo": "므낫세가 환난 중에 하나님께 기도하자 예루살렘으로 돌아와 왕위에 앉았습니다. 정확한 사건 연도는 기록되지 않았습니다.",
@@ -11700,7 +11700,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "눅 2:42의 열두 살과 기존 탄생 추정 연도 BC 5년을 대조한 약 AD 8년입니다. 역사적 0년은 계산하지 않았습니다.",
+      "dateHypothesesKo": "예수님이 열두 살이던 AD 8년경으로 추정됩니다.",
       "relatedItemIds": [
         "person-jesus"
       ]
@@ -11733,7 +11733,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "요 2–4장의 흐름에 따라 가나의 첫 표적 이후의 초기 사역으로 배치했습니다. 공관복음 사건과의 세부 선후관계는 확정할 수 없습니다. 본문에 절대 연도는 명시되지 않았으며, 차트는 기존 AD 27–30년 공생애 모형에 맞춘 대표 추정 시점입니다.",
+      "dateHypothesesKo": "가나의 첫 표적 이후 초기 사역 중의 사건입니다. 연대 추정.",
       "relatedItemIds": [
         "person-jesus"
       ]
@@ -11766,7 +11766,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "막 1–3장의 흐름에 따라 첫 제자들을 부르신 이후, 열두 사도를 세우시기 이전의 갈릴리 사역으로 배치했습니다. 본문에 절대 연도는 명시되지 않았으며, 차트는 기존 AD 27–30년 공생애 모형에 맞춘 대표 추정 시점입니다.",
+      "dateHypothesesKo": "첫 제자들을 부르신 이후, 열두 사도를 세우시기 이전의 갈릴리 사역 중의 사건입니다. 연대 추정.",
       "relatedItemIds": [
         "person-jesus"
       ]
@@ -11799,7 +11799,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "눅 6:12-20과 막 3장의 흐름에 따라 초기 제자 부르심과 중풍병자 치유 이후, 제자들을 향한 가르침 이전으로 배치했습니다. 산상수훈과 누가복음의 평지 설교의 관계에는 해석 차이가 있습니다. 본문에 절대 연도는 명시되지 않았으며, 차트는 기존 AD 27–30년 공생애 모형에 맞춘 대표 추정 시점입니다.",
+      "dateHypothesesKo": "초기 제자 부르심과 중풍병자 치유 이후, 제자들을 향한 가르침 이전의 사건입니다. 산상수훈과 누가복음의 평지 설교의 관계에는 해석 차이가 있습니다. 연대 추정.",
       "relatedItemIds": [
         "person-jesus"
       ]
@@ -11832,7 +11832,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "막 4–6장의 흐름에 따라 비유 가르침 이후, 오병이어 이전으로 배치했습니다. 본문에 절대 연도는 명시되지 않았으며, 차트는 기존 AD 27–30년 공생애 모형에 맞춘 대표 추정 시점입니다.",
+      "dateHypothesesKo": "비유 가르침 이후, 오병이어 이전의 사건입니다. 연대 추정.",
       "relatedItemIds": [
         "person-jesus"
       ]
@@ -11865,7 +11865,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "마 26장의 흐름에 따라 마지막 만찬 이후, 재판과 십자가 이전으로 배치했습니다. 본문에 절대 연도는 명시되지 않았으며, 차트는 기존 AD 27–30년 공생애 모형에 맞춘 대표 추정 시점입니다.",
+      "dateHypothesesKo": "마지막 만찬 이후, 재판과 십자가 처형 이전의 사건입니다. 연대 추정.",
       "relatedItemIds": [
         "person-jesus"
       ]
@@ -11898,7 +11898,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "눅 22–23장의 흐름에 따라 체포 이후, 십자가 처형 이전으로 배치했습니다. 본문에 절대 연도는 명시되지 않았으며, 차트는 기존 AD 27–30년 공생애 모형에 맞춘 대표 추정 시점입니다.",
+      "dateHypothesesKo": "체포 이후, 십자가 처형 이전의 사건입니다. 연대 추정.",
       "relatedItemIds": [
         "person-jesus"
       ]
@@ -11931,7 +11931,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "막 15–16장과 눅 24장의 흐름에 따라 십자가 죽음과 장사 이후, 엠마오 현현 이전으로 배치했습니다. 본문에 절대 연도는 명시되지 않았으며, 차트는 기존 AD 27–30년 공생애 모형에 맞춘 대표 추정 시점입니다.",
+      "dateHypothesesKo": "십자가 죽음과 장사 이후, 엠마오 현현 이전의 사건입니다. 연대 추정.",
       "relatedItemIds": [
         "person-jesus",
         "item-crucifixion"
@@ -11965,7 +11965,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "눅 24:13의 같은 날이라는 기록에 따라 부활 당일이며, 승천 이전으로 배치했습니다. 본문에 절대 연도는 명시되지 않았으며, 차트는 기존 AD 27–30년 공생애 모형에 맞춘 대표 추정 시점입니다.",
+      "dateHypothesesKo": "부활 당일, 승천 이전의 사건입니다. 연대 추정.",
       "relatedItemIds": [
         "person-jesus"
       ]
@@ -12281,7 +12281,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "externalHistoryNoteKo": "정경 66권 본문의 직접 사건 서술이 아닌 신구약 중간기 외부 역사 배경입니다. 임의의 성경 구절을 억지로 연결하지 않습니다."
+      "externalHistoryNoteKo": "신구약 중간기의 역사적 배경입니다."
     },
     {
       "id": "external-judean-independence",
@@ -12304,7 +12304,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "externalHistoryNoteKo": "정경 66권 본문의 직접 사건 서술이 아닌 신구약 중간기 외부 역사 배경입니다. 임의의 성경 구절을 억지로 연결하지 않습니다."
+      "externalHistoryNoteKo": "신구약 중간기의 역사적 배경입니다."
     }
   ],
   "chapterMappings": [
@@ -12777,7 +12777,7 @@
       "displayPeriodKo": "사사 시대 초기 영적 혼란 부록",
       "focusStartYear": null,
       "focusEndYear": null,
-      "contextSummaryKo": "단 지파 이주와 베냐민 지파 내전을 통해 왕이 없던 시대의 도덕적·영적 혼란상을 보여 주는 사사기 결론부입니다(연대순 말기가 아닌 사사 시대 초기 배경 부록).",
+      "contextSummaryKo": "단 지파 이주와 베냐민 지파 내전을 통해 왕이 없던 시대의 도덕적·영적 혼란상을 보여 주는 사사기 결론부로, 배경은 사사 시대 초기입니다.",
       "primaryItemIds": [
         "item-othniel"
       ],
@@ -12901,9 +12901,9 @@
       "eraId": "united_kingdom",
       "periodKind": "narrative_time",
       "datePrecision": "estimated",
-      "displayPeriodKo": "약 BC 970–931년",
+      "displayPeriodKo": "약 BC 970–930년",
       "focusStartYear": -970,
-      "focusEndYear": -931,
+      "focusEndYear": -930,
       "contextSummaryKo": "솔로몬의 즉위와 예루살렘 제1성전 건축, 지혜 통치와 말년 변질을 다룹니다.",
       "primaryItemIds": [
         "item-solomon"
@@ -12930,10 +12930,10 @@
       "eraId": "divided_kingdom",
       "periodKind": "narrative_time",
       "datePrecision": "estimated",
-      "displayPeriodKo": "약 BC 931–874년",
-      "focusStartYear": -931,
+      "displayPeriodKo": "약 BC 930–874년",
+      "focusStartYear": -930,
       "focusEndYear": -874,
-      "contextSummaryKo": "남북 왕국 분열(BC 931/930)부터 아사·바아사·오므리로 이어지는 초기 분열왕국 시기입니다.",
+      "contextSummaryKo": "남북 왕국 분열(BC 930)부터 아사·바아사·오므리로 이어지는 초기 분열왕국 시기입니다.",
       "primaryItemIds": [
         "item-rehoboam",
         "item-jeroboam-i"
@@ -13159,9 +13159,9 @@
       "eraId": "united_kingdom",
       "periodKind": "narrative_time",
       "datePrecision": "estimated",
-      "displayPeriodKo": "약 BC 970–931년",
+      "displayPeriodKo": "약 BC 970–930년",
       "focusStartYear": -970,
-      "focusEndYear": -931,
+      "focusEndYear": -930,
       "contextSummaryKo": "솔로몬의 예루살렘 성전 건축과 봉헌 기도를 중심으로 다룹니다.",
       "primaryItemIds": [
         "item-solomon"
@@ -13187,8 +13187,8 @@
       "eraId": "divided_kingdom",
       "periodKind": "narrative_time",
       "datePrecision": "estimated",
-      "displayPeriodKo": "약 BC 931–715년",
-      "focusStartYear": -931,
+      "displayPeriodKo": "약 BC 930–715년",
+      "focusStartYear": -930,
       "focusEndYear": -715,
       "contextSummaryKo": "분열 이후 남유다 다윗 왕가의 왕들과 성전 중심 신앙 개혁의 역사를 다룹니다.",
       "primaryItemIds": [
@@ -13372,7 +13372,7 @@
       "displayPeriodKo": "약 BC 740–701년",
       "focusStartYear": -740,
       "focusEndYear": -701,
-      "contextSummaryKo": "웃시야 사후부터 아하스·히스기야 통치기에 걸쳐 앗수르 위기 속 유다와 열방을 향해 선포된 예언과 역사 기사입니다. BC 701년은 기록으로 확인되는 기준점이며 이후 사역 종료 시기는 알 수 없습니다.",
+      "contextSummaryKo": "웃시야 사후부터 아하스·히스기야 통치기에 걸쳐 앗수르 위기 속 유다와 열방을 향해 선포된 예언과 역사 기사입니다. BC 701년에도 활동했으며, 사역 종료 시기는 미상입니다.",
       "primaryItemIds": [
         "item-isaiah"
       ],
@@ -13627,7 +13627,7 @@
       "displayPeriodKo": "약 BC 830년",
       "focusStartYear": -830,
       "focusEndYear": -830,
-      "contextSummaryKo": "이른 연대설에 따라 요아스 초기로 배치한 요엘의 예언입니다. 메뚜기 재앙 속 회개를 촉구하고 여호와의 날과 성령 부어 주심을 선포합니다.",
+      "contextSummaryKo": "이른 연대설은 요엘의 예언을 요아스 초기로 추정합니다. 메뚜기 재앙 속 회개를 촉구하고 여호와의 날과 성령 부어 주심을 선포합니다.",
       "primaryItemIds": [
         "item-joel"
       ],
@@ -13679,7 +13679,7 @@
       "displayPeriodKo": "약 BC 850년",
       "focusStartYear": -850,
       "focusEndYear": -850,
-      "contextSummaryKo": "이른 연대설에 따라 여호람 시기 전후로 배치한 오바댜의 예언입니다. 형제 유다의 재난을 방관·약탈한 에돔에 대한 심판과 시온의 회복을 선포합니다.",
+      "contextSummaryKo": "이른 연대설은 오바댜의 예언을 여호람 시기 전후로 추정합니다. 형제 유다의 재난을 방관·약탈한 에돔에 대한 심판과 시온의 회복을 선포합니다.",
       "primaryItemIds": [
         "item-obadiah"
       ],
@@ -13762,7 +13762,7 @@
       "displayPeriodKo": "약 BC 663–612년",
       "focusStartYear": -663,
       "focusEndYear": -612,
-      "contextSummaryKo": "테베 함락(BC 663) 이후~니느웨 함락(BC 612) 이전 사이에 신앗수르 수도 니느웨의 멸망을 선포한 예언입니다(선포 가능 범위).",
+      "contextSummaryKo": "테베 함락(BC 663) 이후~니느웨 함락(BC 612) 이전 사이에 신앗수르 수도 니느웨의 멸망을 선포한 예언입니다.",
       "primaryItemIds": [
         "item-nahum"
       ],
@@ -14537,7 +14537,7 @@
       "eraId": "early_church",
       "periodKind": "composition_time",
       "datePrecision": "range",
-      "displayPeriodKo": "약 AD 56–57년 (작성 추정 범위)",
+      "displayPeriodKo": "약 AD 56–57년",
       "focusStartYear": 56,
       "focusEndYear": 57,
       "contextSummaryKo": "바울의 3차 선교 여행 말기 고린도 체류 중(약 AD 56–57년 겨울) 기록된 것으로 학계 의견이 대체로 일치합니다.",
@@ -14564,7 +14564,7 @@
       "eraId": "early_church",
       "periodKind": "composition_time",
       "datePrecision": "range",
-      "displayPeriodKo": "약 AD 54–55년 (작성 추정 범위)",
+      "displayPeriodKo": "약 AD 54–55년",
       "focusStartYear": 54,
       "focusEndYear": 55,
       "contextSummaryKo": "3차 선교 여행 중 에베소 체류 말기(약 AD 54–55년 봄, 고전 16:8)에 작성되었습니다.",
@@ -14591,7 +14591,7 @@
       "eraId": "early_church",
       "periodKind": "composition_time",
       "datePrecision": "range",
-      "displayPeriodKo": "약 AD 55–56년 (작성 추정 범위)",
+      "displayPeriodKo": "약 AD 55–56년",
       "focusStartYear": 55,
       "focusEndYear": 56,
       "contextSummaryKo": "고린도전서 직후 마게도냐에서 약 AD 55–56년경 작성되었습니다.",
@@ -14618,7 +14618,7 @@
       "eraId": "early_church",
       "periodKind": "composition_time",
       "datePrecision": "range",
-      "displayPeriodKo": "약 AD 48–56년 (작성 추정 범위)",
+      "displayPeriodKo": "약 AD 48–56년",
       "focusStartYear": 48,
       "focusEndYear": 56,
       "contextSummaryKo": "수신지를 남갈라디아(1차 여행지)로 볼 경우 예루살렘 공의회 전후인 AD 48–49년경(초기설), 북갈라디아로 볼 경우 AD 53–56년경(후기설)으로 학계 견해가 나뉩니다.",
@@ -14647,7 +14647,7 @@
       "eraId": "early_church",
       "periodKind": "composition_time",
       "datePrecision": "range",
-      "displayPeriodKo": "약 AD 60–62년 (작성 추정 범위)",
+      "displayPeriodKo": "약 AD 60–62년",
       "focusStartYear": 60,
       "focusEndYear": 62,
       "contextSummaryKo": "옥중서신으로서 바울의 로마 투옥기(AD 60–62년경) 작성설이 전통적 다수설이며, 가이사랴·에베소 투옥설 및 후기 바울 학파 회람서신설도 학계에서 논의됩니다.",
@@ -14675,7 +14675,7 @@
       "eraId": "early_church",
       "periodKind": "composition_time",
       "datePrecision": "range",
-      "displayPeriodKo": "약 AD 60–62년 (작성 추정 범위)",
+      "displayPeriodKo": "약 AD 60–62년",
       "focusStartYear": 60,
       "focusEndYear": 62,
       "contextSummaryKo": "바울의 로마 가택 연금기(약 AD 60–62년) 작성설이 가장 널리 받아들여지며, 에베소(AD 54–55년경) 또는 가이사랴 투옥기설도 있습니다.",
@@ -14703,7 +14703,7 @@
       "eraId": "early_church",
       "periodKind": "composition_time",
       "datePrecision": "range",
-      "displayPeriodKo": "약 AD 60–62년 (작성 추정 범위)",
+      "displayPeriodKo": "약 AD 60–62년",
       "focusStartYear": 60,
       "focusEndYear": 62,
       "contextSummaryKo": "빌레몬서·에베소서와 함께 바울의 로마 투옥기(약 AD 60–62년)에 두기고 편으로 발송된 것으로 봅니다.",
@@ -14731,7 +14731,7 @@
       "eraId": "early_church",
       "periodKind": "composition_time",
       "datePrecision": "range",
-      "displayPeriodKo": "약 AD 50–51년 (작성 추정 범위)",
+      "displayPeriodKo": "약 AD 50–51년",
       "focusStartYear": 50,
       "focusEndYear": 51,
       "contextSummaryKo": "아가야 총독 갈리오 재임기 무렵인 약 AD 50–51년경 고린도에서 작성되어 바울 서신 중 가장 이른 시기 편지 중 하나로 꼽힙니다.",
@@ -14760,7 +14760,7 @@
       "eraId": "early_church",
       "periodKind": "composition_time",
       "datePrecision": "range",
-      "displayPeriodKo": "약 AD 51–52년 (작성 추정 범위)",
+      "displayPeriodKo": "약 AD 51–52년",
       "focusStartYear": 51,
       "focusEndYear": 52,
       "contextSummaryKo": "전서 발송 후 얼마 지나지 않은 약 AD 51–52년경 고린도에서 작성된 것으로 보는 견해가 다수설입니다.",
@@ -14788,7 +14788,7 @@
       "eraId": "early_church",
       "periodKind": "composition_time",
       "datePrecision": "range",
-      "displayPeriodKo": "약 AD 62–65년 (작성 추정 범위)",
+      "displayPeriodKo": "약 AD 62–65년",
       "focusStartYear": 62,
       "focusEndYear": 65,
       "contextSummaryKo": "바울의 1차 로마 석방 후 사역기인 AD 62–65년경으로 보는 전통적 견해와 문체·직제 발전을 근거로 한 바울 사후 후기 편집설이 학계에 공존합니다.",
@@ -14817,7 +14817,7 @@
       "eraId": "early_church",
       "periodKind": "composition_time",
       "datePrecision": "range",
-      "displayPeriodKo": "약 AD 64–67년 (작성 추정 범위)",
+      "displayPeriodKo": "약 AD 64–67년",
       "focusStartYear": 64,
       "focusEndYear": 67,
       "contextSummaryKo": "바울 순교 직전인 약 AD 64–67년경으로 봅니다(목회서신 연대 논의는 디모데전서와 동일).",
@@ -14846,7 +14846,7 @@
       "eraId": "early_church",
       "periodKind": "composition_time",
       "datePrecision": "range",
-      "displayPeriodKo": "약 AD 62–65년 (작성 추정 범위)",
+      "displayPeriodKo": "약 AD 62–65년",
       "focusStartYear": 62,
       "focusEndYear": 65,
       "contextSummaryKo": "디모데전서와 비슷한 시기인 약 AD 62–65년경(전통적 견해)으로 봅니다.",
@@ -14873,7 +14873,7 @@
       "eraId": "early_church",
       "periodKind": "composition_time",
       "datePrecision": "range",
-      "displayPeriodKo": "약 AD 60–62년 (작성 추정 범위)",
+      "displayPeriodKo": "약 AD 60–62년",
       "focusStartYear": 60,
       "focusEndYear": 62,
       "contextSummaryKo": "골로새서와 동시에 바울의 로마 투옥기(약 AD 60–62년)에 작성되었습니다.",
@@ -14900,7 +14900,7 @@
       "eraId": "early_church",
       "periodKind": "composition_time",
       "datePrecision": "range",
-      "displayPeriodKo": "약 AD 63–69년 (작성 추정 범위)",
+      "displayPeriodKo": "약 AD 63–69년",
       "focusStartYear": 63,
       "focusEndYear": 69,
       "contextSummaryKo": "저자는 본문에 익명이며(바울·바나바·아볼로·브리스길라 등 다양한 추정 존재), 성전 파괴 언급이 없어 AD 60년대 중후반(AD 70년 이전) 작성설이 유력합니다.",
@@ -14926,7 +14926,7 @@
       "eraId": "early_church",
       "periodKind": "composition_time",
       "datePrecision": "range",
-      "displayPeriodKo": "약 AD 45–62년 (작성 추정 범위)",
+      "displayPeriodKo": "약 AD 45–62년",
       "focusStartYear": 45,
       "focusEndYear": 62,
       "contextSummaryKo": "예수님의 동생이자 예루살렘 교회 지도자 야고보(AD 62년 순교)가 AD 45–60년경에 기록했다는 초기설과 후기 편집설이 있습니다.",
@@ -14951,7 +14951,7 @@
       "eraId": "early_church",
       "periodKind": "composition_time",
       "datePrecision": "range",
-      "displayPeriodKo": "약 AD 62–64년 (작성 추정 범위)",
+      "displayPeriodKo": "약 AD 62–64년",
       "focusStartYear": 62,
       "focusEndYear": 64,
       "contextSummaryKo": "사도 베드로가 로마('바벨론', 5:13)에서 실루아노를 통해 네로 박해기 전후인 약 AD 62–64년경 기록한 것으로 보는 전통설과 도미티안 시기 후기설이 있습니다.",
@@ -14977,7 +14977,7 @@
       "eraId": "early_church",
       "periodKind": "composition_time",
       "datePrecision": "range",
-      "displayPeriodKo": "약 AD 64–67년 (작성 추정 범위)",
+      "displayPeriodKo": "약 AD 64–67년",
       "focusStartYear": 64,
       "focusEndYear": 67,
       "contextSummaryKo": "베드로 순교 직전(AD 64–67년경) 유언적 서신으로 보는 견해와 유다서와의 문학적 관련성·바울 서신 언급(3:15–16)을 근거로 AD 1세기 말 이후로 보는 견해가 있습니다.",
@@ -15002,7 +15002,7 @@
       "eraId": "early_church",
       "periodKind": "composition_time",
       "datePrecision": "range",
-      "displayPeriodKo": "약 AD 85–95년 (작성 추정 범위)",
+      "displayPeriodKo": "약 AD 85–95년",
       "focusStartYear": 85,
       "focusEndYear": 95,
       "contextSummaryKo": "요한복음과 가까운 약 AD 85–95년경 에베소 일대에서 기록된 것으로 봅니다.",
@@ -15026,7 +15026,7 @@
       "eraId": "early_church",
       "periodKind": "composition_time",
       "datePrecision": "range",
-      "displayPeriodKo": "약 AD 85–95년 (작성 추정 범위)",
+      "displayPeriodKo": "약 AD 85–95년",
       "focusStartYear": 85,
       "focusEndYear": 95,
       "contextSummaryKo": "요한일서와 같은 시기인 약 AD 85–95년경 작성되었습니다.",
@@ -15050,7 +15050,7 @@
       "eraId": "early_church",
       "periodKind": "composition_time",
       "datePrecision": "range",
-      "displayPeriodKo": "약 AD 85–95년 (작성 추정 범위)",
+      "displayPeriodKo": "약 AD 85–95년",
       "focusStartYear": 85,
       "focusEndYear": 95,
       "contextSummaryKo": "요한일·이서와 같은 약 AD 85–95년경 작성되었습니다(참고: 마지막 문안 인사를 개역개정은 14–15절 두 절로, NIV는 14절 한 절로 구분함).",
@@ -15074,7 +15074,7 @@
       "eraId": "early_church",
       "periodKind": "composition_time",
       "datePrecision": "range",
-      "displayPeriodKo": "약 AD 65–80년 (작성 추정 범위)",
+      "displayPeriodKo": "약 AD 65–80년",
       "focusStartYear": 65,
       "focusEndYear": 80,
       "contextSummaryKo": "야고보 순교(AD 62년) 이후인 AD 60년대 중후반~80년대 사이로 보는 견해가 많습니다.",
@@ -15098,7 +15098,7 @@
       "eraId": "early_church",
       "periodKind": "composition_time",
       "datePrecision": "range",
-      "displayPeriodKo": "약 AD 68–95년 (작성 추정 범위)",
+      "displayPeriodKo": "약 AD 68–95년",
       "focusStartYear": 68,
       "focusEndYear": 95,
       "contextSummaryKo": "전통적 다수설은 도미티안 황제 말기(약 AD 95년경)이나, 네로 황제 박해 직후(AD 68–69년경)로 보는 초기 연대설도 일부 존재합니다. 또한 환상 해석 방식에도 과거주의·역사주의·미래주의·상징적(이상주의) 견해 차이가 있습니다.",
@@ -15194,7 +15194,7 @@
           "groupKey": "sanctuary_place",
           "stageIndex": 1,
           "timeLabelKo": "시내산 언약 · 출애굽 제2년",
-          "titleKo": "광야 회막(성막) 건립",
+          "titleKo": "광야 성막 건립",
           "summaryKo": "‘내가 그들 중에 거할 성소를 지으라’는 말씀대로 성막을 세우자 여호와의 영광 구름이 회막에 충만했습니다.",
           "datePrecision": "undetermined",
           "recordType": "biblical_record",
@@ -15677,7 +15677,7 @@
     {
       "id": "passion_week",
       "nameKo": "고난주간 일별 조화",
-      "shortNameKo": "고난주간 (일별)",
+      "shortNameKo": "고난주간",
       "subtitleKo": "예루살렘 입성부터 십자가 대속과 부활 새벽까지 4복음서 8일 행적",
       "displayPeriodKo": "유월절 주간 (니산월 9–17일 · AD 30 또는 33년 봄)",
       "layout": "day_columns",
@@ -15836,7 +15836,7 @@
           "id": "pw-olivet-discourse",
           "groupKey": "day_tue",
           "timeLabelKo": "화요일 저녁 · 감람산",
-          "titleKo": "감람산 강화 (종말과 깨어 있음)",
+          "titleKo": "감람산 강화",
           "summaryKo": "성전을 나와 감람산에 앉으셔서 예루살렘 멸망과 인자의 재림, 열 처녀·달란트·양과 염소 비유로 깨어 준비할 것을 가르치셨습니다.",
           "datePrecision": "range",
           "recordType": "biblical_record",
@@ -15890,7 +15890,7 @@
           "id": "pw-last-supper",
           "groupKey": "day_thu",
           "timeLabelKo": "목요일 저녁 · 다락방",
-          "titleKo": "세족식 · 성만찬 제정(새 언약) · 다락방 강화",
+          "titleKo": "세족식 · 성만찬 제정 · 다락방 강화",
           "summaryKo": "제자들의 발을 씻기시며 새 계명을 주시고, 떡과 잔으로 새 언약 성만찬을 제정하신 뒤 보혜사 성령 약속과 대제사장적 기도를 드리셨습니다.",
           "datePrecision": "range",
           "recordType": "biblical_record",

@@ -259,7 +259,7 @@ export function ChapterView({
                   {hasStudyNotes ? (
                     <span
                       className="study-verse-dot"
-                      title="검수된 본문 탐구 자료 있음"
+                      title="본문 탐구 자료 있음"
                       aria-hidden="true"
                     />
                   ) : null}

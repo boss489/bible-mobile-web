@@ -33,7 +33,7 @@ export const DATE_PRECISION_LABELS_KO: Readonly<Record<DatePrecision, string>> =
   confirmed: '사료·역사 확정 연대',
   estimated: '추정 연대',
   range: '범위·학설 병기',
-  undetermined: '절대 연대 미확정 (본문 순서)',
+  undetermined: '연대 미상',
 };
 
 export const RECORD_TYPE_LABELS_KO: Readonly<Record<HistoricalRecordType, string>> = {
@@ -716,7 +716,7 @@ const ERA_NUMERIC_SPECS: Partial<Record<HistoryEraId, EraNumericAxisSpec>> = {
     domainStartYear: -1060,
     domainEndYear: -928,
     baseCanvasPx: 760,
-    tickYears: [-1050, -1030, -1010, -990, -970, -950, -931],
+    tickYears: [-1050, -1030, -1010, -990, -970, -950, -930],
   },
   divided_kingdom: {
     domainStartYear: -935,

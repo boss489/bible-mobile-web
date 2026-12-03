@@ -77,7 +77,7 @@ eras: list[dict] = [
         "shortNameKo": "원역사",
         "summaryKo": "창조·타락·홍수·바벨탑으로 이어지는 창세기 1–11장의 태초 서사 순서입니다.",
         "datePrecision": "undetermined",
-        "displayPeriodKo": "연대 미확정 · 본문 서사 순서",
+        "displayPeriodKo": "연대 미상",
         "startYear": None,
         "endYear": None,
         "relativeRange": [1, 4],
@@ -95,7 +95,7 @@ eras: list[dict] = [
         "shortNameKo": "족장",
         "summaryKo": "아브라함의 부르심과 이삭의 탄생, 야곱의 새 이름, 요셉의 애굽 통치와 가족의 이주로 이어지는 언약의 역사입니다.",
         "datePrecision": "undetermined",
-        "displayPeriodKo": "성경 나이·세대 기준 상대 연대",
+        "displayPeriodKo": "족장들의 나이와 세대",
         "startYear": None,
         "endYear": None,
         "relativeRange": [5, 12],
@@ -133,7 +133,7 @@ eras: list[dict] = [
         "shortNameKo": "정복·사사",
         "summaryKo": "여호수아의 가나안 정착 이후 왕정 수립 이전까지 사사들이 각 지파를 구원하던 시기입니다.",
         "datePrecision": "undetermined",
-        "displayPeriodKo": "본문 서사 순서 (왕정 수립 약 BC 1050년 이전)",
+        "displayPeriodKo": "BC 1050년경 이전",
         "startYear": None,
         "endYear": None,
         "relativeRange": [17, 25],
@@ -152,9 +152,9 @@ eras: list[dict] = [
         "shortNameKo": "통일왕국",
         "summaryKo": "사울·다윗·솔로몬 세 왕이 열두 지파 통일 이스라엘을 다스리며 예루살렘 성전을 세운 시기입니다.",
         "datePrecision": "estimated",
-        "displayPeriodKo": "약 BC 1050–931년",
+        "displayPeriodKo": "약 BC 1050–930년",
         "startYear": -1050,
-        "endYear": -931,
+        "endYear": -930,
         "color": "#735c70",
         "keyPassages": [
             passage("1SAM.10.1", "사무엘이 사울에게 기름을 부어 초대 왕정이 시작되는 장면입니다."),
@@ -169,8 +169,8 @@ eras: list[dict] = [
         "shortNameKo": "분열왕국",
         "summaryKo": "솔로몬 사후 북이스라엘과 남유다가 나뉘어 공존하다 북왕국이 앗수르에 멸망하기까지의 시기입니다.",
         "datePrecision": "estimated",
-        "displayPeriodKo": "약 BC 931–BC 722년",
-        "startYear": -931,
+        "displayPeriodKo": "BC 930–722년",
+        "startYear": -930,
         "endYear": -722,
         "divergentViewsKo": "남북 왕들의 세부 재위 연대는 공동 섭정(co-regency) 유무와 유다·이스라엘의 즉위년 계산법 차이에 따라 학자별로 1~5년 내외의 편차가 있습니다.",
         "color": "#7b6657",
@@ -482,20 +482,20 @@ for item_id, name, slot, timing, ref, summary, related_ids in [
     ("event-abraham-death", "아브라함의 죽음", 7, "아브라함 175세", "GEN.25.7-10", "아브라함이 175세에 죽자 이삭과 이스마엘이 막벨라 굴에 장사했습니다.", ["item-abraham", "item-isaac"]),
     ("event-esau-marriage", "에서의 혼인과 부모의 근심", 7, "이삭 100세 (에서 40세)", "GEN.26.34-35", "에서가 40세에 헷 사람의 딸들과 혼인하여 이삭과 리브가의 마음에 근심이 되었습니다.", ["item-isaac", "item-jacob"]),
     ("event-isaac-death", "이삭의 죽음", 9, "이삭 180세", "GEN.35.27-29", "이삭이 180세에 죽자 에서와 야곱이 장사했습니다.", ["item-isaac", "item-jacob"]),
-    ("event-jacob-marriage", "레아·라헬과 결혼", 7, "야곱 약 84세 (본문 연수 역산)", "GEN.29.21-30", "라반을 위해 7년을 일한 야곱이 레아와 혼인하고, 혼인 잔치 기간을 채운 뒤 라헬도 아내로 맞았습니다.", ["item-jacob"]),
-    ("event-jacob-esau-reunion", "에서와 재회", 8, "야곱 약 97세 (본문 연수 역산)", "GEN.33.1-11", "고향으로 돌아오는 야곱을 에서가 달려와 안고 입맞추었으며, 두 형제가 함께 울었습니다.", ["item-jacob"]),
+    ("event-jacob-marriage", "레아·라헬과 결혼", 7, "야곱 약 84세", "GEN.29.21-30", "라반을 위해 7년을 일한 야곱이 레아와 혼인하고, 혼인 잔치 기간을 채운 뒤 라헬도 아내로 맞았습니다.", ["item-jacob"]),
+    ("event-jacob-esau-reunion", "에서와 재회", 8, "야곱 약 97세", "GEN.33.1-11", "고향으로 돌아오는 야곱을 에서가 달려와 안고 입맞추었으며, 두 형제가 함께 울었습니다.", ["item-jacob"]),
     ("event-jacob-mourns-joseph", "요셉을 잃었다고 슬퍼함", 9, "야곱 약 108세 (요셉 17세 무렵)", "GEN.37.31-35", "아들들이 가져온 피 묻은 옷을 본 야곱은 요셉이 짐승에게 잡아먹혔다고 생각하며 오래 슬퍼했습니다.", ["item-jacob", "item-joseph"]),
     ("event-jacob-death", "야곱의 죽음", 12, "야곱 147세", "GEN.49.28-33", "야곱이 아들들을 축복하고 막벨라 굴에 장사해 달라고 부탁한 뒤 숨을 거두었습니다.", ["item-jacob", "item-joseph"]),
-    ("event-joseph-prison-dreams", "옥중에서 꿈 해석", 9, "요셉 약 28세 (본문 연수 역산)", "GEN.40.5-23", "요셉이 감옥에 갇힌 술 맡은 관원장과 떡 굽는 관원장의 꿈을 해석했고, 말한 대로 이루어졌습니다.", ["item-joseph"]),
+    ("event-joseph-prison-dreams", "옥중에서 꿈 해석", 9, "요셉 약 28세", "GEN.40.5-23", "요셉이 감옥에 갇힌 술 맡은 관원장과 떡 굽는 관원장의 꿈을 해석했고, 말한 대로 이루어졌습니다.", ["item-joseph"]),
     ("event-egypt-famine", "풍년 7년 뒤 기근 시작", 10, "요셉 약 37세", "GEN.41.53-57", "풍년 7년이 끝나고 기근이 시작되자 요셉이 창고를 열어 곡식을 팔았으며, 여러 나라의 사람들이 애굽으로 곡식을 사러 왔습니다.", ["item-joseph"]),
     ("event-joseph-death", "요셉의 유언과 죽음", 12, "요셉 110세", "GEN.50.22-26", "요셉이 하나님이 후손들을 약속의 땅으로 인도하실 것을 말하며 자신의 유골을 가지고 올라가라고 당부하고 110세에 죽었습니다.", ["item-joseph"]),
     ("event-abraham-covenant", "언약과 이름 변경", 5, "아브라함 99세", "GEN.17.1-8", "하나님이 아브람에게 언약을 세우시고 이름을 아브라함으로 바꾸셨습니다.", ["item-abraham"]),
     ("event-isaac-marriage", "리브가와 결혼", 6, "이삭 40세", "GEN.25.20", "이삭이 40세에 리브가를 아내로 맞았습니다.", ["item-isaac"]),
     ("event-jacob-birth", "에서·야곱 출생", 7, "이삭 60세", "GEN.25.24-26", "이삭이 60세일 때 리브가가 쌍둥이 에서와 야곱을 낳았습니다.", ["item-isaac", "item-jacob"]),
-    ("event-jacob-bethel", "벧엘의 꿈", 7, "야곱 약 77세 (본문 연수 역산)", "GEN.28.10-22", "야곱이 하란으로 가던 길에 벧엘에서 꿈을 꾸고 하나님의 약속을 받았습니다.", ["item-jacob"]),
-    ("event-joseph-birth", "요셉 출생", 8, "야곱 약 91세 (본문 연수 역산)", "GEN.30.22-25", "하나님이 라헬을 생각하시고 그의 기도를 들으셔서 라헬이 요셉을 낳았습니다.", ["item-jacob", "item-joseph"]),
+    ("event-jacob-bethel", "벧엘의 꿈", 7, "야곱 약 77세", "GEN.28.10-22", "야곱이 하란으로 가던 길에 벧엘에서 꿈을 꾸고 하나님의 약속을 받았습니다.", ["item-jacob"]),
+    ("event-joseph-birth", "요셉 출생", 8, "야곱 약 91세", "GEN.30.22-25", "하나님이 라헬을 생각하시고 그의 기도를 들으셔서 라헬이 요셉을 낳았습니다.", ["item-jacob", "item-joseph"]),
     ("event-joseph-sold", "형들에게 팔림", 9, "요셉 17세 무렵", "GEN.37.23-28", "형들이 요셉의 옷을 벗기고 구덩이에 넣었다가 애굽으로 가는 상인들에게 팔았습니다. 창 37:2는 이 서사의 요셉을 17세로 소개합니다.", ["item-joseph"]),
-    ("event-joseph-reunion", "형제들과 화해", 11, "요셉 약 39세 (본문 연수 역산)", "GEN.45.1-8", "요셉이 형들에게 자신의 정체를 밝히고 가족을 살리기 위해 하나님이 자신을 먼저 보내셨다고 말했습니다.", ["item-joseph", "item-jacob"]),
+    ("event-joseph-reunion", "형제들과 화해", 11, "요셉 약 39세", "GEN.45.1-8", "요셉이 형들에게 자신의 정체를 밝히고 가족을 살리기 위해 하나님이 자신을 먼저 보내셨다고 말했습니다.", ["item-joseph", "item-jacob"]),
 ]:
     add_relative_item(item_id, name, "event", "patriarchs", slot, 1, "event", timing, summary, [(ref, summary)], related=related_ids)
 
@@ -543,7 +543,7 @@ add_relative_item(
     5,
     3,
     "lifespan",
-    "본문 기록 수명 175세 (가나안 100년)",
+    "수명 175세 (가나안 100년)",
     "75세에 부르심을 받아 하란을 떠났고, 100세에 이삭을 얻었으며 175세(손자 야곱 15세 때)에 별세한 믿음의 조상입니다.",
     [
         ("GEN.12.1-4", "75세에 여호와의 말씀을 따라 하란을 떠나 가나안으로 들어간 소명 본문입니다."),
@@ -555,7 +555,7 @@ add_relative_item(
         ("ministry", "하란 출발(75세)부터 별세(175세)까지 가나안 나그네 여정 100년"),
         ("narrative_time", "본문 세대 관계: 손자 야곱 15세 때 사망 (증손자 요셉은 아브라함 사후 약 76년 뒤 출생)"),
     ],
-    hypotheses="절대 연대 가설: 왕상 6:1 역산 초기설 약 BC 2166–1991년 · 중기 청동기 일반 배경설 약 BC 2000–1825년경",
+    hypotheses="왕상 6:1 역산 초기설 약 BC 2166–1991년 · 중기 청동기 일반 배경설 약 BC 2000–1825년경",
     contemporaries=["item-isaac", "item-jacob"],
     related=["item-joseph"],
 )
@@ -567,7 +567,7 @@ add_relative_item(
     6,
     3,
     "lifespan",
-    "본문 기록 수명 180세",
+    "수명 180세",
     "아브라함 100세에 태어나 모리아산 순종을 거쳤고, 60세에 에서와 야곱을 낳았으며 향년 180세(요셉 29세 무렵)에 별세한 족장입니다.",
     [
         ("GEN.22.1-2", "모리아 땅 번제 시험 사건의 당사자로 등장합니다."),
@@ -576,7 +576,7 @@ add_relative_item(
     ],
     role_label="족장 · 언약 계승자",
     secondary=[("narrative_time", "아브라함과 75년, 야곱과 120년, 손자 요셉과 약 29년간 생존 기간이 겹침")],
-    hypotheses="절대 연대 가설: 초기설 약 BC 2066–1886년 · 중기 청동기 일반 비정 BC 20–18세기경",
+    hypotheses="초기설 약 BC 2066–1886년 · 중기 청동기 일반 비정 BC 20–18세기경",
     contemporaries=["item-abraham", "item-jacob", "item-joseph"],
 )
 add_relative_item(
@@ -587,7 +587,7 @@ add_relative_item(
     7,
     3,
     "lifespan",
-    "본문 기록 수명 147세 (130세 애굽 이주)",
+    "수명 147세 (130세 애굽 이주)",
     "이삭 60세(아브라함 160세)에 태어나 얍복강에서 ‘이스라엘’이라는 이름을 받았고, 열두 아들을 두었으며 130세에 애굽으로 내려가 147세에 별세했습니다.",
     [
         ("GEN.25.26", "이삭이 60세일 때 리브가에게서 에서와 야곱이 태어난 기록입니다."),
@@ -597,7 +597,7 @@ add_relative_item(
     ],
     role_label="족장 · 12지파의 조상",
     secondary=[("narrative_time", "15세까지 조부 아브라함 생존 · 약 91세에 요셉 출생 · 130세 애굽 이주")],
-    hypotheses="절대 연대 가설: 초기설 약 BC 2006–1859년 · 중기 청동기 일반 비정 BC 19–18세기경",
+    hypotheses="초기설 약 BC 2006–1859년 · 중기 청동기 일반 비정 BC 19–18세기경",
     contemporaries=["item-abraham", "item-isaac", "item-joseph"],
 )
 add_relative_item(
@@ -608,11 +608,11 @@ add_relative_item(
     9,
     3,
     "lifespan",
-    "본문 기록 수명 110세 (30세 애굽 총리)",
+    "수명 110세 (30세 애굽 총리)",
     "야곱의 노년(약 91세, 아브라함 사후 약 76년)에 태어나 17세에 애굽에 팔려 갔으나, 30세에 총리가 되어 기근 속 야곱 가문을 보존하고 110세에 별세했습니다.",
     [
         ("GEN.37.2", "17세 소년 시절 형들과 함께 양을 치던 서사의 시작입니다."),
-        ("GEN.41.46", "30세에 애굽 왕 바로 앞에 서서 총리로 임명된 연대 기준 구절입니다."),
+        ("GEN.41.46", "30세에 애굽 왕 바로 앞에 서서 총리로 임명된 기록입니다."),
         ("GEN.45.4-8", "형들에게 하나님의 구원 섭리를 고백하며 화해하는 본문입니다."),
         ("GEN.50.26", "출애굽 소망을 유언하고 향년 110세에 별세한 창세기 마지막 절입니다."),
     ],
@@ -621,7 +621,7 @@ add_relative_item(
         ("reign", "30세 총리 등극부터 110세 별세까지 애굽 총리 재임 약 80년"),
         ("narrative_time", "아브라함 사후 약 76년 뒤 출생 (아브라함과 생존 기간이 겹치지 않음)"),
     ],
-    hypotheses="절대 연대 가설: 초기설 약 BC 1915–1805년 · 힉소스/중왕국 말기 비정설 등 학계 논의 존재",
+    hypotheses="초기설 약 BC 1915–1805년 · 힉소스/중왕국 말기 비정설 등 여러 견해",
     contemporaries=["item-isaac", "item-jacob"],
     related=["item-abraham"],
 )
@@ -642,7 +642,7 @@ add_relative_item(
     [
         ("EXOD.12.31-36", "유월절 밤 이스라엘 자손이 애굽에서 떠나온 출애굽 본문입니다."),
     ],
-    hypotheses="발생 연대 가설: 초기설 약 BC 1446년경(왕상 6:1 문자 역산) · 후기설 약 BC 1260년경(출 1:11 국고성 비정 고고학)",
+    hypotheses="초기설 약 BC 1446년경(왕상 6:1 문자 역산) · 후기설 약 BC 1260년경(출 1:11 국고성 비정 고고학)",
     related=["item-moses", "item-aaron", "item-sinai"],
     reflection="하나님은 백성을 어떤 처지에서 이끌어 내시며, 백성은 어떻게 길을 나섭니까?",
 )
@@ -662,7 +662,7 @@ add_relative_item(
         ("EXOD.40.17", "출애굽 제2년 첫째 달 초하루에 성막이 세워진 기록입니다."),
         ("NUM.10.11-12", "제2년 둘째 달 스무날 시내 광야를 떠난 시점 기록입니다."),
     ],
-    hypotheses="발생 연대 가설: 출애굽 시점 직후 약 1년 (초기설 BC 15세기 중엽 / 후기설 BC 13세기 중엽)",
+    hypotheses="출애굽 시점 직후 약 1년 (초기설 BC 15세기 중엽 / 후기설 BC 13세기 중엽)",
     related=["item-moses", "item-aaron", "item-exodus"],
     reflection="하나님이 구원하신 백성에게 바라시는 관계와 삶은 무엇입니까?",
 )
@@ -725,9 +725,9 @@ add_relative_item(
     ],
     role_label="출애굽 지도자 · 선지자",
     secondary=[
-        ("lifespan", "본문 기록 수명 120세 (애굽 40년 · 미디안 40년 · 출애굽·광야 사역 40년, 행 7:23, 30, 36)"),
+        ("lifespan", "수명 120세 (애굽 40년 · 미디안 40년 · 출애굽·광야 사역 40년, 행 7:23, 30, 36)"),
     ],
-    hypotheses="사역 연대 가설: 초기 연대설 약 BC 1446–1406년 · 후기 연대설 약 BC 1260–1220년경",
+    hypotheses="초기 연대설 약 BC 1446–1406년 · 후기 연대설 약 BC 1260–1220년경",
     contemporaries=["item-aaron", "item-joshua"],
     related=["item-exodus", "item-sinai"],
 )
@@ -747,8 +747,8 @@ add_relative_item(
         ("NUM.33.38-39", "출애굽 제40년 다섯째 달 초하루에 아론이 123세로 호르산에서 죽은 기록입니다."),
     ],
     role_label="초대 대제사장",
-    secondary=[("lifespan", "본문 기록 수명 123세 (민 33:39)")],
-    hypotheses="사역 연대 가설: 초기 연대설 약 BC 1446–1406년 · 후기 연대설 약 BC 1260–1220년경",
+    secondary=[("lifespan", "수명 123세 (민 33:39)")],
+    hypotheses="초기 연대설 약 BC 1446–1406년 · 후기 연대설 약 BC 1260–1220년경",
     contemporaries=["item-moses", "item-joshua"],
     related=["item-exodus", "item-sinai"],
 )
@@ -807,8 +807,8 @@ add_relative_item(
         ("JOSH.24.29", "눈의 아들 여호수아가 110세에 별세했음을 기록한 구절입니다."),
     ],
     role_label="정복기 지도자",
-    secondary=[("lifespan", "본문 기록 수명 110세 (수 24:29)")],
-    hypotheses="정복 시작 가설: 초기 연대설 약 BC 1406년경 · 후기 연대설 약 BC 1220년경",
+    secondary=[("lifespan", "수명 110세 (수 24:29)")],
+    hypotheses="초기 연대설 약 BC 1406년경 · 후기 연대설 약 BC 1220년경",
     contemporaries=["item-moses", "item-aaron"],
     related=["item-othniel"],
 )
@@ -820,11 +820,11 @@ add_relative_item(
     19,
     1,
     "ministry",
-    "초기 사사 (본문 기록 평온 40년)",
+    "초기 사사 (평온 40년)",
     "갈렙의 아우 그나스의 아들로서 메소포타미아 왕 구산리사다임의 압제에서 이스라엘을 구원한 사사기의 첫 번째 사사입니다.",
     [("JUDG.3.9-11", "여호와의 영이 임하여 구산리사다임을 이기고 그 땅이 40년간 평온했던 기록입니다.")],
     role_label="사사",
-    hypotheses="사사기 서사 순서 1번째 사사 (절대 BC 연도는 미확정)",
+    hypotheses="첫 번째 사사 · 연대 미상",
     related=["item-joshua"],
 )
 add_relative_item(
@@ -835,11 +835,11 @@ add_relative_item(
     20,
     1,
     "ministry",
-    "사사 (본문 기록 평온 80년)",
+    "사사 (평온 80년)",
     "베냐민 지파 왼손잡이 구원자로서 모압 왕 에글론의 18년 압제로부터 이스라엘을 구원했습니다.",
     [("JUDG.3.15-30", "모압의 압제를 꺾고 그 땅이 80년 동안 평온했던 기록입니다.")],
     role_label="사사",
-    hypotheses="사사기 서사 순서 2번째 주요 사사 (절대 BC 연도 미확정)",
+    hypotheses="두 번째 주요 사사 · 연대 미상",
 )
 add_relative_item(
     "item-deborah",
@@ -849,14 +849,14 @@ add_relative_item(
     21,
     1,
     "ministry",
-    "사사·여선지자 (본문 기록 평온 40년)",
+    "사사·여선지자 (평온 40년)",
     "바락과 함께 하솔 왕 야빈의 철병거 군대장관 시스라를 기손강 전투에서 물리치고 승리의 노래를 부른 사사이자 여선지자입니다.",
     [
         ("JUDG.4.4-9", "에브라임 산지에서 이스라엘을 다스리며 바락을 부른 본문입니다."),
         ("JUDG.5.31", "승리 노래 말미에 그 땅이 40년 동안 평온했다고 기록한 구절입니다."),
     ],
     role_label="사사 · 여선지자",
-    hypotheses="사사기 중기 서사 (절대 연대 및 다른 지역 사사와의 중첩 여부는 미확정)",
+    hypotheses="사사 시대 중기 · 연대 미상",
 )
 add_relative_item(
     "item-gideon",
@@ -866,7 +866,7 @@ add_relative_item(
     22,
     1,
     "ministry",
-    "사사 (본문 기록 평온 40년)",
+    "사사 (평온 40년)",
     "부르심을 받아 바알 제단을 헐고 300명의 용사로 미디안 대군의 압제에서 이스라엘을 건져 낸 사사입니다.",
     [
         ("JUDG.6.11-14", "포도주 틀에서 밀을 타작하던 기드온을 부르신 소명 기사입니다."),
@@ -874,7 +874,7 @@ add_relative_item(
         ("JUDG.8.28", "기드온이 사는 40년 동안 그 땅이 평온했다는 기록입니다."),
     ],
     role_label="사사",
-    hypotheses="사사기 중기 서사 (절대 BC 연도 및 타 지역 사사와의 동시대 여부는 확정할 수 없음)",
+    hypotheses="사사 시대 중기 · 연대 미상",
 )
 add_relative_item(
     "item-jephthah",
@@ -884,7 +884,7 @@ add_relative_item(
     23,
     1,
     "ministry",
-    "사사 재임 6년 (본문 기록)",
+    "사사 재임 6년",
     "길르앗 출신 용사로서 요단 동편 암몬 자손의 압제를 물리치고 이스라엘의 사사로 6년간 다스렸습니다.",
     [
         ("JUDG.11.29-33", "여호와의 영이 임하여 암몬 자손을 크게 무찌른 기록입니다."),
@@ -902,14 +902,14 @@ add_relative_item(
     24,
     1,
     "ministry",
-    "사사 재임 20년 (본문 기록)",
+    "사사 재임 20년",
     "출생부터 나실인으로 구별되어 블레셋 사람의 지배 시대에 20년 동안 이스라엘의 사사로 활동하며 구원을 시작했습니다.",
     [
         ("JUDG.13.5", "태에서부터 나실인이 되어 블레셋 손에서 구원하기 시작하리라는 출생 예고입니다."),
         ("JUDG.16.30-31", "블레셋 사람의 때에 삼손이 이스라엘 사사로 20년 동안 지냈음을 명시한 구절입니다."),
     ],
     role_label="사사 · 나실인",
-    hypotheses="사사기 말기 블레셋 압제기 (약 BC 11세기경 추정이나 정확한 개인 BC 연도는 미확정)",
+    hypotheses="사사 시대 말기 블레셋 압제기 · BC 11세기경 추정",
     related=["item-jephthah", "item-samuel"],
 )
 add_relative_item(
@@ -933,7 +933,7 @@ add_relative_item(
 )
 
 # =====================================================================
-# 3. 사사기 말기 ~ 통일왕국 (비례 연도축 시작: 약 BC 1075 ~ BC 931)
+# 3. 사사기 말기 ~ 통일왕국 (비례 연도축 시작: 약 BC 1075 ~ BC 930)
 # =====================================================================
 add_dated_item(
     "item-samuel",
@@ -969,8 +969,8 @@ add_dated_item(
     ],
     "다윗에게 하나님의 언약을 전하고 죄를 책망했으며 솔로몬의 왕위 계승을 도운 선지자입니다.",
     scale="uncertainty_window",
-    display_period="다윗 재위 ~ 솔로몬 즉위 무렵 (약 BC 1010–970년 범위)",
-    hypotheses="본문에 활동 시작·종료 연도가 없어 다윗 재위부터 솔로몬 즉위까지를 배치 가능 범위로 표시합니다. 40년 연속 사역을 뜻하지 않습니다.",
+    display_period="다윗 재위 ~ 솔로몬 즉위 무렵 · BC 1010–970년경",
+    hypotheses="다윗 재위부터 솔로몬 즉위 무렵에 활동했으며, 사역 기간은 미상입니다.",
     contemporaries=["item-david", "item-solomon"],
 )
 add_dated_item(
@@ -986,8 +986,8 @@ add_dated_item(
     ],
     "다윗의 도피 시기부터 통치 말기까지 말씀을 전한 선지자이자 다윗의 선견자입니다.",
     scale="uncertainty_window",
-    display_period="다윗의 도피 ~ 통치 말기 (약 BC 1050–970년 범위)",
-    hypotheses="본문에 활동 시작·종료 연도가 없어 사울·다윗 재위 구간을 배치 가능 범위로 표시합니다. 80년 연속 사역이나 생애를 뜻하지 않습니다.",
+    display_period="다윗의 도피 ~ 통치 말기 · BC 1050–970년경",
+    hypotheses="사울·다윗 시대에 활동했으며, 생애와 사역 기간은 미상입니다.",
     contemporaries=["item-david"],
 )
 add_dated_item(
@@ -996,15 +996,15 @@ add_dated_item(
     "prophet_priest",
     "united_kingdom",
     -970,
-    -931,
+    -930,
     [
         ("1KGS.11.29-39", "여로보암에게 왕국이 나뉘고 열 지파가 주어질 것을 예언했습니다."),
         ("1KGS.14.1-18", "분열 이후 여로보암 집에 임할 심판을 전했습니다."),
     ],
     "실로 출신으로 솔로몬 말기 여로보암에게 왕국 분열을 예언했고 분열 이후에도 활동한 선지자입니다.",
     scale="uncertainty_window",
-    display_period="솔로몬 말기 (통일왕국 내 배치 범위: 약 BC 970–931년)",
-    hypotheses="본문에 정확한 활동 연도가 없어 솔로몬 재위 구간을 배치 가능 범위로 표시합니다. 39년 연속 사역을 뜻하지 않으며 분열왕국 이후에도 활동했습니다(왕상 14장).",
+    display_period="솔로몬 말기 · BC 970–930년경",
+    hypotheses="솔로몬 말기부터 분열왕국 시대까지 활동했습니다. 왕상 14장에도 등장하며, 정확한 사역 기간은 미상입니다.",
     contemporaries=["item-solomon", "item-jeroboam-i"],
 )
 add_dated_item(
@@ -1013,7 +1013,7 @@ add_dated_item(
     "polity",
     "united_kingdom",
     -1050,
-    -931,
+    -930,
     [
         ("2SAM.5.1-5", "온 이스라엘 지파가 헤브론에 모여 다윗을 왕으로 삼고 통일 왕정을 확립한 본문입니다."),
         ("1KGS.4.20-21", "솔로몬 시대에 유프라테스강에서 애굽 경계까지 이른 번영기 기록입니다."),
@@ -1062,10 +1062,10 @@ add_dated_item(
     "ruler",
     "united_kingdom",
     -970,
-    -931,
+    -930,
     [
         ("1KGS.3.9", "백성을 재판할 지혜롭고 분별력 있는 마음을 구한 기도입니다."),
-        ("1KGS.6.1", "솔로몬 즉위 제4년 예루살렘 성전 건축을 시작한 연대 기준 구절입니다."),
+        ("1KGS.6.1", "솔로몬 즉위 제4년 예루살렘 성전 건축을 시작한 기록입니다."),
         ("1KGS.11.9-13", "말년 우상숭배로 인해 사후 왕국이 분열되리라는 예고입니다."),
     ],
     "다윗의 뒤를 이어 예루살렘 제1성전을 완공하고 지혜와 무역으로 전성기를 누렸으나, 말년 과중한 역역과 우상숭배로 분열의 원인을 남겼습니다.",
@@ -1075,20 +1075,20 @@ add_dated_item(
 )
 
 # =====================================================================
-# 4. 분열왕국 & 유다 단독왕국 (BC 931 ~ BC 586) — 누락 통치자 보완 및 사료 연대 정밀화
+# 4. 분열왕국 & 유다 단독왕국 (BC 930 ~ BC 586) — 누락 통치자 보완 및 사료 연대 정밀화
 # =====================================================================
 add_dated_item(
     "item-division",
     "왕국 분열",
     "event",
     "divided_kingdom",
-    -931,
+    -930,
     -930,
     [("1KGS.12.16-20", "세겜 협상 결렬로 북쪽 열 지파가 여로보암을 왕으로 세우고 남유다와 갈라진 사건입니다.")],
     "솔로몬 사후 르호보암의 강경책에 반발해 북이스라엘(열 지파)과 남유다(유다·베냐민)로 왕국이 나뉜 사건입니다.",
     scale="point_or_brief",
-    precision="estimated",
-    display_period="약 BC 931/930년",
+    precision="confirmed",
+    display_period="BC 930년",
     related=["item-solomon", "item-rehoboam", "item-jeroboam-i", "item-north-israel", "item-judah"],
 )
 add_dated_item(
@@ -1096,12 +1096,12 @@ add_dated_item(
     "북이스라엘 왕국",
     "polity",
     "divided_kingdom",
-    -931,
+    -930,
     -722,
     [("1KGS.12.20", "온 이스라엘이 여로보암을 왕으로 세워 북왕국이 출범한 기사입니다."), ("2KGS.17.6", "BC 722년 앗수르에 사마리아가 함락되어 멸망한 기록입니다.")],
     "여로보암 1세부터 마지막 왕 호세아까지 19명의 왕이 9개 왕조 교체를 겪으며 존속하다 BC 722년 앗수르에 멸망한 북왕국입니다.",
     precision="estimated",
-    display_period="약 BC 931–BC 722년",
+    display_period="약 BC 930–BC 722년",
     related=["item-division", "item-samaria-fall", "item-assyrian-empire"],
 )
 add_dated_item(
@@ -1109,12 +1109,12 @@ add_dated_item(
     "남유다 왕국",
     "polity",
     "divided_kingdom,judah_alone",
-    -931,
+    -930,
     -586,
     [("1KGS.12.21", "유다와 베냐민 족속을 중심으로 다윗 왕조가 이어진 본문입니다."), ("2KGS.25.8-10", "BC 586년 바벨론에 의해 예루살렘이 함락된 기록입니다.")],
-    "예루살렘과 성전을 중심으로 다윗 왕조 혈통이 약 345년간 지속되다 BC 586년 신바벨론에 함락된 남왕국입니다.",
+    "예루살렘과 성전을 중심으로 다윗 왕조 혈통이 약 344년간 지속되다 BC 586년 신바벨론에 함락된 남왕국입니다.",
     precision="estimated",
-    display_period="약 BC 931–BC 586년",
+    display_period="약 BC 930–BC 586년",
     related=["item-division", "item-jerusalem-fall", "item-babylonian-empire"],
 )
 add_dated_item(
@@ -1122,7 +1122,7 @@ add_dated_item(
     "여로보암 1세",
     "ruler",
     "divided_kingdom",
-    -931,
+    -930,
     -910,
     [("1KGS.12.28-30", "단과 벧엘에 금송아지를 세워 북왕국 혼합 예배의 시초가 된 사건입니다.")],
     "분열된 북이스라엘의 초대 왕으로 22년간 통치하며 단과 벧엘에 금송아지 산당을 세웠습니다.",
@@ -1136,7 +1136,7 @@ add_dated_item(
     "르호보암",
     "ruler",
     "divided_kingdom",
-    -931,
+    -930,
     -913,
     [("1KGS.12.1-15", "원로들의 조언을 버리고 가혹한 역역을 고집해 분열을 초래한 본문입니다."), ("1KGS.14.25-26", "제5년에 애굽 왕 시삭이 예루살렘을 침공해 성전 보물을 탈취한 사건입니다.")],
     "솔로몬의 아들이자 분열 이후 남유다의 첫 왕으로 예루살렘에서 17년간 다스렸습니다.",
@@ -1370,7 +1370,7 @@ add_dated_item(
     scale="point_or_brief",
     display_period="약 BC 850년경 (이른 연대설)",
     role_label="선지자 · 에돔 심판",
-    hypotheses="이른 연대설을 따라 약 BC 850년경에 배치하며, 정확한 활동 연도와 사역 기간은 알 수 없습니다.",
+    hypotheses="이른 연대설은 활동 시기를 BC 850년경으로 추정합니다.",
     divergent=OVERVIEWS[31]["chronology"],
 )
 add_dated_item(
@@ -1385,7 +1385,7 @@ add_dated_item(
     scale="point_or_brief",
     display_period="약 BC 830년경 (이른 연대설)",
     role_label="선지자 · 남유다",
-    hypotheses="요아스 초기로 보는 이른 연대설을 따라 약 BC 830년경에 배치하며, 정확한 활동 연도와 사역 기간은 알 수 없습니다.",
+    hypotheses="이른 연대설은 활동 시기를 요아스 초기인 BC 830년경으로 추정합니다.",
     divergent=OVERVIEWS[29]["chronology"],
 )
 add_dated_item(
@@ -1513,7 +1513,7 @@ add_dated_item(
     precision="estimated",
     display_period="약 BC 740–701년 (기록으로 확인되는 활동)",
     role_label="선지자",
-    hypotheses="시작점은 웃시야가 죽던 해(사 6:1)를 BC 740년경으로 환산한 추정치입니다. 끝점 BC 701년은 산헤립 침공 때 이사야의 활동이 확인되는 기준점(사 36–37장; 왕하 18:13)이며, 사역 종료와 사망 연도는 알 수 없습니다. 므낫세 치하 순교설은 후대 전승입니다.",
+    hypotheses="이사야는 웃시야가 죽던 BC 740년경에 부름받았고, BC 701년 산헤립 침공 때에도 활동했습니다. 사역 종료와 사망 연도는 미상이며, 므낫세 치하 순교설은 후대 전승입니다.",
     contemporaries=["item-uzziah", "item-jotham", "item-ahaz", "item-hezekiah", "item-micah", "item-hosea", "item-sennacherib"],
 )
 add_dated_item(
@@ -1531,7 +1531,7 @@ add_dated_item(
 )
 add_dated_item(
     "item-samaria-fall",
-    "사마리아 함락",
+    "북이스라엘 멸망",
     "event",
     "divided_kingdom",
     -722,
@@ -1607,10 +1607,10 @@ add_dated_item(
     -663,
     -612,
     [("NAH.1.7", "여호와는 선하시며 환난 날에 산성이시라 위로하는 구절입니다."), ("NAH.3.7-8", "이집트 노아몬(테베, BC 663년 함락)을 예로 들어 니느웨(BC 612년 함락) 멸망을 선포한 연대 기준 구절입니다.")],
-    "폭력적 압제자 신앗수르 제국의 수도 니느웨의 멸망을 선포한 엘고스 출신 선지자입니다(표시 구간은 51년 연속 활동이 아니라 선포 가능 상·하한 범위).",
+    "폭력적 압제자 신앗수르 제국의 수도 니느웨의 멸망을 선포한 엘고스 출신 선지자입니다.",
     scale="uncertainty_window",
     precision="range",
-    display_period="BC 663–612년 사이 (선포 가능 범위)",
+    display_period="BC 663–612년 사이",
     role_label="선지자",
     divergent="테베 함락(BC 663년) 이후~니느웨 함락(BC 612년) 이전 사이에 선포된 말씀으로, 활동 시점을 므낫세 후기(BC 650년경) 또는 니느웨 함락 직전(BC 620–612년경)으로 보는 견해가 있습니다.",
     related=["item-assyrian-empire"],
@@ -1759,16 +1759,16 @@ add_dated_item(
 )
 add_dated_item(
     "item-jerusalem-fall",
-    "예루살렘 함락",
+    "남유다 멸망",
     "event",
     "judah_alone,exile",
-    -587,
+    -586,
     -586,
     [("2KGS.25.8-11", "느부갓네살 제19년에 성전과 왕궁이 불타고 성벽이 헐린 예루살렘 함락 기사입니다.")],
-    "신바벨론 군대의 포위 끝에 예루살렘 성벽이 뚫리고 솔로몬 성전이 소실되어 남유다 왕국이 멸망한 사건입니다(역법 기준에 따라 BC 586 또는 587년).",
+    "신바벨론 군대의 포위 끝에 예루살렘 성벽이 뚫리고 솔로몬 성전이 소실되어 남유다 왕국이 멸망한 사건입니다.",
     scale="point_or_brief",
     precision="confirmed",
-    display_period="BC 587/586년",
+    display_period="BC 586년",
     related=["item-judah", "item-zedekiah", "item-nebuchadnezzar", "item-jeremiah"],
 )
 
@@ -1933,7 +1933,7 @@ add_dated_item(
     "return_persian",
     -479,
     -465,
-    [("ESTH.2.16-17", "아하수에로 왕 제7년(BC 479년) 열째 달에 에스더가 왕후의 자리에 오른 연대 기준 구절입니다."), ("ESTH.4.14-16", "죽으면 죽으리이다 결단하고 유다 민족 구원을 위해 나아간 전환점입니다."), ("ESTH.9.20-22", "모르드개와 함께 부림절 규례를 확정해 보낸 기록입니다.")],
+    [("ESTH.2.16-17", "아하수에로 왕 제7년인 BC 479년 열째 달에 에스더가 왕후의 자리에 오른 기록입니다."), ("ESTH.4.14-16", "죽으면 죽으리이다 결단하고 유다 민족 구원을 위해 나아간 전환점입니다."), ("ESTH.9.20-22", "모르드개와 함께 부림절 규례를 확정해 보낸 기록입니다.")],
     "페르시아 수도 수산에서 아하수에로 왕 제7년(BC 479년) 왕후가 되어 사촌 모르드개와 함께 하만의 유다인 학살 계획을 역전시킨 인물입니다.",
     precision="estimated",
     display_period="약 BC 479–465년 (왕후 재위기)",
@@ -1986,7 +1986,7 @@ add_dated_item(
 # =====================================================================
 # 6. 신구약 중간기 외부 역사 (BC 430 ~ BC 5) — 정경 구절 억지 연결 없음
 # =====================================================================
-EXTERNAL_NOTE = "정경 66권 본문의 직접 사건 서술이 아닌 신구약 중간기 외부 역사 배경입니다. 임의의 성경 구절을 억지로 연결하지 않습니다."
+EXTERNAL_NOTE = "신구약 중간기의 역사적 배경입니다."
 
 add_dated_item(
     "external-alexander",
@@ -2203,7 +2203,7 @@ add_dated_item(
     "jesus_life,early_church",
     14,
     37,
-    [("LUKE.3.1", "디베료 가이사가 통치한 지 열다섯 해에 하나님의 말씀이 요한에게 임했다는 핵심 연대 기준 구절입니다.")],
+    [("LUKE.3.1", "디베료 가이사 제15년에 하나님의 말씀이 요한에게 임한 기록입니다.")],
     "아우구스투스의 뒤를 이은 로마 제2대 황제(디베료 가이사)로, 그의 재위기에 세례 요한과 예수님의 전체 공생애 사역이 이루어졌습니다.",
     precision="confirmed",
     display_period="AD 14–37년",
@@ -2772,7 +2772,7 @@ for item_id, name, era, year, ref, summary in [
     add_dated_item(
         item_id, name, "event", era, year, year, [(ref, summary)], summary,
         precision="estimated",
-        hypotheses="본문은 정확한 사건 연도를 명시하지 않습니다. 왕들의 추정 재위와 본문 서사 순서를 따라 차트에 배치했습니다." if era == "united_kingdom" else None,
+        hypotheses="사건 연대 추정." if era == "united_kingdom" else None,
     )
 
 # 포로기 사건은 확인 가능한 통치 기간과 함락 이후의 본문 흐름으로 범위를 제한한다.
@@ -2785,7 +2785,7 @@ for item_id, name, start, end, ref, summary, timing, related_ids in [
         item_id, name, "event", "exile", start, end, [(ref, summary)], summary,
         scale="uncertainty_window", precision="range", display_period=timing,
         short_label=f"{name} ({'함락 이후 · 시기 추정' if item_id == 'event-dry-bones' else '시기 미상'})",
-        hypotheses="본문에 사건 연도가 없습니다. 통치자 재위 또는 선지자 사역 범위는 배치 가능한 범위이며 사건이 지속된 기간이 아닙니다.",
+        hypotheses="사건 시기 미상.",
         related=related_ids,
     )
 
@@ -2826,15 +2826,15 @@ for item_id, timing in {
 
 # 남유다의 전환점을 왕 소개와 별개로 사건 행에도 표시한다.
 for item_id, name, start, end, ref, summary, related_ids, basis in [
-    ("event-shishak-jerusalem", "시삭의 예루살렘 침공", -926, -926, "1KGS.14.25-28", "애굽 왕 시삭이 예루살렘을 침공하여 성전과 왕궁의 보물, 솔로몬의 금 방패를 빼앗았습니다.", ["item-rehoboam"], "르호보암 제5년을 기존 추정 재위 연대에 대조한 배치입니다."),
-    ("event-asa-covenant", "아사의 개혁과 언약 갱신", -897, -897, "2CHR.15.8-15", "아사가 우상을 없애고 제단을 재건했으며, 백성은 예루살렘에 모여 마음을 다하여 여호와를 찾기로 언약했습니다.", ["item-asa"], "아사 제15년의 언약 집회를 기존 추정 재위 연대에 대조한 배치입니다."),
-    ("event-jehoshaphat-teaching", "여호사밧의 율법 교육", -870, -870, "2CHR.17.7-9", "여호사밧이 방백과 레위인과 제사장들을 보내 유다의 성읍들을 돌며 율법책으로 백성을 가르치게 했습니다.", ["item-jehoshaphat"], "여호사밧 제3년을 기존 추정 재위 연대에 대조한 배치입니다. 공동 섭정과 단독 재위의 기산에 따라 환산 연도는 달라질 수 있습니다."),
-    ("event-ramoth-gilead", "아합·여호사밧의 길르앗 라못 전투", -853, -853, "1KGS.22.29-38", "아합과 여호사밧이 함께 아람과 싸웠으나 아합은 전사하고 여호사밧은 추격을 벗어났습니다.", ["item-ahab", "item-jehoshaphat"], "아합의 마지막 해를 기존 추정 재위 연대에 대조한 배치입니다."),
-    ("event-jehoshaphat-deliverance", "여호사밧과 모압·암몬 연합군 격파", -852, -852, "2CHR.20.20-26", "유다 백성이 찬양하며 나아갈 때 침공한 모압·암몬·세일 연합군이 서로 싸워 무너졌고, 백성은 브라가 골짜기에서 여호와를 송축했습니다.", ["item-jehoshaphat"], "본문에 정확한 사건 연도는 없습니다. 대하 18–20장의 서사 순서에 따라 길르앗 라못 전투(약 BC 853년)와 귀환·개혁 이후, 아하시야와의 선박 동맹(대하 20:35-37) 이전에 놓이도록 약 BC 852년을 차트의 대표 추정 시점으로 사용합니다. 확정 연도가 아닙니다."),
-    ("event-athaliah-coup", "아달랴의 왕위 찬탈과 요아스 구출", -841, -841, "2KGS.11.1-3", "아하시야가 죽자 아달랴가 왕족을 죽이고 권력을 잡았으나, 여호세바가 어린 요아스를 구하여 성전에 숨겼습니다.", ["item-ahaziah-judah", "item-athaliah", "item-joash-judah"], "아하시야의 죽음과 아달랴의 통치 시작을 기존 추정 재위 연대에 대조한 배치입니다."),
-    ("event-joash-crowned", "요아스 즉위와 여호야다의 언약 갱신", -835, -835, "2KGS.11.12-20", "여호야다가 요아스를 왕으로 세우고 아달랴를 몰아냈습니다. 왕과 백성은 여호와의 백성이 되기로 언약하고 바알 신당을 허물었습니다.", ["item-athaliah", "item-joash-judah"], "아달랴의 6년 통치 후 요아스가 즉위한 시점을 기존 추정 재위 연대에 대조한 배치입니다."),
-    ("event-amaziah-beth-shemesh", "아마샤의 벧세메스 패배와 성벽 훼손", -790, -790, "2KGS.14.8-14", "유다 왕 아마샤가 북이스라엘 왕 요아스와 싸우다 패하여 사로잡혔고, 예루살렘 성벽 일부와 성전·왕궁의 재물이 훼손되거나 약탈되었습니다.", ["item-amaziah", "item-joash-israel"], "본문에 정확한 사건 연도는 없습니다. 왕하 14:7-17의 순서에 따라 아마샤의 에돔 원정 이후, 북이스라엘 요아스의 죽음(기존 추정 BC 782년) 이전이며 두 왕의 재위가 겹치는 시기 안에서 약 BC 790년을 차트의 대표 추정 시점으로 사용합니다. 확정 연도가 아닙니다."),
-    ("event-isaiah-call", "웃시야 사망과 이사야의 소명", -740, -740, "ISA.6.1-8", "웃시야 왕이 죽던 해 이사야가 성전에서 주의 영광을 보고 정결함을 받은 뒤 부르심에 응답했습니다.", ["item-uzziah", "item-isaiah"], "이사야 6장의 웃시야 사망 연도를 기존 추정 재위 연대에 대조한 배치입니다."),
+    ("event-shishak-jerusalem", "시삭의 예루살렘 침공", -926, -926, "1KGS.14.25-28", "애굽 왕 시삭이 예루살렘을 침공하여 성전과 왕궁의 보물, 솔로몬의 금 방패를 빼앗았습니다.", ["item-rehoboam"], "르호보암 제5년, BC 926년경."),
+    ("event-asa-covenant", "아사의 개혁과 언약 갱신", -897, -897, "2CHR.15.8-15", "아사가 우상을 없애고 제단을 재건했으며, 백성은 예루살렘에 모여 마음을 다하여 여호와를 찾기로 언약했습니다.", ["item-asa"], "아사 제15년, BC 897년경."),
+    ("event-jehoshaphat-teaching", "여호사밧의 율법 교육", -870, -870, "2CHR.17.7-9", "여호사밧이 방백과 레위인과 제사장들을 보내 유다의 성읍들을 돌며 율법책으로 백성을 가르치게 했습니다.", ["item-jehoshaphat"], "여호사밧 제3년, BC 870년경. 공동 섭정과 단독 재위의 기산에 따라 연대 차이가 있습니다."),
+    ("event-ramoth-gilead", "아합·여호사밧의 길르앗 라못 전투", -853, -853, "1KGS.22.29-38", "아합과 여호사밧이 함께 아람과 싸웠으나 아합은 전사하고 여호사밧은 추격을 벗어났습니다.", ["item-ahab", "item-jehoshaphat"], "아합 재위 마지막 해, BC 853년경."),
+    ("event-jehoshaphat-deliverance", "여호사밧과 모압·암몬 연합군 격파", -852, -852, "2CHR.20.20-26", "유다 백성이 찬양하며 나아갈 때 침공한 모압·암몬·세일 연합군이 서로 싸워 무너졌고, 백성은 브라가 골짜기에서 여호와를 송축했습니다.", ["item-jehoshaphat"], "BC 852년경 추정. 길르앗 라못 전투와 여호사밧의 귀환·개혁 이후, 아하시야와의 선박 동맹 이전의 사건입니다."),
+    ("event-athaliah-coup", "아달랴의 왕위 찬탈과 요아스 구출", -841, -841, "2KGS.11.1-3", "아하시야가 죽자 아달랴가 왕족을 죽이고 권력을 잡았으나, 여호세바가 어린 요아스를 구하여 성전에 숨겼습니다.", ["item-ahaziah-judah", "item-athaliah", "item-joash-judah"], "아하시야 사후 아달랴가 통치를 시작한 BC 841년경."),
+    ("event-joash-crowned", "요아스 즉위와 여호야다의 언약 갱신", -835, -835, "2KGS.11.12-20", "여호야다가 요아스를 왕으로 세우고 아달랴를 몰아냈습니다. 왕과 백성은 여호와의 백성이 되기로 언약하고 바알 신당을 허물었습니다.", ["item-athaliah", "item-joash-judah"], "아달랴의 6년 통치 후 요아스가 즉위한 BC 835년경."),
+    ("event-amaziah-beth-shemesh", "아마샤의 벧세메스 패배와 성벽 훼손", -790, -790, "2KGS.14.8-14", "유다 왕 아마샤가 북이스라엘 왕 요아스와 싸우다 패하여 사로잡혔고, 예루살렘 성벽 일부와 성전·왕궁의 재물이 훼손되거나 약탈되었습니다.", ["item-amaziah", "item-joash-israel"], "BC 790년경 추정. 아마샤의 에돔 원정 이후, 북이스라엘 요아스가 죽은 BC 782년경 이전의 사건입니다."),
+    ("event-isaiah-call", "웃시야 사망과 이사야의 소명", -740, -740, "ISA.6.1-8", "웃시야 왕이 죽던 해 이사야가 성전에서 주의 영광을 보고 정결함을 받은 뒤 부르심에 응답했습니다.", ["item-uzziah", "item-isaiah"], "웃시야가 죽던 해, BC 740년경."),
 ]:
     add_dated_item(
         item_id, name, "event", "divided_kingdom", start, end, [(ref, summary)], summary,
@@ -2863,26 +2863,26 @@ for item_id, name, start, end, summary in [
         f"{summary} 정확한 사건 연도는 기록되지 않았습니다.",
         scale="point_or_brief",
         precision="estimated",
-        display_period="므낫세 재위 중 (추정, 연도 미상)",
+        display_period="므낫세 재위 중 · 연도 미상",
         related=["item-manasseh"],
     )
 
 for item_id, name, year, ref, summary, basis in [
-    ("event-jesus-temple-child", "열두 살 예수님의 성전 방문", 8, "LUKE.2.41-52", "열두 살 예수님이 유월절에 예루살렘 성전에 머물며 선생들의 말을 듣고 질문하셨고, 이후 부모와 나사렛으로 돌아가셨습니다.", "눅 2:42의 열두 살과 기존 탄생 추정 연도 BC 5년을 대조한 약 AD 8년입니다. 역사적 0년은 계산하지 않았습니다."),
-    ("event-samaritan-woman", "사마리아 여인과의 만남", 27, "JOHN.4.1-42", "예수님이 수가의 우물에서 사마리아 여인에게 생수와 참된 예배를 말씀하셨고, 여인의 증언을 듣고 많은 사마리아인이 예수님을 믿었습니다.", "요 2–4장의 흐름에 따라 가나의 첫 표적 이후의 초기 사역으로 배치했습니다. 공관복음 사건과의 세부 선후관계는 확정할 수 없습니다."),
-    ("event-paralytic-healed", "중풍병자 치유와 죄 사함", 27, "MARK.2.1-12", "예수님이 지붕을 통해 내려온 중풍병자의 죄를 사하시고 일어나 걸어가게 하여 죄를 사하는 권위를 보이셨습니다.", "막 1–3장의 흐름에 따라 첫 제자들을 부르신 이후, 열두 사도를 세우시기 이전의 갈릴리 사역으로 배치했습니다."),
-    ("event-twelve-apostles", "열두 사도를 세우심", 27, "LUKE.6.12-16", "예수님이 밤새 기도하신 뒤 제자들 가운데 열둘을 택하여 사도라 부르셨습니다.", "눅 6:12-20과 막 3장의 흐름에 따라 초기 제자 부르심과 중풍병자 치유 이후, 제자들을 향한 가르침 이전으로 배치했습니다. 산상수훈과 누가복음의 평지 설교의 관계에는 해석 차이가 있습니다."),
-    ("event-storm-calmed", "풍랑을 잠잠하게 하심", 28, "MARK.4.35-41", "예수님이 갈릴리 호수를 건너던 중 바람과 바다를 꾸짖어 잠잠하게 하셨고, 제자들에게 믿음을 물으셨습니다.", "막 4–6장의 흐름에 따라 비유 가르침 이후, 오병이어 이전으로 배치했습니다."),
-    ("event-gethsemane-arrest", "겟세마네 기도와 체포", 30, "MATT.26.36-56", "예수님이 겟세마네에서 아버지의 뜻을 구하며 기도하신 뒤 유다와 함께 온 무리에게 체포되셨습니다.", "마 26장의 흐름에 따라 마지막 만찬 이후, 재판과 십자가 이전으로 배치했습니다."),
-    ("event-pilate-trial", "빌라도의 재판", 30, "LUKE.23.1-25", "예수님이 빌라도와 헤롯 앞에서 심문을 받으셨고, 빌라도는 무죄를 인정하면서도 무리의 요구에 따라 십자가형에 넘겼습니다.", "눅 22–23장의 흐름에 따라 체포 이후, 십자가 처형 이전으로 배치했습니다."),
-    ("event-resurrection", "예수님의 부활", 30, "MARK.16.1-8", "안식 후 첫날 여인들이 빈 무덤을 발견했고, 십자가에 못 박히신 예수님이 살아나셨다는 소식을 들었습니다.", "막 15–16장과 눅 24장의 흐름에 따라 십자가 죽음과 장사 이후, 엠마오 현현 이전으로 배치했습니다."),
-    ("event-emmaus", "엠마오 제자들에게 나타나심", 30, "LUKE.24.13-35", "부활하신 예수님이 엠마오로 가던 두 제자에게 성경을 풀어 주셨고, 떡을 떼실 때 제자들이 예수님을 알아보았습니다.", "눅 24:13의 같은 날이라는 기록에 따라 부활 당일이며, 승천 이전으로 배치했습니다."),
+    ("event-jesus-temple-child", "열두 살 예수님의 성전 방문", 8, "LUKE.2.41-52", "열두 살 예수님이 유월절에 예루살렘 성전에 머물며 선생들의 말을 듣고 질문하셨고, 이후 부모와 나사렛으로 돌아가셨습니다.", "예수님이 열두 살이던 AD 8년경으로 추정됩니다."),
+    ("event-samaritan-woman", "사마리아 여인과의 만남", 27, "JOHN.4.1-42", "예수님이 수가의 우물에서 사마리아 여인에게 생수와 참된 예배를 말씀하셨고, 여인의 증언을 듣고 많은 사마리아인이 예수님을 믿었습니다.", "가나의 첫 표적 이후 초기 사역 중의 사건입니다."),
+    ("event-paralytic-healed", "중풍병자 치유와 죄 사함", 27, "MARK.2.1-12", "예수님이 지붕을 통해 내려온 중풍병자의 죄를 사하시고 일어나 걸어가게 하여 죄를 사하는 권위를 보이셨습니다.", "첫 제자들을 부르신 이후, 열두 사도를 세우시기 이전의 갈릴리 사역 중의 사건입니다."),
+    ("event-twelve-apostles", "열두 사도를 세우심", 27, "LUKE.6.12-16", "예수님이 밤새 기도하신 뒤 제자들 가운데 열둘을 택하여 사도라 부르셨습니다.", "초기 제자 부르심과 중풍병자 치유 이후, 제자들을 향한 가르침 이전의 사건입니다. 산상수훈과 누가복음의 평지 설교의 관계에는 해석 차이가 있습니다."),
+    ("event-storm-calmed", "풍랑을 잠잠하게 하심", 28, "MARK.4.35-41", "예수님이 갈릴리 호수를 건너던 중 바람과 바다를 꾸짖어 잠잠하게 하셨고, 제자들에게 믿음을 물으셨습니다.", "비유 가르침 이후, 오병이어 이전의 사건입니다."),
+    ("event-gethsemane-arrest", "겟세마네 기도와 체포", 30, "MATT.26.36-56", "예수님이 겟세마네에서 아버지의 뜻을 구하며 기도하신 뒤 유다와 함께 온 무리에게 체포되셨습니다.", "마지막 만찬 이후, 재판과 십자가 처형 이전의 사건입니다."),
+    ("event-pilate-trial", "빌라도의 재판", 30, "LUKE.23.1-25", "예수님이 빌라도와 헤롯 앞에서 심문을 받으셨고, 빌라도는 무죄를 인정하면서도 무리의 요구에 따라 십자가형에 넘겼습니다.", "체포 이후, 십자가 처형 이전의 사건입니다."),
+    ("event-resurrection", "예수님의 부활", 30, "MARK.16.1-8", "안식 후 첫날 여인들이 빈 무덤을 발견했고, 십자가에 못 박히신 예수님이 살아나셨다는 소식을 들었습니다.", "십자가 죽음과 장사 이후, 엠마오 현현 이전의 사건입니다."),
+    ("event-emmaus", "엠마오 제자들에게 나타나심", 30, "LUKE.24.13-35", "부활하신 예수님이 엠마오로 가던 두 제자에게 성경을 풀어 주셨고, 떡을 떼실 때 제자들이 예수님을 알아보았습니다.", "부활 당일, 승천 이전의 사건입니다."),
 ]:
     add_dated_item(
         item_id, name, "event", "jesus_life", year, year, [(ref, summary)], summary,
         precision="estimated",
         display_period=format_year_span(year, year, "estimated") + (" (수난 AD 33년설 병존)" if year == 30 else ""),
-        hypotheses=f"{basis} 본문에 절대 연도는 명시되지 않았으며, 차트는 기존 AD 27–30년 공생애 모형에 맞춘 대표 추정 시점입니다." if year != 8 else basis,
+        hypotheses=f"{basis} 연대 추정." if year != 8 else basis,
         related=["person-jesus"] + (["item-crucifixion"] if item_id == "event-resurrection" else []),
     )
 
@@ -3066,7 +3066,7 @@ add_mapping(7, 4, 5, "conquest_judges", ["item-deborah"], "사사 드보라와 �
 add_mapping(7, 6, 8, "conquest_judges", ["item-gideon"], "사사 기드온의 활동기 (평온 40년)", "미디안의 약탈 속에서 부름받은 기드온이 300명의 용사로 구원을 이룬 본문입니다.", relative_order=22, divergent=OVERVIEWS[7]["chronology"])
 add_mapping(7, 9, 12, "conquest_judges", ["item-jephthah"], "아비멜렉 사건과 사사 입다 재임기 (입다 6년)", "기드온 사후 세겜의 혼란과 길르앗 용사 입다가 암몬 자손을 물리친 후기 사사 서사입니다.", relative_order=23, divergent=OVERVIEWS[7]["chronology"])
 add_mapping(7, 13, 16, "conquest_judges", ["item-samson"], "블레셋 시대 사사 삼손 활동기 (재임 20년)", "블레셋 지배기 동안 나실인 삼손이 20년간 사사로 활동하며 구원을 시작한 본문입니다.", relative_order=24, divergent=OVERVIEWS[7]["chronology"])
-add_mapping(7, 17, 21, "conquest_judges", ["item-othniel"], "사사 시대 초기 영적 혼란 부록", "단 지파 이주와 베냐민 지파 내전을 통해 왕이 없던 시대의 도덕적·영적 혼란상을 보여 주는 사사기 결론부입니다(연대순 말기가 아닌 사사 시대 초기 배경 부록).", relative_order=19, divergent=OVERVIEWS[7]["chronology"])
+add_mapping(7, 17, 21, "conquest_judges", ["item-othniel"], "사사 시대 초기 영적 혼란 부록", "단 지파 이주와 베냐민 지파 내전을 통해 왕이 없던 시대의 도덕적·영적 혼란상을 보여 주는 사사기 결론부로, 배경은 사사 시대 초기입니다.", relative_order=19, divergent=OVERVIEWS[7]["chronology"])
 add_mapping(8, 1, 4, "conquest_judges", ["item-ruth"], "사사 시대 베들레헴 서사 (다윗 3대조 세대)", "사사들이 치리하던 시대에 나오미·룻·보아스를 통해 다윗 왕가의 계보가 준비된 이야기입니다.", relative_order=24, related=["item-david"], written_note=OVERVIEWS[8]["chronology"])
 add_mapping(9, 1, 7, "conquest_judges", ["item-samuel"], "사사 시대 말기 · 사무엘의 초기 사역", "실로 성막 시대의 종언과 사무엘이 이끌어 낸 미스바 회개 운동을 다루는 왕정 직전 전환기입니다.", relative_order=25, related=["item-saul"])
 
@@ -3074,22 +3074,22 @@ add_mapping(9, 1, 7, "conquest_judges", ["item-samuel"], "사사 시대 말기 �
 DATED_OT_MAPPINGS = [
     (9, 8, 31, "united_kingdom", ["item-saul"], -1050, -1010, "estimated", "초대 왕 사울의 등극부터 다윗의 도피 생활과 길보아산 전사까지의 통일왕국 전반기입니다.", ["item-samuel", "item-david"], ["item-united-israel"], None, None),
     (10, 1, 24, "united_kingdom", ["item-david"], -1010, -970, "estimated", "다윗의 헤브론·예루살렘 40년 통치와 다윗 언약, 가문의 시련을 다루는 시기입니다.", ["item-samuel", "item-solomon"], ["item-united-israel"], None, None),
-    (11, 1, 11, "united_kingdom", ["item-solomon"], -970, -931, "estimated", "솔로몬의 즉위와 예루살렘 제1성전 건축, 지혜 통치와 말년 변질을 다룹니다.", ["item-david", "item-rehoboam", "item-jeroboam-i"], ["item-united-israel"], None, None),
-    (11, 12, 16, "divided_kingdom", ["item-rehoboam", "item-jeroboam-i"], -931, -874, "estimated", "남북 왕국 분열(BC 931/930)부터 아사·바아사·오므리로 이어지는 초기 분열왕국 시기입니다.", ["item-asa", "item-baasha", "item-omri"], ["item-division", "item-north-israel", "item-judah"], None, OVERVIEWS[11]["chronology"]),
+    (11, 1, 11, "united_kingdom", ["item-solomon"], -970, -930, "estimated", "솔로몬의 즉위와 예루살렘 제1성전 건축, 지혜 통치와 말년 변질을 다룹니다.", ["item-david", "item-rehoboam", "item-jeroboam-i"], ["item-united-israel"], None, None),
+    (11, 12, 16, "divided_kingdom", ["item-rehoboam", "item-jeroboam-i"], -930, -874, "estimated", "남북 왕국 분열(BC 930)부터 아사·바아사·오므리로 이어지는 초기 분열왕국 시기입니다.", ["item-asa", "item-baasha", "item-omri"], ["item-division", "item-north-israel", "item-judah"], None, OVERVIEWS[11]["chronology"]),
     (11, 17, 22, "divided_kingdom", ["item-elijah", "item-ahab"], -874, -853, "confirmed", "북왕국 아합의 바알 숭배 정책에 맞선 선지자 엘리야의 갈멜산·호렙산 사역과 남유다 여호사밧 시기입니다.", ["item-jehoshaphat", "item-elisha"], ["item-north-israel"], None, None),
     (12, 1, 13, "divided_kingdom", ["item-elisha", "item-jehu"], -853, -782, "estimated", "엘리사의 기적 사역과 예후의 북왕국 왕조 교체, 남유다 아달랴 찬탈 및 요아스의 성전 수리를 다룹니다.", ["item-joram-israel", "item-athaliah", "item-joash-judah", "item-joash-israel"], ["item-north-israel", "item-judah"], None, None),
     (12, 14, 17, "divided_kingdom", ["item-jeroboam-ii", "item-hoshea-king"], -796, -722, "confirmed", "여로보암 2세·웃시야 번영기 이후 북왕국의 급격한 혼란과 BC 722년 앗수르에 의한 사마리아 함락을 다룹니다.", ["item-amaziah", "item-uzziah", "item-jotham", "item-ahaz", "item-menahem", "item-pekah", "item-hosea", "item-amos", "item-isaiah"], ["item-samaria-fall", "item-assyrian-empire"], None, None),
     (12, 18, 24, "judah_alone", ["item-hezekiah", "item-josiah"], -722, -597, "confirmed", "히스기야의 신앙 개혁과 산헤립 침공 극복, 므낫세의 타락, 요시야의 율법책 개혁, 바벨론 1·2차 침공을 다룹니다.", ["item-isaiah", "item-micah", "item-sennacherib", "item-manasseh", "item-zephaniah", "item-jeremiah", "item-jehoiakim", "item-jehoiachin", "item-nebuchadnezzar"], ["item-judah", "item-assyrian-empire", "item-babylonian-empire"], None, None),
     (12, 25, 25, "exile", ["item-zedekiah"], -588, -561, "confirmed", "BC 586년 예루살렘 함락·성전 소실부터 BC 561년 바벨론에서 여호야긴 왕이 옥에서 풀려나기까지를 다룹니다.", ["item-jeremiah", "item-jehoiachin", "item-nebuchadnezzar"], ["item-jerusalem-fall", "item-babylonian-empire"], None, None),
     (13, 1, 29, "united_kingdom", ["item-david"], -1010, -970, "estimated", "족보(1–9장)에 이어 다윗의 언약궤 안치와 성전 예배 직제 준비를 집중 조명합니다.", ["item-samuel", "item-saul", "item-solomon"], ["item-united-israel"], OVERVIEWS[13]["chronology"], None),
-    (14, 1, 9, "united_kingdom", ["item-solomon"], -970, -931, "estimated", "솔로몬의 예루살렘 성전 건축과 봉헌 기도를 중심으로 다룹니다.", ["item-david"], ["item-united-israel"], OVERVIEWS[14]["chronology"], None),
-    (14, 10, 28, "divided_kingdom", ["item-asa", "item-jehoshaphat", "item-uzziah"], -931, -715, "estimated", "분열 이후 남유다 다윗 왕가의 왕들과 성전 중심 신앙 개혁의 역사를 다룹니다.", ["item-rehoboam", "item-joash-judah", "item-jotham", "item-ahaz", "item-isaiah"], ["item-judah", "item-division"], OVERVIEWS[14]["chronology"], None),
+    (14, 1, 9, "united_kingdom", ["item-solomon"], -970, -930, "estimated", "솔로몬의 예루살렘 성전 건축과 봉헌 기도를 중심으로 다룹니다.", ["item-david"], ["item-united-israel"], OVERVIEWS[14]["chronology"], None),
+    (14, 10, 28, "divided_kingdom", ["item-asa", "item-jehoshaphat", "item-uzziah"], -930, -715, "estimated", "분열 이후 남유다 다윗 왕가의 왕들과 성전 중심 신앙 개혁의 역사를 다룹니다.", ["item-rehoboam", "item-joash-judah", "item-jotham", "item-ahaz", "item-isaiah"], ["item-judah", "item-division"], OVERVIEWS[14]["chronology"], None),
     (14, 29, 36, "judah_alone", ["item-hezekiah", "item-josiah"], -715, -538, "confirmed", "히스기야·요시야의 성전 개혁과 유월절 준수, 예루살렘 함락, 그리고 마지막 절의 고레스 귀환 칙령까지 이어집니다.", ["item-manasseh", "item-jeremiah", "item-zedekiah", "item-cyrus"], ["item-judah", "item-jerusalem-fall", "item-return"], OVERVIEWS[14]["chronology"], None),
     (15, 1, 6, "return_persian", ["item-zerubbabel", "item-cyrus"], -538, -515, "confirmed", "BC 538년 고레스 칙령에 따른 1차 포로 귀환과 방해를 이겨 낸 BC 516/515년 제2성전 완공을 기록합니다.", ["item-haggai", "item-zechariah"], ["item-return", "item-temple-complete", "item-persian-empire"], None, None),
     (15, 7, 10, "return_persian", ["item-ezra"], -458, -430, "range", "학사 에스라의 2차 귀환과 율법 교육·공동체 정결 개혁을 다룹니다.", ["item-nehemiah", "item-malachi"], ["item-persian-empire"], None, OVERVIEWS[15]["chronology"]),
     (16, 1, 13, "return_persian", ["item-nehemiah"], -445, -430, "confirmed", "아닥사스다 제20년(BC 445년) 느헤미야의 귀환, 52일 성벽 완공, 에스라의 율법 낭독과 언약 갱신을 다룹니다.", ["item-ezra", "item-malachi"], ["item-persian-empire"], None, None),
     (17, 1, 10, "return_persian", ["item-esther", "item-xerxes"], -486, -465, "confirmed", "페르시아 크세르크세스 1세(아하수에로) 통치기 수도 수산에서 유다 민족이 구원받고 부림절이 제정된 배경입니다.", [], ["item-persian-empire"], None, None),
-    (23, 1, 39, "judah_alone", ["item-isaiah"], -740, -701, "estimated", "웃시야 사후부터 아하스·히스기야 통치기에 걸쳐 앗수르 위기 속 유다와 열방을 향해 선포된 예언과 역사 기사입니다. BC 701년은 기록으로 확인되는 기준점이며 이후 사역 종료 시기는 알 수 없습니다.", ["item-uzziah", "item-jotham", "item-ahaz", "item-hezekiah", "item-micah", "item-sennacherib"], ["item-assyrian-empire"], None, OVERVIEWS[23]["chronology"]),
+    (23, 1, 39, "judah_alone", ["item-isaiah"], -740, -701, "estimated", "웃시야 사후부터 아하스·히스기야 통치기에 걸쳐 앗수르 위기 속 유다와 열방을 향해 선포된 예언과 역사 기사입니다. BC 701년에도 활동했으며, 사역 종료 시기는 미상입니다.", ["item-uzziah", "item-jotham", "item-ahaz", "item-hezekiah", "item-micah", "item-sennacherib"], ["item-assyrian-empire"], None, OVERVIEWS[23]["chronology"]),
     (23, 40, 66, "exile", ["item-isaiah", "item-cyrus"], -586, -515, "range", "바벨론 포로 귀환 위로, 고난받는 여호와의 종의 노래(53장), 새 하늘과 새 땅 회복 비전을 다룹니다.", ["item-zerubbabel"], ["item-return", "item-persian-empire"], "예언이 겨냥하는 역사적 지평은 바벨론 포로 말기~귀환 이후 공동체입니다.", OVERVIEWS[23]["chronology"]),
     (24, 1, 39, "judah_alone", ["item-jeremiah"], -627, -586, "confirmed", "요시야 제13년(BC 627년) 소명부터 시드기야 제11년 예루살렘 함락까지 40여 년간 선포된 경고와 새 언약 약속입니다.", ["item-josiah", "item-jehoiakim", "item-jehoiachin", "item-zedekiah", "item-zephaniah", "item-habakkuk", "item-nebuchadnezzar"], ["item-jerusalem-fall", "item-babylonian-empire"], None, None),
     (24, 40, 52, "exile", ["item-jeremiah"], -586, -580, "estimated", "예루살렘 함락 직후 그달랴 피살과 남은 백성의 애굽 이주, 열방 심판 신탁 및 함락 역사 부록(52장)입니다.", ["item-zedekiah", "item-jehoiachin", "item-nebuchadnezzar"], ["item-jerusalem-fall"], None, None),
@@ -3097,12 +3097,12 @@ DATED_OT_MAPPINGS = [
     (26, 1, 48, "exile", ["item-ezekiel"], -593, -571, "confirmed", "바벨론 그발 강가 포로 공동체에서 BC 593–571년 사이 선포된 심판 환상과 마른 뼈·새 성전 회복 비전입니다.", ["item-jehoiachin", "item-zedekiah", "item-jeremiah", "item-daniel", "item-nebuchadnezzar"], ["item-jerusalem-fall", "item-babylonian-empire"], None, None),
     (27, 1, 12, "exile", ["item-daniel"], -605, -536, "estimated", "BC 605년 1차 포로 이송부터 페르시아 고레스 초기까지 바벨론·바사 궁정 신앙 이야기와 하나님 나라 환상을 다룹니다.", ["item-jehoiakim", "item-nebuchadnezzar", "item-cyrus", "item-ezekiel", "item-jeremiah"], ["item-babylonian-empire", "item-persian-empire"], None, OVERVIEWS[27]["chronology"]),
     (28, 1, 14, "divided_kingdom", ["item-hosea"], -755, -722, "estimated", "여로보암 2세 말기부터 사마리아 함락 직전까지 북이스라엘의 우상숭배를 책망하고 하나님의 인애를 호소한 예언입니다.", ["item-jeroboam-ii", "item-uzziah", "item-jotham", "item-ahaz", "item-hoshea-king", "item-amos", "item-isaiah", "item-micah"], ["item-north-israel", "item-samaria-fall"], None, None),
-    (29, 1, 3, "divided_kingdom", ["item-joel"], -830, -830, "estimated", "이른 연대설에 따라 요아스 초기로 배치한 요엘의 예언입니다. 메뚜기 재앙 속 회개를 촉구하고 여호와의 날과 성령 부어 주심을 선포합니다.", [], [], None, OVERVIEWS[29]["chronology"]),
+    (29, 1, 3, "divided_kingdom", ["item-joel"], -830, -830, "estimated", "이른 연대설은 요엘의 예언을 요아스 초기로 추정합니다. 메뚜기 재앙 속 회개를 촉구하고 여호와의 날과 성령 부어 주심을 선포합니다.", [], [], None, OVERVIEWS[29]["chronology"]),
     (30, 1, 9, "divided_kingdom", ["item-amos"], -760, -750, "estimated", "유다 왕 웃시야와 북이스라엘 왕 여로보암 2세 번영기에 사회 불의와 거짓 예배를 꾸짖고 공의를 선포한 예언입니다.", ["item-uzziah", "item-jeroboam-ii", "item-hosea", "item-jonah"], ["item-north-israel"], None, None),
-    (31, 1, 1, "divided_kingdom", ["item-obadiah"], -850, -850, "estimated", "이른 연대설에 따라 여호람 시기 전후로 배치한 오바댜의 예언입니다. 형제 유다의 재난을 방관·약탈한 에돔에 대한 심판과 시온의 회복을 선포합니다.", [], [], None, OVERVIEWS[31]["chronology"]),
+    (31, 1, 1, "divided_kingdom", ["item-obadiah"], -850, -850, "estimated", "이른 연대설은 오바댜의 예언을 여호람 시기 전후로 추정합니다. 형제 유다의 재난을 방관·약탈한 에돔에 대한 심판과 시온의 회복을 선포합니다.", [], [], None, OVERVIEWS[31]["chronology"]),
     (32, 1, 4, "divided_kingdom", ["item-jonah"], -785, -755, "estimated", "여로보암 2세 시대 선지자 요나가 적국 앗수르 수도 니느웨에 회개를 선포하고 하나님의 보편적 긍휼을 배운 서사입니다.", ["item-jeroboam-ii", "item-uzziah", "item-amos"], ["item-assyrian-empire"], OVERVIEWS[32]["chronology"], None),
     (33, 1, 7, "divided_kingdom", ["item-micah"], -738, -698, "estimated", "남유다 요담·아하스·히스기야 시대에 지도층의 수탈을 책망하고 베들레헴 메시아 탄생을 선포한 예언입니다.", ["item-jotham", "item-ahaz", "item-hezekiah", "item-isaiah", "item-hosea"], ["item-samaria-fall"], None, None),
-    (34, 1, 3, "judah_alone", ["item-nahum"], -663, -612, "range", "테베 함락(BC 663) 이후~니느웨 함락(BC 612) 이전 사이에 신앗수르 수도 니느웨의 멸망을 선포한 예언입니다(선포 가능 범위).", ["item-josiah"], ["item-assyrian-empire"], None, OVERVIEWS[34]["chronology"]),
+    (34, 1, 3, "judah_alone", ["item-nahum"], -663, -612, "range", "테베 함락(BC 663) 이후~니느웨 함락(BC 612) 이전 사이에 신앗수르 수도 니느웨의 멸망을 선포한 예언입니다.", ["item-josiah"], ["item-assyrian-empire"], None, OVERVIEWS[34]["chronology"]),
     (35, 1, 3, "judah_alone", ["item-habakkuk"], -608, -598, "estimated", "여호야김 통치기 바벨론 침공 직전에 불의한 현실 속 하나님의 섭리를 묻고 믿음의 찬양에 이른 예언입니다.", ["item-jehoiakim", "item-jeremiah", "item-daniel"], ["item-babylonian-empire"], None, None),
     (36, 1, 3, "judah_alone", ["item-zephaniah"], -632, -620, "estimated", "요시야 종교개혁 전후 유다의 우상숭배에 대한 ‘여호와의 날’ 심판과 겸손한 남은 자의 기쁨을 선포한 예언입니다.", ["item-josiah", "item-jeremiah"], ["item-judah"], None, None),
     (37, 1, 2, "return_persian", ["item-haggai"], -520, -520, "confirmed", "다리오 1세 제2년(BC 520년) 귀환 공동체를 독려하여 멈춰 있던 제2성전 건축을 재개시킨 예언입니다.", ["item-zerubbabel", "item-zechariah"], ["item-temple-complete"], None, None),
@@ -3207,7 +3207,7 @@ for book_num, start_y, end_y, rel_ids, _sec_note in EPISTLE_SPECS:
         BOOKS_BY_NUMBER[book_num]["chapters"],
         "early_church",
         [f"epistle-{book_num}"],
-        format_year_span(start_y, end_y, "range", " (작성 추정 범위)"),
+        format_year_span(start_y, end_y, "range", ""),
         OVERVIEWS[book_num]["chronology"],
         kind="composition_time",
         precision="range",
@@ -3227,10 +3227,10 @@ assert all(m["book"] not in {18, 20, 21, 22} for m in mappings)
 # =====================================================================
 ERA_STUDY_META: dict[str, tuple[str, list[str]]] = {
     "primeval": (
-        "창세기 1–11장 서사 순서 (절대 BC 연도 비부여)",
+        "창세기 1–11장",
         [
             "창세기 1–11장은 천지 창조, 에덴 타락, 노아 홍수, 바벨탑 사건을 구속사의 기원으로 서술합니다.",
-            "히브리 맛소라 사본·사마리아 오경·70인역(LXX) 간 족보 연수 표기 방식과 신학적 해석 차이가 크므로, 본 연대표는 임의의 BC 연도를 부여하지 않고 본문 서사 순서(1→4단계)로만 배치합니다.",
+            "히브리 맛소라 사본·사마리아 오경·70인역은 족보의 연수와 해석에 차이가 있습니다.",
         ],
     ),
     "patriarchs": (
@@ -3238,7 +3238,7 @@ ERA_STUDY_META: dict[str, tuple[str, list[str]]] = {
         [
             "성경은 족장기에 BC 연도 대신 인물 나이를 기록합니다: 아브라함 75세 하란 출발(창 12:4) → 100세 이삭 출생(창 21:5) → 이삭 60세(아브라함 160세) 야곱 출생(창 25:26) → 아브라함 175세 별세(야곱 15세 때, 창 25:7).",
             "요셉은 30세에 총리가 되었고(창 41:46) 풍년 7년·흉년 2년 뒤인 39세에 130세 부친 야곱을 맞았으므로(창 47:9), 야곱 약 91세(아브라함 사후 약 76년)에 태어났습니다. 따라서 아브라함과 요셉은 생존 기간이 겹치지 않습니다.",
-            "절대 BC 연대는 열왕기상 6:1 문자 역산(초기설 약 BC 2166–1805년경)과 중기 청동기 배경 비정(약 BC 2000–1700년경) 등 학설이 갈리므로 상대 세대 슬롯으로 표시합니다.",
+            "족장 시대의 연대는 열왕기상 6:1에 따른 BC 2166–1805년경설과 중기 청동기 배경에 따른 BC 2000–1700년경설이 있습니다.",
         ],
     ),
     "exodus": (
@@ -3246,21 +3246,21 @@ ERA_STUDY_META: dict[str, tuple[str, list[str]]] = {
         [
             "모세(80–120세)와 아론(83–123세)의 출애굽·광야 인도 기간은 성경 본문상 약 40년 규모입니다(출 7:7; 민 33:38–39; 신 34:7).",
             "성경 본문은 시내산 여정을 월·일 단위로 기록합니다: 제1년 1월 14일 유월절 → 제1년 3월 시내 광야 도착(출 19:1) → 제2년 1월 1일 성막 건립(출 40:17) → 제2년 2월 20일 출발(민 10:11) → 제40년 5월 1일 아론 별세(민 33:38).",
-            "출애굽의 절대 BC 연대에 관해서는 왕상 6:1(솔로몬 제4년 전 480년)에 따른 초기설(약 BC 1446년)과 출 1:11 비돔·라암셋 고고학에 따른 후기설(약 BC 1260년)을 병기해 안내합니다.",
+            "출애굽 연대는 솔로몬 제4년 전 480년이라는 왕상 6:1에 따른 BC 1446년경설과 출 1:11의 비돔·라암셋 유적에 따른 BC 1260년경설이 있습니다.",
         ],
     ),
     "conquest_judges": (
         "여호수아·사사기·룻기 서사 및 사사별 통치·평온 연수 (수 24:29 · 삿 2:16–19 · 룻 4:17–22)",
         [
             "사사기에 기록된 압제·구원·평온 연수를 단순 합산하면 400년을 넘기나, 입다와 삼손 시기(삿 10:7 암몬·블레셋 동시 압제)처럼 여러 지파·지역에서 사사들이 부분 중첩 활동한 것으로 해석하는 견해가 유력합니다.",
-            "지역 간 정확한 동시 겹침 범위는 본문만으로 단정할 수 없으므로 사사들 사이에 억지 동시대 관계를 부여하지 않고 서사 순서대로 배열합니다.",
+            "사사들의 지역별 활동 시기가 얼마나 겹치는지는 미상입니다.",
         ],
     ),
     "united_kingdom": (
         "사무엘상하·열왕기상 통치 연수 (행 13:21 · 삼하 5:4–5 · 왕상 6:1 · 11:42)",
         [
             "사울(전승 약 40년, 행 13:21), 다윗(헤브론 7년 6개월 + 예루살렘 33년 = 40년, 삼하 5:4–5), 솔로몬(40년, 왕상 11:42) 세 왕의 통일 왕정 시기입니다.",
-            "솔로몬 사후 왕국 분열 시점(약 BC 931/930년)이 후대 앗수르 연대기와 맞물리면서 이 시기부터 비례 연도축 표기가 가능해집니다.",
+            "솔로몬 사후 왕국은 BC 930년경에 분열되었으며, 이후 왕들의 재위 연대는 앗수르 연대기와 대조됩니다.",
         ],
     ),
     "divided_kingdom": (
@@ -3274,7 +3274,7 @@ ERA_STUDY_META: dict[str, tuple[str, list[str]]] = {
         "산헤립 육각기둥(BC 701) · 바벨론 연대기 점토판(BC 605 · 597 · 586)",
         [
             "북왕국 멸망(BC 722) 이후 남유다 단독기에는 히스기야 제14년 산헤립 침공(BC 701, 왕하 18:13), 요시야의 므깃도 전사(BC 609), 여호야긴 2차 포로(BC 597년 3월, 바벨론 연대기 점토판 일치), 예루살렘 함락(BC 587/586) 등 확정 사료 연대가 집중되어 있습니다.",
-            "나훔 등 선지자의 ‘활동 가능 범위(BC 663 테베 함락 ~ BC 612 니느웨 함락)’는 실제 51년 연속 사역이 아닌 상·하한 창(uncertainty window)으로 구분해 표시합니다.",
+            "나훔의 예언은 BC 663년 테베 함락 이후부터 BC 612년 니느웨 함락 이전 사이에 선포되었습니다.",
         ],
     ),
     "exile": (
@@ -3295,13 +3295,13 @@ ERA_STUDY_META: dict[str, tuple[str, list[str]]] = {
         "그리스·헬레니즘·로마 사료 및 요세푸스 『유대 고대사』 (외부 역사 배경)",
         [
             "말라기 이후 세례 요한 등장 이전 약 400년은 개신교 정경 66권의 직접 서술 공백기이나, 알렉산드로스 원정(BC 334–323)으로 확산된 코이네 헬라어, 프톨레마이오스기의 70인역 번역, 마카비 항쟁(수전절 배경), 로마 정복(BC 63)이 신약 시대의 역사적 토양을 형성했습니다.",
-            "정경 본문에 없는 외부 역사 사건에는 임의의 성경 장절을 억지로 연결하지 않고 ‘외부 역사’로 투명하게 표기합니다.",
+            "이 시기의 역사는 그리스·로마 사료와 요세푸스의 『유대 고대사』 등에 전해집니다.",
         ],
     ),
     "jesus_life": (
         "눅 2:1–2(아우구스투스) · 마 2:1(헤롯 대왕 BC 4 사망) · 눅 3:1(디베료 15년) · 빌라도 재임(AD 26–36)",
         [
-            "헤롯 대왕이 BC 4년에 사망했으므로 예수님의 베들레헴 탄생은 약 BC 6–4년경으로 산출됩니다(역사적 연대에는 0년이 없으므로 BC 1년 다음 해는 AD 1년입니다).",
+            "헤롯 대왕이 BC 4년에 사망했으므로 예수님의 베들레헴 탄생은 BC 6–4년경으로 추정됩니다.",
             "디베료 황제 제15년(눅 3:1, 계산법에 따라 AD 27–29년경)에 세례 요한과 예수님의 공생애가 시작되었고, 빌라도 재임기 유월절 준비일 금요일 역산에 따라 십자가·부활 연대는 AD 30년설과 AD 33년설이 학계에 공존합니다.",
         ],
     ),
@@ -3309,7 +3309,7 @@ ERA_STUDY_META: dict[str, tuple[str, list[str]]] = {
         "행 11:28 · 18:2(글라우디오 추방령 AD 49) · 18:12(갈리오 총독 비문 AD 51–52) · 벨릭스/베스도 교체기",
         [
             "델포이에서 발견된 클라우디우스 황제 서한 비문을 통해 아가야 총독 갈리오의 재임기(AD 51–52년)가 확정되면서, 바울의 고린도 체류(행 18:11–12)와 1–3차 전도여행 연대의 핵심 기준점이 세워졌습니다.",
-            "신약 서신서 항목은 본문이 다루는 구속사 내용과 책이 기록된 ‘작성 추정 시기(composition_time)’를 구분하고, 연결된 전도여행·투옥 사건을 함께 안내합니다.",
+            "신약 서신서는 사도들의 전도여행과 투옥, 초대교회 공동체의 상황을 배경으로 기록되었습니다.",
         ],
     ),
 }
@@ -3357,7 +3357,7 @@ special_chronicles: list[dict] = [
                 "groupKey": "sanctuary_place",
                 "stageIndex": 1,
                 "timeLabelKo": "시내산 언약 · 출애굽 제2년",
-                "titleKo": "광야 회막(성막) 건립",
+                "titleKo": "광야 성막 건립",
                 "summaryKo": "‘내가 그들 중에 거할 성소를 지으라’는 말씀대로 성막을 세우자 여호와의 영광 구름이 회막에 충만했습니다.",
                 "datePrecision": "undetermined",
                 "recordType": "biblical_record",
@@ -3597,7 +3597,7 @@ special_chronicles: list[dict] = [
     {
         "id": "passion_week",
         "nameKo": "고난주간 일별 조화",
-        "shortNameKo": "고난주간 (일별)",
+        "shortNameKo": "고난주간",
         "subtitleKo": "예루살렘 입성부터 십자가 대속과 부활 새벽까지 4복음서 8일 행적",
         "displayPeriodKo": "유월절 주간 (니산월 9–17일 · AD 30 또는 33년 봄)",
         "layout": "day_columns",
@@ -3671,7 +3671,7 @@ special_chronicles: list[dict] = [
                 "id": "pw-olivet-discourse",
                 "groupKey": "day_tue",
                 "timeLabelKo": "화요일 저녁 · 감람산",
-                "titleKo": "감람산 강화 (종말과 깨어 있음)",
+                "titleKo": "감람산 강화",
                 "summaryKo": "성전을 나와 감람산에 앉으셔서 예루살렘 멸망과 인자의 재림, 열 처녀·달란트·양과 염소 비유로 깨어 준비할 것을 가르치셨습니다.",
                 "datePrecision": "range",
                 "recordType": "biblical_record",
@@ -3701,7 +3701,7 @@ special_chronicles: list[dict] = [
                 "id": "pw-last-supper",
                 "groupKey": "day_thu",
                 "timeLabelKo": "목요일 저녁 · 다락방",
-                "titleKo": "세족식 · 성만찬 제정(새 언약) · 다락방 강화",
+                "titleKo": "세족식 · 성만찬 제정 · 다락방 강화",
                 "summaryKo": "제자들의 발을 씻기시며 새 계명을 주시고, 떡과 잔으로 새 언약 성만찬을 제정하신 뒤 보혜사 성령 약속과 대제사장적 기도를 드리셨습니다.",
                 "datePrecision": "range",
                 "recordType": "biblical_record",
@@ -3786,8 +3786,8 @@ OUT.write_text(
         {
             "contentVersion": "2026.12-v9",
             "overviewNoticeKo": (
-                "왕정 이전(원역사·족장·출애굽·사사) 구간은 확정할 수 없는 개인 BC 연도 대신 성경 본문의 상대 순서와 기록 연수를 표시하며, "
-                "통일왕국 이후 구간은 사료 대조 비례 연도축(BC/AD 사이 0년 없음)으로 표시합니다. 발생 가능 연대 범위와 실제 활동 기간은 구분해 확인하세요."
+                "왕정 이전은 세대와 사건 순서로, "
+                "통일왕국 이후는 연도에 따라 읽습니다. BC 1년 다음 해는 AD 1년입니다."
             ),
             "eras": eras,
             "items": items,

@@ -1099,12 +1099,12 @@ export function BibleMapSvg({
           , DAAHL, Wikidata
         </span>
         <span>
-          <strong>역사·측지 원칙:</strong> 옅은 색 고대 권역은 확정 국경선이 아닌 성경 시대의 대략적 범위입니다. 현대 국경은 별도 참고 레이어로 분리했으며, 이동 방향 점선은 본문 순서 참고용으로만 선택 표시됩니다.
+          <strong>지도 범례:</strong> 옅은 색은 성경 시대의 대략적인 권역, 점선은 본문의 이동 순서입니다. 현대 국경은 참고용입니다.
         </span>
         <span>
-          <strong>투영 검증:</strong>{' '}
+          <strong>지도 투영:</strong>{' '}
           {mapMeta.projection
-            ? `${mapMeta.projection.crs} · ${mapMeta.projection.name} (표준위선 ${mapMeta.projection.standardParallel}°N, 배경·마커 동일 변환)`
+            ? `${mapMeta.projection.crs} · ${mapMeta.projection.name} (표준위선 ${mapMeta.projection.standardParallel}°N)`
             : 'WGS84 (EPSG:4326) · 정거 원통 선형 변환'}
         </span>
       </figcaption>

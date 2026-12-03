@@ -270,7 +270,7 @@ export function VerseStudySheet({
               <span className="study-tr-badge">{getTranslationLabel(translation)}</span>
               {canonicalBadge ? <span className="study-id-badge">{canonicalBadge}</span> : null}
             </div>
-            <p className="layer-subtitle">검수 완료된 자료와 로컬 성경 본문만 표시합니다 (실시간 AI 호출 없음)</p>
+            <p className="layer-subtitle">관련 말씀과 본문 해설</p>
           </div>
 
           <div className="study-header-actions">
@@ -483,7 +483,7 @@ export function VerseStudySheet({
                   {payload.crossReferences.length === 0 ? (
                     <div className="study-empty-card">
                       <p className="study-empty-title">
-                        이 구절에 대해 검수 완료된 관련 말씀이 아직 등록되지 않았습니다.
+                        이 구절의 관련 말씀이 아직 없습니다.
                       </p>
                       <p className="study-empty-desc">
                         단순 단어 유사도에 따른 무분별한 추천을 배제하고, 문맥상 직접 인용·예언 성취·동일 사건 등 연결 근거가 확인된 구절만 제공합니다.
@@ -504,7 +504,7 @@ export function VerseStudySheet({
                   ) : (
                     <>
                       <p className="related-guide">
-                        직접 인용·성취·문맥 연결이 검증된 구절입니다(최대 5개). 미리 읽어 보거나 해당 장으로 이동했다가 원래 위치로 돌아올 수 있습니다.
+                        관련 말씀을 미리 읽거나 해당 장으로 이동할 수 있습니다.
                       </p>
                       {payload.crossReferences.map((item) => {
                         const targetRef = canonicalIdToScriptureRef(
@@ -521,7 +521,7 @@ export function VerseStudySheet({
                                   {RELATION_LABELS_KO[item.relationType]}
                                 </span>
                               </div>
-                              <span className="verified-pill">검수됨</span>
+                              <span className="verified-pill">관련 말씀</span>
                             </div>
                             <p className="comm-body-text">{item.reason}</p>
                             <div className="related-btn-group">
@@ -566,7 +566,7 @@ export function VerseStudySheet({
                               <span className="comm-tag comm-tag-neutral">
                                 단락 문맥 · {formatVerseRef(pc.book, pc.chapter, pc.verseStart, 'kr', pc.verseEnd)}
                               </span>
-                              <span className="verified-pill">검수됨</span>
+                              <span className="verified-pill">본문 해설</span>
                             </div>
                             <h3 className="study-context-title">{pc.title}</h3>
                             <p className="comm-body-text">{pc.summary}</p>
@@ -607,7 +607,7 @@ export function VerseStudySheet({
 
                           {pc.interpretations ? (
                             <div className="comm-card">
-                              <span className="comm-tag comm-tag-interp">문맥·신학적 해설 (해석)</span>
+                              <span className="comm-tag comm-tag-interp">문맥·신학적 해설</span>
                               <p className="comm-body-text">{pc.interpretations}</p>
                             </div>
                           ) : null}
@@ -682,10 +682,10 @@ export function VerseStudySheet({
                   ) : (
                     <div className="study-empty-card">
                       <p className="study-empty-title">
-                        이 구절의 개별 단락 해설은 아직 검수 전입니다.
+                        이 구절의 단락 해설은 아직 없습니다.
                       </p>
                       <p className="study-empty-desc">
-                        검증되지 않은 추측성 해설을 표시하지 않는 대신, 아래에서 현재 장·권의 사전 검토된 거시 배경을 확인하실 수 있습니다.
+                        아래에서 현재 장과 권의 배경을 살펴보세요.
                       </p>
                     </div>
                   )}

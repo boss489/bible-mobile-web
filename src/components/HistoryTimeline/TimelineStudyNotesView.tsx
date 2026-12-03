@@ -53,15 +53,15 @@ export function TimelineStudyNotesView({
       className="timeline-notes-scroll"
       onScroll={onScrollContainer}
       role="region"
-      aria-label="성경 연대기 산출 근거 및 연구 노트"
+      aria-label="성경 역사 해설"
     >
       {/* 1. 원칙 및 범례 요약 카드 */}
       <section className="study-notes-methodology-card">
         <div className="study-notes-top-row">
           <div>
-            <h3 className="study-notes-main-title">📖 성경 역사 연대기 산출 기준 및 연구 노트</h3>
+            <h3 className="study-notes-main-title">📖 성경 역사 해설</h3>
             <p className="study-notes-main-sub">
-              성경 본문 내 연령·왕년 기록과 고대 근동·그리스-로마 사료를 대조하여 검증한 시대별 해설입니다.
+              성경 시대별 역사와 주요 사건을 살펴보세요.
             </p>
           </div>
 
@@ -91,20 +91,20 @@ export function TimelineStudyNotesView({
 
         <div className="study-notes-principles-grid">
           <div className="study-principle-item">
-            <strong>1. 역사적 0년 배제</strong>
-            <span>BC 1년 다음 해는 곧바로 AD 1년이며, 시간축 계산에서 0년 오차를 차단합니다.</span>
+            <strong>기원전과 기원후</strong>
+            <span>BC 1년 다음 해는 AD 1년입니다.</span>
           </div>
           <div className="study-principle-item">
-            <strong>2. 상대 순서 vs 비례 연도 분리</strong>
-            <span>왕정 이전은 본문 내 세대·사건 순서로, 통일왕국 이후는 사료 대조 비례 연도로 표시합니다.</span>
+            <strong>왕정 이전과 이후</strong>
+            <span>왕정 이전은 세대와 사건 순서, 통일왕국 이후는 연도로 읽습니다.</span>
           </div>
           <div className="study-principle-item">
-            <strong>3. 활동 기간 vs 가능 범위 구분</strong>
-            <span>실제 생존·통치 기간(실선)과 학설상 발생 가능 상·하한 범위(빗금·수염선)를 분리합니다.</span>
+            <strong>연대와 기간</strong>
+            <span>실선은 생존·통치 기간, 빗금·수염선은 추정 연대의 범위입니다.</span>
           </div>
           <div className="study-principle-item">
-            <strong>4. 외부 역사·서신 배경 명시</strong>
-            <span>중간기 외부 역사는 억지 성경 구절을 붙이지 않고, 서신서는 작성 시기를 별도 표기합니다.</span>
+            <strong>신구약 중간기와 서신서</strong>
+            <span>신구약 중간기의 역사와 서신서의 기록 배경을 살펴봅니다.</span>
           </div>
         </div>
       </section>
@@ -149,7 +149,7 @@ export function TimelineStudyNotesView({
 
             {era.anchorBasisKo ? (
               <div className="study-note-anchor-box">
-                <strong>연대 기준 구절 · 사료:</strong> {era.anchorBasisKo}
+                <strong>관련 구절 · 사료:</strong> {era.anchorBasisKo}
               </div>
             ) : null}
 
@@ -223,7 +223,7 @@ export function TimelineStudyNotesView({
             <p className="study-note-summary">{sp.summaryKo}</p>
 
             <div className="study-note-anchor-box">
-              <strong>기준 자료·본문:</strong> {sp.anchorBasisKo}
+              <strong>관련 자료 · 본문:</strong> {sp.anchorBasisKo}
             </div>
 
             <ol className="study-note-list">
@@ -244,7 +244,7 @@ export function TimelineStudyNotesView({
 
       {/* 4. 참고 사료 및 문헌 출처 */}
       <footer className="study-notes-sources-card">
-        <h4>참고 자료 및 검증 기준</h4>
+        <h4>참고 자료</h4>
         <ul>
           {Object.values(dataset.sources).map((src) => (
             <li key={src.id}>
