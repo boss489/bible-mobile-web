@@ -223,6 +223,31 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     }
   });
 
+  it('초대교회 통치자는 직책별 행과 색상을 공유하고 유대 총독은 같은 줄에 이어진다', () => {
+    const era = REAL_HISTORY_DATASET.eras.find((entry) => entry.id === 'early_church')!;
+    const groups = [
+      ['ec_emperors', ['item-tiberius', 'item-claudius', 'external-nero']],
+      ['ec_governors', ['item-pilate', 'item-felix', 'item-festus', 'item-gallio']],
+      ['ec_herodian', ['item-herod-antipas', 'item-agrippa-ii']],
+    ] as const;
+    const vertical = buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'early_church')[0].entries;
+    for (const preset of TIMELINE_ZOOM_PRESETS) {
+      const layout = buildDedicatedEraChartLayout(era, REAL_HISTORY_DATASET.items, preset.index, 'ALL');
+      const colors = new Set<string>();
+      for (const [key, ids] of groups) {
+        const track = layout.tracks.find((entry) => entry.key === key)!;
+        expect(track.items.map((entry) => entry.item.id).sort()).toEqual([...ids].sort());
+        colors.add(track.defaultColor);
+        for (const id of ids) {
+          expect(vertical.find((entry) => entry.item.id === id)?.customTrackColor).toBe(track.defaultColor);
+        }
+        const succession = track.items.filter((entry) => entry.item.id !== 'item-gallio');
+        expect(new Set(succession.map((entry) => entry.subLane)).size).toBe(1);
+      }
+      expect(colors.size).toBe(3);
+    }
+  });
+
   it('1. 시간축 수학 및 레이아웃 검증: BC/AD 사이 0년이 없고, 모든 배율에서 막대·텍스트 수평 영역이 절대 겹치지 않는다', () => {
     // BC 1년(-1)과 AD 1년(+1) 사이 간격은 2년이 아닌 정확히 1년이어야 함
     expect(yearToContinuous(-1)).toBe(0);
@@ -776,7 +801,9 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       '사도',
       '예루살렘 교회',
       '선교 동역자',
-      '로마 황제 · 총독',
+      '로마 황제',
+      '로마 총독',
+      '헤롯 가문',
     ]);
     expect(earlyChurchLayout.tracks.find((track) => track.key === 'ec_apostles')?.items.map((entry) => entry.item.id)).toEqual(
       expect.arrayContaining(['item-peter', 'item-john-apostle', 'item-paul']),

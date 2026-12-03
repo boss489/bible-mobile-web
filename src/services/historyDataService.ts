@@ -571,7 +571,9 @@ export const ERA_CUSTOM_TRACKS: Readonly<Record<HistoryEraId, readonly EraCustom
     { key: 'ec_apostles', labelKo: '사도', subLabelKo: '베드로·요한·바울', color: '#2c6252' },
     { key: 'ec_jerusalem', labelKo: '예루살렘 교회', subLabelKo: '스데반·야고보', color: '#44725f' },
     { key: 'ec_coworkers', labelKo: '선교 동역자', subLabelKo: '바나바·디모데·누가', color: '#627660' },
-    { key: 'ec_rulers', labelKo: '로마 황제 · 총독', subLabelKo: '글라우디오·갈리오·네로', color: '#4c6f94' },
+    { key: 'ec_emperors', labelKo: '로마 황제', subLabelKo: '티베리우스·클라우디우스·네로', color: '#4c6f94' },
+    { key: 'ec_governors', labelKo: '로마 총독', subLabelKo: '빌라도·갈리오·벨릭스·베스도', color: '#8f6b3e' },
+    { key: 'ec_herodian', labelKo: '헤롯 가문', subLabelKo: '헤롯 안티파스·아그립바 2세', color: '#735c70' },
   ],
 };
 
@@ -694,7 +696,11 @@ export function resolveEraCustomTrackDef(
       return byKey('jl_passion');
     }
     case 'early_church': {
-      if (item.category === 'ruler' || item.category === 'polity') return byKey('ec_rulers');
+      if (item.category === 'ruler' || item.category === 'polity') {
+        if (item.roleLabelKo.includes('황제')) return byKey('ec_emperors');
+        if (item.roleLabelKo.includes('총독')) return byKey('ec_governors');
+        return byKey('ec_herodian');
+      }
       if (item.recordType === 'epistle_background') {
         const epMatch = item.id.match(/^epistle-(\d+)$/);
         const bookNum = epMatch ? Number(epMatch[1]) : 0;
@@ -1245,9 +1251,9 @@ export function buildDedicatedEraChartLayout(
             * 0.75 * sameSlotEvents.indexOf(item) / (sameSlotEvents.length - 1),
           )
         : geom.x);
-      const isPersianRuler = def.key === 'ret_persia' && item.category === 'ruler';
+      const isSuccessiveRuler = ['ret_persia', 'ec_emperors'].includes(def.key) && item.category === 'ruler';
       // 실제 활동 기간은 종료 연도의 경계에서 끝내어 다음 활동과 겹치지 않는다.
-      const durationWidth = numericSpec && (isPersianRuler || (item.category === 'event' && item.periodScale === 'actual_duration')) &&
+      const durationWidth = numericSpec && (isSuccessiveRuler || def.key === 'ec_governors' || (item.category === 'event' && item.periodScale === 'actual_duration')) &&
         item.startYear !== null && item.endYear !== null && item.endYear > item.startYear
         ? Math.max(1, mapPoint(Math.min(item.endYear, numericSpec.domainEndYear + 1)) - barX)
         : null;
@@ -1259,7 +1265,7 @@ export function buildDedicatedEraChartLayout(
 
       const prefixExtra = (geom.clippedLeft ? 12 : 0) + (geom.clippedRight ? 12 : 0);
       const labelPx = estimateLabelWidthPx(displayLabel) + prefixExtra;
-      const labelInside = isPersianRuler || barWidth >= labelPx + 14;
+      const labelInside = isSuccessiveRuler || barWidth >= labelPx + 14;
       const totalInteractiveWidth = labelInside
         ? Math.max(barWidth, MIN_TOUCH_TARGET_PX)
         : Math.max(MIN_TOUCH_TARGET_PX, barWidth + 8 + labelPx);
@@ -1283,6 +1289,10 @@ export function buildDedicatedEraChartLayout(
     });
 
     measured.sort((a, b) => {
+      if (def.key === 'ec_governors') {
+        const provinceOrder = Number(b.item.roleLabelKo.includes('유대')) - Number(a.item.roleLabelKo.includes('유대'));
+        if (provinceOrder !== 0) return provinceOrder;
+      }
       if (a.barX !== b.barX) return a.barX - b.barX;
       return b.barWidth - a.barWidth;
     });
@@ -1292,7 +1302,7 @@ export function buildDedicatedEraChartLayout(
 
     for (const m of measured) {
       let chosenLane = -1;
-      const laneGap = def.key === 'ret_persia' && m.item.category === 'ruler' ? 0 : HORIZONTAL_LANE_GAP_PX;
+      const laneGap = ['ret_persia', 'ec_emperors', 'ec_governors'].includes(def.key) && m.item.category === 'ruler' ? 0 : HORIZONTAL_LANE_GAP_PX;
       for (let i = 0; i < laneEnds.length; i += 1) {
         if (laneEnds[i] + laneGap <= m.barX) {
           chosenLane = i;
