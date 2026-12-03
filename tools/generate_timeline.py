@@ -1858,7 +1858,7 @@ add_dated_item(
     "고레스 대왕이 바벨론을 정복(BC 539)한 뒤 약 200년간 근동을 통치하며 유다 포로 귀환과 성전·성벽 재건을 허용한 아케메네스 왕조 제국입니다.",
     precision="confirmed",
     display_period="BC 539–330년",
-    related=["item-cyrus", "item-return", "item-xerxes", "external-alexander"],
+    related=["item-cyrus", "item-return", "item-xerxes", "item-artaxerxes-i", "external-alexander"],
 )
 add_dated_item(
     "item-cyrus",
@@ -1970,6 +1970,23 @@ add_dated_item(
     related=["item-persian-empire"],
 )
 add_dated_item(
+    "item-artaxerxes-i",
+    "아닥사스다 1세",
+    "ruler",
+    "return_persian",
+    -465,
+    -424,
+    [("NEH.2.1-8", "느헤미야의 예루살렘 귀환을 허락하고 통행 조서와 성벽 재건용 목재를 제공한 기록입니다."),
+     ("NEH.5.14", "제20년부터 제32년까지 느헤미야를 유다 총독으로 세운 기록입니다."),
+     ("EZRA.7.11-26", "에스라의 귀환과 율법 교육을 지원한 조서입니다.")],
+    "크세르크세스 1세의 뒤를 이은 페르시아 왕으로, 에스라의 귀환을 지원하고 느헤미야를 예루살렘에 보내 성벽 재건을 허락했습니다.",
+    display_period="BC 465–424년경",
+    role_label="페르시아 왕",
+    contemporaries=["item-ezra", "item-nehemiah"],
+    related=["item-persian-empire", "item-xerxes", "item-ezra", "item-nehemiah", "event-ezra-return", "event-nehemiah-return"],
+)
+items[-1]["sourceIds"] = [*items[-1]["sourceIds"], "artaxerxes-i-iranica"]
+add_dated_item(
     "item-esther",
     "에스더",
     "person",
@@ -2010,7 +2027,8 @@ add_dated_item(
     precision="confirmed",
     display_period="BC 445–약 430년",
     role_label="유다 총독",
-    contemporaries=["item-ezra", "item-malachi"],
+    contemporaries=["item-ezra", "item-malachi", "item-artaxerxes-i"],
+    related=["item-artaxerxes-i", "event-nehemiah-return"],
 )
 add_dated_item(
     "item-malachi",
@@ -2845,8 +2863,8 @@ for item_id, name, year, ref, summary, related_ids in [
     ("event-altar-restored", "제단 재건과 제사 회복", -537, "EZRA.3.1-6", "귀환한 백성이 예수아와 스룹바벨의 인도로 제단을 세우고, 두려움 가운데서도 번제를 드리며 초막절을 지켰습니다.", ["item-return", "item-zerubbabel"]),
     ("event-temple-foundation", "제2성전 기초를 놓음", -536, "EZRA.3.8-13", "귀환 공동체가 성전 기초를 놓자 백성은 하나님을 찬양했고, 이전 성전을 보았던 이들은 울며 반응했습니다.", ["item-zerubbabel", "item-temple-complete"]),
     ("event-temple-work-resumed", "성전 재건 재개", -520, "EZRA.5.1-2", "주변의 방해로 중단되었던 성전 공사를 학개와 스가랴의 말씀에 힘입어 스룹바벨과 예수아가 다시 시작했습니다.", ["item-haggai", "item-zechariah", "item-zerubbabel", "item-temple-complete"]),
-    ("event-ezra-return", "에스라의 귀환", -458, "EZRA.7.6-10", "에스라가 아닥사스다 왕의 허락을 받고 공동체와 함께 예루살렘에 도착하여 율법을 연구하고 행하며 가르치는 일에 힘썼습니다.", ["item-ezra"]),
-    ("event-nehemiah-return", "느헤미야의 귀환", -445, "NEH.2.1-11", "느헤미야가 왕의 허락을 받아 예루살렘에 도착하고 무너진 성벽을 재건할 준비를 시작했습니다.", ["item-nehemiah", "event-wall-complete"]),
+    ("event-ezra-return", "에스라의 귀환", -458, "EZRA.7.6-10", "에스라가 아닥사스다 왕의 허락을 받고 공동체와 함께 예루살렘에 도착하여 율법을 연구하고 행하며 가르치는 일에 힘썼습니다.", ["item-ezra", "item-artaxerxes-i"]),
+    ("event-nehemiah-return", "느헤미야의 귀환", -445, "NEH.2.1-11", "느헤미야가 아닥사스다 1세의 허락을 받아 예루살렘에 도착하고 무너진 성벽을 재건할 준비를 시작했습니다.", ["item-nehemiah", "item-artaxerxes-i", "event-wall-complete"]),
     ("event-return-covenant", "백성의 회개와 언약 갱신", -445, "NEH.9.1-3", "율법을 들은 백성이 금식하며 죄를 자복했고, 지도자들과 공동체는 하나님의 율법을 따라 살기로 언약을 세웠습니다.", ["item-ezra", "item-nehemiah", "event-torah-reading"]),
 ]:
     add_dated_item(item_id, name, "event", "return_persian", year, year, [(ref, summary)], summary,
@@ -3135,7 +3153,7 @@ DATED_OT_MAPPINGS = [
     (14, 29, 36, "judah_alone", ["item-hezekiah", "item-josiah"], -715, -538, "confirmed", "히스기야·요시야의 성전 개혁과 유월절 준수, 예루살렘 함락, 그리고 마지막 절의 고레스 귀환 칙령까지 이어집니다.", ["item-manasseh", "item-jeremiah", "item-zedekiah", "item-cyrus"], ["item-judah", "item-jerusalem-fall", "item-return"], OVERVIEWS[14]["chronology"], None),
     (15, 1, 6, "return_persian", ["item-zerubbabel", "item-cyrus"], -538, -515, "confirmed", "BC 538년 고레스 칙령에 따른 1차 포로 귀환과 방해를 이겨 낸 BC 516/515년 제2성전 완공을 기록합니다.", ["item-haggai", "item-zechariah"], ["item-return", "item-temple-complete", "item-persian-empire"], None, None),
     (15, 7, 10, "return_persian", ["item-ezra"], -458, -430, "range", "학사 에스라의 2차 귀환과 율법 교육·공동체 정결 개혁을 다룹니다.", ["item-nehemiah", "item-malachi"], ["item-persian-empire"], None, OVERVIEWS[15]["chronology"]),
-    (16, 1, 13, "return_persian", ["item-nehemiah"], -445, -430, "confirmed", "아닥사스다 제20년(BC 445년) 느헤미야의 귀환, 52일 성벽 완공, 에스라의 율법 낭독과 언약 갱신을 다룹니다.", ["item-ezra", "item-malachi"], ["item-persian-empire"], None, None),
+    (16, 1, 13, "return_persian", ["item-nehemiah"], -445, -430, "confirmed", "아닥사스다 제20년(BC 445년) 느헤미야의 귀환, 52일 성벽 완공, 에스라의 율법 낭독과 언약 갱신을 다룹니다.", ["item-ezra", "item-malachi", "item-artaxerxes-i"], ["item-persian-empire"], None, None),
     (17, 1, 10, "return_persian", ["item-esther", "item-xerxes"], -486, -465, "confirmed", "페르시아 크세르크세스 1세(아하수에로) 통치기 수도 수산에서 유다 민족이 구원받고 부림절이 제정된 배경입니다.", [], ["item-persian-empire"], None, None),
     (23, 1, 39, "judah_alone", ["item-isaiah"], -740, -701, "estimated", "웃시야 사후부터 아하스·히스기야 통치기에 걸쳐 앗수르 위기 속 유다와 열방을 향해 선포된 예언과 역사 기사입니다. BC 701년에도 활동했으며, 사역 종료 시기는 미상입니다.", ["item-uzziah", "item-jotham", "item-ahaz", "item-hezekiah", "item-micah", "item-sennacherib"], ["item-assyrian-empire"], None, OVERVIEWS[23]["chronology"]),
     (23, 40, 66, "exile", ["item-isaiah", "item-cyrus"], -586, -515, "range", "바벨론 포로 귀환 위로, 고난받는 여호와의 종의 노래(53장), 새 하늘과 새 땅 회복 비전을 다룹니다.", ["item-zerubbabel"], ["item-return", "item-persian-empire"], "예언이 겨냥하는 역사적 지평은 바벨론 포로 말기~귀환 이후 공동체입니다.", OVERVIEWS[23]["chronology"]),

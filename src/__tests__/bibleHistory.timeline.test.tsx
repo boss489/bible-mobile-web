@@ -190,6 +190,27 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       .toEqual(expect.arrayContaining(['item-shishak', 'item-egypt-third-intermediate']));
   });
 
+  it('귀환·페르시아에 느헤미야를 파송한 아닥사스다 1세와 귀환 사건을 연결한다', async () => {
+    window.localStorage.setItem('bible_web_v1:unlocked_hash', UNLOCKED_SHA256);
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: /역사 연대표/ }));
+    await user.click(await screen.findByRole('button', { name: '귀환·페르시아' }));
+    const chart = screen.getByRole('region', { name: '귀환·페르시아 전용 역사 시간축' });
+    expect(within(chart).getByRole('button', { name: /^아닥사스다 1세,/ })).toBeInTheDocument();
+    const entries = buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'return_persian')[0].entries;
+    const king = entries.find(({ item }) => item.id === 'item-artaxerxes-i')!.item;
+    const nehemiah = entries.find(({ item }) => item.id === 'item-nehemiah')!.item;
+    const arrival = entries.find(({ item }) => item.id === 'event-nehemiah-return')!.item;
+    expect(king.startYear).toBeLessThan(arrival.startYear!);
+    expect(king.endYear).toBeGreaterThanOrEqual(nehemiah.endYear!);
+    expect(king.passages.map((passage) => passage.verseId)).toContain('NEH.2.1-8');
+    expect(king.relatedItemIds).toEqual(expect.arrayContaining(['item-nehemiah', 'event-nehemiah-return']));
+    expect(nehemiah.relatedItemIds).toContain(king.id);
+    expect(arrival.relatedItemIds).toContain(king.id);
+    expect(findChapterHistoryContext(REAL_HISTORY_DATASET, 16, 2, 1)!.contemporaryItemIds).toContain(king.id);
+  });
+
   it('1. 시간축 수학 및 레이아웃 검증: BC/AD 사이 0년이 없고, 모든 배율에서 막대·텍스트 수평 영역이 절대 겹치지 않는다', () => {
     // BC 1년(-1)과 AD 1년(+1) 사이 간격은 2년이 아닌 정확히 1년이어야 함
     expect(yearToContinuous(-1)).toBe(0);

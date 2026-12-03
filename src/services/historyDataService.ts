@@ -550,7 +550,7 @@ export const ERA_CUSTOM_TRACKS: Readonly<Record<HistoryEraId, readonly EraCustom
     { key: 'ret_events', labelKo: '귀환 · 성전 재건', subLabelKo: '칙령·성전 완공', color: '#9a4d24' },
     { key: 'ret_leaders', labelKo: '총독 · 귀환 인물', subLabelKo: '스룹바벨·느헤미야', color: '#2c6252' },
     { key: 'ret_prophets', labelKo: '선지자 · 학사', subLabelKo: '학개·에스라·말라기', color: '#8f6b3e' },
-    { key: 'ret_persia', labelKo: '페르시아 제국 · 황제', subLabelKo: '고레스~아하수에로', color: '#526b7a' },
+    { key: 'ret_persia', labelKo: '페르시아 제국 · 황제', subLabelKo: '고레스~아닥사스다 1세', color: '#526b7a' },
   ],
   intertestamental: [
     { key: 'int_events', labelKo: '역사적 격변 사건', subLabelKo: '원정·마카비·로마', color: '#9a4d24' },

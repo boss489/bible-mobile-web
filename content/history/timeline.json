@@ -5698,6 +5698,7 @@
         "item-cyrus",
         "item-return",
         "item-xerxes",
+        "item-artaxerxes-i",
         "external-alexander"
       ]
     },
@@ -6011,6 +6012,58 @@
       ]
     },
     {
+      "id": "item-artaxerxes-i",
+      "nameKo": "아닥사스다 1세",
+      "roleLabelKo": "페르시아 왕",
+      "category": "ruler",
+      "eraIds": [
+        "return_persian"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "reign",
+      "periodScale": "actual_duration",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "BC 465–424년경",
+      "startYear": -465,
+      "endYear": -424,
+      "summaryKo": "크세르크세스 1세의 뒤를 이은 페르시아 왕으로, 에스라의 귀환을 지원하고 느헤미야를 예루살렘에 보내 성벽 재건을 허락했습니다.",
+      "passages": [
+        {
+          "verseId": "NEH.2.1-8",
+          "titleKo": "느헤미야",
+          "roleKo": "느헤미야의 예루살렘 귀환을 허락하고 통행 조서와 성벽 재건용 목재를 제공한 기록입니다."
+        },
+        {
+          "verseId": "NEH.5.14",
+          "titleKo": "느헤미야",
+          "roleKo": "제20년부터 제32년까지 느헤미야를 유다 총독으로 세운 기록입니다."
+        },
+        {
+          "verseId": "EZRA.7.11-26",
+          "titleKo": "에스라",
+          "roleKo": "에스라의 귀환과 율법 교육을 지원한 조서입니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology",
+        "artaxerxes-i-iranica"
+      ],
+      "contemporaryItemIds": [
+        "item-ezra",
+        "item-nehemiah"
+      ],
+      "relatedItemIds": [
+        "item-persian-empire",
+        "item-xerxes",
+        "item-ezra",
+        "item-nehemiah",
+        "event-ezra-return",
+        "event-nehemiah-return"
+      ]
+    },
+    {
       "id": "item-esther",
       "nameKo": "에스더",
       "roleLabelKo": "페르시아 왕후",
@@ -6131,7 +6184,12 @@
       ],
       "contemporaryItemIds": [
         "item-ezra",
-        "item-malachi"
+        "item-malachi",
+        "item-artaxerxes-i"
+      ],
+      "relatedItemIds": [
+        "item-artaxerxes-i",
+        "event-nehemiah-return"
       ]
     },
     {
@@ -10948,12 +11006,12 @@
       "displayPeriodKo": "약 BC 445년 · 니산월의 귀환 허락 이후",
       "startYear": -445,
       "endYear": -445,
-      "summaryKo": "느헤미야가 왕의 허락을 받아 예루살렘에 도착하고 무너진 성벽을 재건할 준비를 시작했습니다.",
+      "summaryKo": "느헤미야가 아닥사스다 1세의 허락을 받아 예루살렘에 도착하고 무너진 성벽을 재건할 준비를 시작했습니다.",
       "passages": [
         {
           "verseId": "NEH.2.1-11",
           "titleKo": "느헤미야",
-          "roleKo": "느헤미야가 왕의 허락을 받아 예루살렘에 도착하고 무너진 성벽을 재건할 준비를 시작했습니다."
+          "roleKo": "느헤미야가 아닥사스다 1세의 허락을 받아 예루살렘에 도착하고 무너진 성벽을 재건할 준비를 시작했습니다."
         }
       ],
       "sourceIds": [
@@ -10963,6 +11021,7 @@
       ],
       "relatedItemIds": [
         "item-nehemiah",
+        "item-artaxerxes-i",
         "event-wall-complete"
       ]
     },
@@ -11442,7 +11501,8 @@
         "ane-epigraphic-chronology"
       ],
       "relatedItemIds": [
-        "item-ezra"
+        "item-ezra",
+        "item-artaxerxes-i"
       ]
     },
     {
@@ -13520,7 +13580,8 @@
       ],
       "contemporaryItemIds": [
         "item-ezra",
-        "item-malachi"
+        "item-malachi",
+        "item-artaxerxes-i"
       ],
       "relatedItemIds": [
         "item-persian-empire"
