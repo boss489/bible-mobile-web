@@ -989,7 +989,6 @@ export function App() {
                 ? chapterCommentary
                 : null
             }
-            commentaryMaps={commentaryIndex?.maps ?? {}}
             isChapterExplanationOpen={isChapterExplanationOpen}
             onChapterExplanationOpenChange={setIsChapterExplanationOpen}
             readingFact={readingFacts[`${book}_${chapter}`]}
@@ -1064,7 +1063,6 @@ export function App() {
             translation={translation}
             chapterCommentary={null}
             bookOverview={currentBookOverview}
-            maps={commentaryIndex?.maps ?? {}}
             onReadFullRelatedChapter={(ref) => handleReadFullRelatedChapter(ref)}
             onClose={() => setIsCommentaryOpen(false)}
           />

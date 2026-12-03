@@ -575,7 +575,7 @@ describe('성경 모바일 웹사이트 핵심 요구사항 검증', () => {
     expect(document.getElementById('verse-3')).toHaveClass('verse-row-highlighted');
   });
 
-  it('7. 실제 위성 지도에서 전체 권역 및 개별 성경 지명을 구글 지도(새 창)로 연결한다', async () => {
+  it('7. 창세기 1장 개관에서는 족장 시대 지도를 표시하지 않는다', async () => {
     window.localStorage.setItem(
       'bible_web_v1:unlocked_hash',
       '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4',
@@ -590,19 +590,7 @@ describe('성경 모바일 웹사이트 핵심 요구사항 검증', () => {
     const dialog = screen.getByRole('dialog', { name: '창세기 이해' });
     await user.click(within(dialog).getByRole('tab', { name: '창세기 개관' }));
 
-    const regionLink = within(dialog).getByRole('link', { name: /구글 위성지도로 열기/ });
-    expect(regionLink).toHaveAttribute('target', '_blank');
-    expect(regionLink.getAttribute('href')).toContain(
-      'https://www.google.com/maps/@?api=1&map_action=map',
-    );
-    expect(regionLink.getAttribute('href')).toContain('basemap=satellite');
-
-    await user.click(within(dialog).getByRole('button', { name: '세겜' }));
-    const stopLink = within(dialog).getByRole('link', { name: /구글 지도에서 ‘세겜’ 열기/ });
-    expect(stopLink).toHaveAttribute('target', '_blank');
-    expect(stopLink).toHaveAttribute(
-      'href',
-      'https://www.google.com/maps/search/?api=1&query=32.2136,35.2819',
-    );
+    expect(within(dialog).queryByRole('img')).not.toBeInTheDocument();
+    expect(within(dialog).queryByRole('link', { name: /구글 위성지도로 열기/ })).not.toBeInTheDocument();
   });
 });

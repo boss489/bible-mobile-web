@@ -5,6 +5,7 @@ import {
   getChapterLabel,
   getTranslationLabel,
 } from '../../config/books';
+import { getPassageMap } from '../../config/passageMaps';
 import { FONT_SIZE_OPTIONS } from '../../config/siteConfig';
 import { makeRecordId } from '../../services/storage';
 import {
@@ -14,7 +15,6 @@ import {
   shareOrCopyVerse,
 } from '../../services/studyDataService';
 import type {
-  BibleMapMeta,
   ChapterCommentary,
   ChapterData,
   FontSizeLevel,
@@ -42,7 +42,6 @@ interface ChapterViewProps {
   recordIds: ReadonlySet<string>;
   studyVersesInChapter?: ReadonlySet<number>;
   chapterCommentary?: ChapterCommentary | null;
-  commentaryMaps: Record<string, BibleMapMeta>;
   isChapterExplanationOpen: boolean;
   onChapterExplanationOpenChange: (open: boolean) => void;
   readingFact?: ReadingFact;
@@ -71,7 +70,6 @@ export function ChapterView({
   recordIds,
   studyVersesInChapter,
   chapterCommentary,
-  commentaryMaps,
   isChapterExplanationOpen,
   onChapterExplanationOpenChange,
   readingFact,
@@ -136,9 +134,10 @@ export function ChapterView({
   const keyVerse = chapterCommentary?.summary?.reviewed
     ? chapterCommentary.summary.keyVerses[0]
     : null;
-  const hasChapterCommentary = [chapterCommentary?.summary, chapterCommentary?.background,
-    chapterCommentary?.mapTimeline, chapterCommentary?.characters, chapterCommentary?.relatedPassages]
-    .some((section) => section?.reviewed);
+  const hasChapterCommentary = getPassageMap(chapterData.book, chapterData.chapter) !== null || [
+    chapterCommentary?.summary, chapterCommentary?.background, chapterCommentary?.mapTimeline,
+    chapterCommentary?.characters, chapterCommentary?.relatedPassages,
+  ].some((section) => section?.reviewed);
   const selectedItems = chapterData.verses.filter((verse) => !verse.isOmitted && multiSelected.has(verse.verse));
   const singleSelected = selectedItems.length === 1 ? selectedItems[0] : null;
   const singleBookmarked = singleSelected !== null && recordIds.has(
@@ -214,7 +213,6 @@ export function ChapterView({
               translation={chapterData.translation}
               chapterCommentary={chapterCommentary ?? null}
               bookOverview={null}
-              maps={commentaryMaps}
               onReadFullRelatedChapter={(ref) => onSelectHistoryPassage?.(ref)}
               onClose={() => onChapterExplanationOpenChange(false)}
             />

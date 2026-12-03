@@ -3,14 +3,14 @@ import { getBookMeta, getChapterLabel, getTranslationLabel } from '../../config/
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 import { loadChapterData } from '../../services/dataLoader';
 import type {
-  BibleMapMeta,
   BookOverview,
   ChapterCommentary,
   ScriptureRef,
   TranslationId,
   VerseItem,
 } from '../../types/bible';
-import { BibleMapSvg } from './BibleMapSvg';
+import { getPassageMap } from '../../config/passageMaps';
+import { PassageMap } from './PassageMap';
 
 type CommentaryTabKey =
   | 'summary'
@@ -28,7 +28,6 @@ interface CommentarySheetProps {
   translation: TranslationId;
   chapterCommentary: ChapterCommentary | null;
   bookOverview: BookOverview | null;
-  maps: Record<string, BibleMapMeta>;
   onReadFullRelatedChapter: (ref: ScriptureRef) => void;
   onClose: () => void;
 }
@@ -48,11 +47,12 @@ export function CommentarySheet({
   translation,
   chapterCommentary,
   bookOverview,
-  maps,
   onReadFullRelatedChapter,
   onClose,
 }: CommentarySheetProps) {
   useBodyScrollLock(isOpen && !inline);
+
+  const passageMap = getPassageMap(book, chapter);
 
   const availableTabs = useMemo(() => {
     const tabs: { key: CommentaryTabKey; label: string }[] = [];
@@ -62,7 +62,7 @@ export function CommentarySheet({
     if (chapterCommentary?.background?.reviewed) {
       tabs.push({ key: 'background', label: '시대 배경' });
     }
-    if (chapterCommentary?.mapTimeline?.reviewed) {
+    if (chapterCommentary?.mapTimeline?.reviewed || (inline && passageMap)) {
       tabs.push({ key: 'mapTimeline', label: '지도·연표' });
     }
     if (chapterCommentary?.characters?.reviewed) {
@@ -75,7 +75,7 @@ export function CommentarySheet({
       tabs.push({ key: 'bookOverview', label: `${getBookMeta(book).nameKo} 개관` });
     }
     return tabs;
-  }, [chapterCommentary, bookOverview, book]);
+  }, [chapterCommentary, bookOverview, book, inline, passageMap]);
 
   const [activeTab, setActiveTab] = useState<CommentaryTabKey>('summary');
   const [preview, setPreview] = useState<PreviewState | null>(null);
@@ -122,11 +122,6 @@ export function CommentarySheet({
   };
 
   if (!isOpen) return null;
-
-  const chapterMapMeta = chapterCommentary?.mapTimeline?.mapId
-    ? maps[chapterCommentary.mapTimeline.mapId]
-    : undefined;
-  const bookMapMeta = bookOverview?.mapId ? maps[bookOverview.mapId] : undefined;
 
   return (
     <div
@@ -280,42 +275,37 @@ export function CommentarySheet({
                 </article>
               ) : null}
 
-              {activeTab === 'mapTimeline' && chapterCommentary?.mapTimeline ? (
+              {activeTab === 'mapTimeline' ? (
                 <article className="commentary-section">
-                  {chapterMapMeta ? (
-                    <BibleMapSvg
-                      mapMeta={chapterMapMeta}
-                      highlightRegions={chapterCommentary.mapTimeline.highlightRegions}
-                      highlightStops={chapterCommentary.mapTimeline.highlightStops}
-                      attestedSequence={chapterCommentary.mapTimeline.attestedSequence}
-                    />
-                  ) : null}
+                  {passageMap ? <PassageMap key={passageMap.imageUrl} map={passageMap} /> : null}
 
-                  <div className="comm-sub-heading">사건 및 이동 순서</div>
-                  <ol className="timeline-list">
-                    {chapterCommentary.mapTimeline.events.map((ev, idx) => (
-                      <li key={idx} className="timeline-item">
-                        <div className="timeline-step-head">
-                          <strong>{ev.step}</strong>
-                          {ev.place ? <span className="timeline-place">{ev.place}</span> : null}
-                          {ev.verseRef ? <span className="timeline-ref">({ev.verseRef})</span> : null}
-                        </div>
-                        <p className="comm-body-text">{ev.description}</p>
-                      </li>
-                    ))}
-                  </ol>
+                  {chapterCommentary?.mapTimeline?.reviewed ? <>
+                    <div className="comm-sub-heading">사건 및 이동 순서</div>
+                    <ol className="timeline-list">
+                      {chapterCommentary.mapTimeline.events.map((ev, idx) => (
+                        <li key={idx} className="timeline-item">
+                          <div className="timeline-step-head">
+                            <strong>{ev.step}</strong>
+                            {ev.place ? <span className="timeline-place">{ev.place}</span> : null}
+                            {ev.verseRef ? <span className="timeline-ref">({ev.verseRef})</span> : null}
+                          </div>
+                          <p className="comm-body-text">{ev.description}</p>
+                        </li>
+                      ))}
+                    </ol>
 
-                  {chapterCommentary.mapTimeline.chronologyNote ? (
-                    <div className="comm-card comm-card-views">
-                      <span className="comm-tag comm-tag-views">연대·지리 참고</span>
-                      <p className="comm-body-text">{chapterCommentary.mapTimeline.chronologyNote}</p>
-                    </div>
-                  ) : null}
+                    {chapterCommentary.mapTimeline.chronologyNote ? (
+                      <div className="comm-card comm-card-views">
+                        <span className="comm-tag comm-tag-views">연대·지리 참고</span>
+                        <p className="comm-body-text">{chapterCommentary.mapTimeline.chronologyNote}</p>
+                      </div>
+                    ) : null}
 
-                  <footer className="comm-sources-box">
-                    <strong>근거 장절 및 참고자료:</strong>{' '}
-                    {chapterCommentary.mapTimeline.sources.join(' · ')}
-                  </footer>
+                    <footer className="comm-sources-box">
+                      <strong>근거 장절 및 참고자료:</strong>{' '}
+                      {chapterCommentary.mapTimeline.sources.join(' · ')}
+                    </footer>
+                  </> : null}
                 </article>
               ) : null}
 
@@ -407,7 +397,7 @@ export function CommentarySheet({
                     <p className="comm-body-text">{bookOverview.chronology}</p>
                   </div>
 
-                  {bookMapMeta ? <BibleMapSvg mapMeta={bookMapMeta} /> : null}
+                  {passageMap ? <PassageMap key={passageMap.imageUrl} map={passageMap} /> : null}
 
                   <div className="comm-card">
                     <div className="comm-ref-row">
