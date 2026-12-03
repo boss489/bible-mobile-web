@@ -4,8 +4,6 @@
       "id": "patriarchs-fertile-crescent",
       "title": "메소포타미아와 족장 시대 비옥한 초승달·가나안 2D 지도",
       "regionSummary": "유프라테스·티그리스강 유역의 갈대아·바벨론·앗수르·밧단아람에서 가나안과 나일 삼각주에 이르는 비옥한 초승달 지역입니다.",
-      "backdropImageUrl": "./assets/maps/patriarchs-fertile-crescent.jpg",
-      "modernBordersImageUrl": "./assets/maps/patriarchs-fertile-crescent-modern.png",
       "bbox": [
         29.493,
         28.4,
@@ -393,8 +391,6 @@
       "id": "exodus-sinai",
       "title": "출애굽과 시내산 후보·모압 광야 권역 2D 지도",
       "regionSummary": "애굽 고센에서 시내반도·바란 광야·미디안·에돔·모압으로 이어지는 출애굽 여정의 배경입니다. 시내산 등의 위치에는 여러 후보가 있습니다.",
-      "backdropImageUrl": "./assets/maps/exodus-sinai.jpg",
-      "modernBordersImageUrl": "./assets/maps/exodus-sinai-modern.png",
       "bbox": [
         29.411,
         27.55,
@@ -967,8 +963,6 @@
       "id": "israel-judah-levant",
       "title": "가나안 정복·사사·통일·분열왕국(이스라엘·유다) 2D 지도",
       "regionSummary": "북왕국 이스라엘과 남왕국 유다, 주변의 블레셋·길르앗·암몬·모압·네겝 지역입니다.",
-      "backdropImageUrl": "./assets/maps/israel-judah-levant.jpg",
-      "modernBordersImageUrl": "./assets/maps/israel-judah-levant-modern.png",
       "bbox": [
         32.833,
         30.95,
@@ -1564,8 +1558,6 @@
       "id": "canaan-kingdoms",
       "title": "앗수르·바벨론 포로기와 바사(페르시아) 제국 권역 2D 지도",
       "regionSummary": "유다·이스라엘과 앗수르·바벨론·엘람(바사)·메대의 권역 및 주요 수도입니다.",
-      "backdropImageUrl": "./assets/maps/canaan-kingdoms.jpg",
-      "modernBordersImageUrl": "./assets/maps/canaan-kingdoms-modern.png",
       "bbox": [
         32.8,
         29.2,
@@ -1875,8 +1867,6 @@
       "id": "jesus-palestine",
       "title": "예수님 시대(갈릴리·사마리아·유대)와 초대교회 사역 2D 지도",
       "regionSummary": "로마 통치기 팔레스타인의 갈릴리·사마리아·유대·데가볼리·이두매와 예수님·빌립·베드로의 사역 성읍입니다.",
-      "backdropImageUrl": "./assets/maps/jesus-palestine.jpg",
-      "modernBordersImageUrl": "./assets/maps/jesus-palestine-modern.png",
       "bbox": [
         32.964,
         31.1,
@@ -2437,8 +2427,6 @@
       "id": "paul-mediterranean",
       "title": "바울 전도여행과 로마 속주 지중해 권역 2D 지도",
       "regionSummary": "수리아·길리기아·갈라디아·아시아·비두니아·마게도냐·아가야·이탈리아 등 로마 속주와 주요 선교 거점 도시입니다.",
-      "backdropImageUrl": "./assets/maps/paul-mediterranean.jpg",
-      "modernBordersImageUrl": "./assets/maps/paul-mediterranean-modern.png",
       "bbox": [
         10.895,
         30.3,
@@ -2942,8 +2930,6 @@
       "id": "seven-churches-asia",
       "title": "요한계시록 밧모섬과 소아시아 일곱 교회 2D 지도",
       "regionSummary": "로마 아시아 속주와 인접한 무시아·브루기아, 밧모섬과 일곱 교회 도시입니다.",
-      "backdropImageUrl": "./assets/maps/seven-churches-asia.jpg",
-      "modernBordersImageUrl": "./assets/maps/seven-churches-asia-modern.png",
       "bbox": [
         24.933,
         36.85,

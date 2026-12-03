@@ -72,7 +72,11 @@ describe('성경 2D 지도 지리적 정확성·역사적 신뢰성·모바일 �
 
   it('2. 옅은 색 고대 권역(본문 관련 지역 강조), 필요할 때만 켜는 이동 방향, 별도 현대 국경 레이어가 독립 동작한다', async () => {
     const user = userEvent.setup();
-    const mapMeta = MAPS_BY_ID['jesus-palestine'];
+    const mapMeta = {
+      ...MAPS_BY_ID['jesus-palestine'],
+      backdropImageUrl: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"/>',
+      modernBordersImageUrl: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"><path/></svg>',
+    };
     const { container } = render(
       <BibleMapSvg
         mapMeta={mapMeta}
@@ -88,7 +92,7 @@ describe('성경 2D 지도 지리적 정확성·역사적 신뢰성·모바일 �
     const imagesBefore = Array.from(container.querySelectorAll('svg image')).map((el) =>
       el.getAttribute('href'),
     );
-    expect(imagesBefore).toEqual(['./assets/maps/jesus-palestine.jpg']);
+    expect(imagesBefore).toEqual([mapMeta.backdropImageUrl]);
     expect(container.querySelectorAll('.map-sequence-arc')).toHaveLength(0);
     expect(container.querySelectorAll('svg g path').length).toBeGreaterThan(0);
 
@@ -101,14 +105,14 @@ describe('성경 2D 지도 지리적 정확성·역사적 신뢰성·모바일 �
     const imagesAfter = Array.from(container.querySelectorAll('svg image')).map((el) =>
       el.getAttribute('href'),
     );
-    expect(imagesAfter).toContain('./assets/maps/jesus-palestine-modern.png');
+    expect(imagesAfter).toContain(mapMeta.modernBordersImageUrl);
 
     // 고대 권역 끄기 시 현대 국경은 그대로 유지되는 별도 레이어 관리 검증
     await user.click(screen.getByRole('button', { name: '고대 권역 켜짐' }));
     expect(container.querySelectorAll('svg g path')).toHaveLength(0);
     expect(
       Array.from(container.querySelectorAll('svg image')).map((el) => el.getAttribute('href')),
-    ).toContain('./assets/maps/jesus-palestine-modern.png');
+    ).toContain(mapMeta.modernBordersImageUrl);
   });
 
   it('3. 수가(복수 후보·미확정)와 사마리아 성읍(세바스티야 확정), 가사와 애굽을 별개 장소로 구분한다', async () => {

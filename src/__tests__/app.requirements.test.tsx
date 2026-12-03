@@ -107,7 +107,6 @@ const MOCK_COMMENTARY_INDEX: CommentaryIndex = {
       id: 'patriarchs-fertile-crescent',
       title: '족장 시대 이동로',
       regionSummary: '우르에서 가나안까지의 개략도',
-      backdropImageUrl: './assets/maps/patriarchs-fertile-crescent.jpg',
       bbox: [29.5, 28.2, 48.5, 38.4],
       license: 'CC BY 4.0 & NASA Public Domain',
       attribution: 'Sentinel-2 cloudless & NASA GIBS',

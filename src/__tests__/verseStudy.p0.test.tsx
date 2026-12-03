@@ -404,7 +404,6 @@ describe('P0 단위 검증: 공통 구절 ID · 관주 필터 · 역본 의미 �
       id: 'canaan-kingdoms',
       title: '남북왕국과 제국 권역 2D 지도',
       regionSummary: '현대 국경 기반 2D 지도',
-      backdropImageUrl: './assets/maps/canaan-kingdoms.jpg',
       bbox: [32.8, 29.2, 50.2, 38.2],
       license: 'ODbL · CC BY 4.0',
       attribution: 'OpenStreetMap · CARTO · Natural Earth',

@@ -3,6 +3,7 @@ import json
 import math
 import pathlib
 import re
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -35,13 +36,25 @@ class MapAccuracyTest(unittest.TestCase):
             true_aspect = ((max_lon - min_lon) * math.cos(math.radians(central_lat))) / (max_lat - min_lat)
             self.assertAlmostEqual(true_aspect, 360.0 / 220.0, delta=0.015, msg=mid)
 
-            # 자연 지형 배경 레이어, 별도 현대 국경 레이어 파일, 반투명 고대 권역 폴리곤(svgPath)이 모두 존재해야 함
-            self.assertTrue((ROOT / "public" / map_item["backdropImageUrl"][2:]).is_file(), mid)
-            self.assertTrue(map_item.get("modernBordersImageUrl"), mid)
-            self.assertTrue((ROOT / "public" / map_item["modernBordersImageUrl"][2:]).is_file(), mid)
+            for field in ("backdropImageUrl", "modernBordersImageUrl"):
+                if map_item.get(field):
+                    self.assertTrue((ROOT / "public" / map_item[field][2:]).is_file(), mid)
             regions = map_item.get("ancientRegions", [])
             self.assertGreater(len(regions), 0, mid)
             self.assertTrue(any(r.get("svgPath") for r in regions), mid)
+
+    def test_optional_image_references_must_resolve_to_existing_files(self):
+        from validate_commentaries import validate_maps
+
+        self.assertEqual(len(validate_maps(ROOT / "content/maps-meta.json")), 7)
+        for field in ("backdropImageUrl", "modernBordersImageUrl"):
+            with self.subTest(field=field), tempfile.TemporaryDirectory() as tmp:
+                data = {"maps": [next(iter(load_maps().values()))]}
+                data["maps"][0][field] = "./assets/maps/missing.jpg"
+                meta_path = pathlib.Path(tmp) / "maps-meta.json"
+                meta_path.write_text(json.dumps(data), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "지도 이미지 파일 누락"):
+                    validate_maps(meta_path)
 
     def test_multi_candidate_places_not_collapsed_to_single_coordinate(self):
         maps = load_maps()

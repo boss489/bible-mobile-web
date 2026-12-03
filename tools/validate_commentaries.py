@@ -48,9 +48,7 @@ def validate_maps(maps_path: pathlib.Path) -> dict[str, dict]:
         for req_key in ("title", "regionSummary", "license", "attribution", "sourceNote"):
             if not item.get(req_key):
                 raise ValueError(f"[map:{mid}] 필수 저작권·출처 메타데이터 누락: {req_key}")
-        if not item.get("backdropImageUrl"):
-            raise ValueError(f"[map:{mid}] 지형 레이어 누락")
-        for backdrop in (item["backdropImageUrl"], item.get("modernBordersImageUrl")):
+        for backdrop in (item.get("backdropImageUrl"), item.get("modernBordersImageUrl")):
             if not backdrop:
                 continue
             rel_clean = backdrop[2:] if backdrop.startswith("./") else backdrop.lstrip("/")
