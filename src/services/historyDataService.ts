@@ -532,13 +532,13 @@ export const ERA_CUSTOM_TRACKS: Readonly<Record<HistoryEraId, readonly EraCustom
     { key: 'dk_israel', labelKo: '북이스라엘 왕', subLabelKo: '여로보암~호세아', color: '#476b88' },
     { key: 'dk_judah', labelKo: '남유다 왕', subLabelKo: '다윗 왕조 계승', color: '#7d5260' },
     { key: 'dk_prophets', labelKo: '활동 선지자', subLabelKo: '엘리야~이사야', color: '#8f6b3e' },
-    { key: 'dk_polities', labelKo: '왕국 · 주변 제국', subLabelKo: '남북왕국·앗수르', color: '#526b7a' },
+    { key: 'dk_polities', labelKo: '주변 왕국 · 통치자', subLabelKo: '앗수르·애굽·시삭', color: '#526b7a' },
   ],
   judah_alone: [
     { key: 'ja_events', labelKo: '개혁 · 포로 · 함락', subLabelKo: '성전 소실까지', color: '#9a4d24' },
     { key: 'ja_judah', labelKo: '남유다 왕', subLabelKo: '히스기야~시드기야', color: '#7d5260' },
     { key: 'ja_prophets', labelKo: '유다 선지자', subLabelKo: '이사야~예레미야', color: '#8f6b3e' },
-    { key: 'ja_empires', labelKo: '주변 제국 · 황제', subLabelKo: '앗수르·바벨론', color: '#526b7a' },
+    { key: 'ja_empires', labelKo: '주변 제국 · 통치자', subLabelKo: '앗수르·바벨론·애굽', color: '#526b7a' },
   ],
   exile: [
     { key: 'exl_events', labelKo: '함락 · 회복 분기', subLabelKo: '핵심 사건', color: '#9a4d24' },
@@ -588,6 +588,7 @@ const EARLY_CHURCH_PERSON_TRACKS: Record<string, string> = {
 
 function isVisibleEraItem(eraId: HistoryEraId, item: TimelineItem): boolean {
   if (eraId === 'united_kingdom' && item.category === 'polity') return false;
+  if (eraId === 'divided_kingdom' && ['item-north-israel', 'item-judah'].includes(item.id)) return false;
   if (eraId === 'judah_alone' && item.id === 'item-judah') return false;
   if (eraId === 'exodus' && (item.id === 'item-miriam' || item.id === 'item-caleb')) return false;
   if (eraId === 'jesus_life') {
@@ -629,6 +630,9 @@ export function resolveEraCustomTrackDef(
       return byKey('uk_events');
     }
     case 'divided_kingdom': {
+      if (['item-egypt-third-intermediate', 'item-shishak'].includes(item.id)) {
+        return { ...byKey('dk_polities'), color: '#a17a35' };
+      }
       if (item.category === 'polity') return byKey('dk_polities');
       if (item.category === 'ruler') {
         if (item.roleLabelKo.includes('북이스라엘')) return byKey('dk_israel');
@@ -639,6 +643,9 @@ export function resolveEraCustomTrackDef(
       return byKey('dk_events');
     }
     case 'judah_alone': {
+      if (['item-egypt-saite', 'item-necho'].includes(item.id)) {
+        return { ...byKey('ja_empires'), color: '#a17a35' };
+      }
       if (item.category === 'ruler' && item.roleLabelKo.includes('남유다')) {
         return byKey('ja_judah');
       }

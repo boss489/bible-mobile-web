@@ -34,6 +34,24 @@
       "version": "2026.11-v1"
     },
     {
+      "id": "egypt-third-intermediate-met",
+      "title": "애굽 제3중간기",
+      "authorOrOrg": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/essays/egypt-in-the-third-intermediate-period-1070-712-b-c",
+      "license": "역사적 사실 참조",
+      "attribution": "Marsha Hill · James P. Allen, Egypt in the Third Intermediate Period (ca. 1070–664 B.C.)",
+      "version": "2018.03"
+    },
+    {
+      "id": "egyptian-rulers-met",
+      "title": "고대 애굽과 누비아의 왕조·통치자 연대",
+      "authorOrOrg": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/toah/hd/phar/hd_phar.htm",
+      "license": "역사적 사실 참조",
+      "attribution": "List of Rulers of Ancient Egypt and Nubia",
+      "version": "2026.12 확인"
+    },
+    {
       "id": "church-calendar-umc",
       "title": "연합감리교회 기독교 교회력 안내",
       "authorOrOrg": "The United Methodist Church",

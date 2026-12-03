@@ -152,16 +152,42 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     expect(bar('item-sennacherib')).toHaveStyle({ backgroundColor: '#526b7a' });
     expect(bar('item-babylonian-empire')).toHaveStyle({ backgroundColor: '#735c70' });
     expect(bar('item-nebuchadnezzar')).toHaveStyle({ backgroundColor: '#735c70' });
+    expect(bar('item-egypt-saite')).toHaveStyle({ backgroundColor: '#a17a35' });
+    expect(bar('item-necho')).toHaveStyle({ backgroundColor: '#a17a35' });
     expect(chart.querySelector('[data-item-id="item-judah"]')).not.toBeInTheDocument();
     expect(bar('item-hezekiah')).toBeInTheDocument();
 
     const entries = buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'judah_alone')[0].entries;
     expect(entries.some(({ item }) => item.id === 'item-judah')).toBe(false);
-    for (const [empire, ruler] of [['item-assyrian-empire', 'item-sennacherib'], ['item-babylonian-empire', 'item-nebuchadnezzar']]) {
+    for (const [empire, ruler] of [['item-assyrian-empire', 'item-sennacherib'], ['item-babylonian-empire', 'item-nebuchadnezzar'], ['item-egypt-saite', 'item-necho']]) {
       expect(entries.find(({ item }) => item.id === ruler)!.customTrackColor)
         .toBe(entries.find(({ item }) => item.id === empire)!.customTrackColor);
     }
-    expect(buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'divided_kingdom')[0].entries.some(({ item }) => item.id === 'item-judah')).toBe(true);
+    expect(REAL_HISTORY_DATASET.items.some((item) => item.id === 'item-judah')).toBe(true);
+  });
+
+  it('분열왕국은 남북 왕국 막대를 생략하고 애굽과 시삭을 주변 세력으로 표시한다', async () => {
+    window.localStorage.setItem('bible_web_v1:unlocked_hash', UNLOCKED_SHA256);
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: /역사 연대표/ }));
+    const chart = await screen.findByRole('region', { name: '분열왕국 전용 역사 시간축' });
+    expect(within(chart).getByText('주변 왕국 · 통치자')).toBeInTheDocument();
+    for (const id of ['item-north-israel', 'item-judah']) {
+      expect(chart.querySelector(`[data-item-id="${id}"]`)).not.toBeInTheDocument();
+    }
+    for (const id of ['item-egypt-third-intermediate', 'item-shishak']) {
+      expect(chart.querySelector(`[data-item-id="${id}"] .timeline-bar-shape`))
+        .toHaveStyle({ backgroundColor: '#a17a35' });
+    }
+    expect(chart.querySelector('[data-item-id="item-rehoboam"]')).toBeInTheDocument();
+    expect(chart.querySelector('[data-item-id="item-jeroboam-i"]')).toBeInTheDocument();
+    const entries = buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'divided_kingdom')[0].entries;
+    expect(entries.some(({ item }) => ['item-north-israel', 'item-judah'].includes(item.id))).toBe(false);
+    expect(entries.filter(({ item }) => ['item-egypt-third-intermediate', 'item-shishak'].includes(item.id)).map((entry) => entry.customTrackColor))
+      .toEqual(['#a17a35', '#a17a35']);
+    expect(REAL_HISTORY_DATASET.items.find((item) => item.id === 'event-shishak-jerusalem')!.relatedItemIds)
+      .toEqual(expect.arrayContaining(['item-shishak', 'item-egypt-third-intermediate']));
   });
 
   it('1. 시간축 수학 및 레이아웃 검증: BC/AD 사이 0년이 없고, 모든 배율에서 막대·텍스트 수평 영역이 절대 겹치지 않는다', () => {
@@ -617,6 +643,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
         !(era.id === 'exodus' && (it.id === 'item-miriam' || it.id === 'item-caleb')) &&
         !(era.id === 'united_kingdom' && it.category === 'polity') &&
         !(era.id === 'judah_alone' && it.id === 'item-judah') &&
+        !(era.id === 'divided_kingdom' && ['item-north-israel', 'item-judah'].includes(it.id)) &&
         !(era.id === 'early_church' && hiddenEarlyChurchPeople.has(it.id)),
       );
 

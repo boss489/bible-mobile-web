@@ -1118,6 +1118,42 @@ add_dated_item(
     related=["item-division", "item-jerusalem-fall", "item-babylonian-empire"],
 )
 add_dated_item(
+    "item-egypt-third-intermediate", "애굽", "polity", "divided_kingdom", -1070, -664,
+    [("1KGS.14.25-26", "애굽 왕 시삭이 예루살렘을 침공한 기록입니다."),
+     ("2KGS.17.4", "호세아가 애굽 왕 소에게 사신을 보낸 기록입니다.")],
+    "제3중간기의 애굽은 여러 왕조와 지역 세력이 공존했습니다. 시삭은 예루살렘을 침공했고, 북이스라엘 말기 호세아는 애굽에 사신을 보냈습니다.",
+    role_label="애굽 제3중간기",
+    related=["item-shishak", "event-shishak-jerusalem", "item-hoshea-king"],
+)
+items[-1]["sourceIds"] = [*items[-1]["sourceIds"], "egypt-third-intermediate-met"]
+add_dated_item(
+    "item-shishak", "시삭", "ruler", "divided_kingdom", -945, -924,
+    [("1KGS.14.25-28", "르호보암 제5년에 예루살렘을 침공하여 성전과 왕궁의 보물을 가져간 기록입니다."),
+     ("2CHR.12.2-9", "시삭이 유다의 견고한 성읍들을 점령하고 예루살렘에 이른 기록입니다.")],
+    "애굽 제22왕조의 셰숑크 1세로, 르호보암 제5년에 예루살렘을 침공해 성전과 왕궁의 보물을 약탈했습니다.",
+    role_label="애굽 왕",
+    related=["item-egypt-third-intermediate", "item-rehoboam", "event-shishak-jerusalem"],
+)
+items[-1]["sourceIds"] = [*items[-1]["sourceIds"], "egyptian-rulers-met"]
+add_dated_item(
+    "item-egypt-saite", "애굽", "polity", "judah_alone", -664, -525,
+    [("2KGS.23.29-35", "바로 느고가 유다의 왕위 교체에 개입한 기록입니다."),
+     ("JER.46.2", "갈그미스에서 바벨론에 패한 바로 느고의 군대를 언급한 기록입니다.")],
+    "제26왕조의 애굽은 유다 말기 앗수르·바벨론과 세력을 다투었습니다. 느고는 요시야와 싸웠고, 여호아하스를 폐위한 뒤 여호야김을 왕으로 세웠습니다.",
+    role_label="애굽 제26왕조",
+    related=["item-necho", "item-josiah", "item-jehoahaz-judah", "item-jehoiakim"],
+)
+items[-1]["sourceIds"] = [*items[-1]["sourceIds"], "egyptian-rulers-met"]
+add_dated_item(
+    "item-necho", "느고 2세", "ruler", "judah_alone", -610, -595,
+    [("2KGS.23.29-35", "요시야와의 전투와 여호아하스 폐위, 여호야김 즉위에 관한 기록입니다."),
+     ("JER.46.2", "여호야김 제4년에 갈그미스에서 느부갓네살에게 패한 기록입니다.")],
+    "애굽 제26왕조의 왕으로, 므깃도에서 요시야와 싸웠습니다. 여호아하스를 폐위하고 여호야김을 왕으로 세웠으며, 갈그미스에서 바벨론에 패했습니다.",
+    role_label="애굽 왕",
+    related=["item-egypt-saite", "event-josiah-death", "item-josiah", "item-jehoahaz-judah", "item-jehoiakim", "item-nebuchadnezzar"],
+)
+items[-1]["sourceIds"] = [*items[-1]["sourceIds"], "egyptian-rulers-met"]
+add_dated_item(
     "item-jeroboam-i",
     "여로보암 1세",
     "ruler",
@@ -2775,6 +2811,11 @@ for item_id, name, era, year, ref, summary in [
         hypotheses="사건 연대 추정." if era == "united_kingdom" else None,
     )
 
+for item_id in ["event-josiah-death", "item-josiah", "item-jehoahaz-judah", "item-jehoiakim"]:
+    next(item for item in items if item["id"] == item_id).setdefault("relatedItemIds", []).extend(
+        ["item-necho", "item-egypt-saite"]
+    )
+
 # 포로기 사건은 확인 가능한 통치 기간과 함락 이후의 본문 흐름으로 범위를 제한한다.
 for item_id, name, start, end, ref, summary, timing, related_ids in [
     ("event-fiery-furnace", "세 친구와 풀무불", -605, -562, "DAN.3.16-28", "사드락과 메삭과 아벳느고가 금 신상에게 절하기를 거부해 풀무불에 던져졌으나, 하나님이 그들을 지키셨습니다.", "느부갓네살 재위 중 · 함락 전후 미정", ["item-daniel", "item-nebuchadnezzar"]),
@@ -2826,7 +2867,7 @@ for item_id, timing in {
 
 # 남유다의 전환점을 왕 소개와 별개로 사건 행에도 표시한다.
 for item_id, name, start, end, ref, summary, related_ids, basis in [
-    ("event-shishak-jerusalem", "시삭의 예루살렘 침공", -926, -926, "1KGS.14.25-28", "애굽 왕 시삭이 예루살렘을 침공하여 성전과 왕궁의 보물, 솔로몬의 금 방패를 빼앗았습니다.", ["item-rehoboam"], "르호보암 제5년, BC 926년경."),
+    ("event-shishak-jerusalem", "시삭의 예루살렘 침공", -926, -926, "1KGS.14.25-28", "애굽 왕 시삭이 예루살렘을 침공하여 성전과 왕궁의 보물, 솔로몬의 금 방패를 빼앗았습니다.", ["item-rehoboam", "item-shishak", "item-egypt-third-intermediate"], "르호보암 제5년, BC 926년경."),
     ("event-asa-covenant", "아사의 개혁과 언약 갱신", -897, -897, "2CHR.15.8-15", "아사가 우상을 없애고 제단을 재건했으며, 백성은 예루살렘에 모여 마음을 다하여 여호와를 찾기로 언약했습니다.", ["item-asa"], "아사 제15년, BC 897년경."),
     ("event-jehoshaphat-teaching", "여호사밧의 율법 교육", -870, -870, "2CHR.17.7-9", "여호사밧이 방백과 레위인과 제사장들을 보내 유다의 성읍들을 돌며 율법책으로 백성을 가르치게 했습니다.", ["item-jehoshaphat"], "여호사밧 제3년, BC 870년경. 공동 섭정과 단독 재위의 기산에 따라 연대 차이가 있습니다."),
     ("event-ramoth-gilead", "아합·여호사밧의 길르앗 라못 전투", -853, -853, "1KGS.22.29-38", "아합과 여호사밧이 함께 아람과 싸웠으나 아합은 전사하고 여호사밧은 추격을 벗어났습니다.", ["item-ahab", "item-jehoshaphat"], "아합 재위 마지막 해, BC 853년경."),

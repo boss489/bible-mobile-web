@@ -3215,6 +3215,170 @@
       ]
     },
     {
+      "id": "item-egypt-third-intermediate",
+      "nameKo": "애굽",
+      "roleLabelKo": "애굽 제3중간기",
+      "category": "polity",
+      "eraIds": [
+        "divided_kingdom"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "polity_span",
+      "periodScale": "actual_duration",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 1070–664년",
+      "startYear": -1070,
+      "endYear": -664,
+      "summaryKo": "제3중간기의 애굽은 여러 왕조와 지역 세력이 공존했습니다. 시삭은 예루살렘을 침공했고, 북이스라엘 말기 호세아는 애굽에 사신을 보냈습니다.",
+      "passages": [
+        {
+          "verseId": "1KGS.14.25-26",
+          "titleKo": "열왕기상",
+          "roleKo": "애굽 왕 시삭이 예루살렘을 침공한 기록입니다."
+        },
+        {
+          "verseId": "2KGS.17.4",
+          "titleKo": "열왕기하",
+          "roleKo": "호세아가 애굽 왕 소에게 사신을 보낸 기록입니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology",
+        "egypt-third-intermediate-met"
+      ],
+      "relatedItemIds": [
+        "item-shishak",
+        "event-shishak-jerusalem",
+        "item-hoshea-king"
+      ]
+    },
+    {
+      "id": "item-shishak",
+      "nameKo": "시삭",
+      "roleLabelKo": "애굽 왕",
+      "category": "ruler",
+      "eraIds": [
+        "divided_kingdom"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "reign",
+      "periodScale": "actual_duration",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 945–924년",
+      "startYear": -945,
+      "endYear": -924,
+      "summaryKo": "애굽 제22왕조의 셰숑크 1세로, 르호보암 제5년에 예루살렘을 침공해 성전과 왕궁의 보물을 약탈했습니다.",
+      "passages": [
+        {
+          "verseId": "1KGS.14.25-28",
+          "titleKo": "열왕기상",
+          "roleKo": "르호보암 제5년에 예루살렘을 침공하여 성전과 왕궁의 보물을 가져간 기록입니다."
+        },
+        {
+          "verseId": "2CHR.12.2-9",
+          "titleKo": "역대하",
+          "roleKo": "시삭이 유다의 견고한 성읍들을 점령하고 예루살렘에 이른 기록입니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology",
+        "egyptian-rulers-met"
+      ],
+      "relatedItemIds": [
+        "item-egypt-third-intermediate",
+        "item-rehoboam",
+        "event-shishak-jerusalem"
+      ]
+    },
+    {
+      "id": "item-egypt-saite",
+      "nameKo": "애굽",
+      "roleLabelKo": "애굽 제26왕조",
+      "category": "polity",
+      "eraIds": [
+        "judah_alone"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "polity_span",
+      "periodScale": "actual_duration",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 664–525년",
+      "startYear": -664,
+      "endYear": -525,
+      "summaryKo": "제26왕조의 애굽은 유다 말기 앗수르·바벨론과 세력을 다투었습니다. 느고는 요시야와 싸웠고, 여호아하스를 폐위한 뒤 여호야김을 왕으로 세웠습니다.",
+      "passages": [
+        {
+          "verseId": "2KGS.23.29-35",
+          "titleKo": "열왕기하",
+          "roleKo": "바로 느고가 유다의 왕위 교체에 개입한 기록입니다."
+        },
+        {
+          "verseId": "JER.46.2",
+          "titleKo": "예레미야",
+          "roleKo": "갈그미스에서 바벨론에 패한 바로 느고의 군대를 언급한 기록입니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology",
+        "egyptian-rulers-met"
+      ],
+      "relatedItemIds": [
+        "item-necho",
+        "item-josiah",
+        "item-jehoahaz-judah",
+        "item-jehoiakim"
+      ]
+    },
+    {
+      "id": "item-necho",
+      "nameKo": "느고 2세",
+      "roleLabelKo": "애굽 왕",
+      "category": "ruler",
+      "eraIds": [
+        "judah_alone"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "reign",
+      "periodScale": "actual_duration",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 610–595년",
+      "startYear": -610,
+      "endYear": -595,
+      "summaryKo": "애굽 제26왕조의 왕으로, 므깃도에서 요시야와 싸웠습니다. 여호아하스를 폐위하고 여호야김을 왕으로 세웠으며, 갈그미스에서 바벨론에 패했습니다.",
+      "passages": [
+        {
+          "verseId": "2KGS.23.29-35",
+          "titleKo": "열왕기하",
+          "roleKo": "요시야와의 전투와 여호아하스 폐위, 여호야김 즉위에 관한 기록입니다."
+        },
+        {
+          "verseId": "JER.46.2",
+          "titleKo": "예레미야",
+          "roleKo": "여호야김 제4년에 갈그미스에서 느부갓네살에게 패한 기록입니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology",
+        "egyptian-rulers-met"
+      ],
+      "relatedItemIds": [
+        "item-egypt-saite",
+        "event-josiah-death",
+        "item-josiah",
+        "item-jehoahaz-judah",
+        "item-jehoiakim",
+        "item-nebuchadnezzar"
+      ]
+    },
+    {
       "id": "item-jeroboam-i",
       "nameKo": "여로보암 1세",
       "roleLabelKo": "북이스라엘 초대 왕",
@@ -4968,6 +5132,10 @@
       "contemporaryItemIds": [
         "item-zephaniah",
         "item-jeremiah"
+      ],
+      "relatedItemIds": [
+        "item-necho",
+        "item-egypt-saite"
       ]
     },
     {
@@ -5129,6 +5297,10 @@
         "biblical-internal-text",
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
+      ],
+      "relatedItemIds": [
+        "item-necho",
+        "item-egypt-saite"
       ]
     },
     {
@@ -5169,6 +5341,10 @@
         "item-habakkuk",
         "item-daniel",
         "item-nebuchadnezzar"
+      ],
+      "relatedItemIds": [
+        "item-necho",
+        "item-egypt-saite"
       ]
     },
     {
@@ -10600,6 +10776,10 @@
         "biblical-internal-text",
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
+      ],
+      "relatedItemIds": [
+        "item-necho",
+        "item-egypt-saite"
       ]
     },
     {
@@ -11333,7 +11513,9 @@
       ],
       "dateHypothesesKo": "르호보암 제5년, BC 926년경.",
       "relatedItemIds": [
-        "item-rehoboam"
+        "item-rehoboam",
+        "item-shishak",
+        "item-egypt-third-intermediate"
       ]
     },
     {
