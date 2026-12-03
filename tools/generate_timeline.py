@@ -935,6 +935,7 @@ add_relative_item(
 # =====================================================================
 # 3. 사사기 말기 ~ 통일왕국 (비례 연도축 시작: 약 BC 1075 ~ BC 930)
 # =====================================================================
+# 선지자의 숫자 범위는 본문 사건의 추정 시기이며 사역 시작·종료 연도가 아니다.
 add_dated_item(
     "item-samuel",
     "사무엘",
@@ -946,12 +947,15 @@ add_dated_item(
         ("1SAM.3.19-20", "단에서 브엘세바까지 온 이스라엘이 사무엘을 여호와의 선지자로 알았다는 본문입니다."),
         ("1SAM.7.13-15", "미스바 회개 운동 이후 사무엘이 사는 날 동안 사사로 다스린 기록입니다."),
         ("1SAM.16.13", "베들레헴에서 다윗에게 기름을 부은 왕정 전환 사건입니다."),
+        ("1SAM.25.1", "다윗의 도피 시기에 사무엘이 죽어 라마에 장사된 기록입니다."),
     ],
     "마지막 사사이자 선지자로서 블레셋 위기 속 영적 각성을 이끌고 초대 왕 사울과 다윗에게 기름을 부어 왕정 시대를 열었습니다.",
     kind="ministry",
+    scale="uncertainty_window",
     precision="estimated",
+    display_period="왕정 이전~사울 시대",
     role_label="마지막 사사 · 선지자",
-    secondary=[("lifespan", "출생 약 BC 1105년경 ~ 사울 말기(약 BC 1015년경) 별세 추정")],
+    secondary=[("lifespan", "사울 시대에 별세")],
     contemporaries=["item-saul", "item-david"],
     related=["item-samson"],
 )
@@ -960,7 +964,7 @@ add_dated_item(
     "나단",
     "prophet_priest",
     "united_kingdom",
-    -1010,
+    -1000,
     -970,
     [
         ("2SAM.7.4-17", "다윗에게 왕조와 나라에 관한 하나님의 언약을 전했습니다."),
@@ -969,8 +973,9 @@ add_dated_item(
     ],
     "다윗에게 하나님의 언약을 전하고 죄를 책망했으며 솔로몬의 왕위 계승을 도운 선지자입니다.",
     scale="uncertainty_window",
-    display_period="다윗 재위 ~ 솔로몬 즉위 무렵 · BC 1010–970년경",
-    hypotheses="다윗 재위부터 솔로몬 즉위 무렵에 활동했으며, 사역 기간은 미상입니다.",
+    display_period="다윗 시대~솔로몬 즉위",
+    role_label="선지자",
+    hypotheses="다윗 언약을 전하고 솔로몬의 즉위에 참여했습니다.",
     contemporaries=["item-david", "item-solomon"],
 )
 add_dated_item(
@@ -978,7 +983,7 @@ add_dated_item(
     "갓",
     "prophet_priest",
     "united_kingdom",
-    -1050,
+    -1025,
     -970,
     [
         ("1SAM.22.5", "도피 중인 다윗에게 유다 땅으로 들어가라고 전했습니다."),
@@ -986,25 +991,27 @@ add_dated_item(
     ],
     "다윗의 도피 시기부터 통치 말기까지 말씀을 전한 선지자이자 다윗의 선견자입니다.",
     scale="uncertainty_window",
-    display_period="다윗의 도피 ~ 통치 말기 · BC 1050–970년경",
-    hypotheses="사울·다윗 시대에 활동했으며, 생애와 사역 기간은 미상입니다.",
+    display_period="다윗의 도피 시기~통치 말기",
+    role_label="선지자 · 다윗의 선견자",
+    hypotheses="도피 중인 다윗에게 말씀을 전했고, 인구 조사 뒤 제단을 쌓도록 권했습니다.",
     contemporaries=["item-david"],
 )
 add_dated_item(
     "item-ahijah",
     "아히야",
     "prophet_priest",
-    "united_kingdom",
-    -970,
-    -930,
+    "united_kingdom,divided_kingdom",
+    -940,
+    -910,
     [
         ("1KGS.11.29-39", "여로보암에게 왕국이 나뉘고 열 지파가 주어질 것을 예언했습니다."),
         ("1KGS.14.1-18", "분열 이후 여로보암 집에 임할 심판을 전했습니다."),
     ],
     "실로 출신으로 솔로몬 말기 여로보암에게 왕국 분열을 예언했고 분열 이후에도 활동한 선지자입니다.",
     scale="uncertainty_window",
-    display_period="솔로몬 말기 · BC 970–930년경",
-    hypotheses="솔로몬 말기부터 분열왕국 시대까지 활동했습니다. 왕상 14장에도 등장하며, 정확한 사역 기간은 미상입니다.",
+    display_period="솔로몬 말기~여로보암 시대",
+    role_label="선지자",
+    hypotheses="여로보암의 왕위와 왕국 분열을 예언했고, 분열 이후 여로보암 집안의 심판을 전했습니다.",
     contemporaries=["item-solomon", "item-jeroboam-i"],
 )
 add_dated_item(
@@ -3114,9 +3121,9 @@ add_mapping(9, 1, 7, "conquest_judges", ["item-samuel"], "사사 시대 말기 �
 # 10B. 통일왕국 ~ 페르시아 귀환기 수치 연대 매핑
 DATED_OT_MAPPINGS = [
     (9, 8, 31, "united_kingdom", ["item-saul"], -1050, -1010, "estimated", "초대 왕 사울의 등극부터 다윗의 도피 생활과 길보아산 전사까지의 통일왕국 전반기입니다.", ["item-samuel", "item-david"], ["item-united-israel"], None, None),
-    (10, 1, 24, "united_kingdom", ["item-david"], -1010, -970, "estimated", "다윗의 헤브론·예루살렘 40년 통치와 다윗 언약, 가문의 시련을 다루는 시기입니다.", ["item-samuel", "item-solomon"], ["item-united-israel"], None, None),
+    (10, 1, 24, "united_kingdom", ["item-david"], -1010, -970, "estimated", "다윗의 헤브론·예루살렘 40년 통치와 다윗 언약, 가문의 시련을 다루는 시기입니다.", ["item-nathan", "item-gad", "item-solomon"], ["item-united-israel"], None, None),
     (11, 1, 11, "united_kingdom", ["item-solomon"], -970, -930, "estimated", "솔로몬의 즉위와 예루살렘 제1성전 건축, 지혜 통치와 말년 변질을 다룹니다.", ["item-david", "item-rehoboam", "item-jeroboam-i"], ["item-united-israel"], None, None),
-    (11, 12, 16, "divided_kingdom", ["item-rehoboam", "item-jeroboam-i"], -930, -874, "estimated", "남북 왕국 분열(BC 930)부터 아사·바아사·오므리로 이어지는 초기 분열왕국 시기입니다.", ["item-asa", "item-baasha", "item-omri"], ["item-division", "item-north-israel", "item-judah"], None, OVERVIEWS[11]["chronology"]),
+    (11, 12, 16, "divided_kingdom", ["item-rehoboam", "item-jeroboam-i"], -930, -874, "estimated", "남북 왕국 분열(BC 930)부터 아사·바아사·오므리로 이어지는 초기 분열왕국 시기입니다.", ["item-ahijah", "item-asa", "item-baasha", "item-omri"], ["item-division", "item-north-israel", "item-judah"], None, OVERVIEWS[11]["chronology"]),
     (11, 17, 22, "divided_kingdom", ["item-elijah", "item-ahab"], -874, -853, "confirmed", "북왕국 아합의 바알 숭배 정책에 맞선 선지자 엘리야의 갈멜산·호렙산 사역과 남유다 여호사밧 시기입니다.", ["item-jehoshaphat", "item-elisha"], ["item-north-israel"], None, None),
     (12, 1, 13, "divided_kingdom", ["item-elisha", "item-jehu"], -853, -782, "estimated", "엘리사의 기적 사역과 예후의 북왕국 왕조 교체, 남유다 아달랴 찬탈 및 요아스의 성전 수리를 다룹니다.", ["item-joram-israel", "item-athaliah", "item-joash-judah", "item-joash-israel"], ["item-north-israel", "item-judah"], None, None),
     (12, 14, 17, "divided_kingdom", ["item-jeroboam-ii", "item-hoshea-king"], -796, -722, "confirmed", "여로보암 2세·웃시야 번영기 이후 북왕국의 급격한 혼란과 BC 722년 앗수르에 의한 사마리아 함락을 다룹니다.", ["item-amaziah", "item-uzziah", "item-jotham", "item-ahaz", "item-menahem", "item-pekah", "item-hosea", "item-amos", "item-isaiah"], ["item-samaria-fall", "item-assyrian-empire"], None, None),

@@ -2751,9 +2751,9 @@
       ],
       "recordType": "biblical_record",
       "periodKind": "ministry",
-      "periodScale": "actual_duration",
+      "periodScale": "uncertainty_window",
       "datePrecision": "estimated",
-      "displayPeriodKo": "약 BC 1075–1015년",
+      "displayPeriodKo": "왕정 이전~사울 시대",
       "startYear": -1075,
       "endYear": -1015,
       "summaryKo": "마지막 사사이자 선지자로서 블레셋 위기 속 영적 각성을 이끌고 초대 왕 사울과 다윗에게 기름을 부어 왕정 시대를 열었습니다.",
@@ -2772,6 +2772,11 @@
           "verseId": "1SAM.16.13",
           "titleKo": "사무엘상",
           "roleKo": "베들레헴에서 다윗에게 기름을 부은 왕정 전환 사건입니다."
+        },
+        {
+          "verseId": "1SAM.25.1",
+          "titleKo": "사무엘상",
+          "roleKo": "다윗의 도피 시기에 사무엘이 죽어 라마에 장사된 기록입니다."
         }
       ],
       "sourceIds": [
@@ -2782,7 +2787,7 @@
       "secondaryPeriods": [
         {
           "periodKind": "lifespan",
-          "displayKo": "출생 약 BC 1105년경 ~ 사울 말기(약 BC 1015년경) 별세 추정"
+          "displayKo": "사울 시대에 별세"
         }
       ],
       "contemporaryItemIds": [
@@ -2796,7 +2801,7 @@
     {
       "id": "item-nathan",
       "nameKo": "나단",
-      "roleLabelKo": "선지자·사사·제사장",
+      "roleLabelKo": "선지자",
       "category": "prophet_priest",
       "eraIds": [
         "united_kingdom"
@@ -2805,8 +2810,8 @@
       "periodKind": "ministry",
       "periodScale": "uncertainty_window",
       "datePrecision": "estimated",
-      "displayPeriodKo": "다윗 재위 ~ 솔로몬 즉위 무렵 · BC 1010–970년경",
-      "startYear": -1010,
+      "displayPeriodKo": "다윗 시대~솔로몬 즉위",
+      "startYear": -1000,
       "endYear": -970,
       "summaryKo": "다윗에게 하나님의 언약을 전하고 죄를 책망했으며 솔로몬의 왕위 계승을 도운 선지자입니다.",
       "passages": [
@@ -2831,7 +2836,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "다윗 재위부터 솔로몬 즉위 무렵에 활동했으며, 사역 기간은 미상입니다.",
+      "dateHypothesesKo": "다윗 언약을 전하고 솔로몬의 즉위에 참여했습니다.",
       "contemporaryItemIds": [
         "item-david",
         "item-solomon"
@@ -2840,7 +2845,7 @@
     {
       "id": "item-gad",
       "nameKo": "갓",
-      "roleLabelKo": "선지자·사사·제사장",
+      "roleLabelKo": "선지자 · 다윗의 선견자",
       "category": "prophet_priest",
       "eraIds": [
         "united_kingdom"
@@ -2849,8 +2854,8 @@
       "periodKind": "ministry",
       "periodScale": "uncertainty_window",
       "datePrecision": "estimated",
-      "displayPeriodKo": "다윗의 도피 ~ 통치 말기 · BC 1050–970년경",
-      "startYear": -1050,
+      "displayPeriodKo": "다윗의 도피 시기~통치 말기",
+      "startYear": -1025,
       "endYear": -970,
       "summaryKo": "다윗의 도피 시기부터 통치 말기까지 말씀을 전한 선지자이자 다윗의 선견자입니다.",
       "passages": [
@@ -2870,7 +2875,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "사울·다윗 시대에 활동했으며, 생애와 사역 기간은 미상입니다.",
+      "dateHypothesesKo": "도피 중인 다윗에게 말씀을 전했고, 인구 조사 뒤 제단을 쌓도록 권했습니다.",
       "contemporaryItemIds": [
         "item-david"
       ]
@@ -2878,18 +2883,19 @@
     {
       "id": "item-ahijah",
       "nameKo": "아히야",
-      "roleLabelKo": "선지자·사사·제사장",
+      "roleLabelKo": "선지자",
       "category": "prophet_priest",
       "eraIds": [
-        "united_kingdom"
+        "united_kingdom",
+        "divided_kingdom"
       ],
       "recordType": "biblical_record",
       "periodKind": "ministry",
       "periodScale": "uncertainty_window",
       "datePrecision": "estimated",
-      "displayPeriodKo": "솔로몬 말기 · BC 970–930년경",
-      "startYear": -970,
-      "endYear": -930,
+      "displayPeriodKo": "솔로몬 말기~여로보암 시대",
+      "startYear": -940,
+      "endYear": -910,
       "summaryKo": "실로 출신으로 솔로몬 말기 여로보암에게 왕국 분열을 예언했고 분열 이후에도 활동한 선지자입니다.",
       "passages": [
         {
@@ -2908,7 +2914,7 @@
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
       ],
-      "dateHypothesesKo": "솔로몬 말기부터 분열왕국 시대까지 활동했습니다. 왕상 14장에도 등장하며, 정확한 사역 기간은 미상입니다.",
+      "dateHypothesesKo": "여로보암의 왕위와 왕국 분열을 예언했고, 분열 이후 여로보암 집안의 심판을 전했습니다.",
       "contemporaryItemIds": [
         "item-solomon",
         "item-jeroboam-i"
@@ -13068,7 +13074,8 @@
         "ane-epigraphic-chronology"
       ],
       "contemporaryItemIds": [
-        "item-samuel",
+        "item-nathan",
+        "item-gad",
         "item-solomon"
       ],
       "relatedItemIds": [
@@ -13126,6 +13133,7 @@
         "ane-epigraphic-chronology"
       ],
       "contemporaryItemIds": [
+        "item-ahijah",
         "item-asa",
         "item-baasha",
         "item-omri"

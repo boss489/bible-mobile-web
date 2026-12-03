@@ -627,11 +627,28 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     expect(layout.tracks.flatMap((track) => track.items).some((entry) => entry.item.id === 'item-united-israel')).toBe(false);
     const section = buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'united_kingdom')[0];
     expect(section.entries.some((entry) => entry.item.id === 'item-united-israel')).toBe(false);
-    for (const id of ['item-nathan', 'item-gad', 'item-ahijah']) {
+    for (const id of ['item-samuel', 'item-nathan', 'item-gad', 'item-ahijah']) {
       const item = REAL_HISTORY_DATASET.items.find((entry) => entry.id === id)!;
       expect(item.periodScale).toBe('uncertainty_window');
       expect(item.passages.length).toBeGreaterThan(0);
+      expect(item.displayPeriodKo).not.toMatch(/BC|AD|\d+년|기준|범위|미상/);
+      expect(layout.tracks.flatMap((track) => track.items).find((entry) => entry.item.id === id)!.hasUncertaintyWhisker).toBe(true);
     }
+    const byId = new Map(REAL_HISTORY_DATASET.items.map((item) => [item.id, item]));
+    expect(byId.get('item-samuel')!.endYear).toBeLessThan(byId.get('item-david')!.startYear!);
+    expect(byId.get('item-samuel')!.passages.some((passage) => passage.verseId === '1SAM.25.1')).toBe(true);
+    expect(byId.get('item-nathan')!.startYear).toBe(byId.get('event-david-covenant')!.startYear);
+    expect(byId.get('item-gad')!.startYear).toBe(byId.get('event-david-goliath')!.startYear);
+    expect(byId.get('item-ahijah')!.startYear).toBe(byId.get('event-solomon-idolatry')!.startYear);
+    expect(byId.get('item-ahijah')!.endYear).toBe(byId.get('item-jeroboam-i')!.endYear);
+    const divided = REAL_HISTORY_DATASET.eras.find((entry) => entry.id === 'divided_kingdom')!;
+    expect(buildDedicatedEraChartLayout(divided, REAL_HISTORY_DATASET.items, 2, 'ALL').tracks
+      .find((track) => track.key === 'dk_prophets')!.items.some((entry) => entry.item.id === 'item-ahijah')).toBe(true);
+    expect(buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'divided_kingdom')[0].entries
+      .some((entry) => entry.item.id === 'item-ahijah')).toBe(true);
+    const davidContext = findChapterHistoryContext(REAL_HISTORY_DATASET, 10, 7, 1)!;
+    expect(davidContext.contemporaryItemIds).not.toContain('item-samuel');
+    expect(davidContext.contemporaryItemIds).toEqual(expect.arrayContaining(['item-nathan', 'item-gad']));
   });
 
   it('9. 시대별 전용 차트 엔진 검증: 12시대 맞춤 행 분리(북이스라엘/남유다 왕, 족장 4대, 바울서신 등), 가변 축척(≈) 및 전 배율 비겹침 보장', () => {
