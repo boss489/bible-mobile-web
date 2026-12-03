@@ -209,6 +209,18 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     expect(nehemiah.relatedItemIds).toContain(king.id);
     expect(arrival.relatedItemIds).toContain(king.id);
     expect(findChapterHistoryContext(REAL_HISTORY_DATASET, 16, 2, 1)!.contemporaryItemIds).toContain(king.id);
+    const era = REAL_HISTORY_DATASET.eras.find((entry) => entry.id === 'return_persian')!;
+    for (const preset of TIMELINE_ZOOM_PRESETS) {
+      const track = buildDedicatedEraChartLayout(era, REAL_HISTORY_DATASET.items, preset.index, 'ALL')
+        .tracks.find((entry) => entry.key === 'ret_persia')!;
+      const xerxes = track.items.find((entry) => entry.item.id === 'item-xerxes')!;
+      const artaxerxes = track.items.find((entry) => entry.item.id === king.id)!;
+      expect(artaxerxes.subLane).toBe(xerxes.subLane);
+      expect(xerxes.barX + xerxes.barWidth).toBeCloseTo(artaxerxes.barX);
+      expect(xerxes.footprintEndX).toBeLessThanOrEqual(artaxerxes.barX);
+      expect(xerxes.labelInside).toBe(true);
+      expect(artaxerxes.labelInside).toBe(true);
+    }
   });
 
   it('1. 시간축 수학 및 레이아웃 검증: BC/AD 사이 0년이 없고, 모든 배율에서 막대·텍스트 수평 영역이 절대 겹치지 않는다', () => {

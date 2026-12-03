@@ -1245,8 +1245,9 @@ export function buildDedicatedEraChartLayout(
             * 0.75 * sameSlotEvents.indexOf(item) / (sameSlotEvents.length - 1),
           )
         : geom.x);
+      const isPersianRuler = def.key === 'ret_persia' && item.category === 'ruler';
       // 실제 활동 기간은 종료 연도의 경계에서 끝내어 다음 활동과 겹치지 않는다.
-      const durationWidth = numericSpec && item.category === 'event' && item.periodScale === 'actual_duration' &&
+      const durationWidth = numericSpec && (isPersianRuler || (item.category === 'event' && item.periodScale === 'actual_duration')) &&
         item.startYear !== null && item.endYear !== null && item.endYear > item.startYear
         ? Math.max(1, mapPoint(Math.min(item.endYear, numericSpec.domainEndYear + 1)) - barX)
         : null;
@@ -1258,7 +1259,7 @@ export function buildDedicatedEraChartLayout(
 
       const prefixExtra = (geom.clippedLeft ? 12 : 0) + (geom.clippedRight ? 12 : 0);
       const labelPx = estimateLabelWidthPx(displayLabel) + prefixExtra;
-      const labelInside = barWidth >= labelPx + 14;
+      const labelInside = isPersianRuler || barWidth >= labelPx + 14;
       const totalInteractiveWidth = labelInside
         ? Math.max(barWidth, MIN_TOUCH_TARGET_PX)
         : Math.max(MIN_TOUCH_TARGET_PX, barWidth + 8 + labelPx);
@@ -1291,8 +1292,9 @@ export function buildDedicatedEraChartLayout(
 
     for (const m of measured) {
       let chosenLane = -1;
+      const laneGap = def.key === 'ret_persia' && m.item.category === 'ruler' ? 0 : HORIZONTAL_LANE_GAP_PX;
       for (let i = 0; i < laneEnds.length; i += 1) {
-        if (laneEnds[i] + HORIZONTAL_LANE_GAP_PX <= m.barX) {
+        if (laneEnds[i] + laneGap <= m.barX) {
           chosenLane = i;
           laneEnds[i] = m.footprintEndX;
           break;
