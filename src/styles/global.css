@@ -2682,15 +2682,9 @@ input {
 
 .chapter-history-action-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 8px;
   margin-top: 2px;
-}
-
-@media (max-width: 480px) {
-  .chapter-history-action-row {
-    grid-template-columns: 1fr;
-  }
 }
 
 .timeline-open-modal-btn {
