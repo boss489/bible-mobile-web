@@ -3911,6 +3911,88 @@
       ]
     },
     {
+      "id": "item-obadiah",
+      "nameKo": "오바댜",
+      "roleLabelKo": "선지자 · 에돔 심판",
+      "category": "prophet_priest",
+      "eraIds": [
+        "divided_kingdom"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "ministry",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 850년경 (이른 연대설)",
+      "startYear": -850,
+      "endYear": -850,
+      "summaryKo": "에돔의 교만과 형제 유다를 향한 폭력을 책망하고 시온의 회복과 여호와의 왕권을 선포한 선지자입니다.",
+      "passages": [
+        {
+          "verseId": "OBAD.1.1",
+          "titleKo": "오바댜",
+          "roleKo": "에돔에 대한 오바댜의 묵시를 소개하는 표제입니다."
+        },
+        {
+          "verseId": "OBAD.1.10-14",
+          "titleKo": "오바댜",
+          "roleKo": "형제 야곱의 재난을 방관하고 약탈한 에돔의 죄를 책망합니다."
+        },
+        {
+          "verseId": "OBAD.1.21",
+          "titleKo": "오바댜",
+          "roleKo": "구원받은 자들과 여호와께 속한 나라를 선포합니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "dateHypothesesKo": "이른 연대설을 따라 약 BC 850년경에 배치하며, 정확한 활동 연도와 사역 기간은 알 수 없습니다.",
+      "divergentViewsKo": "배경 사건을 여호람 시기 블레셋·아라비아 침공(대하 21장, BC 845년경)으로 보는 견해와 바벨론의 예루살렘 함락(BC 587/586년) 직후로 보는 견해(다수설)가 있습니다."
+    },
+    {
+      "id": "item-joel",
+      "nameKo": "요엘",
+      "roleLabelKo": "선지자 · 남유다",
+      "category": "prophet_priest",
+      "eraIds": [
+        "divided_kingdom"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "ministry",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 830년경 (이른 연대설)",
+      "startYear": -830,
+      "endYear": -830,
+      "summaryKo": "메뚜기 재앙을 통해 유다에 회개를 촉구하고 여호와의 날과 하나님의 영을 부어 주실 약속을 선포한 선지자입니다.",
+      "passages": [
+        {
+          "verseId": "JOEL.1.1-4",
+          "titleKo": "요엘",
+          "roleKo": "브두엘의 아들 요엘에게 임한 말씀과 메뚜기 재앙을 소개합니다."
+        },
+        {
+          "verseId": "JOEL.2.12-13",
+          "titleKo": "요엘",
+          "roleKo": "마음을 다하여 여호와께 돌아오라고 촉구합니다."
+        },
+        {
+          "verseId": "JOEL.2.28-32",
+          "titleKo": "요엘",
+          "roleKo": "만민에게 부어 주실 하나님의 영과 구원을 예언합니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "dateHypothesesKo": "요아스 초기로 보는 이른 연대설을 따라 약 BC 830년경에 배치하며, 정확한 활동 연도와 사역 기간은 알 수 없습니다.",
+      "divergentViewsKo": "왕의 이름이 표제에 없어 남유다 요아스 초기(BC 9세기설)와 포로 귀환 후 제2성전기(BC 5–4세기설) 등으로 연대 견해가 다양합니다."
+    },
+    {
       "id": "item-amos",
       "nameKo": "아모스",
       "roleLabelKo": "선지자",
@@ -13535,6 +13617,28 @@
       ]
     },
     {
+      "id": "history-29-1-3",
+      "book": 29,
+      "chapterStart": 1,
+      "chapterEnd": 3,
+      "eraId": "divided_kingdom",
+      "periodKind": "narrative_time",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 830년",
+      "focusStartYear": -830,
+      "focusEndYear": -830,
+      "contextSummaryKo": "이른 연대설에 따라 요아스 초기로 배치한 요엘의 예언입니다. 메뚜기 재앙 속 회개를 촉구하고 여호와의 날과 성령 부어 주심을 선포합니다.",
+      "primaryItemIds": [
+        "item-joel"
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "divergentViewsKo": "왕의 이름이 표제에 없어 남유다 요아스 초기(BC 9세기설)와 포로 귀환 후 제2성전기(BC 5–4세기설) 등으로 연대 견해가 다양합니다."
+    },
+    {
       "id": "history-30-1-9",
       "book": 30,
       "chapterStart": 1,
@@ -13569,27 +13673,20 @@
       "book": 31,
       "chapterStart": 1,
       "chapterEnd": 1,
-      "eraId": "exile",
+      "eraId": "divided_kingdom",
       "periodKind": "narrative_time",
-      "datePrecision": "range",
-      "displayPeriodKo": "약 BC 587–586년",
-      "focusStartYear": -587,
-      "focusEndYear": -586,
-      "contextSummaryKo": "예루살렘 환난의 날에 형제 나라 유다의 재앙을 방관·약탈한 에돔에 대한 심판과 시온 구원 예언입니다.",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 850년",
+      "focusStartYear": -850,
+      "focusEndYear": -850,
+      "contextSummaryKo": "이른 연대설에 따라 여호람 시기 전후로 배치한 오바댜의 예언입니다. 형제 유다의 재난을 방관·약탈한 에돔에 대한 심판과 시온의 회복을 선포합니다.",
       "primaryItemIds": [
-        "item-jeremiah"
+        "item-obadiah"
       ],
       "sourceIds": [
         "biblical-internal-text",
         "standard-biblical-intro",
         "ane-epigraphic-chronology"
-      ],
-      "contemporaryItemIds": [
-        "item-zedekiah",
-        "item-ezekiel"
-      ],
-      "relatedItemIds": [
-        "item-jerusalem-fall"
       ],
       "divergentViewsKo": "배경 사건을 여호람 시기 블레셋·아라비아 침공(대하 21장, BC 845년경)으로 보는 견해와 바벨론의 예루살렘 함락(BC 587/586년) 직후로 보는 견해(다수설)가 있습니다."
     },

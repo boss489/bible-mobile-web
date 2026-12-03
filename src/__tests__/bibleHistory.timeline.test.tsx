@@ -281,10 +281,16 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
   });
 
   it('5. 본문 화면 역사적 배경: 역사 배경이 있는 장(아모스 1장, 창세기 1장)에만 기본 접힘 배너를 제공하고, 비역사 지혜서(잠언 1장)에는 임의 연대를 표시하지 않는다', async () => {
-    // 데이터 레벨 검증: 잠언(20), 욥기(18), 전도서(21), 아가(22), 요엘(29)은 null 반환
+    // 데이터 레벨 검증: 잠언(20), 욥기(18)은 null, 요엘·오바댜는 해당 선지자에 연결
     expect(findChapterHistoryContext(REAL_HISTORY_DATASET, 20, 1)).toBeNull();
     expect(findChapterHistoryContext(REAL_HISTORY_DATASET, 18, 1)).toBeNull();
-    expect(findChapterHistoryContext(REAL_HISTORY_DATASET, 29, 1)).toBeNull();
+    for (const [book, lastChapter, itemId] of [[29, 3, 'item-joel'], [31, 1, 'item-obadiah']] as const) {
+      for (let chapter = 1; chapter <= lastChapter; chapter += 1) {
+        const context = findChapterHistoryContext(REAL_HISTORY_DATASET, book, chapter);
+        expect(context?.eraId).toBe('divided_kingdom');
+        expect(context?.primaryItemIds).toEqual([itemId]);
+      }
+    }
     // 원역사(창 1장)는 숫자 BC 연도가 없어야 함
     const gen1Ctx = findChapterHistoryContext(REAL_HISTORY_DATASET, 1, 1);
     expect(gen1Ctx?.datePrecision).toBe('undetermined');
@@ -1136,9 +1142,10 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       expect(conquestChart.querySelector(`[data-item-id="${id}"]`)).toHaveClass('timeline-event-point');
     }
     expect(within(conquestChart).getByText('선지자')).toBeInTheDocument();
-    for (const phase of ['가나안 정복', '정착·분배', '사사 시대', '왕정 전환']) {
+    for (const phase of ['가나안 정복', '사사 시대', '왕정 전환']) {
       expect(within(conquestChart).getByText(phase)).toBeInTheDocument();
     }
+    expect(within(conquestChart).queryByText('정착·분배')).not.toBeInTheDocument();
     await user.click(within(conquestChart).getByRole('button', { name: /기드온을 부르심/ }));
     const gideonDetail = screen.getByRole('article', { name: '선택된 역사 항목 상세 정보' });
     expect(within(gideonDetail).getByRole('button', { name: /사사기 6:11–16/ })).toBeInTheDocument();

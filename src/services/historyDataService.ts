@@ -802,7 +802,6 @@ const RELATIVE_ERA_SLOT_LABELS: Partial<Record<HistoryEraId, Record<number, stri
   },
   conquest_judges: {
     17.2: '가나안 정복',
-    18.4: '정착·분배',
     18.7: '사사 시대',
     25.5: '왕정 전환',
   },
@@ -1030,7 +1029,6 @@ export function buildDedicatedEraChartLayout(
     const toX = (position: number) => leftPad + (position - 17) / 9 * innerWidth;
     ticks = [
       { year: 17.2, label: '가나안 정복' },
-      { year: 18.4, label: '정착·분배' },
       { year: 18.7, label: '사사 시대' },
       { year: 25.5, label: '왕정 전환' },
     ].map((tick) => ({ ...tick, x: toX(tick.year) + 20 }));

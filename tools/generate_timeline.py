@@ -1359,6 +1359,36 @@ add_dated_item(
     contemporaries=["item-jeroboam-ii", "item-uzziah", "item-amos"],
 )
 add_dated_item(
+    "item-obadiah",
+    "오바댜",
+    "prophet_priest",
+    "divided_kingdom",
+    -850,
+    -850,
+    [("OBAD.1.1", "에돔에 대한 오바댜의 묵시를 소개하는 표제입니다."), ("OBAD.1.10-14", "형제 야곱의 재난을 방관하고 약탈한 에돔의 죄를 책망합니다."), ("OBAD.1.21", "구원받은 자들과 여호와께 속한 나라를 선포합니다.")],
+    "에돔의 교만과 형제 유다를 향한 폭력을 책망하고 시온의 회복과 여호와의 왕권을 선포한 선지자입니다.",
+    scale="point_or_brief",
+    display_period="약 BC 850년경 (이른 연대설)",
+    role_label="선지자 · 에돔 심판",
+    hypotheses="이른 연대설을 따라 약 BC 850년경에 배치하며, 정확한 활동 연도와 사역 기간은 알 수 없습니다.",
+    divergent=OVERVIEWS[31]["chronology"],
+)
+add_dated_item(
+    "item-joel",
+    "요엘",
+    "prophet_priest",
+    "divided_kingdom",
+    -830,
+    -830,
+    [("JOEL.1.1-4", "브두엘의 아들 요엘에게 임한 말씀과 메뚜기 재앙을 소개합니다."), ("JOEL.2.12-13", "마음을 다하여 여호와께 돌아오라고 촉구합니다."), ("JOEL.2.28-32", "만민에게 부어 주실 하나님의 영과 구원을 예언합니다.")],
+    "메뚜기 재앙을 통해 유다에 회개를 촉구하고 여호와의 날과 하나님의 영을 부어 주실 약속을 선포한 선지자입니다.",
+    scale="point_or_brief",
+    display_period="약 BC 830년경 (이른 연대설)",
+    role_label="선지자 · 남유다",
+    hypotheses="요아스 초기로 보는 이른 연대설을 따라 약 BC 830년경에 배치하며, 정확한 활동 연도와 사역 기간은 알 수 없습니다.",
+    divergent=OVERVIEWS[29]["chronology"],
+)
+add_dated_item(
     "item-amos",
     "아모스",
     "prophet_priest",
@@ -2884,7 +2914,7 @@ for item_id, name, year, summary in [
                    record="external_history", precision="confirmed", note=EXTERNAL_NOTE)
 
 # =====================================================================
-# 10. 장별 역사적 배경 매핑 (chapterMappings) — 비역사 지혜서(18, 20, 21, 22) 및 요엘(29) 제외
+# 10. 장별 역사적 배경 매핑 (chapterMappings) — 비역사 지혜서(18, 20, 21, 22) 제외
 # =====================================================================
 ITEM_IDS = {row["id"] for row in items}
 mappings: list[dict] = []
@@ -2909,7 +2939,7 @@ def add_mapping(
     written_note: str | None = None,
     divergent: str | None = None,
 ) -> None:
-    assert book not in {18, 20, 21, 22, 29}, f"비역사/연대미상 권 매핑 금지: {book}"
+    assert book not in {18, 20, 21, 22}, f"비역사 지혜서 매핑 금지: {book}"
     assert 1 <= first_ch <= last_ch <= BOOKS_BY_NUMBER[book]["chapters"]
     for pid in primaries:
         assert pid in ITEM_IDS, f"없는 primary item: {pid}"
@@ -3067,8 +3097,9 @@ DATED_OT_MAPPINGS = [
     (26, 1, 48, "exile", ["item-ezekiel"], -593, -571, "confirmed", "바벨론 그발 강가 포로 공동체에서 BC 593–571년 사이 선포된 심판 환상과 마른 뼈·새 성전 회복 비전입니다.", ["item-jehoiachin", "item-zedekiah", "item-jeremiah", "item-daniel", "item-nebuchadnezzar"], ["item-jerusalem-fall", "item-babylonian-empire"], None, None),
     (27, 1, 12, "exile", ["item-daniel"], -605, -536, "estimated", "BC 605년 1차 포로 이송부터 페르시아 고레스 초기까지 바벨론·바사 궁정 신앙 이야기와 하나님 나라 환상을 다룹니다.", ["item-jehoiakim", "item-nebuchadnezzar", "item-cyrus", "item-ezekiel", "item-jeremiah"], ["item-babylonian-empire", "item-persian-empire"], None, OVERVIEWS[27]["chronology"]),
     (28, 1, 14, "divided_kingdom", ["item-hosea"], -755, -722, "estimated", "여로보암 2세 말기부터 사마리아 함락 직전까지 북이스라엘의 우상숭배를 책망하고 하나님의 인애를 호소한 예언입니다.", ["item-jeroboam-ii", "item-uzziah", "item-jotham", "item-ahaz", "item-hoshea-king", "item-amos", "item-isaiah", "item-micah"], ["item-north-israel", "item-samaria-fall"], None, None),
+    (29, 1, 3, "divided_kingdom", ["item-joel"], -830, -830, "estimated", "이른 연대설에 따라 요아스 초기로 배치한 요엘의 예언입니다. 메뚜기 재앙 속 회개를 촉구하고 여호와의 날과 성령 부어 주심을 선포합니다.", [], [], None, OVERVIEWS[29]["chronology"]),
     (30, 1, 9, "divided_kingdom", ["item-amos"], -760, -750, "estimated", "유다 왕 웃시야와 북이스라엘 왕 여로보암 2세 번영기에 사회 불의와 거짓 예배를 꾸짖고 공의를 선포한 예언입니다.", ["item-uzziah", "item-jeroboam-ii", "item-hosea", "item-jonah"], ["item-north-israel"], None, None),
-    (31, 1, 1, "exile", ["item-jeremiah"], -587, -586, "range", "예루살렘 환난의 날에 형제 나라 유다의 재앙을 방관·약탈한 에돔에 대한 심판과 시온 구원 예언입니다.", ["item-zedekiah", "item-ezekiel"], ["item-jerusalem-fall"], None, OVERVIEWS[31]["chronology"]),
+    (31, 1, 1, "divided_kingdom", ["item-obadiah"], -850, -850, "estimated", "이른 연대설에 따라 여호람 시기 전후로 배치한 오바댜의 예언입니다. 형제 유다의 재난을 방관·약탈한 에돔에 대한 심판과 시온의 회복을 선포합니다.", [], [], None, OVERVIEWS[31]["chronology"]),
     (32, 1, 4, "divided_kingdom", ["item-jonah"], -785, -755, "estimated", "여로보암 2세 시대 선지자 요나가 적국 앗수르 수도 니느웨에 회개를 선포하고 하나님의 보편적 긍휼을 배운 서사입니다.", ["item-jeroboam-ii", "item-uzziah", "item-amos"], ["item-assyrian-empire"], OVERVIEWS[32]["chronology"], None),
     (33, 1, 7, "divided_kingdom", ["item-micah"], -738, -698, "estimated", "남유다 요담·아하스·히스기야 시대에 지도층의 수탈을 책망하고 베들레헴 메시아 탄생을 선포한 예언입니다.", ["item-jotham", "item-ahaz", "item-hezekiah", "item-isaiah", "item-hosea"], ["item-samaria-fall"], None, None),
     (34, 1, 3, "judah_alone", ["item-nahum"], -663, -612, "range", "테베 함락(BC 663) 이후~니느웨 함락(BC 612) 이전 사이에 신앗수르 수도 니느웨의 멸망을 선포한 예언입니다(선포 가능 범위).", ["item-josiah"], ["item-assyrian-empire"], None, OVERVIEWS[34]["chronology"]),
@@ -3189,7 +3220,7 @@ for book_num, start_y, end_y, rel_ids, _sec_note in EPISTLE_SPECS:
 
 assert len(eras) == 12
 assert len(items) >= 95
-assert all(m["book"] not in {18, 20, 21, 22, 29} for m in mappings)
+assert all(m["book"] not in {18, 20, 21, 22} for m in mappings)
 
 # =====================================================================
 # 11. 시대별 연대 산출 근거 노트(anchorBasisKo, studyNotesKo) 주입

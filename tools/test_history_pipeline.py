@@ -46,6 +46,8 @@ class HistoryDataPipelineTest(unittest.TestCase):
             "디모데",
             "누가",
             "아모스",
+            "오바댜",
+            "요엘",
             "이사야",
             "본디오 빌라도",
         ):
@@ -57,10 +59,29 @@ class HistoryDataPipelineTest(unittest.TestCase):
         self.assertEqual(isaiah_chapters["focusEndYear"], -701)
         self.assertIn("사망 연도는 알 수 없습니다", isaiah["dateHypothesesKo"])
 
-        # 역사 정보가 없는 지혜서(잠언 20, 전도서 21, 아가 22, 욥기 18) 및 연대 미상 요엘(29)은 임의 매핑 금지 검증
+        # 역사 정보가 없는 지혜서는 임의 매핑 금지 검증
         mapped_books = {mp["book"] for mp in compiled["chapterMappings"]}
-        for unanchored_book in (18, 20, 21, 22, 29):
+        for unanchored_book in (18, 20, 21, 22):
             self.assertNotIn(unanchored_book, mapped_books)
+
+        for item_id, book, last_chapter, year in (
+            ("item-obadiah", 31, 1, -850),
+            ("item-joel", 29, 3, -830),
+        ):
+            prophet = next(it for it in compiled["items"] if it["id"] == item_id)
+            mapping = next(mp for mp in compiled["chapterMappings"] if mp["book"] == book)
+            self.assertEqual(prophet["eraIds"], ["divided_kingdom"])
+            self.assertEqual(prophet["startYear"], year)
+            self.assertEqual(prophet["endYear"], year)
+            self.assertEqual(prophet["datePrecision"], "estimated")
+            self.assertIn("이른 연대설", prophet["displayPeriodKo"])
+            self.assertTrue(prophet["divergentViewsKo"])
+            self.assertTrue(prophet["passages"])
+            self.assertEqual(mapping["primaryItemIds"], [item_id])
+            self.assertEqual(mapping["eraId"], "divided_kingdom")
+            self.assertEqual(mapping["focusStartYear"], year)
+            self.assertEqual(mapping["focusEndYear"], year)
+            self.assertEqual((mapping["chapterStart"], mapping["chapterEnd"]), (1, last_chapter))
 
         # 12시대 전체 연대 산출 근거 노트(anchorBasisKo, studyNotesKo) 및 특집 연대기 검증
         for era in compiled["eras"]:
