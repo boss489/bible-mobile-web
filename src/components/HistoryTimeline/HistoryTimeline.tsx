@@ -60,8 +60,8 @@ interface HistoryTimelineProps {
   onOpenFullTimeline?: () => void;
 }
 
-const SUB_LANE_HEIGHT_PX = 36;
-const TRACK_PAD_Y_PX = 8;
+const SUB_LANE_HEIGHT_PX = 34;
+const TRACK_PAD_Y_PX = 6;
 
 const DISPLAY_MODE_TABS: readonly {
   mode: TimelineDisplayMode;
@@ -1187,7 +1187,6 @@ export function HistoryTimeline({
                   <div key={track.category} className="timeline-track-row">
                     <div className="timeline-track-label-cell">
                       <span className="timeline-track-name">{track.labelKo}</span>
-                      <span className="timeline-track-count">{track.items.length}개</span>
                     </div>
 
                     <div

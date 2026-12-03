@@ -223,6 +223,27 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     }
   });
 
+  it('차트 좌측은 반복 이름과 개수를 생략하고 성경 범위는 유지한다', async () => {
+    window.localStorage.setItem('bible_web_v1:unlocked_hash', UNLOCKED_SHA256);
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: /역사 연대표/ }));
+    await user.click(screen.getByRole('button', { name: '초대교회' }));
+    const chart = screen.getByRole('region', { name: '초대교회 전용 역사 시간축' });
+    expect(within(chart).getByText('분류')).toBeInTheDocument();
+    expect(within(chart).getByText('로마 지방 통치자')).toBeInTheDocument();
+    expect(within(chart).queryByText('로마 총독')).not.toBeInTheDocument();
+    expect(chart.querySelector('.timeline-track-count')).not.toBeInTheDocument();
+    for (const label of ['사도', '예루살렘 교회', '선교 동역자', '로마 황제', '로마 지방 통치자', '헤롯 가문']) {
+      const cell = within(chart).getByText(label).closest('.timeline-track-label-cell')!;
+      expect(cell.textContent).toBe(label);
+    }
+    expect(within(chart).getByRole('button', { name: /^본디오 빌라도,/ })).toBeInTheDocument();
+    expect(within(chart).getByRole('button', { name: /^갈리오,/ })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '원역사' }));
+    expect(screen.getByText('창 1–4장')).toBeInTheDocument();
+  });
+
   it('예수님 생애의 통치자는 로마 황제와 유대 통치자 두 행으로 나뉜다', () => {
     const era = REAL_HISTORY_DATASET.eras.find((entry) => entry.id === 'jesus_life')!;
     const vertical = buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'jesus_life')[0].entries;
@@ -821,7 +842,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       '예루살렘 교회',
       '선교 동역자',
       '로마 황제',
-      '로마 총독',
+      '로마 지방 통치자',
       '헤롯 가문',
     ]);
     expect(earlyChurchLayout.tracks.find((track) => track.key === 'ec_apostles')?.items.map((entry) => entry.item.id)).toEqual(

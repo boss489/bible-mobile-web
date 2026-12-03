@@ -39,8 +39,8 @@ interface DedicatedEraChartViewProps {
   onSelectPassage: (link: HistoryPassageLink) => void;
 }
 
-const SUB_LANE_HEIGHT_PX = 38;
-const TRACK_PAD_Y_PX = 9;
+const SUB_LANE_HEIGHT_PX = 34;
+const TRACK_PAD_Y_PX = 6;
 export function DedicatedEraChartView({
   mode,
   eraLayout,
@@ -204,7 +204,7 @@ export function DedicatedEraChartView({
             style={{ width: `calc(var(--tl-label-col-w) + ${eraLayout.canvasWidth}px)` }}
           >
             <div className="timeline-sticky-header">
-              <div className="timeline-corner-cell">{isExodusChart ? '여정 단계' : isJudgesChart ? '인물 · 사사' : isPatriarchChart ? '인물 · 세대' : '맞춤 행 · 축'}</div>
+              <div className="timeline-corner-cell">{isExodusChart ? '여정 단계' : isJudgesChart ? '인물 · 사사' : isPatriarchChart ? '인물 · 세대' : '분류'}</div>
               <div
                 className="timeline-ruler-cell"
                 style={{ width: `${eraLayout.canvasWidth}px`, height: `${rulerHeight}px` }}
@@ -306,8 +306,7 @@ export function DedicatedEraChartView({
                 <div key={track.key} className={`timeline-track-row${isPatriarchChart || isJudgesChart ? ' timeline-patriarch-row' : ''}`}>
                   <div className="timeline-track-label-cell">
                     <span className="timeline-track-name">{track.labelKo}</span>
-                    <span className="timeline-track-sublabel">{track.subLabelKo}</span>
-                    {!isExodusChart || track.key === 'exo_events' ? <span className="timeline-track-count">{isPatriarchChart || isExodusChart || isJudgesChart ? `${track.items.filter((entry) => entry.item.category === 'event').length}개 사건` : `${track.items.length}개`}</span> : null}
+                    {track.subLabelKo ? <span className="timeline-track-sublabel">{track.subLabelKo}</span> : null}
                   </div>
 
                   <div
