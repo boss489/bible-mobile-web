@@ -39,6 +39,7 @@ interface VerseStudySheetProps {
   bookOverview: BookOverview | null;
   recordIds: ReadonlySet<string>;
   initialTab?: VerseStudyTabKey;
+  comparisonVerses?: readonly number[];
   repository?: StudyDataRepository;
   onChangeVerse: (nextVerse: number) => void;
   onToggleRecord: (type: PersonalRecordType, verse: number, text: string) => void;
@@ -72,6 +73,7 @@ export function VerseStudySheet({
   bookOverview,
   recordIds,
   initialTab = 'references',
+  comparisonVerses,
   repository = studyRepository,
   onChangeVerse,
   onToggleRecord,
@@ -86,6 +88,7 @@ export function VerseStudySheet({
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [payload, setPayload] = useState<VerseStudyDataPayload | null>(null);
+  const [comparisonPayloads, setComparisonPayloads] = useState<VerseStudyDataPayload[]>([]);
   const [retrySeq, setRetrySeq] = useState<number>(0);
   const [preview, setPreview] = useState<InlinePreviewState | null>(null);
   const [feedbackMsg, setFeedbackMsg] = useState<string | null>(null);
@@ -133,21 +136,22 @@ export function VerseStudySheet({
     setLoading(true);
     setError(null);
     setPayload(null);
+    setComparisonPayloads([]);
     setPreview(null);
 
-    repository
-      .getVerseStudy({
+    Promise.all((comparisonVerses ?? [verse]).map((comparisonVerse) => repository.getVerseStudy({
         book,
         chapter,
-        verse,
+        verse: comparisonVerse,
         activeTranslation: translation,
         signal: controller.signal,
-      })
+      })))
       .then((res) => {
         if (controller.signal.aborted || currentReqId !== requestSeqRef.current) {
           return;
         }
-        setPayload(res);
+        setPayload(res[0]);
+        setComparisonPayloads(res);
         setLoading(false);
       })
       .catch((err: unknown) => {
@@ -164,7 +168,7 @@ export function VerseStudySheet({
     return () => {
       controller.abort();
     };
-  }, [isOpen, book, chapter, verse, translation, retrySeq, repository]);
+  }, [isOpen, book, chapter, verse, translation, comparisonVerses, retrySeq, repository]);
 
   const handleCloseWithFocusRestore = () => {
     const targetVerseBtn = document.getElementById(`verse-btn-${verse}`);
@@ -249,13 +253,16 @@ export function VerseStudySheet({
   const refCount = payload?.crossReferences.length ?? 0;
   const ctxCount = payload?.passageContexts.length ?? 0;
   const bookMeta = getBookMeta(book);
+  const studyLabel = activeTab === 'translations' && comparisonVerses
+    ? comparisonVerses.map((selected) => formatVerseRef(book, chapter, selected, 'kr')).join(', ')
+    : formatVerseRef(book, chapter, verse, 'kr');
 
   return (
     <div
       className="layer-backdrop study-layer-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label={`${formatVerseRef(book, chapter, verse, 'kr')} 본문 탐구`}
+      aria-label={`${studyLabel} 본문 탐구`}
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           handleCloseWithFocusRestore();
@@ -266,7 +273,7 @@ export function VerseStudySheet({
         <div className="layer-header study-layer-header">
           <div className="study-header-main">
             <div className="study-title-row">
-              <h2 className="layer-title">{formatVerseRef(book, chapter, verse, 'kr')}</h2>
+              <h2 className="layer-title">{studyLabel}</h2>
               <span className="study-tr-badge">{getTranslationLabel(translation)}</span>
               {canonicalBadge ? <span className="study-id-badge">{canonicalBadge}</span> : null}
             </div>
@@ -719,13 +726,13 @@ export function VerseStudySheet({
               ) : null}
 
               {/* F04. 번역 비교 탭 */}
-              {activeTab === 'translations' ? (
-                <article className="commentary-section">
-                  {payload.translationComparison.alignmentNotice ? (
+              {activeTab === 'translations' ? comparisonPayloads.map((comparison) => (
+                <article key={comparison.verseId} className="commentary-section">
+                  {comparison.translationComparison.alignmentNotice ? (
                     <div className="comm-card comm-card-views" role="note">
                       <span className="comm-tag comm-tag-views">절 구분·사본 전승 안내</span>
                       <p className="comm-body-text">
-                        {payload.translationComparison.alignmentNotice}
+                        {comparison.translationComparison.alignmentNotice}
                       </p>
                     </div>
                   ) : null}
@@ -736,7 +743,7 @@ export function VerseStudySheet({
                         <div>
                           <span className="tr-compare-badge">개역개정</span>
                           <strong className="tr-compare-ref">
-                            {payload.translationComparison.krLabel}
+                            {comparison.translationComparison.krLabel}
                           </strong>
                         </div>
                         {translation !== 'kr' ? (
@@ -752,9 +759,9 @@ export function VerseStudySheet({
                           </button>
                         ) : null}
                       </div>
-                      {payload.translationComparison.krVerses.length > 0 ? (
+                      {comparison.translationComparison.krVerses.length > 0 ? (
                         <div className="tr-compare-verses">
-                          {payload.translationComparison.krVerses.map((kv) => (
+                          {comparison.translationComparison.krVerses.map((kv) => (
                             <p
                               key={kv.verse}
                               className={`tr-compare-text ${kv.isOmitted ? 'tr-compare-omitted' : ''}`}
@@ -773,7 +780,7 @@ export function VerseStudySheet({
                         <div>
                           <span className="tr-compare-badge tr-compare-badge-en">NIV</span>
                           <strong className="tr-compare-ref">
-                            {payload.translationComparison.enLabel}
+                            {comparison.translationComparison.enLabel}
                           </strong>
                         </div>
                         {translation !== 'en' ? (
@@ -789,9 +796,9 @@ export function VerseStudySheet({
                           </button>
                         ) : null}
                       </div>
-                      {payload.translationComparison.enVerses.length > 0 ? (
+                      {comparison.translationComparison.enVerses.length > 0 ? (
                         <div className="tr-compare-verses">
-                          {payload.translationComparison.enVerses.map((ev) => (
+                          {comparison.translationComparison.enVerses.map((ev) => (
                             <p key={ev.verse} className="tr-compare-text">
                               <span className="preview-verse-num">{ev.verse}</span> {ev.text}
                             </p>
@@ -803,11 +810,11 @@ export function VerseStudySheet({
                     </div>
                   </div>
 
-                  {payload.translationComparison.notes.length > 0 ? (
+                  {comparison.translationComparison.notes.length > 0 ? (
                     <div className="comm-card">
                       <div className="comm-sub-heading study-expr-heading">번역 표현 비교 해설</div>
                       <div className="study-expr-list">
-                        {payload.translationComparison.notes.map((tn, idx) => (
+                        {comparison.translationComparison.notes.map((tn, idx) => (
                           <div key={idx} className="study-expr-item">
                             <div className="tr-phrase-pair">
                               <span className="tr-phrase-ko">{tn.krPhrase}</span>
@@ -823,7 +830,7 @@ export function VerseStudySheet({
                     </div>
                   ) : null}
                 </article>
-              ) : null}
+              )) : null}
             </>
           ) : null}
         </div>

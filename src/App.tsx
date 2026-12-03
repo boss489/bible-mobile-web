@@ -129,6 +129,7 @@ export function App() {
   const [searchInitialQuery, setSearchInitialQuery] = useState<string>('');
   const [studyVerse, setStudyVerse] = useState<number | null>(null);
   const [studyInitialTab, setStudyInitialTab] = useState<VerseStudyTabKey>('references');
+  const [studyComparisonVerses, setStudyComparisonVerses] = useState<readonly number[] | undefined>();
 
   const [commentaryIndex, setCommentaryIndex] = useState<CommentaryIndex | null>(null);
   const [readingFacts, setReadingFacts] = useState<Record<string, ReadingFact>>({});
@@ -545,12 +546,14 @@ export function App() {
     }
   };
 
-  const handleOpenVerseStudy = (verse: number, mode: VerseStudyOpenMode) => {
+  const handleOpenVerseStudy = (verse: number, mode: VerseStudyOpenMode, verses?: readonly number[]) => {
     setStudyInitialTab(mode === 'translations' ? 'translations' : 'references');
+    setStudyComparisonVerses(mode === 'translations' && verses && verses.length > 1 ? verses : undefined);
     setStudyVerse(verse);
   };
 
   const handleChangeVerseInStudySheet = (nextVerse: number) => {
+    setStudyComparisonVerses(undefined);
     setStudyVerse(nextVerse);
     setSelectedVerse(nextVerse);
     updateActiveVerse(nextVerse);
@@ -1034,6 +1037,7 @@ export function App() {
             bookOverview={currentBookOverview}
             recordIds={recordIdSet}
             initialTab={studyInitialTab}
+            comparisonVerses={studyComparisonVerses}
             onChangeVerse={handleChangeVerseInStudySheet}
             onToggleRecord={handleToggleRecord}
             onSwitchTranslation={handleSwitchTranslation}

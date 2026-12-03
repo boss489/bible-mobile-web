@@ -563,6 +563,46 @@ describe('P0 통합 및 E2E 사용자 동선 검증 (F01 ~ F04)', () => {
     );
   });
 
+  it('첫 절부터 하단 도구를 표시하고 선택한 여러 절을 함께 번역 비교한다', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole('button', { name: /16절 선택/ }));
+    let toolbar = screen.getByRole('toolbar', { name: '선택 구절 도구' });
+    expect(document.querySelector('.verse-action-bar')).not.toBeInTheDocument();
+    expect(within(toolbar).queryByText(/절 선택/)).not.toBeInTheDocument();
+    expect(within(toolbar).getByRole('button', { name: '번역 비교' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /15절 선택/ }));
+    toolbar = screen.getByRole('toolbar', { name: '선택 구절 도구' });
+    await user.click(within(toolbar).getByRole('button', { name: '번역 비교' }));
+    const dialog = await screen.findByRole('dialog', { name: '아모스 7:15, 아모스 7:16 본문 탐구' });
+    expect(await within(dialog).findByText('Amos 7:15')).toBeInTheDocument();
+    expect(await within(dialog).findByText('Amos 7:16')).toBeInTheDocument();
+    expect(within(dialog).getByText('아모스 7:15')).toBeInTheDocument();
+    expect(within(dialog).getByText('아모스 7:16')).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    expect(screen.getByRole('button', { name: /15절 선택 해제/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: /16절 선택 해제/ })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('등록된 탐구 자료가 있는 절을 하나 선택했을 때만 본문 탐구를 표시한다', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole('button', { name: /17절 선택/ }));
+    expect(screen.queryByRole('button', { name: '본문 탐구' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '번역 비교' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /17절 선택 해제/ }));
+    await user.click(screen.getByRole('button', { name: /16절 선택/ }));
+    expect(await screen.findByRole('button', { name: '본문 탐구' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /15절 선택/ }));
+    expect(screen.getByRole('toolbar', { name: '선택 구절 도구' })).not.toHaveTextContent(/절 선택/);
+    expect(screen.queryByRole('button', { name: '본문 탐구' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /16절 선택 해제/ }));
+    expect(screen.getByRole('button', { name: '본문 탐구' })).toBeInTheDocument();
+    expect(screen.getByRole('toolbar', { name: '선택 구절 도구' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /15절 선택 해제/ }));
+    expect(screen.queryByRole('toolbar')).not.toBeInTheDocument();
+  });
+
   it('6. E2E 왕복: 아모스 7:16 선택 → 인라인 도구바 [본문 탐구] → 관주·문맥·번역 비교 확인 → 관련 구절(암 2:12) 이동 → 원래 위치 및 스크롤(scrollY) 복귀', async () => {
     const user = userEvent.setup();
     render(<App />);
@@ -738,7 +778,8 @@ describe('P0 통합 및 E2E 사용자 동선 검증 (F01 ~ F04)', () => {
     expect(await screen.findByText(/이제 너는 여호와의 말씀을 들을지니라/)).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /16절 선택/ }));
-    await user.click(screen.getByRole('button', { name: /본문 탐구/ }));
+    expect(screen.queryByRole('button', { name: '본문 탐구' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '번역 비교' }));
 
     const dialog = await screen.findByRole('dialog', { name: '아모스 7:16 본문 탐구' });
     expect(await within(dialog).findByRole('alert')).toHaveTextContent(
@@ -747,6 +788,7 @@ describe('P0 통합 및 E2E 사용자 동선 검증 (F01 ~ F04)', () => {
 
     shouldFailStudy = false;
     await user.click(within(dialog).getByRole('button', { name: '다시 시도' }));
+    await user.click(within(dialog).getByRole('tab', { name: /관련 말씀/ }));
     expect(await within(dialog).findByText('아모스 7:9')).toBeInTheDocument();
   });
 });

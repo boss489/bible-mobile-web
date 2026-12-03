@@ -453,11 +453,15 @@ describe('성경 모바일 웹사이트 핵심 요구사항 검증', () => {
 
     render(<App />);
     await screen.findByText('태초에 하나님이 천지를 창조하시니라');
-    await user.click(screen.getByRole('button', { name: '여러 절 선택' }));
-    const toolbar = screen.getByRole('toolbar', { name: '여러 절 도구' });
+    expect(screen.queryByRole('button', { name: '여러 절 선택' })).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /3절 선택/ }));
     await user.click(screen.getByRole('button', { name: /1절 선택/ }));
-    expect(within(toolbar).getByText('2절 선택')).toBeInTheDocument();
+    let toolbar = screen.getByRole('toolbar', { name: '선택 구절 도구' });
+    expect(within(toolbar).queryByText(/절 선택/)).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /1절 선택 해제/ }));
+    expect(screen.getByRole('toolbar', { name: '선택 구절 도구' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /1절 선택/ }));
+    toolbar = screen.getByRole('toolbar', { name: '선택 구절 도구' });
 
     await user.click(within(toolbar).getByRole('button', { name: '복사' }));
     const formatted = '창세기 1장 1, 3절 (개역개정)\n1 태초에 하나님이 천지를 창조하시니라\n3 하나님이 이르시되 빛이 있으라 하시니 빛이 있었고';
@@ -473,14 +477,23 @@ describe('성경 모바일 웹사이트 핵심 요구사항 검증', () => {
 
     await user.click(screen.getByRole('button', { name: 'NIV' }));
     expect(await screen.findByText('In the beginning God created the heavens and the earth.')).toHaveAttribute('data-underlined', 'false');
-    expect(screen.queryByRole('toolbar', { name: '여러 절 도구' })).not.toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: '여러 절 선택' }));
+    expect(screen.queryByRole('toolbar', { name: '선택 구절 도구' })).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /1절 선택/ }));
-    await user.click(within(screen.getByRole('toolbar', { name: '여러 절 도구' })).getByRole('button', { name: '밑줄 긋기' }));
+    await user.click(screen.getByRole('button', { name: '밑줄 긋기' }));
     expect(loadPersonalRecords().map((record) => record.id)).toEqual(expect.arrayContaining(['underline:kr:1:1:1', 'underline:en:1:1:1']));
-    await user.click(within(screen.getByRole('toolbar', { name: '여러 절 도구' })).getByRole('button', { name: '종료' }));
-    expect(screen.queryByRole('toolbar', { name: '여러 절 도구' })).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: '여러 절 선택' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /2절 선택/ }));
+    expect(within(screen.getByRole('toolbar', { name: '선택 구절 도구' })).queryByRole('button', { name: '선택 해제' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /1절 선택 해제/ }));
+    await user.click(screen.getByRole('button', { name: /2절 선택 해제/ }));
+    expect(screen.queryByRole('toolbar', { name: '선택 구절 도구' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /1절 선택,/ })).toHaveAttribute('aria-pressed', 'false');
+    await user.click(screen.getByRole('button', { name: '개역개정' }));
+    await screen.findByText('태초에 하나님이 천지를 창조하시니라');
+    await user.click(screen.getByRole('button', { name: /1절 선택/ }));
+    await user.click(screen.getByRole('button', { name: /2절 선택/ }));
+    await user.click(screen.getByRole('button', { name: /다음 장/ }));
+    expect(await screen.findByText('천지와 만물이 다 이루어지니라')).toBeInTheDocument();
+    expect(screen.queryByRole('toolbar', { name: '선택 구절 도구' })).not.toBeInTheDocument();
   });
 
   it('기존 개인 기록 ID를 번역본별 ID로 옮기며 저장 내용은 유지한다', () => {
