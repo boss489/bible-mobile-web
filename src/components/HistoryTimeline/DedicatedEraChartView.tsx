@@ -3,6 +3,7 @@ import {
   DATE_PRECISION_LABELS_KO,
   JESUS_EVENT_ORDER,
   PERIOD_KIND_LABELS_KO,
+  resolveEraCustomTrackDef,
   type DedicatedEraChartLayout,
 } from '../../services/historyDataService';
 import type { TranslationId } from '../../types/bible';
@@ -384,7 +385,7 @@ export function DedicatedEraChartView({
                       const eventOrder = isJesusEventTrack ? JESUS_EVENT_ORDER.indexOf(item.id) + 1 : 0;
                       const isPrimary = primaryHighlightIds.has(item.id);
                       const isRelated = relatedHighlightIds.has(item.id);
-                      const baseColor = item.accentColor ?? track.defaultColor;
+                      const baseColor = item.accentColor ?? resolveEraCustomTrackDef(eraLayout.era.id, item).color;
                       const topPx = TRACK_PAD_Y_PX + packed.subLane * SUB_LANE_HEIGHT_PX;
                       const isEvent = item.category === 'event';
                       const isPointEvent = isEvent && item.periodScale !== 'actual_duration';

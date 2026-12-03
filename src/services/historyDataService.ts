@@ -588,6 +588,7 @@ const EARLY_CHURCH_PERSON_TRACKS: Record<string, string> = {
 
 function isVisibleEraItem(eraId: HistoryEraId, item: TimelineItem): boolean {
   if (eraId === 'united_kingdom' && item.category === 'polity') return false;
+  if (eraId === 'judah_alone' && item.id === 'item-judah') return false;
   if (eraId === 'exodus' && (item.id === 'item-miriam' || item.id === 'item-caleb')) return false;
   if (eraId === 'jesus_life') {
     return item.category === 'event' || item.category === 'ruler' || item.category === 'polity';
@@ -643,6 +644,9 @@ export function resolveEraCustomTrackDef(
       }
       if (item.id === 'item-daniel') return byKey('ja_prophets');
       if (item.category === 'polity' || item.category === 'ruler') {
+        if (['item-babylonian-empire', 'item-nebuchadnezzar'].includes(item.id)) {
+          return { ...byKey('ja_empires'), color: '#735c70' };
+        }
         return byKey('ja_empires');
       }
       if (item.category === 'prophet_priest') return byKey('ja_prophets');

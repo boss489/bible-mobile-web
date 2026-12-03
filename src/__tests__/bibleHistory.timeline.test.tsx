@@ -140,6 +140,30 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     }
   });
 
+  it('유다 단독왕국은 제국과 통치자를 같은 색으로 표시하고 남유다 왕국 막대를 생략한다', async () => {
+    window.localStorage.setItem('bible_web_v1:unlocked_hash', UNLOCKED_SHA256);
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: /역사 연대표/ }));
+    await user.click(await screen.findByRole('button', { name: '유다 단독왕국' }));
+    const chart = screen.getByRole('region', { name: '유다 단독왕국 전용 역사 시간축' });
+    const bar = (id: string) => chart.querySelector(`[data-item-id="${id}"] .timeline-bar-shape`) as HTMLElement;
+    expect(bar('item-assyrian-empire')).toHaveStyle({ backgroundColor: '#526b7a' });
+    expect(bar('item-sennacherib')).toHaveStyle({ backgroundColor: '#526b7a' });
+    expect(bar('item-babylonian-empire')).toHaveStyle({ backgroundColor: '#735c70' });
+    expect(bar('item-nebuchadnezzar')).toHaveStyle({ backgroundColor: '#735c70' });
+    expect(chart.querySelector('[data-item-id="item-judah"]')).not.toBeInTheDocument();
+    expect(bar('item-hezekiah')).toBeInTheDocument();
+
+    const entries = buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'judah_alone')[0].entries;
+    expect(entries.some(({ item }) => item.id === 'item-judah')).toBe(false);
+    for (const [empire, ruler] of [['item-assyrian-empire', 'item-sennacherib'], ['item-babylonian-empire', 'item-nebuchadnezzar']]) {
+      expect(entries.find(({ item }) => item.id === ruler)!.customTrackColor)
+        .toBe(entries.find(({ item }) => item.id === empire)!.customTrackColor);
+    }
+    expect(buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'divided_kingdom')[0].entries.some(({ item }) => item.id === 'item-judah')).toBe(true);
+  });
+
   it('1. 시간축 수학 및 레이아웃 검증: BC/AD 사이 0년이 없고, 모든 배율에서 막대·텍스트 수평 영역이 절대 겹치지 않는다', () => {
     // BC 1년(-1)과 AD 1년(+1) 사이 간격은 2년이 아닌 정확히 1년이어야 함
     expect(yearToContinuous(-1)).toBe(0);
@@ -592,6 +616,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
         !(era.id === 'jesus_life' && (it.category === 'person' || it.category === 'prophet_priest')) &&
         !(era.id === 'exodus' && (it.id === 'item-miriam' || it.id === 'item-caleb')) &&
         !(era.id === 'united_kingdom' && it.category === 'polity') &&
+        !(era.id === 'judah_alone' && it.id === 'item-judah') &&
         !(era.id === 'early_church' && hiddenEarlyChurchPeople.has(it.id)),
       );
 
