@@ -5,7 +5,6 @@ import {
   getChapterLabel,
   getTranslationLabel,
 } from '../../config/books';
-import { getPassageMap } from '../../config/passageMaps';
 import { FONT_SIZE_OPTIONS } from '../../config/siteConfig';
 import { makeRecordId } from '../../services/storage';
 import {
@@ -134,7 +133,7 @@ export function ChapterView({
   const keyVerse = chapterCommentary?.summary?.reviewed
     ? chapterCommentary.summary.keyVerses[0]
     : null;
-  const hasChapterCommentary = getPassageMap(chapterData.book, chapterData.chapter) !== null || [
+  const hasChapterCommentary = [
     chapterCommentary?.summary, chapterCommentary?.background, chapterCommentary?.mapTimeline,
     chapterCommentary?.characters, chapterCommentary?.relatedPassages,
   ].some((section) => section?.reviewed);

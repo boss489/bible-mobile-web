@@ -1,3 +1,5 @@
+import { getBookMeta } from './books';
+
 export interface PassageMapSource {
   title: string;
   imageUrl: string;
@@ -31,4 +33,19 @@ export function getPassageMap(book: number, chapter: number): PassageMapSource |
   if (book >= 40 && book <= 43) return PASSAGE_MAPS.gospels;
   if (book === 44 && chapter >= 13 && chapter <= 28) return PASSAGE_MAPS.paul;
   return null;
+}
+
+export function getBookMaps(book: number) {
+  const maps: { map: PassageMapSource; chapterStart: number; chapterEnd: number }[] = [];
+  for (let chapter = 1; chapter <= getBookMeta(book).chapters; chapter++) {
+    const map = getPassageMap(book, chapter);
+    if (!map) continue;
+    const previous = maps.at(-1);
+    if (previous?.map === map && previous.chapterEnd === chapter - 1) {
+      previous.chapterEnd = chapter;
+    } else {
+      maps.push({ map, chapterStart: chapter, chapterEnd: chapter });
+    }
+  }
+  return maps;
 }

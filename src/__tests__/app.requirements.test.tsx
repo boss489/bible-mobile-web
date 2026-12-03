@@ -575,7 +575,7 @@ describe('성경 모바일 웹사이트 핵심 요구사항 검증', () => {
     expect(document.getElementById('verse-3')).toHaveClass('verse-row-highlighted');
   });
 
-  it('7. 창세기 1장 개관에서는 족장 시대 지도를 표시하지 않는다', async () => {
+  it('7. 창세기 개관에서 관련 장 지도 버튼으로 지도를 펼친다', async () => {
     window.localStorage.setItem(
       'bible_web_v1:unlocked_hash',
       '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4',
@@ -591,6 +591,7 @@ describe('성경 모바일 웹사이트 핵심 요구사항 검증', () => {
     await user.click(within(dialog).getByRole('tab', { name: '창세기 개관' }));
 
     expect(within(dialog).queryByRole('img')).not.toBeInTheDocument();
-    expect(within(dialog).queryByRole('link', { name: /구글 위성지도로 열기/ })).not.toBeInTheDocument();
+    await user.click(within(dialog).getByRole('button', { name: '12~50장 지도 보기 · 족장 시대' }));
+    expect(within(dialog).getByRole('img', { name: '족장 시대' })).toBeInTheDocument();
   });
 });

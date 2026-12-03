@@ -46,4 +46,4 @@ https://scriptoria.digital/en/atlas?pagina=1
 - 요한계시록 1~3장: Scriptoria 일곱 교회 PNG 원본 다운로드 시 HTTP 503 응답. 원본: https://scriptoria.digital/en/atlas/plates/sete-igrejas.png
 - 성막·성전 구조도: 검증된 원본 미확보.
 
-그 외 본문은 지도를 표시하지 않는다. 이미지 로드 실패 시 지도 영역을 숨긴다.
+지도는 권 설명의 관련 장 지도 버튼을 눌렀을 때 표시한다. 한 권에 지도가 여러 개면 지도별 버튼을 제공한다. 이 장의 해설에는 지도를 표시하지 않는다. 이미지 로드 실패 시 지도 영역을 숨긴다.

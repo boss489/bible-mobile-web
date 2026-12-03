@@ -9,7 +9,7 @@ import type {
   TranslationId,
   VerseItem,
 } from '../../types/bible';
-import { getPassageMap } from '../../config/passageMaps';
+import { getBookMaps } from '../../config/passageMaps';
 import { PassageMap } from './PassageMap';
 
 type CommentaryTabKey =
@@ -52,7 +52,8 @@ export function CommentarySheet({
 }: CommentarySheetProps) {
   useBodyScrollLock(isOpen && !inline);
 
-  const passageMap = getPassageMap(book, chapter);
+  const bookMaps = useMemo(() => getBookMaps(book), [book]);
+  const [openMapUrl, setOpenMapUrl] = useState<string | null>(null);
 
   const availableTabs = useMemo(() => {
     const tabs: { key: CommentaryTabKey; label: string }[] = [];
@@ -62,8 +63,8 @@ export function CommentarySheet({
     if (chapterCommentary?.background?.reviewed) {
       tabs.push({ key: 'background', label: '시대 배경' });
     }
-    if (chapterCommentary?.mapTimeline?.reviewed || (inline && passageMap)) {
-      tabs.push({ key: 'mapTimeline', label: '지도·연표' });
+    if (chapterCommentary?.mapTimeline?.reviewed) {
+      tabs.push({ key: 'mapTimeline', label: '사건·연표' });
     }
     if (chapterCommentary?.characters?.reviewed) {
       tabs.push({ key: 'characters', label: '인물 설명' });
@@ -75,10 +76,14 @@ export function CommentarySheet({
       tabs.push({ key: 'bookOverview', label: `${getBookMeta(book).nameKo} 개관` });
     }
     return tabs;
-  }, [chapterCommentary, bookOverview, book, inline, passageMap]);
+  }, [chapterCommentary, bookOverview, book]);
 
   const [activeTab, setActiveTab] = useState<CommentaryTabKey>('summary');
   const [preview, setPreview] = useState<PreviewState | null>(null);
+
+  useEffect(() => {
+    setOpenMapUrl(null);
+  }, [book, isOpen]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -275,37 +280,33 @@ export function CommentarySheet({
                 </article>
               ) : null}
 
-              {activeTab === 'mapTimeline' ? (
+              {activeTab === 'mapTimeline' && chapterCommentary?.mapTimeline?.reviewed ? (
                 <article className="commentary-section">
-                  {passageMap ? <PassageMap key={passageMap.imageUrl} map={passageMap} /> : null}
+                  <div className="comm-sub-heading">사건 및 이동 순서</div>
+                  <ol className="timeline-list">
+                    {chapterCommentary.mapTimeline.events.map((ev, idx) => (
+                      <li key={idx} className="timeline-item">
+                        <div className="timeline-step-head">
+                          <strong>{ev.step}</strong>
+                          {ev.place ? <span className="timeline-place">{ev.place}</span> : null}
+                          {ev.verseRef ? <span className="timeline-ref">({ev.verseRef})</span> : null}
+                        </div>
+                        <p className="comm-body-text">{ev.description}</p>
+                      </li>
+                    ))}
+                  </ol>
 
-                  {chapterCommentary?.mapTimeline?.reviewed ? <>
-                    <div className="comm-sub-heading">사건 및 이동 순서</div>
-                    <ol className="timeline-list">
-                      {chapterCommentary.mapTimeline.events.map((ev, idx) => (
-                        <li key={idx} className="timeline-item">
-                          <div className="timeline-step-head">
-                            <strong>{ev.step}</strong>
-                            {ev.place ? <span className="timeline-place">{ev.place}</span> : null}
-                            {ev.verseRef ? <span className="timeline-ref">({ev.verseRef})</span> : null}
-                          </div>
-                          <p className="comm-body-text">{ev.description}</p>
-                        </li>
-                      ))}
-                    </ol>
+                  {chapterCommentary.mapTimeline.chronologyNote ? (
+                    <div className="comm-card comm-card-views">
+                      <span className="comm-tag comm-tag-views">연대·지리 참고</span>
+                      <p className="comm-body-text">{chapterCommentary.mapTimeline.chronologyNote}</p>
+                    </div>
+                  ) : null}
 
-                    {chapterCommentary.mapTimeline.chronologyNote ? (
-                      <div className="comm-card comm-card-views">
-                        <span className="comm-tag comm-tag-views">연대·지리 참고</span>
-                        <p className="comm-body-text">{chapterCommentary.mapTimeline.chronologyNote}</p>
-                      </div>
-                    ) : null}
-
-                    <footer className="comm-sources-box">
-                      <strong>근거 장절 및 참고자료:</strong>{' '}
-                      {chapterCommentary.mapTimeline.sources.join(' · ')}
-                    </footer>
-                  </> : null}
+                  <footer className="comm-sources-box">
+                    <strong>근거 장절 및 참고자료:</strong>{' '}
+                    {chapterCommentary.mapTimeline.sources.join(' · ')}
+                  </footer>
                 </article>
               ) : null}
 
@@ -397,7 +398,29 @@ export function CommentarySheet({
                     <p className="comm-body-text">{bookOverview.chronology}</p>
                   </div>
 
-                  {passageMap ? <PassageMap key={passageMap.imageUrl} map={passageMap} /> : null}
+                  {!inline && bookMaps.length > 0 ? (
+                    <section className="comm-card" aria-label="관련 지도">
+                      <h3 className="comm-sub-heading">관련 지도</h3>
+                      {bookMaps.map(({ map, chapterStart, chapterEnd }) => (
+                        <div className="book-map-entry" key={map.imageUrl}>
+                          <button
+                            type="button"
+                            className="inline-preview-btn"
+                            aria-expanded={openMapUrl === map.imageUrl}
+                            aria-controls={`book-map-${book}-${chapterStart}`}
+                            onClick={() => setOpenMapUrl(openMapUrl === map.imageUrl ? null : map.imageUrl)}
+                          >
+                            {chapterStart === chapterEnd ? chapterStart : `${chapterStart}~${chapterEnd}`}장 지도 보기 · {map.title}
+                          </button>
+                          {openMapUrl === map.imageUrl ? (
+                            <div id={`book-map-${book}-${chapterStart}`}>
+                              <PassageMap map={map} />
+                            </div>
+                          ) : null}
+                        </div>
+                      ))}
+                    </section>
+                  ) : null}
 
                   <div className="comm-card">
                     <div className="comm-ref-row">

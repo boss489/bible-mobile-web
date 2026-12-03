@@ -4,10 +4,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { BOOKS_LIST } from '../config/books';
-import { getPassageMap, PASSAGE_MAPS } from '../config/passageMaps';
+import { getBookMaps, getPassageMap, PASSAGE_MAPS } from '../config/passageMaps';
 import { CommentarySheet } from '../components/CommentarySheet/CommentarySheet';
 import { PassageMap } from '../components/CommentarySheet/PassageMap';
 import { ChapterView } from '../components/ChapterView/ChapterView';
+import type { BookOverview, ChapterCommentary } from '../types/bible';
+
+const overviews = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../public/data/commentary/index.json'), 'utf-8')).bookOverviews as Record<string, BookOverview>;
+const chapterCommentary = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../content/commentaries/01_12.json'), 'utf-8')) as ChapterCommentary;
 
 describe('본문별 원본 지도', () => {
   it('지정된 장에서만 지도를 표시하고 왕국 분열에 맞춰 전환한다', () => {
@@ -61,26 +65,61 @@ describe('본문별 원본 지도', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it('상세 해설이 없는 장에서도 지도 탭을 열고 장 이동 시 바꾼다', async () => {
+  it('현재 장에 관계없이 권 설명에서 관련 장 지도 버튼을 열고 닫는다', async () => {
     const user = userEvent.setup();
-    const props = { isOpen: true, inline: true, book: 1, chapter: 12, translation: 'kr' as const,
-      chapterCommentary: null, bookOverview: null, onReadFullRelatedChapter: vi.fn(), onClose: vi.fn() };
+    const props = { isOpen: true, book: 44, chapter: 1, translation: 'kr' as const,
+      chapterCommentary: null, bookOverview: overviews['44'], onReadFullRelatedChapter: vi.fn(), onClose: vi.fn() };
     const { rerender } = render(<CommentarySheet {...props} />);
-    expect(await screen.findByRole('img', { name: '족장 시대' })).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: '크게 보기' }));
-    rerender(<CommentarySheet {...props} book={44} chapter={13} />);
-    expect(screen.getByRole('img', { name: '바울 선교 여행' })).not.toHaveClass('bible-map-svg-expanded');
-    rerender(<CommentarySheet {...props} chapter={11} />);
+    const button = await screen.findByRole('button', { name: '13~28장 지도 보기 · 바울 선교 여행' });
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
-    expect(screen.queryByRole('tab', { name: '지도·연표' })).not.toBeInTheDocument();
+    await user.click(button);
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('img', { name: '바울 선교 여행' })).toBeInTheDocument();
+    await user.click(button);
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    await user.click(button);
+    rerender(<CommentarySheet {...props} isOpen={false} />);
+    rerender(<CommentarySheet {...props} />);
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
   });
 
-  it('장별 해설과 역사 데이터가 없어도 본문에서 지도 해설을 제공한다', () => {
+  it('여러 지도가 있는 권은 지도별 버튼을 제공하고 선택한 지도를 표시한다', async () => {
+    const user = userEvent.setup();
+    render(<CommentarySheet isOpen book={11} chapter={1} translation="kr"
+      chapterCommentary={null} bookOverview={overviews['11']}
+      onReadFullRelatedChapter={vi.fn()} onClose={vi.fn()} />);
+    const united = await screen.findByRole('button', { name: '1~11장 지도 보기 · 다윗과 솔로몬 왕국' });
+    const divided = screen.getByRole('button', { name: '12~22장 지도 보기 · 이스라엘과 유다' });
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    await user.click(united);
+    expect(screen.getByRole('img', { name: '다윗과 솔로몬 왕국' })).toBeInTheDocument();
+    await user.click(divided);
+    expect(screen.getByRole('img', { name: '이스라엘과 유다' })).toBeInTheDocument();
+    expect(screen.queryByRole('img', { name: '다윗과 솔로몬 왕국' })).not.toBeInTheDocument();
+    expect(united).toHaveAttribute('aria-expanded', 'false');
+    expect(getBookMaps(14).map(({ chapterStart, chapterEnd }) => [chapterStart, chapterEnd])).toEqual([[1, 9], [10, 36]]);
+    expect(getBookMaps(19)).toEqual([]);
+  });
+
+  it('이 장의 해설에서는 지도 없이 사건과 연표를 표시한다', async () => {
+    const user = userEvent.setup();
+    render(<CommentarySheet isOpen inline book={1} chapter={12} translation="kr"
+      chapterCommentary={chapterCommentary} bookOverview={null}
+      onReadFullRelatedChapter={vi.fn()} onClose={vi.fn()} />);
+    await user.click(screen.getByRole('tab', { name: '사건·연표' }));
+    expect(screen.getByText('사건 및 이동 순서')).toBeInTheDocument();
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /장 지도 보기/ })).not.toBeInTheDocument();
+  });
+
+  it('지도만 있는 장에서는 본문 해설을 추가하지 않는다', () => {
     render(<ChapterView chapterData={{ book: 6, chapter: 1, translation: 'kr', verses: [], missingVerses: [] }}
       loading={false} error={null} fontSize={2} highlightedVerse={null} selectedVerse={null}
       verseNotice={null} returnOrigin={null} recordIds={new Set()} isChapterExplanationOpen
       onChapterExplanationOpenChange={vi.fn()} onDismissNotice={vi.fn()} onSelectVerse={vi.fn()}
       onToggleRecord={vi.fn()} onAddUnderlines={vi.fn()} onNavigateChapter={vi.fn()} onReturnToOrigin={vi.fn()} />);
-    expect(screen.getByRole('img', { name: '가나안 지파 분배' })).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: '현재 장의 해설' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
   });
 });
