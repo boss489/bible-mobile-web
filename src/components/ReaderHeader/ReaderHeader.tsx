@@ -37,48 +37,78 @@ export function ReaderHeader({
   onOpenRecords,
 }: ReaderHeaderProps) {
   const [fontPanelOpen, setFontPanelOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const currentFontMeta = FONT_SIZE_OPTIONS.find((f) => f.level === fontSize) ?? FONT_SIZE_OPTIONS[2];
 
   return (
     <header className="reader-header" id="reader-sticky-header">
       <div className="reader-header-row">
-        <div className="reader-header-left">
-          {onGoHome ? (
-            <button
-              type="button"
-              className="reader-home-btn"
-              onClick={onGoHome}
-              aria-label="메인 홈 화면으로 이동"
-            >
-              홈
-            </button>
-          ) : null}
+        <button
+          type="button"
+          className="reader-icon-btn reader-back-btn"
+          onClick={onBack ?? onGoHome}
+          aria-label={onBack && backLabel ? `${backLabel}로 돌아가기` : '메인 홈 화면으로 이동'}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <path d="m14.5 5-7 7 7 7" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
 
-          {onBack && backLabel ? (
-            <button
-              type="button"
-              className="reader-back-route-btn"
-              onClick={onBack}
-            >
-              ← {backLabel}
-            </button>
-          ) : null}
+        <button
+          type="button"
+          className="passage-trigger-btn"
+          onClick={onOpenNavigator}
+          aria-label={`현재 본문 ${getChapterLabel(book, chapter, 'kr')}, 책·장·절 이동 열기`}
+        >
+          <span className="passage-trigger-main">{getChapterLabel(book, chapter, 'kr')}</span>
+          <span className="passage-trigger-chevron" aria-hidden="true">⌄</span>
+        </button>
 
+        <div className="reader-header-actions">
+          <button type="button" className="reader-icon-btn" onClick={onOpenSearch} aria-label="본문 검색 열기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.3" />
+              <path d="m15.5 15.5 4.3 4.3" strokeLinecap="round" />
+            </svg>
+          </button>
           <button
             type="button"
-            className="passage-trigger-btn"
-            onClick={onOpenNavigator}
-            aria-label={`현재 본문 ${getChapterLabel(book, chapter, 'kr')}, 책·장·절 이동 열기`}
+            className="reader-icon-btn"
+            aria-label="더보기"
+            aria-expanded={moreOpen}
+            onClick={() => setMoreOpen((prev) => !prev)}
           >
-            <span className="passage-trigger-main">{getChapterLabel(book, chapter, 'kr')}</span>
-            {translation === 'en' ? (
-              <span className="passage-trigger-sub">{getChapterLabel(book, chapter, 'en')}</span>
-            ) : null}
-            <span className="passage-trigger-chevron" aria-hidden="true">
-              ▾
-            </span>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="5" cy="12" r="1.5" /><circle cx="12" cy="12" r="1.5" /><circle cx="19" cy="12" r="1.5" />
+            </svg>
           </button>
         </div>
+      </div>
+
+      {moreOpen ? (
+        <div className="reader-more-menu" role="group" aria-label="읽기 메뉴">
+          {onBack && onGoHome ? (
+            <button type="button" onClick={() => { setMoreOpen(false); onGoHome(); }}>홈</button>
+          ) : null}
+          <button type="button" aria-label="글자 크기 조절" onClick={() => {
+            setMoreOpen(false);
+            setFontPanelOpen((prev) => !prev);
+          }}>글자 크기</button>
+          <button type="button" aria-label={`내 기록 열기${recordsCount > 0 ? ` (${recordsCount}개)` : ''}`}
+            onClick={() => { setMoreOpen(false); onOpenRecords(); }}>
+            내 기록{recordsCount > 0 ? ` (${recordsCount})` : ''}
+          </button>
+        </div>
+      ) : null}
+
+      <div className="reader-toolbar-row">
+        <button type="button" className="toolbar-commentary-btn" onClick={onOpenCommentary}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+            <path d="M12 5.5c-2.4-1.5-5.2-1.7-8-.7v13.5c2.8-1 5.6-.8 8 .7m0-13.5c2.4-1.5 5.2-1.7 8-.7v13.5c-2.8-1-5.6-.8-8 .7m0-13.5V19" strokeLinejoin="round" />
+          </svg>
+          <span>{getBookMeta(book).nameKo} 이해</span>
+          <span aria-hidden="true">›</span>
+        </button>
 
         <div className="translation-toggle" role="group" aria-label="번역본 선택">
           <button
@@ -100,47 +130,6 @@ export function ReaderHeader({
             }}
           >
             NIV
-          </button>
-        </div>
-      </div>
-
-      <div className="reader-toolbar-row">
-        <button
-          type="button"
-          className="toolbar-action-btn toolbar-commentary-btn"
-          onClick={onOpenCommentary}
-        >
-          <span>{getBookMeta(book).nameKo} 이해</span>
-        </button>
-
-        <div className="toolbar-right-group">
-          <button
-            type="button"
-            className="toolbar-action-btn"
-            onClick={onOpenSearch}
-            aria-label="본문 검색 열기"
-          >
-            검색
-          </button>
-
-          <button
-            type="button"
-            className={`toolbar-action-btn ${fontPanelOpen ? 'toolbar-action-active' : ''}`}
-            aria-expanded={fontPanelOpen}
-            aria-label="글자 크기 조절"
-            onClick={() => setFontPanelOpen((prev) => !prev)}
-          >
-            글자크기
-          </button>
-
-          <button
-            type="button"
-            className="toolbar-action-btn"
-            onClick={onOpenRecords}
-            aria-label={`내 기록 열기${recordsCount > 0 ? ` (${recordsCount}개)` : ''}`}
-          >
-            <span>내 기록</span>
-            {recordsCount > 0 ? <span className="records-badge">{recordsCount}</span> : null}
           </button>
         </div>
       </div>

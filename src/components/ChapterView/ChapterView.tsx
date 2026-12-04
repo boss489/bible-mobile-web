@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   formatVerseRef,
   getAdjacentChapter,
@@ -88,6 +88,7 @@ export function ChapterView({
     () => new Set(selectedVerse === null ? [] : [selectedVerse]),
   );
   const [multiFeedback, setMultiFeedback] = useState<string | null>(null);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const fontMeta = FONT_SIZE_OPTIONS.find((f) => f.level === fontSize) ?? FONT_SIZE_OPTIONS[2];
 
   useEffect(() => {
@@ -219,7 +220,29 @@ export function ChapterView({
         </ChapterHistorySection>
       ) : null}
 
-      <div className="verses-list" role="list">
+      <div
+        className="verses-list"
+        role="list"
+        onTouchStart={(event) => {
+          swipeStart.current = event.touches.length === 1
+            ? { x: event.touches[0].clientX, y: event.touches[0].clientY }
+            : null;
+        }}
+        onTouchMove={(event) => {
+          if (event.touches.length !== 1) swipeStart.current = null;
+        }}
+        onTouchEnd={(event) => {
+          const start = swipeStart.current;
+          swipeStart.current = null;
+          if (!start || event.changedTouches.length !== 1) return;
+          const deltaX = event.changedTouches[0].clientX - start.x;
+          const deltaY = event.changedTouches[0].clientY - start.y;
+          if (Math.abs(deltaX) < 60 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.5) return;
+          const target = deltaX < 0 ? nextTarget : prevTarget;
+          if (target) onNavigateChapter(target.book, target.chapter, 1);
+        }}
+        onTouchCancel={() => { swipeStart.current = null; }}
+      >
         {chapterData.verses.map((v) => {
           const isBookmarked = recordIds.has(
             makeRecordId('bookmark', chapterData.translation, chapterData.book, chapterData.chapter, v.verse),

@@ -384,8 +384,8 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       screen.getByText(/유다 왕 웃시야의 시대 곧 이스라엘 왕 요아스의 아들 여로보암의 시대/),
     ).toBeInTheDocument();
 
-    // '← 연대표' 뒤로 가기 클릭 -> 배율(초상세), 선택(아모스), 스크롤(980) 모두 복원!
-    await user.click(screen.getByRole('button', { name: '← 연대표' }));
+    // 연대표로 돌아가기 -> 배율(초상세), 선택(아모스), 스크롤(980) 모두 복원!
+    await user.click(screen.getByRole('button', { name: '연대표로 돌아가기' }));
 
     expect(
       await screen.findByRole('heading', { name: '연대순 읽기 · 역사 연대표' }),
@@ -1355,7 +1355,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     }
     expect(churchChart.querySelector('[data-item-id="event-pentecost"]')).toHaveClass('timeline-event-point');
 
-    // 5) '📱 세로 읽기' 전환 -> 분열왕국 선택 -> 아모스 1:1 말씀 이동 -> '← 연대표' 복귀 시 세로 읽기 상태 그대로 유지!
+    // 5) '📱 세로 읽기' 전환 -> 분열왕국 선택 -> 아모스 1:1 말씀 이동 -> 연대표 복귀 시 세로 읽기 상태 그대로 유지!
     await user.click(screen.getByRole('button', { name: '📱 세로 읽기' }));
     const allErasButton = screen.getByRole('button', { name: '12시대 전체 연속' });
     await user.click(allErasButton);
@@ -1388,7 +1388,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
 
     expect(await screen.findByRole('heading', { name: '아모스 1장' })).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: '← 연대표' }));
+    await user.click(screen.getByRole('button', { name: '연대표로 돌아가기' }));
     expect(screen.getByRole('button', { name: '📱 세로 읽기' })).toHaveAttribute(
       'aria-pressed',
       'true',

@@ -445,6 +445,7 @@ describe('성경 모바일 웹사이트 핵심 요구사항 검증', () => {
     expect(await screen.findByText('천지와 만물이 다 이루어지니라')).toBeInTheDocument();
 
     // 내 기록 열기 -> 필수 안내 문구 원문 확인 -> 밑줄 탭에서 항목 클릭 시 저장 당시 번역본(NIV)과 창 1:2로 이동!
+    await user.click(screen.getByRole('button', { name: '더보기' }));
     await user.click(screen.getByRole('button', { name: /내 기록 열기/ }));
     const recordsDialog = screen.getByRole('dialog', { name: '내 기록' });
     expect(within(recordsDialog).getByText(BROWSER_STORAGE_NOTICE)).toBeInTheDocument();
@@ -548,6 +549,7 @@ describe('성경 모바일 웹사이트 핵심 요구사항 검증', () => {
     }));
 
     window.scrollY = 300;
+    await user.click(screen.getByRole('button', { name: '더보기' }));
     await user.click(screen.getByRole('button', { name: '글자 크기 조절' }));
 
     // 글자가 커져서 리플로우 후 3절의 Y좌표가 +140px 아래로 밀린 상황을 시뮬레이션
