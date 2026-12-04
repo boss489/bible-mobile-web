@@ -45,6 +45,18 @@
     "chronologyNote": "1–3일(거주 공간 형성)과 4–6일(각 공간의 거주민 채움)이 1:4, 2:5, 3:6으로 짝을 이루는 정교한 대칭 순서로 배열되어 있습니다.",
     "sources": ["창세기 1:1–31"]
   },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "사람",
+        "role": "하나님의 형상으로 창조된 남자와 여자",
+        "relationships": "하나님이 남자와 여자를 창조하시고 복을 주셨습니다.",
+        "actionsInChapter": "생육하고 번성하며 땅을 다스리라는 말씀을 받았습니다."
+      }
+    ],
+    "sources": ["창세기 1:26–28"]
+  },
   "relatedPassages": {
     "reviewed": true,
     "items": [

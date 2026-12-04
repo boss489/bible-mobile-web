@@ -1,0 +1,86 @@
+{
+  "book": 4,
+  "chapter": 14,
+  "summary": {
+    "reviewed": true,
+    "flow": "정탐 보고를 들은 백성이 돌아가려 하자 여호와께서 광야 세대의 죽음을 선언하십니다. 명령을 거스른 진격은 패합니다.",
+    "statedFacts": "갈렙과 여호수아는 그 땅에 들어갈 것이며, 불신한 세대의 자녀들은 사십 년 광야에서 지냅니다.",
+    "interpretations": "믿지 않는 반응과 뒤늦은 자의적 진격 모두 명령을 따르는 일과 어긋납니다.",
+    "keyVerses": [
+      {
+        "book": 4,
+        "chapter": 14,
+        "verseStart": 31,
+        "label": "민수기 14:31",
+        "reason": "사로잡힐 것이라 염려한 자녀들을 오히려 땅으로 인도하겠다고 말씀하십니다."
+      }
+    ],
+    "sources": [
+      "민수기 14:1–45"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "앞 장에서 정탐꾼들의 엇갈린 보고가 나온 직후 회중의 반응과 판결이 이어집니다.",
+    "interpretations": "정탐한 사십 날과 광야의 사십 년이 본문에서 연결됩니다.",
+    "sources": [
+      "민수기 14:1–45"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "회중의 반역",
+        "description": "백성이 애굽으로 돌아가려 하고 갈렙과 여호수아가 권합니다.",
+        "verseRef": "14:1–10"
+      },
+      {
+        "step": "중보와 판결",
+        "description": "모세가 간구하고 광야 세대에 대한 판결이 내려집니다.",
+        "verseRef": "14:11–38"
+      },
+      {
+        "step": "자기의 뜻대로 진격",
+        "description": "명령을 거스르고 올라간 백성이 패합니다.",
+        "verseRef": "14:39–45"
+      }
+    ],
+    "sources": [
+      "민수기 14:1–45"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "백성을 위해 간구한 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "여호와께 용서를 구하고 허락 없이 진격하지 말라고 경고합니다."
+      },
+      {
+        "name": "갈렙과 여호수아",
+        "role": "가나안 진입을 권한 정탐꾼들",
+        "relationships": "갈렙은 여분네의 아들이고 여호수아는 눈의 아들",
+        "actionsInChapter": "땅이 아름답다고 말하며 백성을 격려합니다."
+      }
+    ],
+    "sources": [
+      "민수기 14:1–45"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 4,
+        "chapter": 13,
+        "verseStart": 30,
+        "label": "민수기 13:30",
+        "connectionType": "내용 연결",
+        "reason": "갈렙의 앞 장 발언이 이 장의 회중 반응과 연결됩니다."
+      }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "book": 4,
+  "chapter": 15,
+  "summary": {
+    "reviewed": true,
+    "flow": "가나안 땅에서 드릴 소제와 전제, 처음 익은 곡식, 부지중의 죄를 다룹니다. 안식일 위반 사건과 옷단 술 규례가 이어집니다.",
+    "statedFacts": "본토인과 거류민에게 같은 제사 규례가 적용되며 옷단 술은 계명을 기억하게 합니다.",
+    "interpretations": "광야 판결 뒤에도 약속의 땅에서 지킬 예배와 거룩한 삶을 명하십니다.",
+    "keyVerses": [
+      {
+        "book": 4,
+        "chapter": 15,
+        "verseStart": 39,
+        "label": "민수기 15:39",
+        "reason": "옷단 술을 보고 여호와의 계명을 기억하라는 뜻을 밝힙니다."
+      }
+    ],
+    "sources": [
+      "민수기 15:1–41"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "앞 장에서 사십 년 광야 방황이 선포되었지만 이 장은 들어갈 땅에서 지킬 규례로 시작합니다.",
+    "interpretations": "땅에 들어간 뒤의 제사 규례는 광야 방황 판결 이후에도 주어집니다.",
+    "sources": [
+      "민수기 15:1–41"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "땅에서 드릴 제물",
+        "description": "소제와 전제 및 처음 익은 곡식을 정합니다.",
+        "verseRef": "15:1–21"
+      },
+      {
+        "step": "부지중의 죄",
+        "description": "회중과 개인의 실수와 고의적인 죄를 구별합니다.",
+        "verseRef": "15:22–31"
+      },
+      {
+        "step": "안식일과 옷단 술",
+        "description": "안식일 위반자를 판결하고 계명을 기억할 표식을 명합니다.",
+        "verseRef": "15:32–41"
+      }
+    ],
+    "sources": [
+      "민수기 15:1–41"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "규례와 판결을 전달하는 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "안식일 위반자를 가두고 여호와의 명령을 전달합니다."
+      },
+      {
+        "name": "이스라엘 자손",
+        "role": "규례를 지킬 백성",
+        "relationships": "여호와께서 애굽에서 인도해 낸 공동체",
+        "actionsInChapter": "안식일 사건을 보고하고 옷단 술을 달라는 명령을 받습니다."
+      }
+    ],
+    "sources": [
+      "민수기 15:1–41"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 4,
+        "chapter": 14,
+        "verseStart": 31,
+        "label": "민수기 14:31",
+        "connectionType": "내용 연결",
+        "reason": "앞 장의 광야 판결 뒤에도 자녀들이 땅에 들어갈 약속이 이어집니다."
+      }
+    ]
+  }
+}

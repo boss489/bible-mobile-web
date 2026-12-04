@@ -1,0 +1,81 @@
+{
+  "book": 6,
+  "chapter": 20,
+  "summary": {
+    "reviewed": true,
+    "flow": "여호와께서 모세에게 말씀하신 도피성 제도를 여호수아에게 다시 명하시고 이스라엘이 요단 양쪽에 여섯 성읍을 구별합니다.",
+    "statedFacts": "부지중에 사람을 죽인 자는 성문에서 장로들에게 사건을 말하고 재판과 대제사장의 죽음까지 그 성읍에 머물 수 있습니다.",
+    "interpretations": "도피성은 우발적인 살인과 고의적인 살인을 구분하여 피의 보복 전에 판단할 길을 마련합니다.",
+    "keyVerses": [
+      {
+        "book": 6,
+        "chapter": 20,
+        "verseStart": 9,
+        "label": "여호수아 20:9",
+        "reason": "도피성이 본토인과 거류민의 우발적 살인을 위한 피난처임을 밝힙니다."
+      }
+    ],
+    "sources": [
+      "여호수아 20:1–9"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "지파들의 일반 기업 분배가 마친 뒤 도피성이 따로 지정됩니다.",
+    "interpretations": "게데스·세겜·헤브론은 요단 서쪽, 베셀·라못·골란은 요단 동쪽의 도피성입니다.",
+    "sources": [
+      "여호수아 20:1–9"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "도피성 규례",
+        "description": "여호와께서 우발적인 살인자의 피난과 재판 절차를 말씀하십니다.",
+        "verseRef": "20:1–6"
+      },
+      {
+        "step": "여섯 도피성",
+        "description": "이스라엘이 요단 양쪽에 세 성읍씩 구별합니다.",
+        "verseRef": "20:7–9"
+      }
+    ],
+    "sources": [
+      "여호수아 20:1–9"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "여호수아",
+        "role": "도피성 명령을 받은 지도자",
+        "relationships": "모세에게 주어졌던 명령을 이어받음",
+        "actionsInChapter": "이스라엘에게 도피성을 정하라는 여호와의 말씀을 전달받습니다."
+      },
+      {
+        "name": "도피성의 장로들",
+        "role": "도피자를 받아들이는 성읍 지도자들",
+        "relationships": "피의 보복자에게 쫓기는 사람의 사정을 들음",
+        "actionsInChapter": "성문에서 사건을 듣고 도피자를 성읍에 받아들입니다."
+      }
+    ],
+    "sources": [
+      "여호수아 20:1–9"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 6,
+        "chapter": 21,
+        "verseStart": 13,
+        "label": "여호수아 21:13",
+        "connectionType": "사건 연결",
+        "reason": "다음 장은 헤브론 등 도피성을 레위 사람의 성읍 목록에도 포함합니다."
+      }
+    ]
+  }
+}

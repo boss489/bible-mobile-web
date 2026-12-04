@@ -1,0 +1,76 @@
+{
+  "book": 2,
+  "chapter": 15,
+  "summary": {
+    "reviewed": true,
+    "flow": "모세와 이스라엘 자손이 바다에서 구원하신 하나님을 노래하고 미리암이 여인들을 이끕니다. 수르 광야에서 마라의 쓴 물이 달게 되고 백성은 엘림에 이릅니다.",
+    "statedFacts": "마라에서 백성이 마실 물이 없다고 원망하자 모세가 하나님께 부르짖었습니다.",
+    "interpretations": "바다의 승리 노래 뒤에 광야의 물 부족이 나오며 구원받은 백성의 여정이 시작됩니다.",
+    "keyVerses": [
+      {
+        "book": 2,
+        "chapter": 15,
+        "verseStart": 26,
+        "label": "출애굽기 15:26",
+        "reason": "마라에서 주신 말씀과 치료하시는 하나님을 소개합니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 15장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "14장에서 이스라엘은 바다를 건너고 애굽 군대는 물에 잠겼습니다.",
+    "interpretations": "바다를 건넌 직후 이스라엘은 구원을 찬양합니다. 이어지는 광야 여정에서는 마실 물의 문제가 처음 등장합니다.",
+    "sources": [
+      "출애굽기 14장",
+      "출애굽기 15장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "바다의 노래",
+        "description": "모세와 백성이 바다에서의 승리를 노래하고 미리암이 여인들과 함께 소고를 잡아 화답합니다.",
+        "verseRef": "15:1-21"
+      },
+      {
+        "step": "마라의 물과 엘림",
+        "description": "수르 광야에서 마라의 쓴 물이 달게 되고 백성은 샘 열둘과 종려나무가 있는 엘림에 이릅니다.",
+        "verseRef": "15:22-27"
+      }
+    ],
+    "sources": [
+      "출애굽기 15장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "미리암",
+        "role": "이스라엘의 선지자",
+        "relationships": "아론의 누이이며 모세의 누이",
+        "actionsInChapter": "소고를 잡고 여인들과 함께 여호와의 승리를 노래합니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 15장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 2,
+        "chapter": 14,
+        "verseStart": 30,
+        "label": "출애굽기 14:30",
+        "connectionType": "사건·주제 연결",
+        "reason": "바다에서의 구원이 15장의 찬양으로 이어집니다."
+      }
+    ]
+  }
+}

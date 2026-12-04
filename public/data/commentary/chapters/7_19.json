@@ -1,0 +1,92 @@
+{
+  "book": 7,
+  "chapter": 19,
+  "summary": {
+    "reviewed": true,
+    "flow": "한 레위 사람이 첩을 데리고 베들레헴에서 돌아오는 길에 기브아에 머뭅니다. 성읍의 불량배들이 여인을 밤새 능욕해 죽게 하자 레위 사람이 시신을 열두 덩이로 나누어 이스라엘에 보냅니다.",
+    "statedFacts": "기브아에서 묵을 집을 찾지 못한 일행은 에브라임 산지 출신 노인의 집에 들었고, 불량배들이 그 집을 에워쌌습니다.",
+    "interpretations": "기브아의 폭력과 여인의 죽음은 이스라엘 내부의 심각한 도덕적 붕괴를 드러냅니다.",
+    "keyVerses": [
+      {
+        "book": 7,
+        "chapter": 19,
+        "verseStart": 25,
+        "label": "사사기 19:25",
+        "reason": "기브아 사람들이 여인을 밤새 능욕한 일을 기록합니다."
+      }
+    ],
+    "sources": [
+      "사사기 19:1–30"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "18장의 단 지파 이야기 다음에 왕이 없던 시대의 또 다른 사건이 시작됩니다.",
+    "interpretations": "기브아는 베냐민 지파의 성읍이며 여행자들은 이스라엘 성읍이라는 이유로 그곳에 머뭅니다.",
+    "sources": [
+      "사사기 19:1–30"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "베들레헴에서 출발",
+        "description": "레위 사람이 첩을 데리고 장인 집을 떠납니다.",
+        "verseRef": "19:1–10"
+      },
+      {
+        "step": "기브아의 숙박과 폭력",
+        "description": "노인이 일행을 들였지만 성읍 불량배들이 여인을 능욕합니다.",
+        "verseRef": "19:11–26"
+      },
+      {
+        "step": "이스라엘에 알림",
+        "description": "레위 사람이 여인의 시신을 나누어 각 지파에 보냅니다.",
+        "verseRef": "19:27–30"
+      }
+    ],
+    "sources": [
+      "사사기 19:1–30"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "레위 사람",
+        "role": "기브아에 머문 여행자",
+        "relationships": "죽은 여인의 남편이며 에브라임 산지 거류민",
+        "actionsInChapter": "여인을 데리고 떠났다가 죽은 뒤 시신을 나누어 보냅니다."
+      },
+      {
+        "name": "레위 사람의 첩",
+        "role": "기브아에서 희생된 여인",
+        "relationships": "유다 베들레헴 출신으로 레위 사람과 함께 여행함",
+        "actionsInChapter": "성읍 불량배들에게 밤새 능욕당하고 죽습니다."
+      },
+      {
+        "name": "기브아의 노인",
+        "role": "여행자를 맞아들인 집주인",
+        "relationships": "에브라임 산지 출신으로 베냐민 기브아에 거류함",
+        "actionsInChapter": "레위 사람 일행을 집에 들이고 불량배들에게 나갑니다."
+      }
+    ],
+    "sources": [
+      "사사기 19:1–30"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 7,
+        "chapter": 20,
+        "verseStart": 4,
+        "label": "사사기 20:4",
+        "connectionType": "사건 연결",
+        "reason": "다음 장에서 레위 사람이 총회에 기브아 사건을 전합니다."
+      }
+    ]
+  }
+}

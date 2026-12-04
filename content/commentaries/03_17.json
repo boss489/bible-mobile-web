@@ -1,0 +1,81 @@
+{
+  "book": 3,
+  "chapter": 17,
+  "summary": {
+    "reviewed": true,
+    "flow": "백성은 제물을 들에서 임의로 드리지 말고 회막 문으로 가져와 여호와께 드려야 합니다. 피를 먹지 말라고 거듭 명하며, 피를 제단에 주어 생명을 위해 속죄하게 하셨다고 설명합니다.",
+    "statedFacts": "회막 밖에서 제물을 잡아 여호와께 드리지 않는 자에게 피 흘린 죄가 돌아가며, 피는 먹지 말고 쏟아 흙으로 덮습니다.",
+    "interpretations": "제사의 장소와 피의 사용을 제한하는 것은 생명이 하나님께 속하고 속죄가 그분의 뜻에 달려 있음을 드러냅니다.",
+    "keyVerses": [
+      {
+        "book": 3,
+        "chapter": 17,
+        "verseStart": 11,
+        "label": "레위기 17:11",
+        "reason": "생명이 피에 있다는 선언을 보여 줍니다."
+      }
+    ],
+    "sources": [
+      "레위기 17:1–16"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "속죄일 규례 뒤에 일상의 제물과 피를 다루는 규례가 이어집니다.",
+    "interpretations": "본문은 이스라엘 사람뿐 아니라 함께 거류하는 사람에게도 피 금지를 적용합니다.",
+    "sources": [
+      "레위기 17:1–16"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "제물의 장소",
+        "description": "제물을 회막 문으로 가져와 여호와께 드리게 합니다.",
+        "verseRef": "17:1–9"
+      },
+      {
+        "step": "피의 금지",
+        "description": "생명이 피에 있으므로 피를 먹지 말고 정해진 대로 처리하게 합니다.",
+        "verseRef": "17:10–16"
+      }
+    ],
+    "sources": [
+      "레위기 17:1–16"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "제물과 피 규례를 전달받는 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "아론과 백성에게 전할 명령을 듣습니다."
+      },
+      {
+        "name": "아론과 그의 아들들",
+        "role": "회막 제사 담당자",
+        "relationships": "아론과 그의 제사장 자손",
+        "actionsInChapter": "회막 문에서 백성이 가져온 제물을 받습니다."
+      }
+    ],
+    "sources": [
+      "레위기 17:1–16"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 3,
+        "chapter": 3,
+        "verseStart": 17,
+        "label": "레위기 3:17",
+        "connectionType": "주제 연결",
+        "reason": "화목제 규례도 피를 먹지 말라고 명합니다."
+      }
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "book": 3,
+  "chapter": 15,
+  "summary": {
+    "reviewed": true,
+    "flow": "남성과 여성의 몸에서 나오는 유출로 생기는 부정과 접촉한 물건의 처리, 씻음과 제사의 절차를 규정합니다. 끝에서 이스라엘 백성이 회막을 더럽혀 죽지 않도록 부정에서 구별하라고 명하십니다.",
+    "statedFacts": "유출이 그친 사람은 이레를 센 뒤 몸과 옷을 씻고 여덟째 날 새 두 마리를 제사장에게 가져갑니다.",
+    "interpretations": "몸의 자연스러운 과정까지 정결 규례로 다루며 회막 가까이에 거하는 백성의 삶을 질서 있게 합니다.",
+    "keyVerses": [
+      {
+        "book": 3,
+        "chapter": 15,
+        "verseStart": 31,
+        "label": "레위기 15:31",
+        "reason": "회막을 부정에서 지키는 목적을 보여 줍니다."
+      }
+    ],
+    "sources": [
+      "레위기 15:1–33"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "11–15장의 정결 규례는 음식, 출산, 피부, 유출로 범위를 넓혀 갑니다.",
+    "interpretations": "본문은 접촉과 기간, 씻음에 따라 부정에서 벗어나는 절차를 구별합니다.",
+    "sources": [
+      "레위기 15:1–33"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "남성의 유출",
+        "description": "유출과 정액으로 인한 부정, 씻음과 제물을 정합니다.",
+        "verseRef": "15:1–18"
+      },
+      {
+        "step": "여성의 유출",
+        "description": "월경과 장기 유출의 부정과 정결 절차를 정합니다.",
+        "verseRef": "15:19–33"
+      }
+    ],
+    "sources": [
+      "레위기 15:1–33"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "정결 규례를 전달받는 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "아론과 함께 유출에 관한 명령을 듣습니다."
+      },
+      {
+        "name": "아론",
+        "role": "제사장 지도자",
+        "relationships": "모세의 형",
+        "actionsInChapter": "모세와 함께 회막의 정결을 지킬 규례를 듣습니다."
+      }
+    ],
+    "sources": [
+      "레위기 15:1–33"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 3,
+        "chapter": 16,
+        "verseStart": 16,
+        "label": "레위기 16:16",
+        "connectionType": "주제 연결",
+        "reason": "이어지는 속죄일 규례는 백성의 부정으로 더럽혀진 회막을 속죄합니다."
+      }
+    ]
+  }
+}

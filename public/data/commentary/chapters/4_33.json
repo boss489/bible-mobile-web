@@ -1,0 +1,81 @@
+{
+  "book": 4,
+  "chapter": 33,
+  "summary": {
+    "reviewed": true,
+    "flow": "모세가 애굽에서 모압 평지까지 이스라엘의 노정을 기록합니다. 이어 가나안의 우상을 없애고 땅을 분배하라는 명령이 내려집니다.",
+    "statedFacts": "이스라엘은 여리고 맞은편 요단 강가 모압 평지에 진을 치며, 가나안 주민을 남겨 두면 가시와 찌르는 것이 될 것이라 경고받습니다.",
+    "interpretations": "지나온 여정을 돌아본 뒤 들어갈 땅에서 지킬 명령을 받습니다.",
+    "keyVerses": [
+      {
+        "book": 4,
+        "chapter": 33,
+        "verseStart": 52,
+        "label": "민수기 33:52",
+        "reason": "가나안의 우상과 산당을 제거하라는 명령입니다."
+      }
+    ],
+    "sources": [
+      "민수기 33:1–56"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "출애굽부터 모압 평지까지의 진영 이동을 순서대로 정리합니다.",
+    "interpretations": "노정의 끝인 모압 평지에서 가나안 입성을 앞둔 명령이 주어집니다.",
+    "sources": [
+      "민수기 33:1–56"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "광야 노정",
+        "description": "애굽 출발부터 모압 평지까지의 진영 위치를 나열합니다.",
+        "verseRef": "33:1–49"
+      },
+      {
+        "step": "가나안 입성 명령",
+        "description": "주민과 우상을 몰아내고 땅을 기업으로 분배하도록 명합니다.",
+        "verseRef": "33:50–56"
+      }
+    ],
+    "sources": [
+      "민수기 33:1–56"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "노정을 기록하고 명령을 전달한 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "여호와의 명령에 따라 이동 경로를 기록하고 땅에 관한 명령을 전합니다."
+      },
+      {
+        "name": "아론",
+        "role": "출애굽 여정의 지도자",
+        "relationships": "모세의 형",
+        "actionsInChapter": "호르 산에서 죽은 사실이 노정 중에 기록됩니다."
+      }
+    ],
+    "sources": [
+      "민수기 33:1–56"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 4,
+        "chapter": 34,
+        "verseStart": 2,
+        "label": "민수기 34:2",
+        "connectionType": "내용 연결",
+        "reason": "다음 장에서 가나안 땅의 경계가 구체적으로 정해집니다."
+      }
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "book": 8,
+  "chapter": 4,
+  "summary": {
+    "reviewed": true,
+    "flow": "성문에서 더 가까운 친족이 기업 무를 권리를 포기하자 보아스가 장로들과 백성 앞에서 엘리멜렉 가문의 소유지를 사고 룻을 아내로 맞습니다. 룻이 오벳을 낳고, 끝에는 오벳에서 다윗으로 이어지는 계보가 기록됩니다.",
+    "statedFacts": "이웃 여인들은 아이의 이름을 오벳이라 지었고, 오벳은 이새의 아버지이며 다윗의 할아버지입니다.",
+    "interpretations": "가족의 상실로 시작한 이야기가 나오미의 돌봄과 다음 세대의 탄생으로 마무리됩니다.",
+    "keyVerses": [
+      {
+        "book": 8,
+        "chapter": 4,
+        "verseStart": 17,
+        "label": "룻기 4:17",
+        "reason": "오벳의 탄생과 다윗 가문으로 이어지는 관계를 밝힙니다."
+      }
+    ],
+    "sources": [
+      "룻기 4:1–22"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "보아스는 성읍 장로 열 명을 증인으로 청했고, 더 가까운 친족은 신을 벗어 기업 무를 권리를 보아스에게 넘겼습니다.",
+    "interpretations": "성문에서의 증언과 신을 벗는 행위는 거래와 책임의 이전을 공동체 앞에 확정합니다.",
+    "sources": [
+      "룻기 4:1–10"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "기업 무를 권리 이전",
+        "description": "더 가까운 친족이 권리를 포기하고 보아스가 장로들과 백성 앞에서 책임을 맡습니다.",
+        "verseRef": "4:1–12"
+      },
+      {
+        "step": "오벳의 탄생",
+        "description": "보아스와 룻 사이에 아들이 태어나고 나오미가 아이를 돌봅니다.",
+        "verseRef": "4:13–17"
+      },
+      {
+        "step": "다윗의 계보",
+        "description": "베레스에서 다윗까지의 계보를 기록합니다.",
+        "verseRef": "4:18–22"
+      }
+    ],
+    "sources": [
+      "룻기 4:1–22"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "보아스",
+        "role": "기업 무를 책임을 맡은 친족",
+        "relationships": "엘리멜렉의 친족이며 룻의 남편, 오벳의 아버지",
+        "actionsInChapter": "더 가까운 친족에게 먼저 권리를 제안한 뒤 소유지를 사고 룻을 아내로 맞습니다."
+      },
+      {
+        "name": "룻",
+        "role": "보아스의 아내가 된 모압 여인",
+        "relationships": "나오미의 며느리이며 보아스의 아내, 오벳의 어머니",
+        "actionsInChapter": "보아스와 결혼하고 아들 오벳을 낳습니다."
+      },
+      {
+        "name": "나오미",
+        "role": "오벳의 양육자",
+        "relationships": "룻의 시어머니",
+        "actionsInChapter": "태어난 아이를 품에 안고 양육자가 됩니다."
+      },
+      {
+        "name": "오벳",
+        "role": "다윗의 조부",
+        "relationships": "보아스와 룻의 아들이며 이새의 아버지",
+        "actionsInChapter": "태어나 이웃 여인들에게 이름을 받습니다."
+      }
+    ],
+    "sources": [
+      "룻기 4:1–22"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 8,
+        "chapter": 3,
+        "verseStart": 12,
+        "label": "룻기 3:12",
+        "connectionType": "이야기 연결",
+        "reason": "보아스가 먼저 확인해야 한다고 말한 더 가까운 기업 무를 친족이 4장에 등장합니다."
+      }
+    ]
+  }
+}

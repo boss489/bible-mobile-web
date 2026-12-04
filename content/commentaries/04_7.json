@@ -1,0 +1,86 @@
+{
+  "book": 4,
+  "chapter": 7,
+  "summary": {
+    "reviewed": true,
+    "flow": "장막 봉헌 때 지휘관들이 수레와 소를 드리고 열두 날에 걸쳐 제단 봉헌물을 드립니다.",
+    "statedFacts": "고핫 자손은 성물을 어깨에 메므로 수레를 받지 않으며, 열두 지휘관은 하루에 한 사람씩 같은 구성의 헌물을 드립니다.",
+    "interpretations": "각 지파의 봉헌은 성막 봉사에 필요한 물품을 마련하고 공동체의 참여를 드러냅니다.",
+    "keyVerses": [
+      {
+        "book": 4,
+        "chapter": 7,
+        "verseStart": 9,
+        "label": "민수기 7:9",
+        "reason": "고핫 자손에게 수레를 주지 않은 이유를 밝힙니다."
+      }
+    ],
+    "sources": [
+      "민수기 7:1–89"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "장막과 제단을 기름으로 거룩히 구별한 날에 지휘관들의 헌물이 시작됩니다.",
+    "interpretations": "수레는 운반할 물건의 성격에 따라 나뉘고 제단 봉헌에는 모든 지파가 참여합니다.",
+    "sources": [
+      "민수기 7:1–89"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "봉사 수레",
+        "description": "지휘관들이 드린 수레와 소를 레위 가문에 배분합니다.",
+        "verseRef": "7:1–11"
+      },
+      {
+        "step": "제단 봉헌",
+        "description": "열두 지휘관이 하루씩 봉헌물을 드립니다.",
+        "verseRef": "7:12–83"
+      },
+      {
+        "step": "봉헌 총계와 말씀",
+        "description": "헌물의 총계를 기록하고 모세가 회막에서 말씀을 듣습니다.",
+        "verseRef": "7:84–89"
+      }
+    ],
+    "sources": [
+      "민수기 7:1–89"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "헌물을 받아 배분하는 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "수레와 소를 레위인에게 주고 회막에서 말씀을 듣습니다."
+      },
+      {
+        "name": "나손",
+        "role": "첫날 헌물을 드린 유다 지파 지휘관",
+        "relationships": "암미나답의 아들",
+        "actionsInChapter": "제단 봉헌의 첫날에 헌물을 드립니다."
+      }
+    ],
+    "sources": [
+      "민수기 7:1–89"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 4,
+        "chapter": 4,
+        "verseStart": 4,
+        "label": "민수기 4:4",
+        "connectionType": "내용 연결",
+        "reason": "앞 장에서 정한 고핫 자손의 성물 운반 직무가 수레 배분에 반영됩니다."
+      }
+    ]
+  }
+}

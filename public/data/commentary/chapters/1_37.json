@@ -1,0 +1,95 @@
+{
+  "book": 1,
+  "chapter": 37,
+  "summary": {
+    "reviewed": true,
+    "flow": "야곱이 요셉을 사랑해 특별한 옷을 주고, 요셉은 형들이 자신에게 절하는 꿈을 꿉니다. 형들은 도단에서 요셉을 해치려 하다가 상인들에게 팔고 옷에 피를 묻혀 야곱을 속입니다. 요셉은 애굽의 보디발에게 팔립니다.",
+    "statedFacts": "요셉은 열일곱 살 때 형들과 함께 양을 쳤습니다. 르우벤은 그를 구하려 했고 유다는 팔자고 제안했습니다.",
+    "interpretations": "가족 안의 편애와 질투는 요셉을 노예로 파는 일까지 이어집니다. 요셉의 꿈은 이후 이야기의 중요한 실마리가 됩니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 37,
+        "verseStart": 28,
+        "label": "창세기 37:28",
+        "reason": "형들이 요셉을 상인들에게 팔아넘긴 일을 기록합니다."
+      }
+    ],
+    "sources": [
+      "창세기 37장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "야곱의 가족은 가나안에 살고 있었습니다.",
+    "interpretations": "요셉 이야기는 형제 사이의 갈등에서 시작해 애굽으로 무대를 옮깁니다.",
+    "sources": [
+      "창세기 37장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "꿈과 질투",
+        "description": "요셉이 꿈을 말하고 형들이 미워함"
+      },
+      {
+        "step": "도단의 구덩이",
+        "description": "형들이 요셉을 붙잡아 구덩이에 던짐"
+      },
+      {
+        "step": "애굽으로",
+        "description": "요셉이 팔리고 야곱은 아들을 잃은 줄 앎"
+      }
+    ],
+    "sources": [
+      "창세기 37장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "요셉",
+        "role": "야곱의 아들",
+        "relationships": "라헬의 아들이며 형들의 동생입니다.",
+        "actionsInChapter": "꿈을 말한 뒤 형들에게 팔려 애굽으로 갔습니다."
+      },
+      {
+        "name": "유다",
+        "role": "요셉의 형",
+        "relationships": "야곱과 레아의 아들입니다.",
+        "actionsInChapter": "요셉을 팔자고 제안했습니다."
+      },
+      {
+        "name": "르우벤",
+        "role": "요셉의 맏형",
+        "relationships": "야곱과 레아의 아들입니다.",
+        "actionsInChapter": "요셉을 구하려고 했습니다."
+      },
+      {
+        "name": "야곱",
+        "role": "요셉의 아버지",
+        "relationships": "요셉의 형제들의 아버지입니다.",
+        "actionsInChapter": "요셉의 옷을 보고 아들이 죽은 줄 알고 슬퍼했습니다."
+      }
+    ],
+    "sources": [
+      "창세기 37장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 44,
+        "chapter": 7,
+        "verseStart": 9,
+        "label": "사도행전 7:9",
+        "connectionType": "요셉의 고난",
+        "reason": "스데반이 형들에게 팔린 요셉의 이야기를 회고합니다."
+      }
+    ]
+  }
+}

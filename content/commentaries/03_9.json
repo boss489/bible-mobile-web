@@ -1,0 +1,81 @@
+{
+  "book": 3,
+  "chapter": 9,
+  "summary": {
+    "reviewed": true,
+    "flow": "여덟째 날 아론은 자신을 위한 속죄제와 번제를 드리고 백성을 위한 속죄제, 번제, 소제, 화목제를 드립니다. 모세와 아론이 회막에 들어갔다 나온 뒤 백성을 축복하자 여호와의 영광이 나타나고 불이 제물을 사릅니다.",
+    "statedFacts": "여호와 앞에서 불이 나와 제단 위의 번제물과 기름을 살랐고, 백성은 소리 지르며 엎드립니다.",
+    "interpretations": "제사의 절정은 제사장의 행위 자체보다 하나님이 예배를 받으시고 백성 가운데 임재하시는 데 있습니다.",
+    "keyVerses": [
+      {
+        "book": 3,
+        "chapter": 9,
+        "verseStart": 24,
+        "label": "레위기 9:24",
+        "reason": "제단의 불로 나타난 여호와의 영광을 보여 줍니다."
+      }
+    ],
+    "sources": [
+      "레위기 9:1–24"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "8장의 일곱 날 위임식 뒤 여덟째 날에 첫 공식 제사가 이어집니다.",
+    "interpretations": "아론은 자신을 위한 제사를 먼저 드리고 백성을 위한 제사를 드립니다.",
+    "sources": [
+      "레위기 9:1–24"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "아론의 제사",
+        "description": "아론이 자신과 백성을 위해 여러 제물을 드립니다.",
+        "verseRef": "9:1–21"
+      },
+      {
+        "step": "축복과 불",
+        "description": "모세와 아론이 축복하자 영광이 나타나고 불이 제물을 사릅니다.",
+        "verseRef": "9:22–24"
+      }
+    ],
+    "sources": [
+      "레위기 9:1–24"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "제사 시작을 지시하는 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "아론과 회중에게 제사를 명하고 아론과 함께 백성을 축복합니다."
+      },
+      {
+        "name": "아론",
+        "role": "제사를 집례하는 대제사장",
+        "relationships": "모세의 형",
+        "actionsInChapter": "자신과 백성을 위한 제사를 드리고 백성을 축복합니다."
+      }
+    ],
+    "sources": [
+      "레위기 9:1–24"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 3,
+        "chapter": 10,
+        "verseStart": 1,
+        "label": "레위기 10:1",
+        "connectionType": "주제 연결",
+        "reason": "바로 다음 장에서 명령받지 않은 불을 드린 나답과 아비후의 사건이 일어납니다."
+      }
+    ]
+  }
+}

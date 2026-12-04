@@ -1,0 +1,86 @@
+{
+  "book": 6,
+  "chapter": 9,
+  "summary": {
+    "reviewed": true,
+    "flow": "기브온 주민이 먼 나라에서 온 사신처럼 꾸며 이스라엘과 조약을 맺습니다. 속임수가 드러난 뒤에도 이스라엘은 맹세를 지켜 그들을 살리고 공동체의 일을 맡깁니다.",
+    "statedFacts": "이스라엘은 기브온 사람들의 양식을 살펴보고도 여호와께 묻지 않은 채 화친 조약을 맺었습니다.",
+    "interpretations": "이 장은 판단에 앞서 여호와께 묻는 일과 이미 한 맹세를 지키는 일의 무게를 보여 줍니다.",
+    "keyVerses": [
+      {
+        "book": 6,
+        "chapter": 9,
+        "verseStart": 14,
+        "label": "여호수아 9:14",
+        "reason": "이스라엘이 여호와께 묻지 않고 기브온과 조약을 맺습니다."
+      }
+    ],
+    "sources": [
+      "여호수아 9:1–27"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "여리고와 아이의 소식을 들은 가나안 왕들은 이스라엘에 맞서려 했으나 기브온 주민은 화친을 꾀했습니다.",
+    "interpretations": "기브온과 그비라와 브에롯과 기럇여아림은 조약 뒤에 이웃 성읍으로 밝혀집니다.",
+    "sources": [
+      "여호수아 9:1–27"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "기브온의 속임수",
+        "description": "기브온 사람들이 낡은 물품으로 먼 나라에서 온 것처럼 꾸밉니다.",
+        "verseRef": "9:1–13"
+      },
+      {
+        "step": "조약과 진상 확인",
+        "description": "이스라엘이 맹세한 뒤 그들이 가까운 주민임을 알게 됩니다.",
+        "verseRef": "9:14–21"
+      },
+      {
+        "step": "기브온의 처지",
+        "description": "여호수아가 그들을 살리고 나무를 패며 물을 긷게 합니다.",
+        "verseRef": "9:22–27"
+      }
+    ],
+    "sources": [
+      "여호수아 9:1–27"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "기브온 주민",
+        "role": "이스라엘과 조약을 맺은 히위 사람들",
+        "relationships": "여호수아와 이스라엘 족장들에게 맹세를 받음",
+        "actionsInChapter": "먼 나라에서 왔다고 속인 뒤 살아남아 회중의 일을 맡습니다."
+      },
+      {
+        "name": "여호수아",
+        "role": "조약을 맺은 이스라엘 지도자",
+        "relationships": "이스라엘 회중 족장들과 함께 결정함",
+        "actionsInChapter": "기브온 사람들과 화친하고 속임수가 드러난 뒤에도 그들을 살립니다."
+      }
+    ],
+    "sources": [
+      "여호수아 9:1–27"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 6,
+        "chapter": 10,
+        "verseStart": 6,
+        "label": "여호수아 10:6",
+        "connectionType": "사건 연결",
+        "reason": "다음 장에서 기브온이 공격받자 여호수아에게 도움을 요청합니다."
+      }
+    ]
+  }
+}

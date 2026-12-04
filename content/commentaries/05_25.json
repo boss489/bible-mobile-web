@@ -1,0 +1,76 @@
+{
+  "book": 5,
+  "chapter": 25,
+  "summary": {
+    "reviewed": true,
+    "flow": "모세가 태형의 한계와 일하는 소의 먹을 권리를 정하고, 형사취수·공정한 저울추·아말렉에 대한 기억을 명합니다.",
+    "statedFacts": "태형은 사십 대를 넘기지 말아야 하며, 죽은 형제의 이름을 잇기 위한 규례와 공정한 저울추의 사용을 명합니다.",
+    "interpretations": "판결과 거래에서 사람의 존엄과 공정을 지키도록 하는 규례입니다.",
+    "keyVerses": [
+      {
+        "book": 5,
+        "chapter": 25,
+        "verseStart": 15,
+        "label": "신명기 25:15",
+        "reason": "온전하고 공정한 저울추와 되를 사용하라는 명령입니다."
+      }
+    ],
+    "sources": [
+      "신명기 25:1–19"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "가난한 사람의 권리를 다룬 뒤 판결과 가족의 이름, 공정한 거래를 규정합니다.",
+    "interpretations": "아말렉은 광야에서 피곤한 이스라엘의 뒤에 떨어진 약한 사람들을 공격했습니다.",
+    "sources": [
+      "신명기 25:1–19",
+      "신명기 1:1–5"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "태형·일하는 소·형사취수",
+        "description": "태형의 상한과 곡식 떠는 소의 먹을 권리, 형제의 이름을 잇는 법을 정합니다.",
+        "verseRef": "25:1–12"
+      },
+      {
+        "step": "공정한 거래와 아말렉 기억",
+        "description": "공정한 저울추를 쓰고 아말렉이 약한 이들을 공격한 일을 기억합니다.",
+        "verseRef": "25:13–19"
+      }
+    ],
+    "sources": [
+      "신명기 25:1–19"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "이스라엘에게 말씀을 전하는 지도자",
+        "relationships": "아론과 미리암의 형제",
+        "actionsInChapter": "모세가 태형의 한계와 일하는 소의 먹을 권리를 정하고, 형사취수·공정한 저울추·아말렉에 대한 기억을 명합니다."
+      }
+    ],
+    "sources": [
+      "신명기 25:1–19"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 2,
+        "chapter": 17,
+        "verseStart": 8,
+        "label": "출애굽기 17:8",
+        "connectionType": "주제 연결",
+        "reason": "아말렉이 광야에서 이스라엘을 공격한 일을 전합니다."
+      }
+    ]
+  }
+}

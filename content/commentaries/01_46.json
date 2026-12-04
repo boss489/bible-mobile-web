@@ -1,0 +1,89 @@
+{
+  "book": 1,
+  "chapter": 46,
+  "summary": {
+    "reviewed": true,
+    "flow": "야곱은 브엘세바에서 제사를 드리고 하나님께 애굽으로 내려가도 된다는 말씀을 듣습니다. 온 가족이 애굽으로 이주하고, 요셉은 고센에서 아버지를 만나 함께 웁니다. 요셉은 가족이 목축업을 한다고 바로에게 말하도록 준비시킵니다.",
+    "statedFacts": "하나님은 야곱과 함께 애굽으로 내려가고 다시 올라오게 하겠다고 약속하셨습니다. 본문은 애굽에 간 야곱 가족의 이름을 기록합니다.",
+    "interpretations": "가나안에서 애굽으로의 이동은 식량을 얻기 위한 이주이자 하나님이 야곱에게 동행을 약속하신 길입니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 46,
+        "verseStart": 4,
+        "label": "창세기 46:4",
+        "reason": "하나님이 애굽에서도 야곱과 함께하겠다고 약속하십니다."
+      }
+    ],
+    "sources": [
+      "창세기 46장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "45장에서 요셉은 야곱의 가족을 애굽으로 초청했습니다.",
+    "interpretations": "이주는 아브라함에게 말씀하신 후손의 타국 거주를 떠올리게 합니다.",
+    "sources": [
+      "창세기 46장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "브엘세바",
+        "description": "야곱이 제사를 드리고 하나님의 말씀을 들음"
+      },
+      {
+        "step": "가족 이주",
+        "description": "야곱의 가족이 애굽으로 내려감"
+      },
+      {
+        "step": "부자 재회",
+        "description": "요셉이 고센에서 야곱을 만남"
+      }
+    ],
+    "sources": [
+      "창세기 46장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "야곱",
+        "role": "이스라엘 가족의 아버지",
+        "relationships": "요셉과 다른 아들들의 아버지입니다.",
+        "actionsInChapter": "하나님의 말씀을 듣고 가족과 애굽으로 갔습니다."
+      },
+      {
+        "name": "요셉",
+        "role": "애굽의 통치자",
+        "relationships": "야곱의 아들입니다.",
+        "actionsInChapter": "고센에서 아버지를 만나 바로를 만날 준비를 했습니다."
+      },
+      {
+        "name": "유다",
+        "role": "야곱의 아들",
+        "relationships": "요셉의 형입니다.",
+        "actionsInChapter": "아버지보다 먼저 요셉에게 보내져 고센 길을 안내받았습니다."
+      }
+    ],
+    "sources": [
+      "창세기 46장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 1,
+        "chapter": 15,
+        "verseStart": 13,
+        "label": "창세기 15:13",
+        "connectionType": "타국 거주 약속",
+        "reason": "아브람의 후손이 타국에 살리라는 말씀이 나옵니다."
+      }
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "book": 2,
+  "chapter": 12,
+  "summary": {
+    "reviewed": true,
+    "flow": "하나님이 유월절 어린양과 무교절 규례를 주십니다. 밤에 애굽의 장자들이 죽자 바로가 백성을 내보내고, 이스라엘은 라암셋에서 숙곳으로 떠납니다.",
+    "statedFacts": "이스라엘 가정은 어린양의 피를 문설주와 인방에 바르고 그 밤에 고기를 먹었습니다.",
+    "interpretations": "유월절은 애굽에서 구원받은 밤을 후손에게 기억하게 하는 절기가 됩니다.",
+    "keyVerses": [
+      {
+        "book": 2,
+        "chapter": 12,
+        "verseStart": 27,
+        "label": "출애굽기 12:27",
+        "reason": "유월절의 의미를 자녀들에게 전할 말씀입니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 12장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "11장에서 모세는 마지막 재앙과 백성의 출발을 예고했습니다.",
+    "interpretations": "11장의 장자 재앙 예고가 실행되는 밤에 유월절이 시작됩니다. 이 장은 절기 규례와 실제 출발을 함께 기록합니다.",
+    "sources": [
+      "출애굽기 11장",
+      "출애굽기 12장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "유월절과 무교절 규례",
+        "description": "하나님이 어린양을 잡아 피를 문에 바르고 무교병을 먹도록 명하시며 후손에게 절기를 지키게 하십니다.",
+        "verseRef": "12:1-28"
+      },
+      {
+        "step": "장자 재앙과 출발",
+        "description": "장자 재앙이 내리자 바로가 백성을 떠나게 하고, 이스라엘은 라암셋에서 숙곳으로 나갑니다.",
+        "verseRef": "12:29-51"
+      }
+    ],
+    "sources": [
+      "출애굽기 12장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "유월절 규례를 전하는 인도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "장로들을 불러 유월절 명령을 전하고 백성을 애굽에서 이끕니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 12장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 2,
+        "chapter": 13,
+        "verseStart": 3,
+        "label": "출애굽기 13:3",
+        "connectionType": "사건·주제 연결",
+        "reason": "모세가 애굽에서 나온 날을 기억하고 무교절을 지키라고 명합니다."
+      }
+    ]
+  }
+}

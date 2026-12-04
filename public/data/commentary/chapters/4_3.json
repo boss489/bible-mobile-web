@@ -1,0 +1,86 @@
+{
+  "book": 4,
+  "chapter": 3,
+  "summary": {
+    "reviewed": true,
+    "flow": "아론의 아들들과 레위 세 가문의 임무를 정하고 레위인을 처음 태어난 자 대신 계수합니다.",
+    "statedFacts": "게르손, 고핫, 므라리 가문에 성막의 서로 다른 부분이 맡겨지고 초과한 장자 273명은 속전으로 대속합니다.",
+    "interpretations": "레위인의 봉사는 처음 태어난 자를 대신하는 구별된 직무로 제시됩니다.",
+    "keyVerses": [
+      {
+        "book": 4,
+        "chapter": 3,
+        "verseStart": 12,
+        "label": "민수기 3:12",
+        "reason": "레위인이 이스라엘의 처음 태어난 자를 대신하도록 선택된 이유를 밝힙니다."
+      }
+    ],
+    "sources": [
+      "민수기 3:1–51"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "레위인은 일반 군인 계수에서 제외되었고 이 장에서는 태어난 지 한 달 이상 된 남자로 계수됩니다.",
+    "interpretations": "레위인 세 가문의 위치와 직무는 성막 봉사를 가문별로 나누어 맡게 합니다.",
+    "sources": [
+      "민수기 3:1–51"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "제사장과 레위인",
+        "description": "아론의 아들들과 레위인의 봉사 관계를 정합니다.",
+        "verseRef": "3:1–13"
+      },
+      {
+        "step": "레위 가문별 계수",
+        "description": "게르손, 고핫, 므라리의 인원과 맡은 기구를 기록합니다.",
+        "verseRef": "3:14–39"
+      },
+      {
+        "step": "장자의 대속",
+        "description": "레위인보다 많은 장자의 속전을 거두어 제사장에게 줍니다.",
+        "verseRef": "3:40–51"
+      }
+    ],
+    "sources": [
+      "민수기 3:1–51"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "아론",
+        "role": "레위인이 섬기는 제사장",
+        "relationships": "모세의 형이며 엘르아살과 이다말의 아버지",
+        "actionsInChapter": "아들들과 함께 레위인의 봉사를 받습니다."
+      },
+      {
+        "name": "모세",
+        "role": "계수와 대속을 수행하는 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "레위인과 처음 태어난 자를 계수하고 속전을 전달합니다."
+      }
+    ],
+    "sources": [
+      "민수기 3:1–51"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 4,
+        "chapter": 4,
+        "verseStart": 1,
+        "label": "민수기 4:1",
+        "connectionType": "내용 연결",
+        "reason": "다음 장에서 레위 가문별 운반 임무를 더 자세히 정합니다."
+      }
+    ]
+  }
+}

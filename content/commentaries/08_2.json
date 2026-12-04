@@ -1,0 +1,40 @@
+{
+  "book": 8,
+  "chapter": 2,
+  "summary": {
+    "reviewed": true,
+    "flow": "룻이 이삭을 줍기 위해 나갔다가 보아스의 밭에 이릅니다. 보아스는 룻을 보호하고 먹을 것을 주며, 나오미는 보아스가 기업을 무를 친족 가운데 하나라고 알려 줍니다.",
+    "statedFacts": "룻은 보리 추수와 밀 추수가 끝나기까지 보아스의 소녀들과 함께 이삭을 주우며 나오미와 거주합니다.",
+    "interpretations": "보아스의 배려와 룻의 수고가 두 과부의 생활을 지탱합니다.",
+    "keyVerses": [{"book": 8, "chapter": 2, "verseStart": 20, "label": "룻기 2:20", "reason": "나오미가 보아스를 기업 무를 친족 가운데 하나로 밝힙니다."}],
+    "sources": ["룻기 2:1–23"]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "보아스는 나오미의 남편 엘리멜렉의 친족이며, 룻은 그의 밭에서 곡식 베는 사람들을 따라 이삭을 줍습니다.",
+    "interpretations": "보아스와의 만남은 1장에서 귀향한 룻과 나오미의 이야기에 새로운 전개를 마련합니다.",
+    "sources": ["룻기 1:22", "룻기 2:1–3"]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {"step": "이삭 줍기", "description": "룻이 보아스의 밭에서 이삭을 줍습니다.", "verseRef": "2:1–7"},
+      {"step": "보아스의 배려", "description": "보아스가 룻을 보호하고 먹을 것을 주며 이삭을 넉넉히 줍게 합니다.", "verseRef": "2:8–17"},
+      {"step": "나오미의 설명", "description": "나오미가 보아스의 친족 관계를 알리고 룻은 추수가 끝날 때까지 그의 밭에 머뭅니다.", "verseRef": "2:18–23"}
+    ],
+    "sources": ["룻기 2:1–23"]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {"name": "룻", "role": "이삭을 줍는 모압 여인", "relationships": "나오미의 며느리", "actionsInChapter": "보아스의 밭에서 이삭을 줍고 얻은 곡식과 음식을 나오미에게 가져갑니다."},
+      {"name": "보아스", "role": "룻을 돌본 밭의 주인", "relationships": "엘리멜렉의 친족이며 기업 무를 자 가운데 하나", "actionsInChapter": "일꾼들에게 룻을 보호하고 넉넉히 이삭을 줍게 하라고 명합니다."},
+      {"name": "나오미", "role": "룻의 시어머니", "relationships": "엘리멜렉의 아내이며 룻의 시어머니", "actionsInChapter": "룻에게 보아스가 가까운 친족이자 기업 무를 자 가운데 하나라고 알려 줍니다."}
+    ],
+    "sources": ["룻기 2:1–23"]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [{"book": 3, "chapter": 19, "verseStart": 9, "label": "레위기 19:9", "connectionType": "주제 연결", "reason": "추수 때 밭의 모퉁이와 이삭을 남기라는 명령이 룻의 이삭 줍기와 연결됩니다."}]
+  }
+}

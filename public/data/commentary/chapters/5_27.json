@@ -1,0 +1,76 @@
+{
+  "book": 5,
+  "chapter": 27,
+  "summary": {
+    "reviewed": true,
+    "flow": "모세가 요단을 건넌 뒤 에발 산에 율법을 기록하고 제단을 쌓으라 명하며, 두 산에 설 지파와 저주에 응답할 항목을 전합니다.",
+    "statedFacts": "그리심 산에는 축복을, 에발 산에는 저주를 위해 지파들이 서고, 레위 사람의 선언에 백성은 아멘으로 응답합니다.",
+    "interpretations": "땅에 들어간 공동체가 율법을 공개적으로 듣고 그 책임을 받아들이게 합니다.",
+    "keyVerses": [
+      {
+        "book": 5,
+        "chapter": 27,
+        "verseStart": 26,
+        "label": "신명기 27:26",
+        "reason": "율법의 모든 말씀을 실행해야 한다는 마지막 응답입니다."
+      }
+    ],
+    "sources": [
+      "신명기 27:1–26"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "땅에서 지킬 규례를 마친 뒤 요단을 건너 공개적으로 율법을 기록하고 선포할 절차를 정합니다.",
+    "interpretations": "그리심 산과 에발 산에 설 지파의 이름을 나누어 제시합니다.",
+    "sources": [
+      "신명기 27:1–26",
+      "신명기 1:1–5"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "에발 산의 돌과 제단",
+        "description": "요단을 건너 에발 산에 돌을 세우고 율법을 기록하며 제단을 쌓습니다.",
+        "verseRef": "27:1–10"
+      },
+      {
+        "step": "두 산의 지파와 저주 선언",
+        "description": "두 산의 지파를 정하고 저주 선언마다 백성이 아멘으로 응답합니다.",
+        "verseRef": "27:11–26"
+      }
+    ],
+    "sources": [
+      "신명기 27:1–26"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "이스라엘에게 말씀을 전하는 지도자",
+        "relationships": "아론과 미리암의 형제",
+        "actionsInChapter": "모세가 요단을 건넌 뒤 에발 산에 율법을 기록하고 제단을 쌓으라 명하며, 두 산에 설 지파와 저주에 응답할 항목을 전합니다."
+      }
+    ],
+    "sources": [
+      "신명기 27:1–26"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 5,
+        "chapter": 11,
+        "verseStart": 29,
+        "label": "신명기 11:29",
+        "connectionType": "주제 연결",
+        "reason": "그리심 산과 에발 산에서 복과 저주를 선포하라는 앞선 명령입니다."
+      }
+    ]
+  }
+}

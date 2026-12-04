@@ -1,0 +1,86 @@
+{
+  "book": 4,
+  "chapter": 5,
+  "summary": {
+    "reviewed": true,
+    "flow": "진영의 정결, 죄의 배상, 부부 사이의 의심을 다루는 규례가 주어집니다.",
+    "statedFacts": "죄를 자복한 사람은 피해를 갚고 오분의 일을 더해야 하며, 의심받는 여인은 제사장 앞에서 정해진 절차를 따릅니다.",
+    "interpretations": "진영의 거룩함과 피해 회복을 위해 공동체의 관계를 규율합니다.",
+    "keyVerses": [
+      {
+        "book": 4,
+        "chapter": 5,
+        "verseStart": 7,
+        "label": "민수기 5:7",
+        "reason": "죄의 자복과 배상 및 오분의 일 추가를 명합니다."
+      }
+    ],
+    "sources": [
+      "민수기 5:1–31"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "성막을 중심에 둔 진영에서 부정한 사람을 진영 밖으로 내보내라는 명령으로 시작합니다.",
+    "interpretations": "진영의 정결과 죄의 배상은 이웃과 공동체 앞의 책임을 함께 다룹니다.",
+    "sources": [
+      "민수기 5:1–31"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "진영의 정결",
+        "description": "부정한 사람을 진영 밖으로 내보냅니다.",
+        "verseRef": "5:1–4"
+      },
+      {
+        "step": "죄의 배상",
+        "description": "자복한 죄의 값을 피해자에게 갚도록 합니다.",
+        "verseRef": "5:5–10"
+      },
+      {
+        "step": "의심의 규례",
+        "description": "제사장이 부부 사이의 의심을 다루는 절차를 집행합니다.",
+        "verseRef": "5:11–31"
+      }
+    ],
+    "sources": [
+      "민수기 5:1–31"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "규례를 전달받는 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "이스라엘 자손에게 진영과 배상 규례를 전합니다."
+      },
+      {
+        "name": "제사장",
+        "role": "의심의 절차를 집행하는 사람",
+        "relationships": "아론 계열의 제사장",
+        "actionsInChapter": "여인을 여호와 앞에 세우고 규례를 집행합니다."
+      }
+    ],
+    "sources": [
+      "민수기 5:1–31"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 4,
+        "chapter": 6,
+        "verseStart": 2,
+        "label": "민수기 6:2",
+        "connectionType": "내용 연결",
+        "reason": "다음 장은 스스로 몸을 구별하는 나실인 서원을 다룹니다."
+      }
+    ]
+  }
+}

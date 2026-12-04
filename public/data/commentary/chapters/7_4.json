@@ -1,0 +1,92 @@
+{
+  "book": 7,
+  "chapter": 4,
+  "summary": {
+    "reviewed": true,
+    "flow": "이스라엘이 야빈의 군대 장관 시스라에게 압제받자 드보라가 바락을 부릅니다. 바락의 군대가 승리하고 야엘이 시스라를 죽입니다.",
+    "statedFacts": "야빈은 철 병거 구백 대로 이십 년간 이스라엘을 학대했고, 바락은 납달리와 스불론 사람을 모았습니다.",
+    "interpretations": "여호와의 구원이 바락의 전투와 야엘의 행동을 통해 이루어집니다.",
+    "keyVerses": [
+      {
+        "book": 7,
+        "chapter": 4,
+        "verseStart": 9,
+        "label": "사사기 4:9",
+        "reason": "시스라가 여인의 손에 넘겨질 것이라는 드보라의 말을 기록합니다."
+      }
+    ],
+    "sources": [
+      "사사기 4:1–24"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "에훗이 죽은 뒤 다시 악을 행한 백성이 하솔 왕 야빈의 압제를 받습니다.",
+    "interpretations": "에훗 사후의 배교와 압제가 드보라와 바락을 통한 구원의 배경입니다.",
+    "sources": [
+      "사사기 4:1–24"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "압제와 드보라의 명령",
+        "description": "드보라가 바락을 불러 시스라와 싸우도록 합니다.",
+        "verseRef": "4:1–10"
+      },
+      {
+        "step": "기손 강 전투",
+        "description": "바락의 군대 앞에서 시스라의 군대가 무너집니다.",
+        "verseRef": "4:11–16"
+      },
+      {
+        "step": "야엘과 시스라",
+        "description": "도망한 시스라를 야엘이 죽이고 야빈의 세력이 꺾입니다.",
+        "verseRef": "4:17–24"
+      }
+    ],
+    "sources": [
+      "사사기 4:1–24"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "드보라",
+        "role": "이스라엘의 사사이자 선지자",
+        "relationships": "이스라엘을 재판하는 지도자",
+        "actionsInChapter": "바락을 불러 명령을 전하고 그와 함께 전쟁터로 갑니다."
+      },
+      {
+        "name": "바락",
+        "role": "이스라엘 군대를 이끈 사람",
+        "relationships": "아비노암의 아들",
+        "actionsInChapter": "납달리와 스불론 사람을 모아 시스라의 군대와 싸웁니다."
+      },
+      {
+        "name": "야엘",
+        "role": "시스라를 죽인 사람",
+        "relationships": "겐 사람 헤벨의 아내",
+        "actionsInChapter": "장막에 숨은 시스라를 말뚝으로 죽입니다."
+      }
+    ],
+    "sources": [
+      "사사기 4:1–24"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 7,
+        "chapter": 5,
+        "verseStart": 1,
+        "label": "사사기 5:1",
+        "connectionType": "내용 연결",
+        "reason": "다음 장에서 드보라와 바락이 이 승리를 노래합니다."
+      }
+    ]
+  }
+}

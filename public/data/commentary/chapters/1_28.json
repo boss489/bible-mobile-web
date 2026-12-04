@@ -1,0 +1,89 @@
+{
+  "book": 1,
+  "chapter": 28,
+  "summary": {
+    "reviewed": true,
+    "flow": "이삭은 야곱을 밧단아람으로 보내며 축복합니다. 길에서 야곱은 하늘에 닿은 사닥다리와 하나님의 약속을 꿈으로 보고 그곳을 벧엘이라 이름 짓습니다. 에서는 이스마엘의 딸을 아내로 맞습니다.",
+    "statedFacts": "야곱은 돌을 베고 자다가 꿈을 꾸었습니다. 하나님은 그에게 땅과 자손과 함께하심을 약속하셨습니다.",
+    "interpretations": "집을 떠나는 야곱에게 하나님은 아브라함과 이삭의 약속을 직접 이어 주십니다. 벧엘은 야곱이 그 약속에 응답한 장소가 됩니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 28,
+        "verseStart": 15,
+        "label": "창세기 28:15",
+        "reason": "하나님이 야곱과 함께하며 돌아오게 하겠다고 약속하십니다."
+      }
+    ],
+    "sources": [
+      "창세기 28장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "27장에서 에서가 야곱에게 분노하여 야곱은 집을 떠나게 되었습니다.",
+    "interpretations": "떠나는 길에서 받은 약속은 야곱의 긴 타향 생활을 여는 장면입니다.",
+    "sources": [
+      "창세기 28장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "야곱의 출발",
+        "description": "이삭이 야곱을 밧단아람으로 보냄"
+      },
+      {
+        "step": "벧엘의 꿈",
+        "description": "야곱이 하나님의 약속을 들음"
+      },
+      {
+        "step": "기둥과 서원",
+        "description": "야곱이 돌을 세우고 서원함"
+      }
+    ],
+    "sources": [
+      "창세기 28장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "야곱",
+        "role": "이삭의 아들",
+        "relationships": "에서의 동생이며 라반의 집으로 향합니다.",
+        "actionsInChapter": "벧엘에서 꿈을 보고 하나님께 서원했습니다."
+      },
+      {
+        "name": "이삭",
+        "role": "야곱의 아버지",
+        "relationships": "리브가의 남편입니다.",
+        "actionsInChapter": "야곱을 축복하여 밧단아람으로 보냈습니다."
+      },
+      {
+        "name": "에서",
+        "role": "야곱의 형",
+        "relationships": "이삭과 리브가의 아들입니다.",
+        "actionsInChapter": "이스마엘의 딸을 아내로 맞았습니다."
+      }
+    ],
+    "sources": [
+      "창세기 28장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 43,
+        "chapter": 1,
+        "verseStart": 51,
+        "label": "요한복음 1:51",
+        "connectionType": "하늘과 땅",
+        "reason": "예수께서 야곱의 사닥다리를 떠올리게 하는 말씀을 하십니다."
+      }
+    ]
+  }
+}

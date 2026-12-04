@@ -1,0 +1,88 @@
+{
+  "book": 5,
+  "chapter": 10,
+  "summary": {
+    "reviewed": true,
+    "flow": "모세가 다시 받은 돌판과 레위 지파의 직무를 회고하고, 여호와를 경외하며 나그네를 사랑하라고 권합니다.",
+    "statedFacts": "새 돌판을 궤에 두었고, 레위 지파는 언약궤를 메고 여호와 앞에 서는 일을 맡았습니다.",
+    "interpretations": "마음의 할례와 나그네 사랑은 여호와를 경외하는 삶이 내면과 이웃 관계에 미쳐야 함을 말합니다.",
+    "keyVerses": [
+      {
+        "book": 5,
+        "chapter": 10,
+        "verseStart": 16,
+        "label": "신명기 10:16",
+        "reason": "마음에 할례를 행하고 목을 곧게 하지 말라는 요청입니다."
+      }
+    ],
+    "sources": [
+      "신명기 10:1–22"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "금송아지 뒤에 깨진 돌판을 대신할 새 돌판을 받고 여정이 계속됩니다.",
+    "interpretations": "레위 지파의 직무와 땅의 기업이 없다는 설명이 여호와를 경외하라는 권면 앞에 놓입니다.",
+    "sources": [
+      "신명기 10:1–22",
+      "신명기 1:1–5"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "새 돌판과 레위 지파의 직무",
+        "description": "모세가 새 돌판을 궤에 두고 레위 지파가 구별된 일을 회고합니다.",
+        "verseRef": "10:1–11"
+      },
+      {
+        "step": "경외와 정의 및 나그네 사랑",
+        "description": "여호와를 경외하며 정의를 행하고 나그네를 사랑하라고 명합니다.",
+        "verseRef": "10:12–22"
+      }
+    ],
+    "sources": [
+      "신명기 10:1–22"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "이스라엘에게 말씀을 전하는 지도자",
+        "relationships": "아론과 미리암의 형제",
+        "actionsInChapter": "모세가 다시 받은 돌판과 레위 지파의 직무를 회고하고, 여호와를 경외하며 나그네를 사랑하라고 권합니다."
+      },
+      {
+        "name": "아론",
+        "role": "제사장",
+        "relationships": "모세의 형",
+        "actionsInChapter": "모세라에서 죽었다고 회고됩니다."
+      },
+      {
+        "name": "엘르아살",
+        "role": "아론의 뒤를 이은 제사장",
+        "relationships": "아론의 아들",
+        "actionsInChapter": "아버지를 이어 제사장 직분을 받습니다."
+      }
+    ],
+    "sources": [
+      "신명기 10:1–22"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 5,
+        "chapter": 24,
+        "verseStart": 17,
+        "label": "신명기 24:17",
+        "connectionType": "주제 연결",
+        "reason": "객과 고아의 송사를 억울하게 하지 말라는 규례로 이어집니다."
+      }
+    ]
+  }
+}

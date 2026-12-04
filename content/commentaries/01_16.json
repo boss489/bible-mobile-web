@@ -1,0 +1,89 @@
+{
+  "book": 1,
+  "chapter": 16,
+  "summary": {
+    "reviewed": true,
+    "flow": "자녀를 얻지 못한 사래가 여종 하갈을 아브람에게 주고, 하갈이 임신한 뒤 두 여자 사이에 갈등이 생깁니다. 하갈은 광야로 도망하지만 하나님의 사자를 만나 돌아가라는 말과 아들 이스마엘에 대한 약속을 듣습니다.",
+    "statedFacts": "사래는 하갈을 학대했고 하갈은 도망했습니다. 하나님의 사자는 하갈에게 아들의 이름을 이스마엘이라 하라고 했습니다.",
+    "interpretations": "사람이 약속의 성취를 앞당기려는 선택은 가정 안에 갈등을 낳습니다. 하나님은 광야의 하갈을 찾아가 그의 고통을 들으십니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 16,
+        "verseStart": 13,
+        "label": "창세기 16:13",
+        "reason": "하갈이 자신을 살피시는 하나님을 고백합니다."
+      }
+    ],
+    "sources": [
+      "창세기 16장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "하나님은 아브람에게 후손을 약속하셨지만 사래는 아직 아이를 낳지 못했습니다.",
+    "interpretations": "고대 가정에서 여종의 출산을 통해 자녀를 얻으려는 선택이 이 장의 갈등을 시작합니다.",
+    "sources": [
+      "창세기 16장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "하갈의 임신",
+        "description": "사래가 하갈을 아브람에게 주고 하갈이 임신함"
+      },
+      {
+        "step": "광야로 도망",
+        "description": "사래의 학대를 피해 하갈이 떠남"
+      },
+      {
+        "step": "하나님의 사자",
+        "description": "하갈에게 돌아가라 하고 이스마엘의 출생을 알림"
+      }
+    ],
+    "sources": [
+      "창세기 16장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "사래",
+        "role": "아브람의 아내",
+        "relationships": "아브람의 아내이며 하갈의 주인입니다.",
+        "actionsInChapter": "하갈을 아브람에게 주고 갈등 뒤 하갈을 학대했습니다."
+      },
+      {
+        "name": "하갈",
+        "role": "사래의 여종",
+        "relationships": "사래의 여종이며 이스마엘의 어머니입니다.",
+        "actionsInChapter": "도망 중 하나님의 사자를 만나 이스마엘을 낳았습니다."
+      },
+      {
+        "name": "아브람",
+        "role": "사래의 남편",
+        "relationships": "사래의 남편이며 이스마엘의 아버지입니다.",
+        "actionsInChapter": "하갈에게서 이스마엘을 낳았습니다."
+      }
+    ],
+    "sources": [
+      "창세기 16장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 1,
+        "chapter": 21,
+        "verseStart": 9,
+        "label": "창세기 21:9",
+        "connectionType": "하갈과 이스마엘",
+        "reason": "하갈과 이스마엘이 다시 광야에서 하나님의 돌보심을 경험합니다."
+      }
+    ]
+  }
+}

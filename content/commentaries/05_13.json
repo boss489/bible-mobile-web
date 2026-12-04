@@ -1,0 +1,76 @@
+{
+  "book": 5,
+  "chapter": 13,
+  "summary": {
+    "reviewed": true,
+    "flow": "모세가 다른 신을 따르게 하는 선지자와 친족의 유혹을 거절하고, 한 성읍이 우상 숭배에 빠졌다는 소문은 자세히 조사하라고 명합니다.",
+    "statedFacts": "이적이 이루어져도 다른 신을 섬기자고 하면 따르지 말아야 하며, 성읍에 대한 소문은 사실 여부를 확인해야 합니다.",
+    "interpretations": "특별한 표징이나 가까운 관계도 언약의 충성을 대신할 수 없음을 가르칩니다.",
+    "keyVerses": [
+      {
+        "book": 5,
+        "chapter": 13,
+        "verseStart": 4,
+        "label": "신명기 13:4",
+        "reason": "여호와를 따르고 그의 명령을 지키라는 중심 권면입니다."
+      }
+    ],
+    "sources": [
+      "신명기 13:1–18"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "앞 장에서 가나안의 예배 방식을 따르지 말라고 한 경고가 이 장에서 유혹의 사례로 구체화됩니다.",
+    "interpretations": "선지자·가족·성읍 주민 누구든 다른 신을 섬기게 하면 사실을 분별해야 합니다.",
+    "sources": [
+      "신명기 13:1–18",
+      "신명기 1:1–5"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "선지자와 가족의 유혹 경계",
+        "description": "이적을 보이는 선지자와 가까운 가족의 우상 숭배 유혹을 거절합니다.",
+        "verseRef": "13:1–11"
+      },
+      {
+        "step": "우상 숭배 성읍의 조사와 처분",
+        "description": "한 성읍의 우상 숭배 소문을 조사해 확실할 때 처리하게 합니다.",
+        "verseRef": "13:12–18"
+      }
+    ],
+    "sources": [
+      "신명기 13:1–18"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "이스라엘에게 말씀을 전하는 지도자",
+        "relationships": "아론과 미리암의 형제",
+        "actionsInChapter": "모세가 다른 신을 따르게 하는 선지자와 친족의 유혹을 거절하고, 한 성읍이 우상 숭배에 빠졌다는 소문은 자세히 조사하라고 명합니다."
+      }
+    ],
+    "sources": [
+      "신명기 13:1–18"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 5,
+        "chapter": 18,
+        "verseStart": 20,
+        "label": "신명기 18:20",
+        "connectionType": "주제 연결",
+        "reason": "여호와의 이름을 빌려 거짓말하는 선지자를 경계합니다."
+      }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "book": 4,
+  "chapter": 9,
+  "summary": {
+    "reviewed": true,
+    "flow": "시내 광야에서 유월절을 지키고 시체 때문에 부정한 사람을 위한 다음 달 규례가 정해집니다. 구름이 진영의 이동을 이끕니다.",
+    "statedFacts": "부정하거나 먼 길에 있는 사람은 둘째 달 열넷째 날 유월절을 지킬 수 있고, 구름이 떠오를 때 백성이 행진합니다.",
+    "interpretations": "절기를 지키는 일과 이동하는 일 모두 여호와의 명령을 따라 이루어집니다.",
+    "keyVerses": [
+      {
+        "book": 4,
+        "chapter": 9,
+        "verseStart": 23,
+        "label": "민수기 9:23",
+        "reason": "구름의 움직임에 따라 진을 치고 행진한 원칙을 요약합니다."
+      }
+    ],
+    "sources": [
+      "민수기 9:1–23"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "이 장의 유월절 명령은 출애굽 뒤 둘째 해 첫째 달에 주어졌고, 뒤의 계수와 행진보다 앞선 시기를 기록합니다.",
+    "interpretations": "정결 문제로 절기를 놓친 사람에게도 정해진 시기에 유월절을 지킬 길이 마련됩니다.",
+    "sources": [
+      "민수기 9:1–23"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "유월절 준수",
+        "description": "백성이 정한 날에 유월절을 지킵니다.",
+        "verseRef": "9:1–5"
+      },
+      {
+        "step": "다음 달 유월절",
+        "description": "부정하거나 여행 중인 사람을 위한 규례를 정합니다.",
+        "verseRef": "9:6–14"
+      },
+      {
+        "step": "구름의 인도",
+        "description": "구름이 머물면 진을 치고 떠오르면 행진합니다.",
+        "verseRef": "9:15–23"
+      }
+    ],
+    "sources": [
+      "민수기 9:1–23"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "유월절 문의를 여호와께 아뢰는 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "부정한 사람의 사정을 듣고 명령을 기다립니다."
+      },
+      {
+        "name": "아론",
+        "role": "문의받는 제사장",
+        "relationships": "모세의 형",
+        "actionsInChapter": "유월절을 지키지 못한 사람들을 모세와 함께 맞습니다."
+      }
+    ],
+    "sources": [
+      "민수기 9:1–23"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 4,
+        "chapter": 10,
+        "verseStart": 11,
+        "label": "민수기 10:11",
+        "connectionType": "내용 연결",
+        "reason": "다음 장에서 구름이 떠오르며 실제 행진이 시작됩니다."
+      }
+    ]
+  }
+}

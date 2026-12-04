@@ -1,0 +1,86 @@
+{
+  "book": 7,
+  "chapter": 2,
+  "summary": {
+    "reviewed": true,
+    "flow": "여호와의 사자가 보김에서 남겨 둔 주민과 우상에 관해 경고합니다. 여호수아 세대 이후 백성이 여호와를 떠나고 사사들의 시대가 시작됩니다.",
+    "statedFacts": "새 세대는 여호와를 알지 못하고 바알과 아스다롯을 섬겼습니다. 여호와께서는 사사들을 세워 압제에서 구원하셨습니다.",
+    "interpretations": "우상 숭배, 압제, 사사의 구원, 다시 돌아서는 일이 반복되는 사사기 흐름을 설명합니다.",
+    "keyVerses": [
+      {
+        "book": 7,
+        "chapter": 2,
+        "verseStart": 18,
+        "label": "사사기 2:18",
+        "reason": "여호와께서 사사를 세우실 때 백성을 구원하신 까닭을 밝힙니다."
+      }
+    ],
+    "sources": [
+      "사사기 2:1–23"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "여호수아 때의 기업 분배와 그의 죽음을 돌아본 뒤 다음 세대의 행실을 설명합니다.",
+    "interpretations": "여호수아 시대를 되돌아본 뒤 새로운 세대의 우상 숭배와 사사의 필요성을 설명합니다.",
+    "sources": [
+      "사사기 2:1–23"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "보김의 경고",
+        "description": "여호와의 사자가 남겨 둔 주민과 그들의 신이 올무가 될 것을 알립니다.",
+        "verseRef": "2:1–5"
+      },
+      {
+        "step": "여호수아 세대",
+        "description": "기업을 받은 세대와 여호수아의 죽음 및 다음 세대를 기록합니다.",
+        "verseRef": "2:6–10"
+      },
+      {
+        "step": "사사의 시대",
+        "description": "백성의 배교와 압제 및 사사를 통한 구원의 반복을 설명합니다.",
+        "verseRef": "2:11–23"
+      }
+    ],
+    "sources": [
+      "사사기 2:1–23"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "여호수아",
+        "role": "기업을 분배한 이전 지도자",
+        "relationships": "눈의 아들",
+        "actionsInChapter": "백성을 각자의 기업으로 보내고 죽은 뒤 장사됩니다."
+      },
+      {
+        "name": "이스라엘 자손",
+        "role": "사사들의 구원을 경험하는 백성",
+        "relationships": "여호와께서 애굽에서 인도해 낸 공동체",
+        "actionsInChapter": "다른 신을 섬기고 압제 가운데 부르짖습니다."
+      }
+    ],
+    "sources": [
+      "사사기 2:1–23"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 7,
+        "chapter": 1,
+        "verseStart": 27,
+        "label": "사사기 1:27",
+        "connectionType": "내용 연결",
+        "reason": "앞 장의 남겨진 주민에 관한 기록이 보김의 경고와 이어집니다."
+      }
+    ]
+  }
+}

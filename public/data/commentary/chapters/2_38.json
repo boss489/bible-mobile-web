@@ -1,0 +1,76 @@
+{
+  "book": 2,
+  "chapter": 38,
+  "summary": {
+    "reviewed": true,
+    "flow": "기술자들이 번제단과 물두멍, 성막 뜰을 만들고 성막 건축에 쓰인 금과 은과 놋의 양을 기록합니다.",
+    "statedFacts": "물두멍은 회막 문에서 수종 드는 여인들의 거울로 만들었습니다.",
+    "interpretations": "성막 바깥 기물과 재료의 계수는 백성이 드린 자원이 예배 장소에 쓰인 과정을 보여 줍니다.",
+    "keyVerses": [
+      {
+        "book": 2,
+        "chapter": 38,
+        "verseStart": 8,
+        "label": "출애굽기 38:8",
+        "reason": "여인들의 거울이 성막의 물두멍을 만드는 데 쓰였습니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 38장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "37장에서 증거궤와 상, 등잔대, 분향단이 제작되었습니다.",
+    "interpretations": "성막 안쪽 기물이 완성된 뒤 바깥뜰의 제단과 물두멍을 만듭니다. 제작에 사용된 재료의 수량도 정리됩니다.",
+    "sources": [
+      "출애굽기 37장",
+      "출애굽기 38장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "번제단과 물두멍, 뜰",
+        "description": "번제단과 물두멍을 만들고 성막 뜰의 포장과 기둥, 출입문을 세웁니다.",
+        "verseRef": "38:1-20"
+      },
+      {
+        "step": "건축 재료의 계수",
+        "description": "이다말의 감독 아래 성막에 사용된 금과 은과 놋을 계수하고 용도를 기록합니다.",
+        "verseRef": "38:21-31"
+      }
+    ],
+    "sources": [
+      "출애굽기 38장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "브살렐",
+        "role": "성막 제작 책임자",
+        "relationships": "유다 지파 훌의 손자이며 우리의 아들",
+        "actionsInChapter": "모세가 받은 명령에 따라 성막의 바깥 기물 제작을 감독합니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 38장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 2,
+        "chapter": 27,
+        "verseStart": 1,
+        "label": "출애굽기 27:1",
+        "connectionType": "사건·주제 연결",
+        "reason": "번제단과 뜰에 관한 명령이 38장에서 실행됩니다."
+      }
+    ]
+  }
+}

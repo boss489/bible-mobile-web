@@ -1,0 +1,92 @@
+{
+  "book": 7,
+  "chapter": 5,
+  "summary": {
+    "reviewed": true,
+    "flow": "드보라와 바락이 여호와의 구원과 전투에 참여한 지파들을 노래합니다. 야엘의 행동과 시스라의 패배를 기리고 땅의 평온으로 마칩니다.",
+    "statedFacts": "노래는 기손 강의 전투, 야엘의 행동, 시스라의 어머니가 기다리는 장면을 담고 있습니다.",
+    "interpretations": "승리의 노래는 자원하여 나선 사람들과 여호와의 구원을 기억하게 합니다.",
+    "keyVerses": [
+      {
+        "book": 7,
+        "chapter": 5,
+        "verseStart": 31,
+        "label": "사사기 5:31",
+        "reason": "여호와의 원수와 주를 사랑하는 자의 결말을 노래하고 사십 년의 평온을 기록합니다."
+      }
+    ],
+    "sources": [
+      "사사기 5:1–31"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "앞 장의 야빈과 시스라에 대한 승리 직후 드보라와 바락이 함께 부르는 노래입니다.",
+    "interpretations": "앞 장의 전투를 노래로 되새기며 전쟁에 참여한 지파의 역할을 드러냅니다.",
+    "sources": [
+      "사사기 5:1–31"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "여호와를 찬송",
+        "description": "드보라와 바락이 구원의 일을 노래합니다.",
+        "verseRef": "5:1–12"
+      },
+      {
+        "step": "전투 참여와 기손 강",
+        "description": "참여한 지파와 싸움에 나서지 않은 지파를 노래합니다.",
+        "verseRef": "5:13–23"
+      },
+      {
+        "step": "야엘과 시스라",
+        "description": "야엘의 행동과 시스라 어머니의 기다림을 노래합니다.",
+        "verseRef": "5:24–31"
+      }
+    ],
+    "sources": [
+      "사사기 5:1–31"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "드보라",
+        "role": "승리의 노래를 부른 선지자",
+        "relationships": "바락과 함께 노래한 지도자",
+        "actionsInChapter": "여호와의 구원과 참여한 지파들을 노래합니다."
+      },
+      {
+        "name": "바락",
+        "role": "승리의 노래를 부른 군대 지도자",
+        "relationships": "아비노암의 아들",
+        "actionsInChapter": "드보라와 함께 전투의 결과를 노래합니다."
+      },
+      {
+        "name": "야엘",
+        "role": "노래에서 칭송받는 사람",
+        "relationships": "겐 사람 헤벨의 아내",
+        "actionsInChapter": "시스라를 죽인 일이 노래에 담깁니다."
+      }
+    ],
+    "sources": [
+      "사사기 5:1–31"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 7,
+        "chapter": 4,
+        "verseStart": 21,
+        "label": "사사기 4:21",
+        "connectionType": "내용 연결",
+        "reason": "앞 장에서 야엘이 시스라를 죽인 사건을 노래로 다시 전합니다."
+      }
+    ]
+  }
+}

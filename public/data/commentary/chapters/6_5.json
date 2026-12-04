@@ -1,0 +1,86 @@
+{
+  "book": 6,
+  "chapter": 5,
+  "summary": {
+    "reviewed": true,
+    "flow": "이스라엘이 길갈에서 할례와 유월절을 지키고 가나안 땅의 소산을 먹자 만나가 그칩니다. 여호수아는 여리고 근처에서 여호와의 군대 대장을 만납니다.",
+    "statedFacts": "광야에서 태어난 남자들이 길갈에서 할례를 받았고 유월절 다음에 그 땅의 소산을 먹었습니다.",
+    "interpretations": "가나안 입성 뒤의 할례와 유월절은 이스라엘이 여호와의 백성으로 새 땅에서 삶을 시작함을 드러냅니다.",
+    "keyVerses": [
+      {
+        "book": 6,
+        "chapter": 5,
+        "verseStart": 12,
+        "label": "여호수아 5:12",
+        "reason": "이스라엘이 가나안의 소산을 먹은 뒤 만나가 그쳤음을 기록합니다."
+      }
+    ],
+    "sources": [
+      "여호수아 5:1–15"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "요단을 건넌 이스라엘은 여리고 동쪽 길갈에 진을 쳤습니다.",
+    "interpretations": "만나가 그친 일은 광야의 양식에서 가나안 땅의 소산으로 생활이 바뀐 전환점입니다.",
+    "sources": [
+      "여호수아 5:1–15"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "길갈의 할례",
+        "description": "여호수아가 광야에서 태어난 이스라엘 남자들에게 할례를 행합니다.",
+        "verseRef": "5:1–9"
+      },
+      {
+        "step": "유월절과 땅의 소산",
+        "description": "이스라엘이 유월절을 지키고 소산을 먹자 만나가 그칩니다.",
+        "verseRef": "5:10–12"
+      },
+      {
+        "step": "여호와의 군대 대장",
+        "description": "여호수아가 칼을 든 군대 대장을 만나 신을 벗습니다.",
+        "verseRef": "5:13–15"
+      }
+    ],
+    "sources": [
+      "여호수아 5:1–15"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "여호수아",
+        "role": "이스라엘을 이끄는 지도자",
+        "relationships": "눈의 아들이며 모세의 후계자",
+        "actionsInChapter": "할례를 행하고 여호와의 군대 대장 앞에서 엎드립니다."
+      },
+      {
+        "name": "여호와의 군대 대장",
+        "role": "여리고 가까이 나타난 인물",
+        "relationships": "여호수아에게 자신을 여호와의 군대 대장이라고 밝힘",
+        "actionsInChapter": "여호수아에게 선 곳이 거룩하니 신을 벗으라고 말합니다."
+      }
+    ],
+    "sources": [
+      "여호수아 5:1–15"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 6,
+        "chapter": 6,
+        "verseStart": 2,
+        "label": "여호수아 6:2",
+        "connectionType": "사건 연결",
+        "reason": "이어지는 여리고 전투에서 여호와께서 성을 넘겨주시겠다고 말씀하십니다."
+      }
+    ]
+  }
+}

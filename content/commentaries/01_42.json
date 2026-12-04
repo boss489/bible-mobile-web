@@ -1,0 +1,89 @@
+{
+  "book": 1,
+  "chapter": 42,
+  "summary": {
+    "reviewed": true,
+    "flow": "가나안에 흉년이 들자 야곱은 베냐민을 제외한 아들들을 애굽으로 보냅니다. 요셉은 형들을 알아보지만 그들은 알아보지 못합니다. 요셉은 시므온을 붙잡아 두고 베냐민을 데려오라 하며 곡식 값을 돌려보냅니다.",
+    "statedFacts": "요셉의 형들은 그에게 절했습니다. 형들은 요셉을 판 죄를 떠올렸고, 야곱은 베냐민을 보내기를 거절했습니다.",
+    "interpretations": "형들이 요셉 앞에 절하는 장면은 오래전 그의 꿈과 맞닿습니다. 요셉은 형들의 상태를 살피며 베냐민을 데려오게 합니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 42,
+        "verseStart": 6,
+        "label": "창세기 42:6",
+        "reason": "형들이 애굽을 다스리는 요셉 앞에 절하는 장면입니다."
+      }
+    ],
+    "sources": [
+      "창세기 42장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "41장에서 흉년이 시작되어 여러 나라가 애굽으로 곡식을 사러 왔습니다.",
+    "interpretations": "가나안의 식량 부족이 요셉과 형제들의 재회를 이끕니다.",
+    "sources": [
+      "창세기 42장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "첫 방문",
+        "description": "열 형제가 애굽으로 가서 요셉에게 절함"
+      },
+      {
+        "step": "시험",
+        "description": "요셉이 베냐민을 데려오라 하고 시므온을 붙잡음"
+      },
+      {
+        "step": "귀환",
+        "description": "형들이 곡식과 돌려받은 돈을 가지고 야곱에게 감"
+      }
+    ],
+    "sources": [
+      "창세기 42장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "요셉",
+        "role": "애굽의 통치자",
+        "relationships": "야곱의 아들이며 방문한 형들의 동생입니다.",
+        "actionsInChapter": "형들을 알아보고 베냐민을 데려오게 했습니다."
+      },
+      {
+        "name": "시므온",
+        "role": "요셉의 형",
+        "relationships": "야곱의 아들입니다.",
+        "actionsInChapter": "다른 형들이 돌아가는 동안 애굽에 붙잡혀 있었습니다."
+      },
+      {
+        "name": "야곱",
+        "role": "형제들의 아버지",
+        "relationships": "요셉과 베냐민의 아버지입니다.",
+        "actionsInChapter": "베냐민을 애굽으로 보내기를 거절했습니다."
+      }
+    ],
+    "sources": [
+      "창세기 42장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 1,
+        "chapter": 37,
+        "verseStart": 5,
+        "label": "창세기 37:5",
+        "connectionType": "요셉의 꿈",
+        "reason": "형들이 요셉에게 절하리라는 꿈이 처음 등장합니다."
+      }
+    ]
+  }
+}

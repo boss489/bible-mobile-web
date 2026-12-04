@@ -1,0 +1,81 @@
+{
+  "book": 3,
+  "chapter": 20,
+  "summary": {
+    "reviewed": true,
+    "flow": "몰렉 숭배와 신접한 자를 따르는 일, 부모 저주와 금지된 성적 관계에 대한 형벌을 정하십니다. 백성은 땅의 옛 풍속을 따르지 말고 정한 것과 부정한 것을 구별하여 여호와께 속한 거룩한 백성이 되어야 합니다.",
+    "statedFacts": "몰렉에게 자녀를 주는 사람을 공동체가 돌로 치며, 여러 금지된 행위에 각각의 형벌을 규정합니다.",
+    "interpretations": "거룩을 해치는 행동에 대한 경고는 공동체가 하나님께 속한 백성으로 살아야 할 책임을 강조합니다.",
+    "keyVerses": [
+      {
+        "book": 3,
+        "chapter": 20,
+        "verseStart": 26,
+        "label": "레위기 20:26",
+        "reason": "거룩한 백성으로 구별되는 이유를 보여 줍니다."
+      }
+    ],
+    "sources": [
+      "레위기 20:1–27"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "18장의 금지 규례가 여기에서는 형벌과 공동체의 책임으로 이어집니다.",
+    "interpretations": "가나안 땅에서 이전 주민의 풍속을 따르지 말라는 경고가 되풀이됩니다.",
+    "sources": [
+      "레위기 20:1–27"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "우상 숭배와 가족",
+        "description": "몰렉 숭배, 신접한 자, 부모를 저주하는 일의 형벌을 정합니다.",
+        "verseRef": "20:1–9"
+      },
+      {
+        "step": "성관계와 구별",
+        "description": "금지된 성적 관계의 형벌과 정결한 백성의 구별을 명합니다.",
+        "verseRef": "20:10–27"
+      }
+    ],
+    "sources": [
+      "레위기 20:1–27"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "형벌 규례를 전달받는 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "이스라엘 자손에게 전할 명령을 듣습니다."
+      },
+      {
+        "name": "이스라엘 자손",
+        "role": "거룩한 삶을 지킬 공동체",
+        "relationships": "여호와께 구별된 백성",
+        "actionsInChapter": "몰렉 숭배와 금지된 관습을 버리고 정결을 구별하라는 명령을 받습니다."
+      }
+    ],
+    "sources": [
+      "레위기 20:1–27"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 3,
+        "chapter": 18,
+        "verseStart": 21,
+        "label": "레위기 18:21",
+        "connectionType": "주제 연결",
+        "reason": "몰렉에게 자녀를 주지 말라는 금지가 앞서 나옵니다."
+      }
+    ]
+  }
+}

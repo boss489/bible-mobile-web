@@ -1,0 +1,81 @@
+{
+  "book": 3,
+  "chapter": 6,
+  "summary": {
+    "reviewed": true,
+    "flow": "이웃의 물건을 속이거나 빼앗은 사람은 물건을 돌려주고 오분의 일을 더하며 속건제를 드립니다. 이어 제단의 불, 소제, 제사장 위임 소제, 속죄제의 집례 규례를 제사장에게 명하십니다.",
+    "statedFacts": "속임으로 취한 물건은 원래 주인에게 돌려주고 오분의 일을 더합니다. 제단의 불은 꺼지지 않도록 지킵니다.",
+    "interpretations": "하나님께 드리는 제사는 이웃에게 끼친 손해를 바로잡는 행동과 함께해야 합니다.",
+    "keyVerses": [
+      {
+        "book": 3,
+        "chapter": 6,
+        "verseStart": 5,
+        "label": "레위기 6:5",
+        "reason": "피해를 배상하는 책임을 보여 줍니다."
+      }
+    ],
+    "sources": [
+      "레위기 6:1–30"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "5장의 속건제 설명이 이웃의 재산에 대한 구체적인 사례로 이어집니다.",
+    "interpretations": "제사장에게 주어진 제단 관리와 제물 분배는 예배가 지속되도록 하는 책임입니다.",
+    "sources": [
+      "레위기 6:1–30"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "배상과 속건제",
+        "description": "속임으로 취한 재산을 돌려주고 속건제를 드리게 하십니다.",
+        "verseRef": "6:1–7"
+      },
+      {
+        "step": "제사장 집례 규례",
+        "description": "번제, 소제, 속죄제의 제단 관리와 분배를 명하십니다.",
+        "verseRef": "6:8–30"
+      }
+    ],
+    "sources": [
+      "레위기 6:1–30"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "규례를 전달받는 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "배상과 제사장 직무의 명령을 듣습니다."
+      },
+      {
+        "name": "아론과 그의 아들들",
+        "role": "제사 집례자",
+        "relationships": "아론과 그의 자손",
+        "actionsInChapter": "제단의 불을 지키고 소제와 속죄제를 정해진 방식으로 다룹니다."
+      }
+    ],
+    "sources": [
+      "레위기 6:1–30"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 3,
+        "chapter": 5,
+        "verseStart": 16,
+        "label": "레위기 5:16",
+        "connectionType": "주제 연결",
+        "reason": "성물에 대한 잘못에도 오분의 일을 더해 배상합니다."
+      }
+    ]
+  }
+}

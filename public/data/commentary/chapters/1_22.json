@@ -1,0 +1,83 @@
+{
+  "book": 1,
+  "chapter": 22,
+  "summary": {
+    "reviewed": true,
+    "flow": "하나님이 아브라함을 시험하시며 이삭을 번제로 드리라고 하십니다. 아브라함이 모리아 땅에서 명령을 따르려 할 때 하나님의 사자가 그를 멈추고 숫양을 대신 제물로 주십니다. 끝에는 나홀의 후손이 기록됩니다.",
+    "statedFacts": "이삭은 번제 나무를 지고 산에 올랐습니다. 아브라함은 숫양을 이삭 대신 번제로 드렸고, 하나님은 그에게 후손과 복을 다시 약속하셨습니다.",
+    "interpretations": "이 이야기는 하나님을 신뢰하는 아브라함의 순종과 하나님이 직접 제물을 마련하시는 일을 보여 줍니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 22,
+        "verseStart": 14,
+        "label": "창세기 22:14",
+        "reason": "아브라함이 그곳을 '여호와 이레'라고 부른 까닭을 기록합니다."
+      }
+    ],
+    "sources": [
+      "창세기 22장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "이삭은 오랫동안 기다린 약속의 아들로 21장에서 태어났습니다.",
+    "interpretations": "시험은 바로 그 약속의 아들을 대상으로 하여 아브라함의 신뢰를 드러냅니다.",
+    "sources": [
+      "창세기 22장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "시험",
+        "description": "하나님이 이삭을 번제로 드리라고 명하심"
+      },
+      {
+        "step": "모리아",
+        "description": "아브라함이 이삭과 함께 산에 오름"
+      },
+      {
+        "step": "숫양",
+        "description": "하나님의 사자가 아브라함을 멈추고 숫양을 주심"
+      }
+    ],
+    "sources": [
+      "창세기 22장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "아브라함",
+        "role": "시험을 받은 아버지",
+        "relationships": "이삭의 아버지입니다.",
+        "actionsInChapter": "이삭과 함께 산에 올라 숫양을 번제로 드렸습니다."
+      },
+      {
+        "name": "이삭",
+        "role": "약속의 아들",
+        "relationships": "아브라함과 사라의 아들입니다.",
+        "actionsInChapter": "번제 나무를 지고 아버지와 함께 산에 올랐습니다."
+      }
+    ],
+    "sources": [
+      "창세기 22장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 58,
+        "chapter": 11,
+        "verseStart": 17,
+        "label": "히브리서 11:17",
+        "connectionType": "아브라함의 믿음",
+        "reason": "히브리서는 이삭을 드리려 한 아브라함의 믿음을 설명합니다."
+      }
+    ]
+  }
+}

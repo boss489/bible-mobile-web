@@ -1,0 +1,76 @@
+{
+  "book": 2,
+  "chapter": 29,
+  "summary": {
+    "reviewed": true,
+    "flow": "하나님이 아론과 아들들의 제사장 위임 절차를 명하시고, 매일 아침과 저녁 어린양을 드리게 하십니다. 하나님은 백성 가운데 거하겠다고 약속하십니다.",
+    "statedFacts": "위임식은 이레 동안 행하며, 매일 두 어린양을 번제로 드리게 하셨습니다.",
+    "interpretations": "제사장 위임과 정기 제사는 하나님이 백성 가운데 거하시는 성막 예배를 준비합니다.",
+    "keyVerses": [
+      {
+        "book": 2,
+        "chapter": 29,
+        "verseStart": 45,
+        "label": "출애굽기 29:45",
+        "reason": "제사장 위임과 제사의 목적이 하나님의 임재와 연결됨을 밝힙니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 29장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "28장에서 아론과 아들들의 제사장 의복이 명령되었습니다.",
+    "interpretations": "제사장 의복에 관한 명령 뒤에 그들이 제사장 직무를 시작하는 위임 절차가 이어집니다.",
+    "sources": [
+      "출애굽기 28장",
+      "출애굽기 29장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "제사장 위임식",
+        "description": "아론과 아들들을 씻기고 옷을 입힌 뒤 수송아지와 숫양으로 이레 동안 위임식을 행하게 하십니다.",
+        "verseRef": "29:1-37"
+      },
+      {
+        "step": "매일의 번제와 임재 약속",
+        "description": "매일 아침저녁 어린양을 드리게 하시며 하나님이 이스라엘 가운데 거하겠다고 약속하십니다.",
+        "verseRef": "29:38-46"
+      }
+    ],
+    "sources": [
+      "출애굽기 29장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "아론",
+        "role": "위임받을 제사장",
+        "relationships": "모세의 형이며 제사장 아들들의 아버지",
+        "actionsInChapter": "아들들과 함께 안수와 제물, 의복을 통한 위임을 받도록 지시받습니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 29장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 2,
+        "chapter": 40,
+        "verseStart": 12,
+        "label": "출애굽기 40:12",
+        "connectionType": "사건·주제 연결",
+        "reason": "모세가 아론과 아들들을 씻기고 제사장 옷을 입힙니다."
+      }
+    ]
+  }
+}

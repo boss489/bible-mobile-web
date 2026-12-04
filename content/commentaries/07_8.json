@@ -1,0 +1,86 @@
+{
+  "book": 7,
+  "chapter": 8,
+  "summary": {
+    "reviewed": true,
+    "flow": "기드온이 에브라임의 노여움을 풀고 미디안 왕들을 추격해 죽입니다. 백성의 통치 요청을 물리치지만 만든 에봇이 올무가 됩니다.",
+    "statedFacts": "기드온은 세바와 살문나를 붙잡아 죽이고, 금 귀고리로 만든 에봇은 이스라엘과 그의 집에 올무가 됩니다.",
+    "interpretations": "군사적 승리 뒤에도 예배를 그르칠 위험이 남아 있음을 보여 줍니다.",
+    "keyVerses": [
+      {
+        "book": 7,
+        "chapter": 8,
+        "verseStart": 27,
+        "label": "사사기 8:27",
+        "reason": "기드온이 만든 에봇이 이스라엘과 그의 집에 올무가 된 일을 밝힙니다."
+      }
+    ],
+    "sources": [
+      "사사기 8:1–35"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "앞 장의 미디안 패배와 오렙과 스엡의 죽음 뒤 추격과 전후 일이 이어집니다.",
+    "interpretations": "승리 뒤 기드온의 에봇과 백성의 우상 숭배가 다음 세대의 혼란을 예고합니다.",
+    "sources": [
+      "사사기 8:1–35"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "에브라임과 화해",
+        "description": "기드온이 그들의 성과를 인정해 노여움을 풉니다.",
+        "verseRef": "8:1–3"
+      },
+      {
+        "step": "미디안 왕 추격",
+        "description": "세바와 살문나를 잡고 숙곳과 브누엘을 벌합니다.",
+        "verseRef": "8:4–21"
+      },
+      {
+        "step": "에봇과 기드온의 죽음",
+        "description": "기드온이 통치 요청을 거절하고 에봇을 만들며 죽은 뒤 백성이 바알을 섬깁니다.",
+        "verseRef": "8:22–35"
+      }
+    ],
+    "sources": [
+      "사사기 8:1–35"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "기드온",
+        "role": "미디안 왕들을 물리친 지도자",
+        "relationships": "요아스의 아들이며 아비멜렉의 아버지",
+        "actionsInChapter": "세바와 살문나를 죽이고 에봇을 만듭니다."
+      },
+      {
+        "name": "세바와 살문나",
+        "role": "기드온에게 붙잡힌 미디안 왕들",
+        "relationships": "함께 도망한 두 왕",
+        "actionsInChapter": "추격 끝에 붙잡혀 기드온에게 죽임을 당합니다."
+      }
+    ],
+    "sources": [
+      "사사기 8:1–35"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 7,
+        "chapter": 9,
+        "verseStart": 1,
+        "label": "사사기 9:1",
+        "connectionType": "내용 연결",
+        "reason": "다음 장에서 기드온의 아들 아비멜렉이 세겜 사람들의 지지를 얻습니다."
+      }
+    ]
+  }
+}

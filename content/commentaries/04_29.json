@@ -1,0 +1,86 @@
+{
+  "book": 4,
+  "chapter": 29,
+  "summary": {
+    "reviewed": true,
+    "flow": "일곱째 달 초하루, 속죄일, 초막절과 여덟째 날에 드릴 제물을 정합니다.",
+    "statedFacts": "초막절 첫날 수송아지 열세 마리에서 일곱째 날 일곱 마리로 수가 줄고 여덟째 날에는 별도의 성회가 열립니다.",
+    "interpretations": "절기마다 정해진 제물은 여호와 앞에서 모이는 공동체의 예배 질서를 이룹니다.",
+    "keyVerses": [
+      {
+        "book": 4,
+        "chapter": 29,
+        "verseStart": 12,
+        "label": "민수기 29:12",
+        "reason": "일곱째 달 열다섯째 날부터 이레 동안 절기를 지키라고 명합니다."
+      }
+    ],
+    "sources": [
+      "민수기 29:1–40"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "앞 장의 매일·안식일·초하루와 봄 절기 제물에 이어 일곱째 달 규례가 나옵니다.",
+    "interpretations": "일곱째 달의 성회와 제물은 앞 장의 정기 제사 목록을 마무리합니다.",
+    "sources": [
+      "민수기 29:1–40"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "일곱째 달 초하루",
+        "description": "나팔을 불고 성회로 모이며 제물을 드립니다.",
+        "verseRef": "29:1–6"
+      },
+      {
+        "step": "속죄일",
+        "description": "스스로 괴롭게 하며 제물을 드립니다.",
+        "verseRef": "29:7–11"
+      },
+      {
+        "step": "초막절과 여덟째 날",
+        "description": "이레 동안의 제물과 마지막 성회를 정합니다.",
+        "verseRef": "29:12–40"
+      }
+    ],
+    "sources": [
+      "민수기 29:1–40"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "절기 명령을 전하는 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "여호와의 명령을 이스라엘 자손에게 전합니다."
+      },
+      {
+        "name": "이스라엘 자손",
+        "role": "절기에 모일 공동체",
+        "relationships": "여호와께서 인도한 백성",
+        "actionsInChapter": "일곱째 달의 성회와 제물 규례를 받습니다."
+      }
+    ],
+    "sources": [
+      "민수기 29:1–40"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 4,
+        "chapter": 28,
+        "verseStart": 16,
+        "label": "민수기 28:16",
+        "connectionType": "내용 연결",
+        "reason": "앞 장의 첫째 달 유월절 제물과 함께 절기 제사의 순서를 이룹니다."
+      }
+    ]
+  }
+}

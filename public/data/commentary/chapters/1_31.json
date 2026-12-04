@@ -1,0 +1,89 @@
+{
+  "book": 1,
+  "chapter": 31,
+  "summary": {
+    "reviewed": true,
+    "flow": "야곱은 라반의 태도가 달라지자 가족과 가축을 데리고 고향으로 떠납니다. 라헬은 아버지의 드라빔을 가져가고, 라반은 추격합니다. 하나님이 라반에게 경고하신 뒤 두 사람은 돌무더기를 세우고 언약합니다.",
+    "statedFacts": "야곱은 라반의 집에서 이십 년을 지냈습니다. 라반은 드라빔을 찾았지만 라헬이 숨겨 발견하지 못했습니다.",
+    "interpretations": "오랜 갈등 끝에 야곱은 하나님의 돌아가라는 말씀을 따릅니다. 두 가족의 언약은 서로 해치지 않겠다는 경계를 세웁니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 31,
+        "verseStart": 13,
+        "label": "창세기 31:13",
+        "reason": "하나님이 야곱에게 고향으로 돌아가라고 말씀하십니다."
+      }
+    ],
+    "sources": [
+      "창세기 31장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "30장에서 야곱은 라반과 품삯을 정한 뒤 가축을 늘렸습니다.",
+    "interpretations": "야곱의 번영은 라반의 아들들과 갈등을 불러옵니다.",
+    "sources": [
+      "창세기 31장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "귀향 결정",
+        "description": "야곱이 아내들과 상의해 떠남"
+      },
+      {
+        "step": "라반의 추격",
+        "description": "라반이 드라빔을 찾으려 함"
+      },
+      {
+        "step": "언약",
+        "description": "두 사람이 돌무더기를 세우고 경계를 정함"
+      }
+    ],
+    "sources": [
+      "창세기 31장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "야곱",
+        "role": "라반의 사위",
+        "relationships": "레아와 라헬의 남편입니다.",
+        "actionsInChapter": "가족과 가축을 데리고 고향으로 떠났습니다."
+      },
+      {
+        "name": "라헬",
+        "role": "야곱의 아내",
+        "relationships": "라반의 딸입니다.",
+        "actionsInChapter": "아버지의 드라빔을 가져와 숨겼습니다."
+      },
+      {
+        "name": "라반",
+        "role": "야곱의 장인",
+        "relationships": "레아와 라헬의 아버지입니다.",
+        "actionsInChapter": "야곱을 추격한 뒤 언약을 맺었습니다."
+      }
+    ],
+    "sources": [
+      "창세기 31장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 1,
+        "chapter": 32,
+        "verseStart": 3,
+        "label": "창세기 32:3",
+        "connectionType": "에서와의 만남",
+        "reason": "야곱이 귀향 길에서 형 에서와 만날 준비를 합니다."
+      }
+    ]
+  }
+}

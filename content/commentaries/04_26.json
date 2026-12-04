@@ -1,0 +1,86 @@
+{
+  "book": 4,
+  "chapter": 26,
+  "summary": {
+    "reviewed": true,
+    "flow": "염병 뒤 새 세대를 계수하고 가나안 땅의 기업 분배 원칙을 정합니다. 레위인은 별도로 계수됩니다.",
+    "statedFacts": "전투 가능한 남자는 601,730명이며, 첫 계수에 들었던 사람 중 갈렙과 여호수아만 남습니다.",
+    "interpretations": "새 세대의 계수는 광야 판결 이후 땅을 분배할 공동체를 준비합니다.",
+    "keyVerses": [
+      {
+        "book": 4,
+        "chapter": 26,
+        "verseStart": 65,
+        "label": "민수기 26:65",
+        "reason": "첫 계수 세대 가운데 갈렙과 여호수아만 남았음을 밝힙니다."
+      }
+    ],
+    "sources": [
+      "민수기 26:1–65"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "첫 계수에서 광야 세대가 기록되었고, 염병 뒤 모압 평지에서 새 계수가 시행됩니다.",
+    "interpretations": "새 계수는 기업을 분배할 인원과 가문을 다시 확인합니다.",
+    "sources": [
+      "민수기 26:1–65"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "새 계수",
+        "description": "지파별 가문과 전투 가능한 남자 수를 기록합니다.",
+        "verseRef": "26:1–51"
+      },
+      {
+        "step": "기업 분배",
+        "description": "인원 수와 제비뽑기를 함께 사용하라고 명합니다.",
+        "verseRef": "26:52–56"
+      },
+      {
+        "step": "레위인과 세대 교체",
+        "description": "레위인을 따로 계수하고 광야 세대의 판결을 확인합니다.",
+        "verseRef": "26:57–65"
+      }
+    ],
+    "sources": [
+      "민수기 26:1–65"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "새 계수를 맡은 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "엘르아살과 함께 이스라엘을 계수합니다."
+      },
+      {
+        "name": "엘르아살",
+        "role": "새 계수에 참여한 제사장",
+        "relationships": "아론의 아들",
+        "actionsInChapter": "모세와 함께 새 세대를 계수합니다."
+      }
+    ],
+    "sources": [
+      "민수기 26:1–65"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 4,
+        "chapter": 1,
+        "verseStart": 46,
+        "label": "민수기 1:46",
+        "connectionType": "내용 연결",
+        "reason": "처음 계수와 비교해 광야 세대의 교체를 보여 줍니다."
+      }
+    ]
+  }
+}

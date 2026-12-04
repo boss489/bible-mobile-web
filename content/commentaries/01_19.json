@@ -1,0 +1,93 @@
+{
+  "book": 1,
+  "chapter": 19,
+  "summary": {
+    "reviewed": true,
+    "flow": "두 천사가 소돔의 롯을 찾아오고 성의 폭력 때문에 그를 가족과 함께 피신시킵니다. 소돔과 고모라는 멸망하고 롯의 아내는 뒤돌아보다 소금 기둥이 됩니다. 끝에는 롯과 두 딸의 동굴 생활이 기록됩니다.",
+    "statedFacts": "롯은 사위들에게 떠나라고 알렸지만 그들은 농담으로 여겼습니다. 롯은 두 딸과 소알로 피했고, 나중에 동굴에 살았습니다.",
+    "interpretations": "소돔의 폭력은 심판의 이유로 제시됩니다. 탈출 과정의 지체와 뒤돌아봄은 심판 앞에서 떠나라는 명령의 긴급함을 보여 줍니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 19,
+        "verseStart": 29,
+        "label": "창세기 19:29",
+        "reason": "하나님이 아브라함을 기억하여 롯을 멸망 중에서 내보내셨다고 기록합니다."
+      }
+    ],
+    "sources": [
+      "창세기 19장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "18장에서 아브라함은 소돔을 위해 간구했습니다.",
+    "interpretations": "롯의 피신과 성의 멸망은 아브라함의 간구 뒤에 놓입니다.",
+    "sources": [
+      "창세기 19장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "롯의 손님",
+        "description": "두 천사가 롯의 집에 머무름"
+      },
+      {
+        "step": "탈출",
+        "description": "롯과 가족이 성 밖으로 인도됨"
+      },
+      {
+        "step": "멸망",
+        "description": "소돔과 고모라가 멸망함"
+      },
+      {
+        "step": "동굴",
+        "description": "롯과 두 딸에게서 모압과 암몬의 조상이 태어남"
+      }
+    ],
+    "sources": [
+      "창세기 19장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "롯",
+        "role": "소돔에 거주하던 사람",
+        "relationships": "아브라함의 조카이며 두 딸의 아버지입니다.",
+        "actionsInChapter": "손님을 맞고 가족과 성을 떠났습니다."
+      },
+      {
+        "name": "롯의 아내",
+        "role": "롯의 아내",
+        "relationships": "롯의 아내입니다.",
+        "actionsInChapter": "피신하다 뒤돌아보고 소금 기둥이 되었습니다."
+      },
+      {
+        "name": "롯의 두 딸",
+        "role": "롯의 딸들",
+        "relationships": "롯의 딸들입니다.",
+        "actionsInChapter": "아버지와 동굴에 살며 아들을 낳았습니다."
+      }
+    ],
+    "sources": [
+      "창세기 19장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 42,
+        "chapter": 17,
+        "verseStart": 32,
+        "label": "누가복음 17:32",
+        "connectionType": "롯의 아내",
+        "reason": "예수께서 롯의 아내를 기억하라고 말씀하십니다."
+      }
+    ]
+  }
+}

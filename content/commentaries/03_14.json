@@ -1,0 +1,81 @@
+{
+  "book": 3,
+  "chapter": 14,
+  "summary": {
+    "reviewed": true,
+    "flow": "피부병에서 나은 사람의 정결 절차를 진영 밖의 새 의식과 여덟째 날의 제사로 나누어 정합니다. 이어 가나안 땅의 집에 색점이 생기면 제사장이 살피고 돌을 제거하거나 집을 헐며, 깨끗해진 집은 정결하게 합니다.",
+    "statedFacts": "정결함을 받을 사람은 씻고 털을 민 뒤 진영에 들어오며, 여덟째 날 제물을 드립니다. 집의 색점은 반복 진찰합니다.",
+    "interpretations": "정결 절차는 부정 때문에 끊어진 공동체와 예배의 관계가 회복되는 길을 마련합니다.",
+    "keyVerses": [
+      {
+        "book": 3,
+        "chapter": 14,
+        "verseStart": 20,
+        "label": "레위기 14:20",
+        "reason": "정결 제사의 마무리를 보여 줍니다."
+      }
+    ],
+    "sources": [
+      "레위기 14:1–57"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "13장의 피부와 의복 판정에 이어 사람과 집의 정결 절차가 나옵니다.",
+    "interpretations": "집의 색점 규례는 장차 들어갈 가나안 땅의 가옥을 전제로 합니다.",
+    "sources": [
+      "레위기 14:1–57"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "사람의 정결",
+        "description": "피부병에서 나은 사람에게 새 의식과 제사를 행하게 합니다.",
+        "verseRef": "14:1–32"
+      },
+      {
+        "step": "집의 색점",
+        "description": "집을 살펴 돌을 제거하거나 집을 헐고, 깨끗해진 집은 정결하게 합니다.",
+        "verseRef": "14:33–57"
+      }
+    ],
+    "sources": [
+      "레위기 14:1–57"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "정결 규례를 전달받는 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "사람과 집의 정결 규례를 듣습니다."
+      },
+      {
+        "name": "제사장",
+        "role": "정결 판정과 제사 집례자",
+        "relationships": "이스라엘을 위해 섬기는 제사장",
+        "actionsInChapter": "진영 밖에서 사람을 진찰하고 집의 색점을 살핍니다."
+      }
+    ],
+    "sources": [
+      "레위기 14:1–57"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 3,
+        "chapter": 13,
+        "verseStart": 3,
+        "label": "레위기 13:3",
+        "connectionType": "주제 연결",
+        "reason": "앞 장은 피부병의 정함과 부정함을 판정합니다."
+      }
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "book": 2,
+  "chapter": 21,
+  "summary": {
+    "reviewed": true,
+    "flow": "하나님이 종의 해방과 보호, 생명과 신체에 대한 손해, 가축과 구덩이로 생긴 피해의 책임을 규정하십니다.",
+    "statedFacts": "히브리 종은 여섯 해를 섬긴 뒤 일곱째 해에 자유인이 되며, 종의 눈이나 이를 다치게 하면 그를 놓아주어야 합니다.",
+    "interpretations": "법규는 사람의 생명과 신체, 타인에게 끼친 손해를 공동체가 다루는 기준을 세웁니다.",
+    "keyVerses": [
+      {
+        "book": 2,
+        "chapter": 21,
+        "verseStart": 2,
+        "label": "출애굽기 21:2",
+        "reason": "히브리 종이 일곱째 해에 자유인이 되도록 규정합니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 21장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "20장에서 십계명과 제단 규례가 선포된 뒤 구체적인 법규가 이어집니다.",
+    "interpretations": "십계명 다음에는 실제 분쟁을 다룰 법규가 제시됩니다. 종의 처지에서 시작해 생명과 재산의 책임으로 범위가 넓어집니다.",
+    "sources": [
+      "출애굽기 20장",
+      "출애굽기 21장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "종에 관한 법규",
+        "description": "히브리 종의 해방과 여종의 대우에 관한 법규가 주어집니다.",
+        "verseRef": "21:1-11"
+      },
+      {
+        "step": "폭력과 손해의 책임",
+        "description": "살인과 상해, 종의 피해, 소와 구덩이로 생긴 손해를 다루는 법규가 이어집니다.",
+        "verseRef": "21:12-36"
+      }
+    ],
+    "sources": [
+      "출애굽기 21장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "법규를 받는 중재자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "백성 앞에 세울 법규를 하나님께 듣습니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 21장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 2,
+        "chapter": 22,
+        "verseStart": 1,
+        "label": "출애굽기 22:1",
+        "connectionType": "사건·주제 연결",
+        "reason": "도둑질과 재산 손해의 배상 규례가 이어집니다."
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "book": 7,
+  "chapter": 12,
+  "summary": {
+    "reviewed": true,
+    "flow": "에브라임이 입다에게 전투 참여 문제를 따지며 위협하자 길르앗과 에브라임 사이에 전쟁이 벌어집니다. 입다 뒤에는 입산·엘론·압돈의 재임이 기록됩니다.",
+    "statedFacts": "길르앗 사람들은 요단 나루에서 발음을 시험해 에브라임 사람들을 가려냈고, 에브라임의 죽은 자가 사만 이천 명이라고 기록합니다.",
+    "interpretations": "외부 적과의 전투 뒤에도 지파 간 불화가 큰 희생으로 이어졌음을 보여 줍니다.",
+    "keyVerses": [
+      {
+        "book": 7,
+        "chapter": 12,
+        "verseStart": 6,
+        "label": "사사기 12:6",
+        "reason": "발음 차이를 이용해 도망하는 에브라임 사람을 식별한 일을 기록합니다."
+      }
+    ],
+    "sources": [
+      "사사기 12:1–15"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "11장에서 입다가 암몬을 물리친 뒤 에브라임이 자신을 부르지 않았다고 다툽니다.",
+    "interpretations": "입다 뒤의 입산·엘론·압돈 이야기는 에브라임과 길르앗의 전쟁 다음에 이어집니다.",
+    "sources": [
+      "사사기 12:1–15"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "에브라임과 길르앗의 충돌",
+        "description": "입다와 에브라임이 싸우고 길르앗이 요단 나루를 장악합니다.",
+        "verseRef": "12:1–7"
+      },
+      {
+        "step": "입산·엘론·압돈",
+        "description": "입다 뒤 세 사사의 재임과 죽음을 기록합니다.",
+        "verseRef": "12:8–15"
+      }
+    ],
+    "sources": [
+      "사사기 12:1–15"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "입다",
+        "role": "길르앗의 사사",
+        "relationships": "에브라임 사람들과 다툰 길르앗의 지도자",
+        "actionsInChapter": "에브라임과 싸운 뒤 육 년 동안 사사로 다스리고 죽습니다."
+      },
+      {
+        "name": "에브라임 사람들",
+        "role": "입다와 싸운 지파",
+        "relationships": "길르앗 사람들을 형제로 둔 이스라엘 지파",
+        "actionsInChapter": "입다에게 항의하고 길르앗과 전투합니다."
+      },
+      {
+        "name": "압돈",
+        "role": "입다 뒤에 나온 사사",
+        "relationships": "힐렐의 아들이며 비라돈 사람",
+        "actionsInChapter": "팔 년 동안 이스라엘의 사사가 됩니다."
+      }
+    ],
+    "sources": [
+      "사사기 12:1–15"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 7,
+        "chapter": 11,
+        "verseStart": 32,
+        "label": "사사기 11:32",
+        "connectionType": "사건 연결",
+        "reason": "앞 장에서 입다가 암몬과 싸워 승리합니다."
+      }
+    ]
+  }
+}

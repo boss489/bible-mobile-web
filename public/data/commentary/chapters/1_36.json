@@ -1,0 +1,89 @@
+{
+  "book": 1,
+  "chapter": 36,
+  "summary": {
+    "reviewed": true,
+    "flow": "에서의 아내와 자녀, 에돔 땅으로 옮겨 간 일, 에돔의 족장과 왕들의 계보가 기록됩니다. 에서의 후손은 세일 땅에서 여러 족속을 이루었습니다.",
+    "statedFacts": "에서는 야곱과 재산이 많아 함께 살 수 없게 되자 세일산으로 갔습니다. 본문은 에서가 에돔이라고 밝힙니다.",
+    "interpretations": "에서의 계보는 아브라함의 또 다른 후손이 독자적인 민족과 정치 질서를 이루었음을 보여 줍니다. 다음 장부터 초점은 야곱의 집안으로 돌아옵니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 36,
+        "verseStart": 8,
+        "label": "창세기 36:8",
+        "reason": "에서가 세일산에 거주했고 에돔이라는 이름으로 알려짐을 밝힙니다."
+      }
+    ],
+    "sources": [
+      "창세기 36장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "앞 장에서 이삭의 죽음과 에서·야곱의 장사가 기록되었습니다.",
+    "interpretations": "형제의 가족은 각각 다른 거주지와 후손의 역사를 이룹니다.",
+    "sources": [
+      "창세기 36장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "에서의 가족",
+        "description": "아내와 아들들의 이름을 기록함"
+      },
+      {
+        "step": "세일 정착",
+        "description": "에서가 가족과 재산을 데리고 세일로 감"
+      },
+      {
+        "step": "에돔의 계보",
+        "description": "족장과 왕들의 이름을 기록함"
+      }
+    ],
+    "sources": [
+      "창세기 36장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "에서",
+        "role": "에돔의 조상",
+        "relationships": "이삭의 아들이며 야곱의 형입니다.",
+        "actionsInChapter": "가족과 재산을 데리고 세일산에 정착했습니다."
+      },
+      {
+        "name": "엘리바스",
+        "role": "에서의 아들",
+        "relationships": "에서와 아다의 아들입니다.",
+        "actionsInChapter": "그의 후손이 에돔의 족장으로 기록됩니다."
+      },
+      {
+        "name": "르우엘",
+        "role": "에서의 아들",
+        "relationships": "에서와 바스맛의 아들입니다.",
+        "actionsInChapter": "그의 후손이 에돔의 족장으로 기록됩니다."
+      }
+    ],
+    "sources": [
+      "창세기 36장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 1,
+        "chapter": 25,
+        "verseStart": 30,
+        "label": "창세기 25:30",
+        "connectionType": "에서의 출생",
+        "reason": "에서와 야곱의 출생 및 형제 관계를 기록합니다."
+      }
+    ]
+  }
+}

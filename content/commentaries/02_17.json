@@ -1,0 +1,76 @@
+{
+  "book": 2,
+  "chapter": 17,
+  "summary": {
+    "reviewed": true,
+    "flow": "르비딤에서 물이 없어 백성이 다투자 하나님이 반석에서 물을 주십니다. 아말렉이 공격하자 여호수아가 싸우고 모세는 아론과 훌의 도움을 받아 산에서 손을 듭니다.",
+    "statedFacts": "모세는 그곳을 맛사와 므리바라 불렀고, 아말렉과의 싸움 뒤에 여호와 닛시라는 제단을 쌓았습니다.",
+    "interpretations": "물의 공급과 전투의 승리는 광야에서의 생존이 하나님의 도우심에 달려 있음을 보여 줍니다.",
+    "keyVerses": [
+      {
+        "book": 2,
+        "chapter": 17,
+        "verseStart": 7,
+        "label": "출애굽기 17:7",
+        "reason": "르비딤에서 백성이 다투고 하나님을 시험한 일을 설명합니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 17장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "16장에서 백성은 신 광야에서 만나를 먹었습니다.",
+    "interpretations": "만나를 받은 뒤에도 광야의 물 부족이 이어집니다. 르비딤은 물을 두고 다툰 장소이자 아말렉과 싸운 장소입니다.",
+    "sources": [
+      "출애굽기 16장",
+      "출애굽기 17장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "르비딤의 물",
+        "description": "르비딤에 물이 없자 백성이 모세와 다투고 모세가 반석을 쳐 물을 냅니다.",
+        "verseRef": "17:1-7"
+      },
+      {
+        "step": "아말렉과의 전투",
+        "description": "여호수아가 아말렉과 싸우고 모세가 아론과 훌의 도움으로 손을 든 뒤 제단을 세웁니다.",
+        "verseRef": "17:8-16"
+      }
+    ],
+    "sources": [
+      "출애굽기 17장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "여호수아",
+        "role": "이스라엘의 전투 지휘자",
+        "relationships": "모세의 지시를 받는 동역자",
+        "actionsInChapter": "모세의 명령에 따라 사람들을 이끌고 아말렉과 싸웁니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 17장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 2,
+        "chapter": 18,
+        "verseStart": 1,
+        "label": "출애굽기 18:1",
+        "connectionType": "사건·주제 연결",
+        "reason": "이드로가 하나님이 이스라엘에게 하신 일을 듣고 찾아옵니다."
+      }
+    ]
+  }
+}

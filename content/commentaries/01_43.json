@@ -1,0 +1,89 @@
+{
+  "book": 1,
+  "chapter": 43,
+  "summary": {
+    "reviewed": true,
+    "flow": "곡식이 떨어지자 유다는 베냐민의 안전을 책임지겠다고 하고 야곱은 그를 형들과 함께 보냅니다. 요셉은 형제들을 집으로 초대해 식사하고 베냐민을 보며 감정을 억누릅니다.",
+    "statedFacts": "야곱은 이전에 돌려받은 돈과 선물을 형제들에게 들려 보냈습니다. 요셉은 베냐민에게 다른 형제보다 다섯 배의 음식을 주었습니다.",
+    "interpretations": "유다의 책임 약속은 형제들의 태도가 달라졌음을 보여 줍니다. 요셉과 베냐민의 만남은 가족 재회의 긴장을 깊게 합니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 43,
+        "verseStart": 14,
+        "label": "창세기 43:14",
+        "reason": "야곱이 형제들을 보내며 하나님의 긍휼을 구합니다."
+      }
+    ],
+    "sources": [
+      "창세기 43장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "42장에서 요셉은 형들에게 베냐민을 데려오라고 했습니다.",
+    "interpretations": "남은 곡식이 떨어지면서 야곱은 베냐민을 보내야 하는 상황에 놓입니다.",
+    "sources": [
+      "창세기 43장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "재방문 결정",
+        "description": "유다가 베냐민을 책임지겠다고 함"
+      },
+      {
+        "step": "요셉의 집",
+        "description": "형제들이 초대되어 청지기에게 돈 문제를 설명함"
+      },
+      {
+        "step": "형제들의 식사",
+        "description": "요셉이 베냐민을 보고 함께 식사함"
+      }
+    ],
+    "sources": [
+      "창세기 43장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "유다",
+        "role": "야곱의 아들",
+        "relationships": "베냐민의 형입니다.",
+        "actionsInChapter": "베냐민의 안전을 아버지에게 보증했습니다."
+      },
+      {
+        "name": "베냐민",
+        "role": "야곱의 막내아들",
+        "relationships": "요셉의 친동생입니다.",
+        "actionsInChapter": "형들과 함께 애굽으로 가 요셉을 만났습니다."
+      },
+      {
+        "name": "요셉",
+        "role": "애굽의 통치자",
+        "relationships": "베냐민의 형이며 다른 형제들의 동생입니다.",
+        "actionsInChapter": "형제들을 집에 불러 식사하게 했습니다."
+      }
+    ],
+    "sources": [
+      "창세기 43장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 1,
+        "chapter": 44,
+        "verseStart": 17,
+        "label": "창세기 44:17",
+        "connectionType": "유다의 책임",
+        "reason": "베냐민을 위해 자신이 남겠다는 유다의 말로 이어집니다."
+      }
+    ]
+  }
+}

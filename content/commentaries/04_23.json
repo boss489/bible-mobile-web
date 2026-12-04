@@ -1,0 +1,86 @@
+{
+  "book": 4,
+  "chapter": 23,
+  "summary": {
+    "reviewed": true,
+    "flow": "발락이 여러 곳에서 이스라엘 저주를 요청하지만 발람은 두 차례 축복을 전합니다.",
+    "statedFacts": "발람은 하나님이 저주하지 않은 자를 저주할 수 없고 받은 축복을 돌이킬 수 없다고 말합니다.",
+    "interpretations": "장소를 바꾸어도 하나님의 축복을 바꾸려는 발락의 시도는 이루어지지 않습니다.",
+    "keyVerses": [
+      {
+        "book": 4,
+        "chapter": 23,
+        "verseStart": 19,
+        "label": "민수기 23:19",
+        "reason": "하나님께서 하신 말씀을 실행하신다는 둘째 선언을 보여 줍니다."
+      }
+    ],
+    "sources": [
+      "민수기 23:1–30"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "앞 장에서 발람은 하나님이 주시는 말씀만 말하라는 명령을 받고 발락을 만났습니다.",
+    "interpretations": "두 번의 장소 변경은 발락의 뜻을 바꾸지 못한 채 축복만 반복하게 합니다.",
+    "sources": [
+      "민수기 23:1–30"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "첫째 축복",
+        "description": "발람이 일곱 제단 뒤 이스라엘을 축복합니다.",
+        "verseRef": "23:1–12"
+      },
+      {
+        "step": "둘째 축복",
+        "description": "발락이 장소를 바꾸지만 발람은 축복을 돌이킬 수 없다고 말합니다.",
+        "verseRef": "23:13–26"
+      },
+      {
+        "step": "셋째 자리",
+        "description": "발락이 브올 산으로 발람을 데려가 제단을 준비합니다.",
+        "verseRef": "23:27–30"
+      }
+    ],
+    "sources": [
+      "민수기 23:1–30"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "발람",
+        "role": "이스라엘을 축복한 사람",
+        "relationships": "브올의 아들",
+        "actionsInChapter": "발락이 바란 저주 대신 두 차례 축복을 전합니다."
+      },
+      {
+        "name": "발락",
+        "role": "이스라엘 저주를 구한 모압 왕",
+        "relationships": "십볼의 아들",
+        "actionsInChapter": "발람을 여러 곳으로 데려가 저주를 요구합니다."
+      }
+    ],
+    "sources": [
+      "민수기 23:1–30"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 4,
+        "chapter": 22,
+        "verseStart": 12,
+        "label": "민수기 22:12",
+        "connectionType": "내용 연결",
+        "reason": "하나님이 이스라엘을 저주하지 말라 하신 앞 장의 명령을 따릅니다."
+      }
+    ]
+  }
+}

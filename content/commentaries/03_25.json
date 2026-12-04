@@ -1,0 +1,81 @@
+{
+  "book": 3,
+  "chapter": 25,
+  "summary": {
+    "reviewed": true,
+    "flow": "땅도 일곱째 해에는 쉬게 하고 일곱 번의 안식년 뒤 오십 년째 희년에는 자유를 선포하게 하십니다. 땅과 집의 무름, 가난해진 형제의 부양과 속량을 규정하며 이스라엘 자손은 하나님의 종이라고 밝히십니다.",
+    "statedFacts": "일곱째 해에는 땅을 쉬게 하고 희년에는 각 사람이 자신의 기업과 가족에게 돌아갑니다.",
+    "interpretations": "땅과 사람을 영원히 자기 것으로 삼지 못하게 하는 규례는 모든 소유와 생명이 하나님께 속했음을 가르칩니다.",
+    "keyVerses": [
+      {
+        "book": 3,
+        "chapter": 25,
+        "verseStart": 10,
+        "label": "레위기 25:10",
+        "reason": "희년에 자유를 선포하는 명령을 보여 줍니다."
+      }
+    ],
+    "sources": [
+      "레위기 25:1–55"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "시내 산에서 모세에게 주신 명령으로, 이스라엘이 들어갈 땅의 경작과 소유를 다룹니다.",
+    "interpretations": "토지 거래의 값은 희년까지 남은 수확 횟수와 연결됩니다.",
+    "sources": [
+      "레위기 25:1–55"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "안식년과 희년",
+        "description": "땅의 쉼과 오십 년째 자유 및 기업으로 돌아감을 정합니다.",
+        "verseRef": "25:1–22"
+      },
+      {
+        "step": "기업과 형제의 속량",
+        "description": "땅과 집의 무름, 가난한 형제의 부양과 속량을 정합니다.",
+        "verseRef": "25:23–55"
+      }
+    ],
+    "sources": [
+      "레위기 25:1–55"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "안식년과 희년 규례를 전달받는 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "시내 산에서 땅과 희년에 관한 명령을 듣습니다."
+      },
+      {
+        "name": "이스라엘 자손",
+        "role": "땅과 자유의 규례를 지킬 공동체",
+        "relationships": "애굽에서 인도되어 나온 하나님의 종들",
+        "actionsInChapter": "땅을 쉬게 하고 가난해진 형제를 도우며 희년에 기업으로 돌아가야 합니다."
+      }
+    ],
+    "sources": [
+      "레위기 25:1–55"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 3,
+        "chapter": 26,
+        "verseStart": 34,
+        "label": "레위기 26:34",
+        "connectionType": "주제 연결",
+        "reason": "다음 장은 불순종으로 땅이 황폐할 때 안식년의 쉼을 누린다고 말합니다."
+      }
+    ]
+  }
+}

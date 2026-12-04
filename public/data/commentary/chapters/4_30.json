@@ -1,0 +1,86 @@
+{
+  "book": 4,
+  "chapter": 30,
+  "summary": {
+    "reviewed": true,
+    "flow": "서원을 지키는 원칙과 어린 딸, 아내, 과부의 서원을 다루는 규례를 정합니다.",
+    "statedFacts": "과부나 이혼한 여자의 서원은 유효하며, 아버지나 남편이 듣는 날 반대하지 않으면 해당 서원은 유효합니다.",
+    "interpretations": "입으로 한 약속을 지키는 책임과 가정 안의 판결 절차를 명시합니다.",
+    "keyVerses": [
+      {
+        "book": 4,
+        "chapter": 30,
+        "verseStart": 2,
+        "label": "민수기 30:2",
+        "reason": "여호와께 서원한 말은 어기지 말고 행하라는 기본 원칙입니다."
+      }
+    ],
+    "sources": [
+      "민수기 30:1–16"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "앞 장의 절기 제사 규례 뒤 개인이 여호와께 한 서원을 다룹니다.",
+    "interpretations": "공적 절기 제사 다음에 개인의 서원에 관한 책임이 설명됩니다.",
+    "sources": [
+      "민수기 30:1–16"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "서원의 기본 원칙",
+        "description": "입으로 한 서원을 지키라고 명합니다.",
+        "verseRef": "30:1–2"
+      },
+      {
+        "step": "딸과 아내의 서원",
+        "description": "아버지 집의 딸과 결혼한 여자의 서원을 구별합니다.",
+        "verseRef": "30:3–9"
+      },
+      {
+        "step": "남편의 결정",
+        "description": "남편이 듣고 침묵하거나 반대한 경우를 정합니다.",
+        "verseRef": "30:10–16"
+      }
+    ],
+    "sources": [
+      "민수기 30:1–16"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "서원 규례를 전한 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "지파의 수령들에게 여호와의 명령을 알립니다."
+      },
+      {
+        "name": "이스라엘 지파의 수령들",
+        "role": "서원 규례를 듣는 지도자들",
+        "relationships": "각 지파를 대표하는 수령들",
+        "actionsInChapter": "모세에게 서원에 관한 명령을 듣습니다."
+      }
+    ],
+    "sources": [
+      "민수기 30:1–16"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 4,
+        "chapter": 6,
+        "verseStart": 2,
+        "label": "민수기 6:2",
+        "connectionType": "내용 연결",
+        "reason": "앞서 나실인의 서원을 규정한 장과 연결됩니다."
+      }
+    ]
+  }
+}

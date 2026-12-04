@@ -1,0 +1,89 @@
+{
+  "book": 1,
+  "chapter": 35,
+  "summary": {
+    "reviewed": true,
+    "flow": "하나님이 야곱에게 벧엘로 가라 하시자 가족은 이방 신상들을 버리고 이동합니다. 야곱은 벧엘에 제단을 세우고 이스라엘이라는 이름과 약속을 다시 듣습니다. 라헬은 베냐민을 낳다가 죽고, 뒤에 이삭도 죽습니다.",
+    "statedFacts": "야곱은 가족의 이방 신상과 귀고리를 세겜 근처 상수리나무 아래 묻었습니다. 라헬은 에브랏 길에서 죽어 장사되었습니다.",
+    "interpretations": "벧엘로 돌아온 야곱은 이전에 받은 약속을 다시 확인합니다. 가족의 새 출발과 라헬·이삭의 죽음이 한 장에 함께 놓입니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 35,
+        "verseStart": 10,
+        "label": "창세기 35:10",
+        "reason": "하나님이 야곱에게 이스라엘이라는 이름을 다시 말씀하십니다."
+      }
+    ],
+    "sources": [
+      "창세기 35장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "34장의 세겜 사건 뒤 야곱의 가족은 그곳을 떠납니다.",
+    "interpretations": "벧엘은 야곱이 하란으로 가는 길에 처음 하나님의 약속을 들은 장소입니다.",
+    "sources": [
+      "창세기 35장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "벧엘로 이동",
+        "description": "가족이 이방 신상들을 버리고 이동함"
+      },
+      {
+        "step": "약속 재확인",
+        "description": "하나님이 야곱을 이스라엘이라 부르고 복을 주심"
+      },
+      {
+        "step": "라헬과 이삭의 죽음",
+        "description": "라헬이 베냐민 출산 중 죽고 뒤에 이삭이 죽음"
+      }
+    ],
+    "sources": [
+      "창세기 35장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "야곱",
+        "role": "이스라엘이라는 이름을 받은 사람",
+        "relationships": "라헬의 남편이며 베냐민의 아버지입니다.",
+        "actionsInChapter": "벧엘에 제단을 세우고 하나님의 약속을 들었습니다."
+      },
+      {
+        "name": "라헬",
+        "role": "야곱의 아내",
+        "relationships": "요셉과 베냐민의 어머니입니다.",
+        "actionsInChapter": "베냐민을 낳다가 죽었습니다."
+      },
+      {
+        "name": "이삭",
+        "role": "야곱의 아버지",
+        "relationships": "에서와 야곱의 아버지입니다.",
+        "actionsInChapter": "죽은 뒤 두 아들에게 장사되었습니다."
+      }
+    ],
+    "sources": [
+      "창세기 35장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 1,
+        "chapter": 28,
+        "verseStart": 16,
+        "label": "창세기 28:16",
+        "connectionType": "벧엘의 첫 약속",
+        "reason": "야곱이 처음 벧엘에서 하나님의 약속을 들었습니다."
+      }
+    ]
+  }
+}

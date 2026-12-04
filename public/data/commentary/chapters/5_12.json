@@ -1,0 +1,76 @@
+{
+  "book": 5,
+  "chapter": 12,
+  "summary": {
+    "reviewed": true,
+    "flow": "모세가 우상의 제단을 없애고 여호와께서 택하실 곳에서 예배하라 명하며, 고기를 먹을 때 피를 먹지 말라고 거듭 가르칩니다.",
+    "statedFacts": "번제와 서원물은 여호와께서 택하실 곳으로 가져가야 하지만 일반 고기는 각 성읍에서도 먹을 수 있습니다.",
+    "interpretations": "예배의 중심과 생명인 피에 대한 존중을 구별하여 지키게 합니다.",
+    "keyVerses": [
+      {
+        "book": 5,
+        "chapter": 12,
+        "verseStart": 5,
+        "label": "신명기 12:5",
+        "reason": "예배를 위해 여호와께서 택하실 곳을 찾으라는 명령입니다."
+      }
+    ],
+    "sources": [
+      "신명기 12:1–32"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "복과 저주의 선택 뒤에 땅에서 지킬 예배 규례가 시작됩니다.",
+    "interpretations": "여호와께서 택하실 곳은 아직 이 장에서 이름이 정해지지 않습니다.",
+    "sources": [
+      "신명기 12:1–32",
+      "신명기 1:1–5"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "우상 제거와 택하실 곳의 예배",
+        "description": "가나안의 제단을 허물고 여호와께서 택하실 곳에 제물을 가져갑니다.",
+        "verseRef": "12:1–19"
+      },
+      {
+        "step": "고기와 피의 규례 및 우상 경계",
+        "description": "일반 고기를 먹는 일과 제물을 드리는 일을 구별하고 피를 먹지 말라 합니다.",
+        "verseRef": "12:20–32"
+      }
+    ],
+    "sources": [
+      "신명기 12:1–32"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "이스라엘에게 말씀을 전하는 지도자",
+        "relationships": "아론과 미리암의 형제",
+        "actionsInChapter": "모세가 우상의 제단을 없애고 여호와께서 택하실 곳에서 예배하라 명하며, 고기를 먹을 때 피를 먹지 말라고 거듭 가르칩니다."
+      }
+    ],
+    "sources": [
+      "신명기 12:1–32"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 5,
+        "chapter": 14,
+        "verseStart": 23,
+        "label": "신명기 14:23",
+        "connectionType": "주제 연결",
+        "reason": "택하실 곳에서 십일조를 먹는 규례를 이어 설명합니다."
+      }
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "book": 2,
+  "chapter": 20,
+  "summary": {
+    "reviewed": true,
+    "flow": "하나님이 애굽에서 인도하신 일을 밝히고 십계명을 말씀하십니다. 백성이 두려워 멀리 서자 모세가 하나님께 가까이 가고 제단에 관한 명령을 듣습니다.",
+    "statedFacts": "계명은 하나님을 섬기는 일과 안식일, 부모와 이웃을 대하는 일을 다룹니다.",
+    "interpretations": "구원의 선언 뒤에 계명이 주어지며 언약 백성의 삶을 구체화합니다.",
+    "keyVerses": [
+      {
+        "book": 2,
+        "chapter": 20,
+        "verseStart": 2,
+        "label": "출애굽기 20:2",
+        "reason": "십계명에 앞서 하나님이 이스라엘을 애굽에서 구원하셨음을 밝힙니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 20장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "19장에서 백성은 시내 산 아래에 서서 하나님의 강림을 맞았습니다.",
+    "interpretations": "19장의 시내 산 강림 뒤에 십계명이 주어집니다. 두려워하는 백성은 모세를 통해 말씀을 듣겠다고 요청합니다.",
+    "sources": [
+      "출애굽기 19장",
+      "출애굽기 20장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "십계명",
+        "description": "하나님이 자신을 애굽에서 인도해 낸 분으로 밝히고 다른 신과 우상, 안식일과 이웃에 관한 계명을 말씀하십니다.",
+        "verseRef": "20:1-17"
+      },
+      {
+        "step": "백성의 두려움과 제단 규례",
+        "description": "백성이 우레와 나팔 소리에 두려워 멀리 서자 모세가 하나님께 가까이 가서 제단 규례를 듣습니다.",
+        "verseRef": "20:18-26"
+      }
+    ],
+    "sources": [
+      "출애굽기 20장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "시내 산의 중재자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "두려워하는 백성에게 하나님의 임하심을 설명하고 흑암 속으로 가까이 갑니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 20장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 2,
+        "chapter": 5,
+        "verseStart": 1,
+        "label": "출애굽기 5:1",
+        "connectionType": "사건·주제 연결",
+        "reason": "백성을 보내 하나님을 섬기게 하라는 요구가 20장의 예배 명령으로 이어집니다."
+      }
+    ]
+  }
+}

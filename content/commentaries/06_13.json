@@ -1,0 +1,81 @@
+{
+  "book": 6,
+  "chapter": 13,
+  "summary": {
+    "reviewed": true,
+    "flow": "여호수아가 늙었을 때 여호와께서 아직 남은 땅을 알리시고 분배를 명하십니다. 이어 모세가 요단 동쪽에서 르우벤·갓·므낫세 반 지파에게 준 기업을 기록합니다.",
+    "statedFacts": "이스라엘은 그술과 마아갓 주민을 쫓아내지 않았으며 레위 지파는 다른 지파와 같은 땅의 기업을 받지 않았습니다.",
+    "interpretations": "남은 땅에 대한 언급은 정복의 요약 뒤에도 기업을 실제로 차지할 과제가 남아 있음을 보여 줍니다.",
+    "keyVerses": [
+      {
+        "book": 6,
+        "chapter": 13,
+        "verseStart": 1,
+        "label": "여호수아 13:1",
+        "reason": "여호수아가 늙은 때에도 차지할 땅이 남아 있음을 알립니다."
+      }
+    ],
+    "sources": [
+      "여호수아 13:1–33"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "12장은 요단 양쪽에서 물리친 왕들을 정리했고, 이제 지파별 기업 분배가 시작됩니다.",
+    "interpretations": "레위 지파의 기업에 관한 설명은 다른 지파의 경계와 성읍 목록을 읽는 기준이 됩니다.",
+    "sources": [
+      "여호수아 13:1–33"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "남은 땅과 분배 명령",
+        "description": "여호와께서 남은 땅을 알리시고 서쪽 기업을 나누라고 하십니다.",
+        "verseRef": "13:1–7"
+      },
+      {
+        "step": "요단 동쪽 기업",
+        "description": "모세가 르우벤·갓·므낫세 반 지파에게 준 지역을 열거합니다.",
+        "verseRef": "13:8–33"
+      }
+    ],
+    "sources": [
+      "여호수아 13:1–33"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "여호수아",
+        "role": "서쪽 땅을 분배할 지도자",
+        "relationships": "모세 뒤를 이은 눈의 아들",
+        "actionsInChapter": "늙은 때에 여호와로부터 남은 땅의 분배 명령을 듣습니다."
+      },
+      {
+        "name": "모세",
+        "role": "요단 동쪽 기업을 나눈 지도자",
+        "relationships": "여호수아보다 먼저 이스라엘을 이끈 이",
+        "actionsInChapter": "르우벤·갓·므낫세 반 지파에게 요단 동쪽 땅을 주었습니다."
+      }
+    ],
+    "sources": [
+      "여호수아 13:1–33"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 6,
+        "chapter": 14,
+        "verseStart": 1,
+        "label": "여호수아 14:1",
+        "connectionType": "사건 연결",
+        "reason": "다음 장은 가나안 땅의 기업 분배를 시작합니다."
+      }
+    ]
+  }
+}

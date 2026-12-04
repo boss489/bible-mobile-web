@@ -1,0 +1,76 @@
+{
+  "book": 2,
+  "chapter": 19,
+  "summary": {
+    "reviewed": true,
+    "flow": "이스라엘이 시내 광야에 이르자 하나님은 백성에게 언약을 지키면 제사장 나라와 거룩한 백성이 될 것이라고 말씀하십니다. 백성이 준비한 셋째 날에 하나님이 불과 구름 가운데 산에 강림하십니다.",
+    "statedFacts": "백성은 하나님의 명령대로 행하겠다고 응답했고, 산의 경계를 넘지 말라는 명령을 받았습니다.",
+    "interpretations": "언약의 부르심과 산의 경계는 하나님께 가까이 나아가는 백성의 거룩함을 함께 보여 줍니다.",
+    "keyVerses": [
+      {
+        "book": 2,
+        "chapter": 19,
+        "verseStart": 6,
+        "label": "출애굽기 19:6",
+        "reason": "이스라엘을 제사장 나라와 거룩한 백성으로 부르십니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 19장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "18장에서 이드로가 모세를 방문한 뒤 백성은 르비딤을 떠나 시내 광야에 이르렀습니다.",
+    "interpretations": "르비딤을 떠난 백성은 애굽에서 나온 지 셋째 달에 시내 광야에 진을 칩니다. 이곳에서 언약의 말씀이 선포됩니다.",
+    "sources": [
+      "출애굽기 18장",
+      "출애굽기 19장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "시내 산의 언약 선언",
+        "description": "이스라엘이 시내 광야에 이르고 하나님이 언약을 지키면 제사장 나라와 거룩한 백성이 되리라고 말씀하십니다.",
+        "verseRef": "19:1-8"
+      },
+      {
+        "step": "백성의 준비와 하나님의 강림",
+        "description": "백성이 몸과 옷을 준비한 셋째 날 하나님이 불과 구름 가운데 산에 강림하시고 모세가 경계를 알립니다.",
+        "verseRef": "19:9-25"
+      }
+    ],
+    "sources": [
+      "출애굽기 19장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "하나님과 백성 사이의 전달자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "산에 올라 말씀을 듣고 백성에게 전하며 산의 경계를 알립니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 19장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 2,
+        "chapter": 20,
+        "verseStart": 1,
+        "label": "출애굽기 20:1",
+        "connectionType": "사건·주제 연결",
+        "reason": "시내 산에서 하나님이 십계명을 말씀하십니다."
+      }
+    ]
+  }
+}

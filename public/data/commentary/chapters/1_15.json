@@ -1,0 +1,77 @@
+{
+  "book": 1,
+  "chapter": 15,
+  "summary": {
+    "reviewed": true,
+    "flow": "하나님은 두려워하는 아브람에게 후손과 땅을 약속하십니다. 아브람은 하나님을 믿고, 하나님은 그 믿음을 의로 여기십니다. 이어 언약 의식과 후손의 타국 체류 및 귀환에 대한 말씀이 나옵니다.",
+    "statedFacts": "아브람은 상속자가 없다고 말했습니다. 하나님은 그의 몸에서 날 자가 상속자가 되고 자손이 별처럼 많아질 것이라 하셨습니다.",
+    "interpretations": "하나님의 약속은 아브람의 현재 상황을 넘어섭니다. 아브람의 믿음과 하나님이 주도하시는 언약이 장의 중심입니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 15,
+        "verseStart": 6,
+        "label": "창세기 15:6",
+        "reason": "아브람이 하나님을 믿자 하나님이 이를 의로 여기셨습니다."
+      }
+    ],
+    "sources": [
+      "창세기 15장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "아브람은 롯을 구한 뒤에도 약속된 자손을 얻지 못했습니다.",
+    "interpretations": "후손의 타국 체류와 귀환에 대한 말씀은 훗날 출애굽 이야기와 이어집니다.",
+    "sources": [
+      "창세기 15장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "후손 약속",
+        "description": "하나님이 아브람에게 별처럼 많은 자손을 약속하심"
+      },
+      {
+        "step": "믿음",
+        "description": "아브람이 하나님을 믿음"
+      },
+      {
+        "step": "언약",
+        "description": "하나님이 땅과 후손의 앞날을 말씀하심"
+      }
+    ],
+    "sources": [
+      "창세기 15장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "아브람",
+        "role": "약속을 받은 사람",
+        "relationships": "사래의 남편이며 롯의 삼촌입니다.",
+        "actionsInChapter": "상속자에 대해 묻고 하나님의 말씀을 믿었습니다."
+      }
+    ],
+    "sources": [
+      "창세기 15장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 45,
+        "chapter": 4,
+        "verseStart": 3,
+        "label": "로마서 4:3",
+        "connectionType": "믿음과 의",
+        "reason": "바울은 아브람의 믿음이 의로 여겨진 일을 인용합니다."
+      }
+    ]
+  }
+}

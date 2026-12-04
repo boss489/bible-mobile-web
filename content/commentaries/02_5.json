@@ -1,0 +1,76 @@
+{
+  "book": 2,
+  "chapter": 5,
+  "summary": {
+    "reviewed": true,
+    "flow": "모세와 아론이 바로에게 광야에서 절기를 지키게 해 달라고 요청하지만 바로는 거절합니다. 그는 짚을 주지 않고 벽돌 수량을 그대로 요구하여 노역을 가중하고, 모세는 하나님께 호소합니다.",
+    "statedFacts": "바로는 이스라엘의 기록원들을 때렸고, 기록원들은 모세와 아론을 원망했습니다.",
+    "interpretations": "구원 요청 직후 노역이 심해지며 바로의 저항과 백성의 절망이 드러납니다.",
+    "keyVerses": [
+      {
+        "book": 2,
+        "chapter": 5,
+        "verseStart": 22,
+        "label": "출애굽기 5:22",
+        "reason": "노역이 심해지자 모세가 하나님께 제기한 호소입니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 5장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "4장에서 백성은 하나님이 고난을 살피셨다는 소식을 듣고 경배했습니다.",
+    "interpretations": "백성의 첫 경배 뒤에 바로와의 첫 대면이 이어집니다. 바로는 여호와를 알지 못한다며 예배 요청을 거부합니다.",
+    "sources": [
+      "출애굽기 4장",
+      "출애굽기 5장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "바로의 거절",
+        "description": "모세와 아론이 광야에서 절기를 지키게 해 달라고 요청하지만 바로는 이를 거부하고 노동을 중단시키지 말라고 합니다.",
+        "verseRef": "5:1-9"
+      },
+      {
+        "step": "노역 강화와 모세의 호소",
+        "description": "바로가 짚 공급을 끊고 벽돌 수량을 유지하자 기록원들이 항의하며 모세는 하나님께 호소합니다.",
+        "verseRef": "5:10-23"
+      }
+    ],
+    "sources": [
+      "출애굽기 5장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "이스라엘의 대변자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "바로에게 백성의 석방을 요청하고 노역이 심해지자 하나님께 호소합니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 5장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 2,
+        "chapter": 6,
+        "verseStart": 1,
+        "label": "출애굽기 6:1",
+        "connectionType": "사건·주제 연결",
+        "reason": "하나님이 바로를 향해 행하실 일을 모세에게 알리십니다."
+      }
+    ]
+  }
+}

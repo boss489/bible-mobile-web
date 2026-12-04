@@ -1,0 +1,92 @@
+{
+  "book": 4,
+  "chapter": 20,
+  "summary": {
+    "reviewed": true,
+    "flow": "미리암이 죽고 가데스의 물 다툼에서 모세와 아론은 땅에 들어가지 못한다는 말씀을 듣습니다. 에돔이 통행을 거절하고 아론이 호르 산에서 죽습니다.",
+    "statedFacts": "모세가 반석을 두 번 친 뒤 물이 나왔으나 여호와께서는 두 지도자가 자신의 거룩함을 드러내지 않았다고 말씀하십니다.",
+    "interpretations": "물의 공급과 지도자에 대한 판결이 함께 기록되어 명령을 따르는 책임을 보여 줍니다.",
+    "keyVerses": [
+      {
+        "book": 4,
+        "chapter": 20,
+        "verseStart": 12,
+        "label": "민수기 20:12",
+        "reason": "모세와 아론이 약속의 땅으로 회중을 인도하지 못할 이유를 밝힙니다."
+      }
+    ],
+    "sources": [
+      "민수기 20:1–29"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "신 광야 가데스에서 시작해 에돔 변경 호르 산까지 이동합니다.",
+    "interpretations": "에돔의 통행 거절 뒤 호르 산에 이르는 이동과 제사장 직분의 계승이 이어집니다.",
+    "sources": [
+      "민수기 20:1–29"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "가데스의 물",
+        "description": "미리암이 죽고 물 다툼 뒤 반석에서 물이 납니다.",
+        "verseRef": "20:1–13"
+      },
+      {
+        "step": "에돔의 통행 거절",
+        "description": "에돔 왕이 길을 허락하지 않아 이스라엘이 돌아갑니다.",
+        "verseRef": "20:14–21"
+      },
+      {
+        "step": "아론의 죽음",
+        "description": "호르 산에서 엘르아살이 제사장 옷을 받고 아론이 죽습니다.",
+        "verseRef": "20:22–29"
+      }
+    ],
+    "sources": [
+      "민수기 20:1–29"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "백성을 이끄는 지도자",
+        "relationships": "아론과 미리암의 형제",
+        "actionsInChapter": "반석을 두 번 치고 에돔에 사신을 보내며 아론의 옷을 엘르아살에게 입힙니다."
+      },
+      {
+        "name": "아론",
+        "role": "호르 산에서 죽은 제사장",
+        "relationships": "모세의 형이자 엘르아살의 아버지",
+        "actionsInChapter": "모세와 함께 물 다툼에 관여하고 제사장 옷을 아들에게 넘깁니다."
+      },
+      {
+        "name": "미리암",
+        "role": "가데스에서 죽은 사람",
+        "relationships": "모세와 아론의 누이",
+        "actionsInChapter": "가데스에서 죽어 장사됩니다."
+      }
+    ],
+    "sources": [
+      "민수기 20:1–29"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 4,
+        "chapter": 27,
+        "verseStart": 13,
+        "label": "민수기 27:13",
+        "connectionType": "내용 연결",
+        "reason": "모세가 땅을 바라본 뒤 조상에게로 돌아가리라는 말씀과 이어집니다."
+      }
+    ]
+  }
+}

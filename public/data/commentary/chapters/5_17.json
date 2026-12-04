@@ -1,0 +1,76 @@
+{
+  "book": 5,
+  "chapter": 17,
+  "summary": {
+    "reviewed": true,
+    "flow": "모세가 흠 없는 제물과 우상 숭배 사건의 증언·재판을 규정하고, 어려운 판결의 절차와 장차 세울 왕의 의무를 전합니다.",
+    "statedFacts": "사형 판결에는 두세 증인의 증언이 필요하고, 왕은 병마·아내·은금을 늘리지 않으며 율법을 가까이 두고 읽어야 합니다.",
+    "interpretations": "재판과 왕권 모두 말씀 앞에서 절제되고 공정해야 함을 보여 줍니다.",
+    "keyVerses": [
+      {
+        "book": 5,
+        "chapter": 17,
+        "verseStart": 19,
+        "label": "신명기 17:19",
+        "reason": "왕이 율법을 곁에 두고 평생 읽어야 한다는 명령입니다."
+      }
+    ],
+    "sources": [
+      "신명기 17:1–20"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "공의로운 재판과 우상 금지 규례가 어려운 사건의 판결과 왕의 의무로 이어집니다.",
+    "interpretations": "왕에 관한 규례는 백성이 왕을 요구할 때를 전제로 제시됩니다.",
+    "sources": [
+      "신명기 17:1–20",
+      "신명기 1:1–5"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "우상 숭배와 어려운 재판",
+        "description": "우상 숭배의 증언을 확인하고 어려운 사건은 제사장과 재판장에게 맡깁니다.",
+        "verseRef": "17:1–13"
+      },
+      {
+        "step": "왕의 선택과 율법 준수",
+        "description": "왕은 병마·아내·은금을 늘리지 않고 율법을 기록해 읽습니다.",
+        "verseRef": "17:14–20"
+      }
+    ],
+    "sources": [
+      "신명기 17:1–20"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "이스라엘에게 말씀을 전하는 지도자",
+        "relationships": "아론과 미리암의 형제",
+        "actionsInChapter": "모세가 흠 없는 제물과 우상 숭배 사건의 증언·재판을 규정하고, 어려운 판결의 절차와 장차 세울 왕의 의무를 전합니다."
+      }
+    ],
+    "sources": [
+      "신명기 17:1–20"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 5,
+        "chapter": 16,
+        "verseStart": 19,
+        "label": "신명기 16:19",
+        "connectionType": "주제 연결",
+        "reason": "재판장이 뇌물을 받지 말고 공의만 따르라는 명령입니다."
+      }
+    ]
+  }
+}

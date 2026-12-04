@@ -1,0 +1,48 @@
+{
+  "book": 1,
+  "chapter": 4,
+  "summary": {
+    "reviewed": true,
+    "flow": "가인과 아벨이 제물을 드린 뒤 가인이 아벨을 죽입니다(1–8절). 하나님은 가인의 죄를 물으시고 그가 유리하는 자가 될 것이라 말씀하시며 표를 주십니다(9–16절). 가인의 후손과 라멕의 노래가 이어지고, 아담과 하와에게 셋이 태어납니다(17–26절).",
+    "statedFacts": "하나님은 가인에게 죄를 다스리라고 경고하셨습니다. 가인은 아벨을 죽이고 그가 어디 있느냐는 물음에 모른다고 답했습니다. 하나님은 가인을 죽이지 못하도록 표를 주셨습니다.",
+    "interpretations": "동산 밖에서 죄가 형제의 생명을 해치는 모습으로 커집니다. 하나님은 살인에 책임을 물으시면서도 가인이 보복으로 죽임당하지 않도록 막으십니다.",
+    "keyVerses": [
+      { "book": 1, "chapter": 4, "verseStart": 7, "label": "창세기 4:7", "reason": "가인이 죄를 다스려야 한다는 하나님의 경고입니다." },
+      { "book": 1, "chapter": 4, "verseStart": 10, "label": "창세기 4:10", "reason": "아벨의 피가 땅에서 호소한다고 말씀하십니다." }
+    ],
+    "sources": ["창세기 4:1–26"]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "3장에서 사람은 에덴동산에서 내쫓겼습니다. 4장은 동산 밖에서 태어난 형제와 그들의 후손을 다루며, 가인은 에덴 동쪽 놋 땅에 거주합니다.",
+    "interpretations": "가인의 후손에게서 성과 목축, 악기, 금속 기구가 등장하는 한편 라멕의 노래에는 폭력이 드러납니다. 4장은 인간 사회의 성장과 죄의 확산을 함께 보여 줍니다.",
+    "sources": ["창세기 3:23–24, 4:1–26"]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      { "step": "두 형제", "description": "가인과 아벨의 출생과 제사", "verseRef": "4:1–5" },
+      { "step": "경고와 살인", "description": "하나님의 경고 뒤 가인이 아벨을 죽임", "verseRef": "4:6–8" },
+      { "step": "책임과 보호", "description": "가인이 땅에서 유리하게 되고 하나님이 그에게 표를 주심", "verseRef": "4:9–16" },
+      { "step": "후손", "description": "가인의 후손과 셋의 출생", "verseRef": "4:17–26" }
+    ],
+    "sources": ["창세기 4:1–26"]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      { "name": "가인", "role": "농사하는 자", "relationships": "아담과 하와의 아들이며 아벨의 형입니다.", "actionsInChapter": "제물을 드리고 아벨을 죽인 뒤 하나님께 심문을 받았습니다." },
+      { "name": "아벨", "role": "양 치는 자", "relationships": "가인의 동생입니다.", "actionsInChapter": "양의 첫 새끼와 기름을 제물로 드렸고 가인에게 죽임당했습니다." },
+      { "name": "라멕", "role": "가인의 후손", "relationships": "아다와 씰라를 아내로 두었습니다.", "actionsInChapter": "사람을 죽였다고 말하며 보복을 노래했습니다." },
+      { "name": "셋", "role": "아벨 이후 태어난 아담의 아들", "relationships": "아담과 하와의 아들이며 에노스의 아버지입니다.", "actionsInChapter": "태어났고 후에 에노스를 낳았습니다." }
+    ],
+    "sources": ["창세기 4:1–26"]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      { "book": 58, "chapter": 11, "verseStart": 4, "label": "히브리서 11:4", "connectionType": "아벨의 제사", "reason": "아벨이 믿음으로 제사를 드렸다고 설명합니다." },
+      { "book": 62, "chapter": 3, "verseStart": 11, "verseEnd": 12, "label": "요한일서 3:11–12", "connectionType": "형제 사랑", "reason": "가인이 아벨을 죽인 일을 형제 사랑의 반대 사례로 듭니다." }
+    ]
+  }
+}

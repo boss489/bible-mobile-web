@@ -1,0 +1,92 @@
+{
+  "book": 4,
+  "chapter": 13,
+  "summary": {
+    "reviewed": true,
+    "flow": "모세가 열두 지파의 지도자를 가나안에 보내 정탐하게 합니다. 갈렙은 진입을 주장하지만 다른 정탐꾼은 땅을 악평합니다.",
+    "statedFacts": "정탐꾼은 사십 일 만에 돌아와 과일을 보이고 거주민과 성읍을 보고합니다.",
+    "interpretations": "같은 땅을 보고도 갈렙과 다른 정탐꾼들의 판단이 갈립니다.",
+    "keyVerses": [
+      {
+        "book": 4,
+        "chapter": 13,
+        "verseStart": 30,
+        "label": "민수기 13:30",
+        "reason": "갈렙이 백성 앞에서 곧 올라가 땅을 차지하자고 말합니다."
+      }
+    ],
+    "sources": [
+      "민수기 13:1–33"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "미리암이 진영으로 돌아온 뒤 백성이 바란 광야에 진을 치고 가나안 정탐 명령을 받습니다.",
+    "interpretations": "정탐 보고는 다음 장에서 백성의 반응과 광야 판결로 이어집니다.",
+    "sources": [
+      "민수기 13:1–33"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "정탐꾼 파견",
+        "description": "지파별 한 사람씩 뽑아 땅을 살피게 합니다.",
+        "verseRef": "13:1–20"
+      },
+      {
+        "step": "정탐과 귀환",
+        "description": "정탐꾼들이 땅을 살피고 과일을 가져옵니다.",
+        "verseRef": "13:21–26"
+      },
+      {
+        "step": "엇갈린 보고",
+        "description": "갈렙은 진입을 권하고 다른 사람들은 땅을 악평합니다.",
+        "verseRef": "13:27–33"
+      }
+    ],
+    "sources": [
+      "민수기 13:1–33"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "정탐꾼을 파견한 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "가나안 땅과 주민을 살펴보도록 명합니다."
+      },
+      {
+        "name": "갈렙",
+        "role": "진입을 주장한 유다 지파 정탐꾼",
+        "relationships": "여분네의 아들",
+        "actionsInChapter": "회중 앞에서 땅을 차지하자고 말합니다."
+      },
+      {
+        "name": "여호수아",
+        "role": "정탐에 참여한 에브라임 지파 사람",
+        "relationships": "눈의 아들",
+        "actionsInChapter": "호세아에서 여호수아로 불린 뒤 정탐에 참여합니다."
+      }
+    ],
+    "sources": [
+      "민수기 13:1–33"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 4,
+        "chapter": 14,
+        "verseStart": 6,
+        "label": "민수기 14:6",
+        "connectionType": "내용 연결",
+        "reason": "다음 장에서 갈렙과 여호수아가 회중에게 땅을 두려워하지 말라고 권합니다."
+      }
+    ]
+  }
+}

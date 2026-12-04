@@ -1,0 +1,93 @@
+{
+  "book": 1,
+  "chapter": 30,
+  "summary": {
+    "reviewed": true,
+    "flow": "라헬과 레아가 여종들까지 포함해 자녀를 얻으려고 경쟁하면서 야곱의 아들들이 태어납니다. 라헬은 마침내 요셉을 낳고, 야곱은 라반과 품삯을 정해 자기 가축을 늘립니다.",
+    "statedFacts": "빌하와 실바는 각각 야곱에게 아들을 낳았습니다. 레아는 잇사갈과 스불론, 딸 디나를 낳았고 라헬은 요셉을 낳았습니다.",
+    "interpretations": "가족의 경쟁과 갈등 가운데서도 야곱의 집안이 커집니다. 요셉의 출생은 뒤에 이어질 이야기를 준비합니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 30,
+        "verseStart": 22,
+        "label": "창세기 30:22",
+        "reason": "하나님이 라헬을 기억하여 그에게 자녀를 주셨다고 기록합니다."
+      }
+    ],
+    "sources": [
+      "창세기 30장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "29장에서 야곱은 레아와 라헬을 아내로 맞고 레아가 네 아들을 낳았습니다.",
+    "interpretations": "자녀와 가축을 둘러싼 경쟁은 야곱이 라반의 집을 떠나는 결정으로 이어집니다.",
+    "sources": [
+      "창세기 30장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "여종들의 자녀",
+        "description": "빌하와 실바가 야곱에게 아들을 낳음"
+      },
+      {
+        "step": "레아의 자녀",
+        "description": "잇사갈·스불론·디나가 태어남"
+      },
+      {
+        "step": "요셉 출생",
+        "description": "라헬이 요셉을 낳음"
+      },
+      {
+        "step": "품삯",
+        "description": "야곱이 라반과 가축에 관한 품삯을 정함"
+      }
+    ],
+    "sources": [
+      "창세기 30장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "라헬",
+        "role": "야곱의 아내",
+        "relationships": "레아의 동생이며 요셉의 어머니입니다.",
+        "actionsInChapter": "빌하를 야곱에게 주고 뒤에 요셉을 낳았습니다."
+      },
+      {
+        "name": "레아",
+        "role": "야곱의 아내",
+        "relationships": "라헬의 언니입니다.",
+        "actionsInChapter": "실바를 야곱에게 주고 자녀를 더 낳았습니다."
+      },
+      {
+        "name": "야곱",
+        "role": "가족의 아버지",
+        "relationships": "레아·라헬의 남편이며 라반의 사위입니다.",
+        "actionsInChapter": "라반과 품삯을 정하고 가축을 늘렸습니다."
+      }
+    ],
+    "sources": [
+      "창세기 30장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 1,
+        "chapter": 35,
+        "verseStart": 22,
+        "label": "창세기 35:22",
+        "connectionType": "베냐민의 출생",
+        "reason": "라헬이 둘째 아들 베냐민을 낳는 이야기가 이어집니다."
+      }
+    ]
+  }
+}

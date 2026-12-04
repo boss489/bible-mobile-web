@@ -1,0 +1,83 @@
+{
+  "book": 1,
+  "chapter": 32,
+  "summary": {
+    "reviewed": true,
+    "flow": "귀향하는 야곱은 에서가 사백 명을 데리고 온다는 소식에 두려워하여 가족과 가축을 나누고 기도합니다. 선물을 앞서 보내고 얍복 나루에서 밤새 한 사람과 씨름한 뒤 이스라엘이라는 이름을 받습니다.",
+    "statedFacts": "야곱은 형의 분노를 두려워했습니다. 씨름 뒤 허벅지 관절이 어긋났고, 그곳을 브니엘이라 불렀습니다.",
+    "interpretations": "야곱은 위기 앞에서 자신의 두려움을 하나님께 아뢰고 형과의 만남을 준비합니다. 새 이름은 그가 하나님과 씨름한 경험을 기억하게 합니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 32,
+        "verseStart": 28,
+        "label": "창세기 32:28",
+        "reason": "야곱이 이스라엘이라는 이름을 받은 이유를 기록합니다."
+      }
+    ],
+    "sources": [
+      "창세기 32장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "31장에서 야곱은 라반과 언약한 뒤 가나안으로 향했습니다.",
+    "interpretations": "과거에 축복을 빼앗긴 에서와 다시 만나는 일이 야곱에게 큰 두려움입니다.",
+    "sources": [
+      "창세기 32장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "형을 향한 사자",
+        "description": "야곱이 에서에게 사람을 보냄"
+      },
+      {
+        "step": "기도와 선물",
+        "description": "가족을 나누고 기도하며 선물을 준비함"
+      },
+      {
+        "step": "얍복의 씨름",
+        "description": "야곱이 밤새 씨름하고 새 이름을 받음"
+      }
+    ],
+    "sources": [
+      "창세기 32장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "야곱",
+        "role": "에서의 동생",
+        "relationships": "레아와 라헬의 남편이며 여러 자녀의 아버지입니다.",
+        "actionsInChapter": "에서와의 만남을 준비하고 얍복에서 씨름했습니다."
+      },
+      {
+        "name": "에서",
+        "role": "야곱의 형",
+        "relationships": "이삭과 리브가의 맏아들입니다.",
+        "actionsInChapter": "사백 명을 데리고 야곱을 만나러 온다는 소식이 전해집니다."
+      }
+    ],
+    "sources": [
+      "창세기 32장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 1,
+        "chapter": 33,
+        "verseStart": 4,
+        "label": "창세기 33:4",
+        "connectionType": "형제의 화해",
+        "reason": "야곱과 에서가 다시 만나 서로를 맞이합니다."
+      }
+    ]
+  }
+}

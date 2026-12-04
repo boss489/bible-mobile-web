@@ -1,0 +1,82 @@
+{
+  "book": 5,
+  "chapter": 2,
+  "summary": {
+    "reviewed": true,
+    "flow": "모세가 세일·모압·암몬의 땅을 침범하지 말라는 명령을 회고하고, 시혼의 거절과 이스라엘의 승리를 전합니다.",
+    "statedFacts": "가데스 바네아에서 세렛 시내를 건너기까지 삼십팔 년이 지났고, 시혼은 통과 요청을 거절한 뒤 야하스에서 싸웠습니다.",
+    "interpretations": "땅을 얻는 범위와 때가 이스라엘의 임의가 아니라 여호와의 명령에 따라 정해졌음을 보여 줍니다.",
+    "keyVerses": [
+      {
+        "book": 5,
+        "chapter": 2,
+        "verseStart": 24,
+        "label": "신명기 2:24",
+        "reason": "아르논을 건너 시혼의 땅을 차지하라는 명령입니다."
+      }
+    ],
+    "sources": [
+      "신명기 2:1–37"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "가데스에서 세렛 시내에 이르기까지 긴 광야 생활이 지나고 요단 동쪽 여정이 이어집니다.",
+    "interpretations": "이스라엘에게 허락되지 않은 땅과 차지할 땅을 구별하여 하나님의 지시대로 움직입니다.",
+    "sources": [
+      "신명기 2:1–37",
+      "신명기 1:1–5"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "세일·모압·암몬을 지나감",
+        "description": "에서·모압·암몬 자손의 땅을 침범하지 않고 지나갑니다.",
+        "verseRef": "2:1–23"
+      },
+      {
+        "step": "시혼을 이기고 성읍을 차지함",
+        "description": "시혼이 통과를 거절하고 싸우자 이스라엘이 그의 성읍을 차지합니다.",
+        "verseRef": "2:24–37"
+      }
+    ],
+    "sources": [
+      "신명기 2:1–37"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "이스라엘에게 말씀을 전하는 지도자",
+        "relationships": "아론과 미리암의 형제",
+        "actionsInChapter": "모세가 세일·모압·암몬의 땅을 침범하지 말라는 명령을 회고하고, 시혼의 거절과 이스라엘의 승리를 전합니다."
+      },
+      {
+        "name": "시혼",
+        "role": "헤스본의 아모리 왕",
+        "relationships": "이스라엘의 통과 요청을 받은 왕",
+        "actionsInChapter": "평화로운 통과를 거절하고 야하스에서 싸웁니다."
+      }
+    ],
+    "sources": [
+      "신명기 2:1–37"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 5,
+        "chapter": 3,
+        "verseStart": 1,
+        "label": "신명기 3:1",
+        "connectionType": "주제 연결",
+        "reason": "시혼에 이어 바산 왕 옥을 이긴 일을 전합니다."
+      }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "book": 4,
+  "chapter": 36,
+  "summary": {
+    "reviewed": true,
+    "flow": "슬로브핫의 딸들이 다른 지파와 결혼하면 기업이 옮겨갈 수 있다는 우려가 제기됩니다. 딸들은 같은 지파 사람과 결혼해 기업을 지킵니다.",
+    "statedFacts": "슬로브핫의 다섯 딸은 숙부의 아들들과 결혼했고 기업은 므낫세 지파에 남습니다.",
+    "interpretations": "상속받은 딸들의 기업과 지파별 기업을 함께 지키는 규례를 마무리합니다.",
+    "keyVerses": [
+      {
+        "book": 4,
+        "chapter": 36,
+        "verseStart": 10,
+        "label": "민수기 36:10",
+        "reason": "슬로브핫의 딸들이 명령대로 행했다고 기록합니다."
+      }
+    ],
+    "sources": [
+      "민수기 36:1–13"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "앞서 슬로브핫의 딸들에게 기업을 주라는 판결이 내려졌고 그 판결에 따른 지파 간 이동 문제가 제기됩니다.",
+    "interpretations": "앞선 상속 판결을 받은 딸들의 결혼이 지파별 기업 보존 문제로 이어집니다.",
+    "sources": [
+      "민수기 36:1–13"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "기업 이동의 우려",
+        "description": "길르앗 자손의 수령들이 다른 지파와의 혼인을 문제 삼습니다.",
+        "verseRef": "36:1–4"
+      },
+      {
+        "step": "지파 안의 결혼",
+        "description": "기업을 이은 딸의 결혼에 관한 명령을 전합니다.",
+        "verseRef": "36:5–9"
+      },
+      {
+        "step": "딸들의 순종",
+        "description": "다섯 딸이 같은 지파 사람과 결혼하고 규례가 마무리됩니다.",
+        "verseRef": "36:10–13"
+      }
+    ],
+    "sources": [
+      "민수기 36:1–13"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "슬로브핫의 딸들",
+        "role": "아버지의 기업을 이은 여성들",
+        "relationships": "말라, 노아, 호글라, 밀가, 디르사이며 슬로브핫의 딸들",
+        "actionsInChapter": "숙부의 아들들과 결혼해 기업을 므낫세 지파에 남깁니다."
+      },
+      {
+        "name": "모세",
+        "role": "기업 규례를 전달한 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "요셉 자손 지파의 말을 듣고 여호와의 명령을 전합니다."
+      }
+    ],
+    "sources": [
+      "민수기 36:1–13"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 4,
+        "chapter": 27,
+        "verseStart": 7,
+        "label": "민수기 27:7",
+        "connectionType": "내용 연결",
+        "reason": "슬로브핫의 딸들이 기업을 받도록 한 앞선 판결을 보완합니다."
+      }
+    ]
+  }
+}

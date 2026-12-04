@@ -1,0 +1,89 @@
+{
+  "book": 1,
+  "chapter": 26,
+  "summary": {
+    "reviewed": true,
+    "flow": "기근 때 이삭은 그랄에 머물고 하나님은 아브라함에게 하신 약속을 그에게 다시 말씀하십니다. 이삭은 리브가를 누이라고 말하지만 아비멜렉이 이를 알아차립니다. 우물을 두고 다툰 뒤 이삭은 브엘세바에서 제단을 쌓고 아비멜렉과 언약합니다.",
+    "statedFacts": "이삭은 그랄에서 농사하여 큰 수확을 얻었습니다. 블레셋 사람들이 우물을 막았고, 이삭은 여러 차례 우물을 옮겨 팠습니다.",
+    "interpretations": "이삭은 아버지에게 주어진 땅과 후손의 약속을 이어받습니다. 우물 갈등 속에서 자리를 옮겨 다툼을 피하고 평화를 맺습니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 26,
+        "verseStart": 24,
+        "label": "창세기 26:24",
+        "reason": "하나님이 이삭과 함께하며 아브라함을 위해 복을 주겠다고 말씀하십니다."
+      }
+    ],
+    "sources": [
+      "창세기 26장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "아브라함이 죽은 뒤 이삭은 기근을 맞아 그랄로 갔습니다.",
+    "interpretations": "물 확보가 중요한 지역에서 우물 소유를 둘러싼 분쟁이 생깁니다.",
+    "sources": [
+      "창세기 26장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "그랄 체류",
+        "description": "이삭이 기근을 피해 그랄에 머묾"
+      },
+      {
+        "step": "우물 분쟁",
+        "description": "블레셋 사람들과 다투며 우물을 옮겨 팜"
+      },
+      {
+        "step": "브엘세바",
+        "description": "하나님의 약속을 듣고 제단을 쌓으며 아비멜렉과 언약함"
+      }
+    ],
+    "sources": [
+      "창세기 26장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "이삭",
+        "role": "아브라함의 아들",
+        "relationships": "리브가의 남편입니다.",
+        "actionsInChapter": "그랄에 머물며 우물을 파고 아비멜렉과 언약했습니다."
+      },
+      {
+        "name": "리브가",
+        "role": "이삭의 아내",
+        "relationships": "에서와 야곱의 어머니입니다.",
+        "actionsInChapter": "이삭이 누이라고 말했으나 아비멜렉이 아내임을 알았습니다."
+      },
+      {
+        "name": "아비멜렉",
+        "role": "그랄 왕",
+        "relationships": "이삭과 언약을 맺었습니다.",
+        "actionsInChapter": "이삭에게 경고하고 뒤에 평화를 요청했습니다."
+      }
+    ],
+    "sources": [
+      "창세기 26장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 1,
+        "chapter": 21,
+        "verseStart": 22,
+        "label": "창세기 21:22",
+        "connectionType": "브엘세바 언약",
+        "reason": "아브라함도 아비멜렉과 우물에 관한 언약을 맺었습니다."
+      }
+    ]
+  }
+}

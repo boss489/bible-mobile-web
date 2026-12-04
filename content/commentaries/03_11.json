@@ -1,0 +1,81 @@
+{
+  "book": 3,
+  "chapter": 11,
+  "summary": {
+    "reviewed": true,
+    "flow": "먹을 수 있는 육지 짐승과 물고기, 새, 곤충을 구별하고 부정한 동물의 사체에 접촉했을 때의 규례를 정합니다. 끝에서 여호와의 거룩함을 따라 백성도 거룩해야 한다고 명하십니다.",
+    "statedFacts": "육지 짐승은 굽이 갈라지고 새김질하는 것을 먹으며, 물에서 사는 것 가운데 지느러미와 비늘이 있는 것을 먹습니다.",
+    "interpretations": "음식과 접촉의 규례는 일상의 선택까지 하나님께 속한 백성의 구별됨을 드러냅니다.",
+    "keyVerses": [
+      {
+        "book": 3,
+        "chapter": 11,
+        "verseStart": 45,
+        "label": "레위기 11:45",
+        "reason": "하나님의 거룩함을 따르라는 명령을 보여 줍니다."
+      }
+    ],
+    "sources": [
+      "레위기 11:1–47"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "제사장의 거룩함을 다룬 10장 뒤에 온 백성의 정결 규례가 시작됩니다.",
+    "interpretations": "본문의 정함과 부정함은 예배 공동체의 규례로 제시됩니다.",
+    "sources": [
+      "레위기 11:1–47"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "동물 구별",
+        "description": "육지와 물, 공중의 생물을 먹을 수 있는지 구별합니다.",
+        "verseRef": "11:1–23"
+      },
+      {
+        "step": "사체 접촉과 거룩함",
+        "description": "사체로 인한 부정과 백성의 거룩함을 명하십니다.",
+        "verseRef": "11:24–47"
+      }
+    ],
+    "sources": [
+      "레위기 11:1–47"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "정결 규례를 전달받는 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "아론과 함께 정한 동물과 부정한 동물에 관한 명령을 듣습니다."
+      },
+      {
+        "name": "아론",
+        "role": "제사장 지도자",
+        "relationships": "모세의 형",
+        "actionsInChapter": "모세와 함께 백성에게 전할 정결 규례를 듣습니다."
+      }
+    ],
+    "sources": [
+      "레위기 11:1–47"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 3,
+        "chapter": 20,
+        "verseStart": 25,
+        "label": "레위기 20:25",
+        "connectionType": "주제 연결",
+        "reason": "정한 짐승과 부정한 짐승을 구별하라는 명령이 반복됩니다."
+      }
+    ]
+  }
+}

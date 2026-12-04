@@ -1,0 +1,76 @@
+{
+  "book": 2,
+  "chapter": 37,
+  "summary": {
+    "reviewed": true,
+    "flow": "브살렐이 증거궤와 속죄소, 상과 등잔대, 분향단을 만들고 거룩한 관유와 향을 만듭니다.",
+    "statedFacts": "증거궤는 조각목으로 만들고 금을 입혔으며, 속죄소 위에 두 그룹을 만들었습니다.",
+    "interpretations": "기물의 제작은 산에서 모세에게 보인 양식이 실제 성막으로 구현되는 과정입니다.",
+    "keyVerses": [
+      {
+        "book": 2,
+        "chapter": 37,
+        "verseStart": 1,
+        "label": "출애굽기 37:1",
+        "reason": "브살렐이 하나님의 지시대로 증거궤를 만들기 시작합니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 37장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "36장에서 성막의 휘장과 널판이 제작되었습니다.",
+    "interpretations": "36장에서 성막의 휘장과 구조가 완성된 뒤 그 안에 둘 기물의 제작이 이어집니다. 25장과 30장의 명령이 실행됩니다.",
+    "sources": [
+      "출애굽기 36장",
+      "출애굽기 37장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "증거궤와 상 제작",
+        "description": "브살렐이 조각목과 금으로 증거궤와 속죄소를 만들고 진설병을 놓을 상을 만듭니다.",
+        "verseRef": "37:1-16"
+      },
+      {
+        "step": "등잔대와 분향단 제작",
+        "description": "등잔대와 분향단을 만들고 거룩한 관유와 향을 제조합니다.",
+        "verseRef": "37:17-29"
+      }
+    ],
+    "sources": [
+      "출애굽기 37장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "브살렐",
+        "role": "성막 기물을 만든 기술자",
+        "relationships": "유다 지파 훌의 손자이며 우리의 아들",
+        "actionsInChapter": "궤와 상, 등잔대와 분향단을 제작합니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 37장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 2,
+        "chapter": 25,
+        "verseStart": 10,
+        "label": "출애굽기 25:10",
+        "connectionType": "사건·주제 연결",
+        "reason": "증거궤 제작 명령이 37장에서 실행됩니다."
+      }
+    ]
+  }
+}

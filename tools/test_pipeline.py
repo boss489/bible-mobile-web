@@ -87,8 +87,18 @@ class ConvertLfaPipelineTest(unittest.TestCase):
         chapters, keys = validate_chapter_commentaries(
             PROJECT_ROOT / "content" / "commentaries", set(maps.keys())
         )
-        self.assertEqual(len(chapters), 8)
-        self.assertIn("1_1", keys)
+        self.assertGreaterEqual(len(chapters), 241)
+        for book, chapter_count in ((1, 50), (2, 40), (3, 27), (4, 36), (5, 34), (6, 24), (7, 21), (8, 4)):
+            for chapter in range(1, chapter_count + 1):
+                key = f"{book}_{chapter}"
+                self.assertIn(key, keys)
+                for section in ("summary", "background", "mapTimeline", "characters", "relatedPassages"):
+                    self.assertTrue(chapters[key][section]["reviewed"], f"{key}: {section}")
+                for ref in chapters[key]["summary"]["keyVerses"] + chapters[key]["relatedPassages"]["items"]:
+                    verses = {verse["verse"] for verse in self.kr_data[(ref["book"], ref["chapter"])]["verses"]}
+                    self.assertIn(ref["verseStart"], verses, f"{key}: {ref['label']}")
+                    if "verseEnd" in ref:
+                        self.assertIn(ref["verseEnd"], verses, f"{key}: {ref['label']}")
         self.assertIn("44_8", keys)
 
 

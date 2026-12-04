@@ -1,0 +1,86 @@
+{
+  "book": 4,
+  "chapter": 2,
+  "summary": {
+    "reviewed": true,
+    "flow": "이스라엘 진영의 네 방향과 행진 순서가 정해집니다. 레위인은 성막 주위에 진을 칩니다.",
+    "statedFacts": "동쪽 유다 진영이 먼저 행진하고 남쪽 르우벤, 서쪽 에브라임, 북쪽 단 진영이 뒤따릅니다.",
+    "interpretations": "성막을 중심에 둔 배치는 공동체의 예배와 이동을 함께 조직합니다.",
+    "keyVerses": [
+      {
+        "book": 4,
+        "chapter": 2,
+        "verseStart": 17,
+        "label": "민수기 2:17",
+        "reason": "성막과 레위인 진영이 행진 대열의 가운데에 놓입니다."
+      }
+    ],
+    "sources": [
+      "민수기 2:1–34"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "앞 장에서 계수한 지파별 군인 수가 진영별 배치에 다시 사용됩니다.",
+    "interpretations": "지파의 위치와 순서가 앞 장의 계수 결과를 진영 생활에 연결합니다.",
+    "sources": [
+      "민수기 2:1–34"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "동쪽 진영",
+        "description": "유다를 중심으로 세 지파가 진을 칩니다.",
+        "verseRef": "2:1–9"
+      },
+      {
+        "step": "남쪽과 서쪽 진영",
+        "description": "르우벤과 에브라임 진영의 위치와 순서가 정해집니다.",
+        "verseRef": "2:10–24"
+      },
+      {
+        "step": "북쪽 진영과 준행",
+        "description": "단 진영을 정하고 백성이 명령을 따릅니다.",
+        "verseRef": "2:25–34"
+      }
+    ],
+    "sources": [
+      "민수기 2:1–34"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "진영 배치 명령을 받는 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "지파별 진영과 행진 순서를 전달받습니다."
+      },
+      {
+        "name": "아론",
+        "role": "진영 배치 명령을 받는 제사장",
+        "relationships": "모세의 형",
+        "actionsInChapter": "모세와 함께 진영 배치 명령을 듣습니다."
+      }
+    ],
+    "sources": [
+      "민수기 2:1–34"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 4,
+        "chapter": 1,
+        "verseStart": 47,
+        "label": "민수기 1:47",
+        "connectionType": "내용 연결",
+        "reason": "앞 장의 지파별 계수가 이 장의 배치에 이어집니다."
+      }
+    ]
+  }
+}

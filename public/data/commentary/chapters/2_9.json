@@ -1,0 +1,76 @@
+{
+  "book": 2,
+  "chapter": 9,
+  "summary": {
+    "reviewed": true,
+    "flow": "가축의 돌림병과 악성 종기, 우박 재앙이 이어집니다. 우박을 피하라는 경고를 들은 사람들은 가축을 들여놓지만, 바로는 우박이 그친 뒤에도 백성을 보내지 않습니다.",
+    "statedFacts": "우박은 들의 작물과 나무를 쳤으나 이스라엘 자손이 있는 고센 땅에는 내리지 않았습니다.",
+    "interpretations": "말씀을 두려워해 피한 사람들과 계속 거절한 바로의 반응이 대비됩니다.",
+    "keyVerses": [
+      {
+        "book": 2,
+        "chapter": 9,
+        "verseStart": 20,
+        "label": "출애굽기 9:20",
+        "reason": "우박 경고를 듣고 가축을 피하게 한 사람들의 반응입니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 9장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "8장에서 바로는 파리 재앙이 그친 뒤 약속을 번복했습니다.",
+    "interpretations": "앞선 파리 재앙처럼 애굽과 이스라엘이 구별됩니다. 우박 경고 앞에서는 바로의 신하들 사이에서도 반응이 갈립니다.",
+    "sources": [
+      "출애굽기 8장",
+      "출애굽기 9장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "가축과 종기 재앙",
+        "description": "애굽의 가축에 돌림병이 들고 사람과 짐승에게 악성 종기가 생깁니다.",
+        "verseRef": "9:1-12"
+      },
+      {
+        "step": "우박 경고와 재앙",
+        "description": "모세가 우박을 경고하고 재앙이 내리며, 바로는 재앙이 멈추자 다시 백성을 보내지 않습니다.",
+        "verseRef": "9:13-35"
+      }
+    ],
+    "sources": [
+      "출애굽기 9장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "하나님의 경고를 전하는 인도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "바로에게 우박을 경고하고 손을 들어 재앙이 멈추게 합니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 9장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 2,
+        "chapter": 10,
+        "verseStart": 4,
+        "label": "출애굽기 10:4",
+        "connectionType": "사건·주제 연결",
+        "reason": "우박 뒤에 남은 것을 메뚜기가 먹을 것이라고 경고합니다."
+      }
+    ]
+  }
+}

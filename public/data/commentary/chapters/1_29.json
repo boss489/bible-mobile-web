@@ -1,0 +1,95 @@
+{
+  "book": 1,
+  "chapter": 29,
+  "summary": {
+    "reviewed": true,
+    "flow": "야곱은 하란 근처 우물에서 라헬을 만나 라반의 집에 머뭅니다. 라헬을 위해 일했지만 라반이 먼저 레아를 아내로 주어, 야곱은 라헬도 아내로 맞고 더 일합니다. 레아가 르우벤·시므온·레위·유다를 낳습니다.",
+    "statedFacts": "야곱은 라헬을 위해 칠 년을 일했고 라반의 속임으로 레아와 혼인한 뒤 또 칠 년을 일했습니다.",
+    "interpretations": "속임을 통해 축복을 얻은 야곱이 이번에는 라반의 속임을 겪습니다. 하나님은 사랑받지 못하는 레아를 돌보십니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 29,
+        "verseStart": 31,
+        "label": "창세기 29:31",
+        "reason": "하나님이 레아의 처지를 보시고 그에게 자녀를 주셨습니다."
+      }
+    ],
+    "sources": [
+      "창세기 29장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "28장에서 야곱은 어머니의 친족에게 가라는 말을 듣고 집을 떠났습니다.",
+    "interpretations": "하란의 가족 관계가 야곱의 혼인과 오랜 노동의 배경이 됩니다.",
+    "sources": [
+      "창세기 29장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "우물의 만남",
+        "description": "야곱이 라헬을 만남"
+      },
+      {
+        "step": "혼인",
+        "description": "라반이 레아를 먼저 주고 야곱이 라헬도 맞음"
+      },
+      {
+        "step": "레아의 자녀",
+        "description": "레아가 네 아들을 낳음"
+      }
+    ],
+    "sources": [
+      "창세기 29장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "야곱",
+        "role": "이삭의 아들",
+        "relationships": "레아와 라헬의 남편이 됩니다.",
+        "actionsInChapter": "라반의 집에서 일하고 두 자매와 혼인했습니다."
+      },
+      {
+        "name": "라반",
+        "role": "레아와 라헬의 아버지",
+        "relationships": "야곱의 외삼촌입니다.",
+        "actionsInChapter": "혼인 조건을 바꾸고 야곱에게 더 일하게 했습니다."
+      },
+      {
+        "name": "레아",
+        "role": "라반의 딸",
+        "relationships": "라헬의 언니이며 야곱의 아내입니다.",
+        "actionsInChapter": "르우벤·시므온·레위·유다를 낳았습니다."
+      },
+      {
+        "name": "라헬",
+        "role": "라반의 딸",
+        "relationships": "레아의 동생이며 야곱의 아내입니다.",
+        "actionsInChapter": "우물에서 야곱을 만났습니다."
+      }
+    ],
+    "sources": [
+      "창세기 29장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 1,
+        "chapter": 30,
+        "verseStart": 1,
+        "label": "창세기 30:1",
+        "connectionType": "야곱의 자녀",
+        "reason": "야곱의 가족에서 자녀가 더 태어납니다."
+      }
+    ]
+  }
+}

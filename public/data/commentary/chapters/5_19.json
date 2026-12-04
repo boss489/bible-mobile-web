@@ -1,0 +1,76 @@
+{
+  "book": 5,
+  "chapter": 19,
+  "summary": {
+    "reviewed": true,
+    "flow": "모세가 요단 서쪽 도피성을 마련하여 우발적 살인자를 보호하고, 경계표 이동과 거짓 증언을 금합니다.",
+    "statedFacts": "고의적 살인자는 도피성으로 피했더라도 장로들이 넘겨야 하며, 형사 사건에는 두세 증인이 필요합니다.",
+    "interpretations": "무죄한 피를 막고 공정한 재판을 세우려는 규례입니다.",
+    "keyVerses": [
+      {
+        "book": 5,
+        "chapter": 19,
+        "verseStart": 10,
+        "label": "신명기 19:10",
+        "reason": "무죄한 피가 땅에 흘려지지 않게 하려는 목적입니다."
+      }
+    ],
+    "sources": [
+      "신명기 19:1–21"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "지도자와 선지자 규례 뒤에 땅에서의 생명과 재산을 지키는 법이 이어집니다.",
+    "interpretations": "요단 동쪽에 이미 세 도피성이 구별되었고 이 장은 서쪽 땅의 도피성을 명합니다.",
+    "sources": [
+      "신명기 19:1–21",
+      "신명기 1:1–5"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "도피성과 살인 사건",
+        "description": "도피성을 구별하여 고의가 아닌 살인자와 고의적 살인자를 가립니다.",
+        "verseRef": "19:1–13"
+      },
+      {
+        "step": "경계표와 증인 규례",
+        "description": "경계표를 옮기지 말고 두세 증언으로 사건을 판별합니다.",
+        "verseRef": "19:14–21"
+      }
+    ],
+    "sources": [
+      "신명기 19:1–21"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "이스라엘에게 말씀을 전하는 지도자",
+        "relationships": "아론과 미리암의 형제",
+        "actionsInChapter": "모세가 요단 서쪽 도피성을 마련하여 우발적 살인자를 보호하고, 경계표 이동과 거짓 증언을 금합니다."
+      }
+    ],
+    "sources": [
+      "신명기 19:1–21"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 5,
+        "chapter": 4,
+        "verseStart": 41,
+        "label": "신명기 4:41",
+        "connectionType": "주제 연결",
+        "reason": "모세가 요단 동쪽에 구별한 세 도피성을 전합니다."
+      }
+    ]
+  }
+}

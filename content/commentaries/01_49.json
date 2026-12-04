@@ -1,0 +1,89 @@
+{
+  "book": 1,
+  "chapter": 49,
+  "summary": {
+    "reviewed": true,
+    "flow": "야곱이 아들들을 불러 각자의 앞날에 관한 말을 전합니다. 르우벤부터 베냐민까지 열두 아들에 대한 말이 이어지고, 야곱은 자신을 막벨라 굴에 장사하라고 다시 부탁한 뒤 죽습니다.",
+    "statedFacts": "야곱은 유다에게 왕권과 관련된 말을 하고 요셉에게 풍성한 복을 빌었습니다. 아들들에게 아브라함과 사라, 이삭과 리브가, 레아가 묻힌 막벨라 굴을 장지로 지정했습니다.",
+    "interpretations": "열두 아들에 대한 말은 각 사람의 행동과 후손의 미래를 함께 바라봅니다. 가나안의 가족 묘지에 묻히려는 뜻은 조상들의 삶과 연결됩니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 49,
+        "verseStart": 28,
+        "label": "창세기 49:28",
+        "reason": "야곱이 열두 아들을 각각 축복했다고 정리합니다."
+      }
+    ],
+    "sources": [
+      "창세기 49장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "48장에서 야곱은 요셉의 두 아들을 축복했습니다.",
+    "interpretations": "죽음을 앞둔 아버지의 말은 이스라엘 열두 지파의 이야기를 여는 역할을 합니다.",
+    "sources": [
+      "창세기 49장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "아들들을 부름",
+        "description": "야곱이 아들들에게 마지막 말을 전함"
+      },
+      {
+        "step": "열두 아들의 말",
+        "description": "각 아들과 후손의 앞날을 말함"
+      },
+      {
+        "step": "장사 명령과 죽음",
+        "description": "막벨라 굴을 지정하고 죽음"
+      }
+    ],
+    "sources": [
+      "창세기 49장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "야곱",
+        "role": "열두 아들의 아버지",
+        "relationships": "아브라함과 이삭의 후손입니다.",
+        "actionsInChapter": "아들들에게 말하고 장지를 부탁한 뒤 죽었습니다."
+      },
+      {
+        "name": "유다",
+        "role": "야곱의 아들",
+        "relationships": "레아의 아들이며 형제들의 한 사람입니다.",
+        "actionsInChapter": "왕권과 관련된 아버지의 말을 들었습니다."
+      },
+      {
+        "name": "요셉",
+        "role": "야곱의 아들",
+        "relationships": "라헬의 아들이며 므낫세와 에브라임의 아버지입니다.",
+        "actionsInChapter": "아버지에게 풍성한 복을 받았습니다."
+      }
+    ],
+    "sources": [
+      "창세기 49장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 1,
+        "chapter": 50,
+        "verseStart": 12,
+        "label": "창세기 50:12",
+        "connectionType": "야곱의 장례",
+        "reason": "아들들이 야곱을 막벨라 굴에 장사합니다."
+      }
+    ]
+  }
+}

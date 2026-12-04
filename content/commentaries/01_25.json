@@ -1,0 +1,95 @@
+{
+  "book": 1,
+  "chapter": 25,
+  "summary": {
+    "reviewed": true,
+    "flow": "아브라함의 말년과 죽음, 이스마엘의 후손이 기록됩니다. 이삭과 리브가에게 쌍둥이 에서와 야곱이 태어나고, 장성한 에서는 팥죽을 받고 장자의 명분을 야곱에게 팝니다.",
+    "statedFacts": "아브라함은 175세에 죽어 이삭과 이스마엘이 그를 막벨라 굴에 장사했습니다. 리브가는 아이가 없어 이삭이 기도한 뒤 쌍둥이를 낳았습니다.",
+    "interpretations": "아브라함 이후 약속의 이야기는 이삭의 집안으로 옮겨 갑니다. 에서의 선택은 당장의 허기를 위해 장자의 명분을 가볍게 여긴 일로 묘사됩니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 25,
+        "verseStart": 34,
+        "label": "창세기 25:34",
+        "reason": "에서가 장자의 명분을 야곱에게 넘긴 결과를 밝힙니다."
+      }
+    ],
+    "sources": [
+      "창세기 25장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "24장에서 리브가는 이삭의 아내가 되었습니다.",
+    "interpretations": "이삭의 자녀 출생과 형제 사이의 차이는 뒤이은 갈등의 시작입니다.",
+    "sources": [
+      "창세기 25장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "아브라함의 죽음",
+        "description": "이삭과 이스마엘이 아브라함을 장사함"
+      },
+      {
+        "step": "쌍둥이 출생",
+        "description": "리브가가 에서와 야곱을 낳음"
+      },
+      {
+        "step": "장자의 명분",
+        "description": "에서가 팥죽을 받고 명분을 팖"
+      }
+    ],
+    "sources": [
+      "창세기 25장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "이삭",
+        "role": "아브라함의 아들",
+        "relationships": "리브가의 남편이며 에서와 야곱의 아버지입니다.",
+        "actionsInChapter": "자녀를 위해 기도하고 쌍둥이를 얻었습니다."
+      },
+      {
+        "name": "리브가",
+        "role": "이삭의 아내",
+        "relationships": "에서와 야곱의 어머니입니다.",
+        "actionsInChapter": "쌍둥이를 낳았습니다."
+      },
+      {
+        "name": "에서",
+        "role": "이삭의 맏아들",
+        "relationships": "야곱의 형입니다.",
+        "actionsInChapter": "장자의 명분을 팥죽과 바꾸었습니다."
+      },
+      {
+        "name": "야곱",
+        "role": "이삭의 둘째 아들",
+        "relationships": "에서의 동생입니다.",
+        "actionsInChapter": "형에게 팥죽을 주고 장자의 명분을 얻었습니다."
+      }
+    ],
+    "sources": [
+      "창세기 25장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 58,
+        "chapter": 12,
+        "verseStart": 16,
+        "label": "히브리서 12:16",
+        "connectionType": "에서의 선택",
+        "reason": "히브리서는 에서가 한 그릇 음식으로 장자의 명분을 판 일을 경고로 듭니다."
+      }
+    ]
+  }
+}

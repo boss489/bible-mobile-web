@@ -1,0 +1,81 @@
+{
+  "book": 3,
+  "chapter": 4,
+  "summary": {
+    "reviewed": true,
+    "flow": "부지중에 죄를 범한 경우 기름 부음 받은 제사장, 온 회중, 족장, 평민에게 각각 맞는 속죄제물을 규정합니다. 제사장은 제물의 피와 기름을 정해진 방식으로 처리하여 속죄합니다.",
+    "statedFacts": "제사장과 온 회중의 죄에는 수송아지를 드리며, 족장은 숫염소, 평민은 암염소나 암양을 드립니다.",
+    "interpretations": "공동체 안의 위치에 따라 제물은 달라도 부지중의 죄까지 하나님 앞에서 다루어야 함을 보여 줍니다.",
+    "keyVerses": [
+      {
+        "book": 3,
+        "chapter": 4,
+        "verseStart": 20,
+        "label": "레위기 4:20",
+        "reason": "회중의 속죄제를 보여 줍니다."
+      }
+    ],
+    "sources": [
+      "레위기 4:1–35"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "장 전체는 알지 못하고 범한 죄를 네 경우로 나누어 설명합니다.",
+    "interpretations": "지도자의 죄와 회중의 죄는 공동체의 예배 공간에 영향을 미치므로 피를 회막 안에 가져갑니다.",
+    "sources": [
+      "레위기 4:1–35"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "제사장과 회중",
+        "description": "기름 부음 받은 제사장과 온 회중의 속죄제 절차를 정합니다.",
+        "verseRef": "4:1–21"
+      },
+      {
+        "step": "족장과 평민",
+        "description": "족장과 평민의 제물과 속죄 절차를 정합니다.",
+        "verseRef": "4:22–35"
+      }
+    ],
+    "sources": [
+      "레위기 4:1–35"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "속죄제 규례를 전달받는 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "부지중에 범한 죄에 관한 명령을 듣습니다."
+      },
+      {
+        "name": "기름 부음 받은 제사장",
+        "role": "제사를 맡은 지도자",
+        "relationships": "이스라엘 회중을 위해 섬기는 제사장",
+        "actionsInChapter": "자신이 범한 죄를 위해 수송아지를 드려야 합니다."
+      }
+    ],
+    "sources": [
+      "레위기 4:1–35"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 3,
+        "chapter": 5,
+        "verseStart": 5,
+        "label": "레위기 5:5",
+        "connectionType": "주제 연결",
+        "reason": "이어지는 규례는 죄의 자복과 속죄제물을 구체화합니다."
+      }
+    ]
+  }
+}

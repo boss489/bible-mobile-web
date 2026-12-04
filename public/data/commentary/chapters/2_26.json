@@ -1,0 +1,76 @@
+{
+  "book": 2,
+  "chapter": 26,
+  "summary": {
+    "reviewed": true,
+    "flow": "하나님이 성막의 휘장과 덮개, 널판과 받침, 지성소를 가르는 휘장과 문 휘장의 제작법을 명하십니다.",
+    "statedFacts": "휘장은 증거궤와 성소의 상과 등잔대를 구분하여 놓게 합니다.",
+    "interpretations": "성막의 구조는 하나님의 임재 앞에서 공간을 구별하는 질서를 보여 줍니다.",
+    "keyVerses": [
+      {
+        "book": 2,
+        "chapter": 26,
+        "verseStart": 33,
+        "label": "출애굽기 26:33",
+        "reason": "휘장이 성소와 지성소를 구분하는 역할을 밝힙니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 26장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "25장에서 증거궤와 상, 등잔대의 제작법이 주어졌습니다.",
+    "interpretations": "25장의 증거궤와 상, 등잔대 명령 뒤에 이를 둘 성막의 천과 구조가 설명됩니다.",
+    "sources": [
+      "출애굽기 25장",
+      "출애굽기 26장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "휘장과 덮개",
+        "description": "성막 안쪽의 수놓은 휘장과 바깥 덮개의 제작법이 주어집니다.",
+        "verseRef": "26:1-14"
+      },
+      {
+        "step": "널판과 내부 휘장",
+        "description": "널판과 받침을 만들고 성소와 지성소를 구분하는 휘장과 출입문을 세우게 하십니다.",
+        "verseRef": "26:15-37"
+      }
+    ],
+    "sources": [
+      "출애굽기 26장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "성막 제작법을 받는 중재자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "산에서 보인 양식대로 성막을 세우라는 명령을 듣습니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 26장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 2,
+        "chapter": 36,
+        "verseStart": 8,
+        "label": "출애굽기 36:8",
+        "connectionType": "사건·주제 연결",
+        "reason": "기술자들이 성막 휘장을 실제로 만듭니다."
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "book": 4,
+  "chapter": 16,
+  "summary": {
+    "reviewed": true,
+    "flow": "고라와 다단과 아비람이 모세와 아론을 거스릅니다. 땅과 불의 심판 뒤에도 원망이 일어나 염병이 퍼지지만 아론의 속죄로 그칩니다.",
+    "statedFacts": "고라의 무리가 가져온 향로는 제단 덮개가 되어 아론 자손만 분향해야 함을 기억하게 합니다.",
+    "interpretations": "제사장 직분을 둘러싼 반역과 중보가 성막에 가까이하는 질서를 드러냅니다.",
+    "keyVerses": [
+      {
+        "book": 4,
+        "chapter": 16,
+        "verseStart": 48,
+        "label": "민수기 16:48",
+        "reason": "아론이 죽은 자와 산 자 사이에 섰을 때 염병이 그칩니다."
+      }
+    ],
+    "sources": [
+      "민수기 16:1–50"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "앞 장의 거룩한 삶에 관한 명령 뒤에 제사장 직분을 요구하는 반역이 기록됩니다.",
+    "interpretations": "향로를 제단 덮개로 만든 일은 반역의 결과를 성막에 남겨 기억하게 합니다.",
+    "sources": [
+      "민수기 16:1–50"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "반역과 향로",
+        "description": "고라 일행이 모세와 아론을 비난하고 향로를 가져옵니다.",
+        "verseRef": "16:1–19"
+      },
+      {
+        "step": "반역자 심판",
+        "description": "땅이 갈라지고 불이 나와 반역자들을 치며 향로는 제단 덮개가 됩니다.",
+        "verseRef": "16:20–40"
+      },
+      {
+        "step": "다시 일어난 원망",
+        "description": "염병이 시작되지만 아론이 속죄하여 그칩니다.",
+        "verseRef": "16:41–50"
+      }
+    ],
+    "sources": [
+      "민수기 16:1–50"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "고라",
+        "role": "제사장 직분을 요구한 레위인",
+        "relationships": "고핫의 손자 이스할의 아들",
+        "actionsInChapter": "지휘관들과 함께 모세와 아론을 거스릅니다."
+      },
+      {
+        "name": "다단과 아비람",
+        "role": "모세를 거스른 르우벤 자손",
+        "relationships": "엘리압의 아들들",
+        "actionsInChapter": "모세의 부름을 거절하고 장막에서 심판받습니다."
+      },
+      {
+        "name": "아론",
+        "role": "회중을 위해 속죄한 제사장",
+        "relationships": "모세의 형",
+        "actionsInChapter": "향로를 들고 백성 가운데 서서 염병을 그치게 합니다."
+      }
+    ],
+    "sources": [
+      "민수기 16:1–50"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 4,
+        "chapter": 17,
+        "verseStart": 8,
+        "label": "민수기 17:8",
+        "connectionType": "내용 연결",
+        "reason": "다음 장의 싹 난 지팡이가 아론의 선택을 다시 확인합니다."
+      }
+    ]
+  }
+}

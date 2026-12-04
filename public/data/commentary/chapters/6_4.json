@@ -1,0 +1,86 @@
+{
+  "book": 6,
+  "chapter": 4,
+  "summary": {
+    "reviewed": true,
+    "flow": "열두 지파가 요단에서 돌을 가져와 길갈에 세우고, 백성이 건너기를 마친 뒤 언약궤를 멘 제사장들이 나오자 강물이 다시 흐릅니다.",
+    "statedFacts": "여호수아는 요단 가운데와 길갈에 돌 열둘씩 세우고 후손에게 요단 도하를 설명하도록 명합니다.",
+    "interpretations": "기념 돌은 다음 세대가 여호와의 구원을 기억하고 경외하도록 돕습니다.",
+    "keyVerses": [
+      {
+        "book": 6,
+        "chapter": 4,
+        "verseStart": 24,
+        "label": "여호수아 4:24",
+        "reason": "요단 도하를 후손에게 전할 목적을 밝힙니다."
+      }
+    ],
+    "sources": [
+      "여호수아 4:1–24"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "3장에서 요단 물이 끊기고 백성이 마른 땅으로 건너기 시작했습니다.",
+    "interpretations": "본문은 첫째 달 십일에 이스라엘이 길갈에 진을 쳤다고 기록합니다.",
+    "sources": [
+      "여호수아 4:1–24"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "기념 돌을 취함",
+        "description": "각 지파에서 한 사람씩 요단의 돌을 가져옵니다.",
+        "verseRef": "4:1–9"
+      },
+      {
+        "step": "도하 완료",
+        "description": "백성과 제사장들이 건너고 요단 물이 다시 흐릅니다.",
+        "verseRef": "4:10–18"
+      },
+      {
+        "step": "길갈의 기념",
+        "description": "여호수아가 길갈에 돌을 세우고 후손에게 뜻을 전하라고 합니다.",
+        "verseRef": "4:19–24"
+      }
+    ],
+    "sources": [
+      "여호수아 4:1–24"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "여호수아",
+        "role": "기념 돌을 세운 지도자",
+        "relationships": "이스라엘 백성을 이끌고 요단을 건넌 눈의 아들",
+        "actionsInChapter": "열두 사람을 불러 돌을 가져오게 하고 길갈에 세웁니다."
+      },
+      {
+        "name": "열두 지파의 대표",
+        "role": "기념 돌을 가져온 사람들",
+        "relationships": "각 지파를 대표하여 여호수아의 명령을 받음",
+        "actionsInChapter": "요단 가운데서 돌 하나씩 가져옵니다."
+      }
+    ],
+    "sources": [
+      "여호수아 4:1–24"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 6,
+        "chapter": 3,
+        "verseStart": 17,
+        "label": "여호수아 3:17",
+        "connectionType": "사건 연결",
+        "reason": "요단 한가운데 서 있던 제사장들과 마른 땅으로 건넌 백성을 기록합니다."
+      }
+    ]
+  }
+}

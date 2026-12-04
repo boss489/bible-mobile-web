@@ -1,0 +1,76 @@
+{
+  "book": 5,
+  "chapter": 28,
+  "summary": {
+    "reviewed": true,
+    "flow": "모세가 말씀에 순종할 때의 복을 열거하고, 불순종할 때 삶과 땅과 공동체에 닥칠 저주를 길게 경고합니다.",
+    "statedFacts": "복은 성읍과 들, 자녀와 소산에 미치고, 저주는 질병·기근·패배·포로와 흩어짐에 이릅니다.",
+    "interpretations": "언약의 삶은 공동체의 모든 영역에 영향을 미치므로 말씀을 가볍게 여기지 말라고 촉구합니다.",
+    "keyVerses": [
+      {
+        "book": 5,
+        "chapter": 28,
+        "verseStart": 1,
+        "label": "신명기 28:1",
+        "reason": "말씀을 듣고 지킬 때 임하는 복의 출발점입니다."
+      }
+    ],
+    "sources": [
+      "신명기 28:1–68"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "앞 장의 저주 선언에 이어 복과 저주의 내용을 공동체 전체의 삶에 적용합니다.",
+    "interpretations": "축복은 열네 절까지 이어지고, 뒤의 저주는 포로와 흩어짐까지 묘사합니다.",
+    "sources": [
+      "신명기 28:1–68",
+      "신명기 1:1–5"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "순종에 따른 복",
+        "description": "여호와의 말씀을 지킬 때 받을 복을 성읍과 들의 생활로 설명합니다.",
+        "verseRef": "28:1–14"
+      },
+      {
+        "step": "불순종에 따른 저주",
+        "description": "말씀을 떠날 때 질병·패배·기근·포로·흩어짐을 경고합니다.",
+        "verseRef": "28:15–68"
+      }
+    ],
+    "sources": [
+      "신명기 28:1–68"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "이스라엘에게 말씀을 전하는 지도자",
+        "relationships": "아론과 미리암의 형제",
+        "actionsInChapter": "모세가 말씀에 순종할 때의 복을 열거하고, 불순종할 때 삶과 땅과 공동체에 닥칠 저주를 길게 경고합니다."
+      }
+    ],
+    "sources": [
+      "신명기 28:1–68"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 5,
+        "chapter": 30,
+        "verseStart": 1,
+        "label": "신명기 30:1",
+        "connectionType": "주제 연결",
+        "reason": "복과 저주가 임한 뒤 여호와께 돌아오는 길을 말합니다."
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "book": 1,
+  "chapter": 39,
+  "summary": {
+    "reviewed": true,
+    "flow": "애굽으로 팔린 요셉은 보디발의 집에서 신임을 얻지만 보디발의 아내의 유혹을 거절합니다. 거짓 고발을 당해 감옥에 갇힌 뒤에도 하나님이 함께하셔서 간수의 신임을 얻습니다.",
+    "statedFacts": "보디발은 요셉에게 집안의 모든 일을 맡겼습니다. 요셉은 주인의 아내의 요구를 거절하고 달아났지만 옷이 남아 거짓 고발의 증거로 쓰였습니다.",
+    "interpretations": "요셉은 낮은 처지에서도 맡은 일을 성실히 하고 주인을 배반하지 않습니다. 반복되는 '하나님이 함께하심'은 성공과 억울한 투옥 속에 모두 나타납니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 39,
+        "verseStart": 21,
+        "label": "창세기 39:21",
+        "reason": "감옥에서도 하나님이 요셉과 함께하시며 은혜를 베푸셨습니다."
+      }
+    ],
+    "sources": [
+      "창세기 39장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "37장에서 요셉은 형들에게 팔려 애굽의 보디발에게 넘겨졌습니다.",
+    "interpretations": "노예 생활에서 감옥 생활로 처지가 바뀌어도 요셉의 이야기는 계속됩니다.",
+    "sources": [
+      "창세기 39장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "보디발의 집",
+        "description": "요셉이 집안 일을 맡음"
+      },
+      {
+        "step": "유혹과 거절",
+        "description": "보디발의 아내의 요구를 거절함"
+      },
+      {
+        "step": "감옥",
+        "description": "거짓 고발로 갇히고 간수의 신임을 얻음"
+      }
+    ],
+    "sources": [
+      "창세기 39장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "요셉",
+        "role": "애굽에 팔린 야곱의 아들",
+        "relationships": "보디발의 종이 됩니다.",
+        "actionsInChapter": "유혹을 거절하고 감옥에 갇혔습니다."
+      },
+      {
+        "name": "보디발",
+        "role": "요셉의 주인",
+        "relationships": "애굽 왕의 친위대장입니다.",
+        "actionsInChapter": "요셉에게 집안 일을 맡겼다가 그를 가두었습니다."
+      },
+      {
+        "name": "보디발의 아내",
+        "role": "보디발의 아내",
+        "relationships": "요셉의 주인집 사람입니다.",
+        "actionsInChapter": "요셉을 유혹하고 거절당하자 거짓 고발했습니다."
+      }
+    ],
+    "sources": [
+      "창세기 39장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 1,
+        "chapter": 40,
+        "verseStart": 8,
+        "label": "창세기 40:8",
+        "connectionType": "감옥의 꿈",
+        "reason": "감옥에 갇힌 요셉이 두 관리의 꿈을 해석합니다."
+      }
+    ]
+  }
+}

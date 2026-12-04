@@ -1,0 +1,86 @@
+{
+  "book": 4,
+  "chapter": 17,
+  "summary": {
+    "reviewed": true,
+    "flow": "열두 지파의 지팡이를 증거의 장막에 두자 아론의 지팡이에 싹과 꽃과 열매가 납니다.",
+    "statedFacts": "여호와께서는 아론의 지팡이를 반역을 경고하는 표징으로 보관하게 하십니다.",
+    "interpretations": "싹 난 지팡이는 제사장 직분을 둘러싼 원망을 그치게 하려는 표징입니다.",
+    "keyVerses": [
+      {
+        "book": 4,
+        "chapter": 17,
+        "verseStart": 8,
+        "label": "민수기 17:8",
+        "reason": "아론의 지팡이에 움과 꽃과 살구 열매가 난 사건을 기록합니다."
+      }
+    ],
+    "sources": [
+      "민수기 17:1–13"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "앞 장의 고라 반역과 회중의 원망 뒤에 여호와께서 택하신 사람을 드러내십니다.",
+    "interpretations": "지팡이를 보관하는 명령은 앞 장의 분향 직분에 관한 다툼과 이어집니다.",
+    "sources": [
+      "민수기 17:1–13"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "지팡이 준비",
+        "description": "각 지파 지휘관의 지팡이에 이름을 적어 장막에 둡니다.",
+        "verseRef": "17:1–7"
+      },
+      {
+        "step": "아론의 지팡이",
+        "description": "싹 난 지팡이를 보여 주고 증거궤 앞에 보관합니다.",
+        "verseRef": "17:8–11"
+      },
+      {
+        "step": "백성의 두려움",
+        "description": "백성이 성막에 가까이하는 일을 두려워합니다.",
+        "verseRef": "17:12–13"
+      }
+    ],
+    "sources": [
+      "민수기 17:1–13"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "지팡이를 모아 보여 준 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "지팡이를 장막에 두고 다음 날 백성에게 보여 줍니다."
+      },
+      {
+        "name": "아론",
+        "role": "택하심을 확인받은 제사장",
+        "relationships": "모세의 형",
+        "actionsInChapter": "그의 이름을 적은 지팡이에 싹과 열매가 납니다."
+      }
+    ],
+    "sources": [
+      "민수기 17:1–13"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 4,
+        "chapter": 16,
+        "verseStart": 40,
+        "label": "민수기 16:40",
+        "connectionType": "내용 연결",
+        "reason": "앞 장의 향로가 아론 자손의 분향 직분을 기념하게 된 사건과 이어집니다."
+      }
+    ]
+  }
+}

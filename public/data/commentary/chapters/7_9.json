@@ -1,0 +1,92 @@
+{
+  "book": 7,
+  "chapter": 9,
+  "summary": {
+    "reviewed": true,
+    "flow": "아비멜렉이 형제들을 죽이고 세겜에서 왕이 됩니다. 요담이 나무들의 비유로 경고한 뒤 세겜과 아비멜렉 사이에 다툼이 일어나 양쪽이 심판받습니다.",
+    "statedFacts": "아비멜렉은 세겜을 파괴하고 데베스의 망대 앞에서 한 여인이 던진 맷돌 위짝에 맞아 죽습니다.",
+    "interpretations": "형제 살해와 세겜의 지지가 결국 서로를 해치는 결과로 돌아옵니다.",
+    "keyVerses": [
+      {
+        "book": 7,
+        "chapter": 9,
+        "verseStart": 56,
+        "label": "사사기 9:56",
+        "reason": "하나님께서 아비멜렉의 형제 살해를 그에게 돌려주셨다고 밝힙니다."
+      }
+    ],
+    "sources": [
+      "사사기 9:1–57"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "앞 장에서 기드온이 왕직을 거절했지만 그의 아들 아비멜렉은 세겜에서 왕이 되려 합니다.",
+    "interpretations": "요담의 비유는 아비멜렉과 세겜 사람들 사이에 닥칠 파멸을 경고합니다.",
+    "sources": [
+      "사사기 9:1–57"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "왕이 된 아비멜렉",
+        "description": "형제들을 죽이고 왕이 되자 요담이 비유로 경고합니다.",
+        "verseRef": "9:1–21"
+      },
+      {
+        "step": "세겜의 반란",
+        "description": "가알이 세겜에서 아비멜렉을 대적하지만 패합니다.",
+        "verseRef": "9:22–41"
+      },
+      {
+        "step": "세겜 멸망과 아비멜렉의 죽음",
+        "description": "세겜을 무너뜨린 아비멜렉이 데베스에서 죽습니다.",
+        "verseRef": "9:42–57"
+      }
+    ],
+    "sources": [
+      "사사기 9:1–57"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "아비멜렉",
+        "role": "세겜에서 왕이 된 기드온의 아들",
+        "relationships": "여룹바알의 아들이며 요담의 형제",
+        "actionsInChapter": "형제들을 죽이고 세겜을 파괴한 뒤 데베스에서 죽습니다."
+      },
+      {
+        "name": "요담",
+        "role": "아비멜렉을 경고한 생존 형제",
+        "relationships": "여룹바알의 아들이며 아비멜렉의 형제",
+        "actionsInChapter": "나무들의 비유를 말하고 브엘로 도망합니다."
+      },
+      {
+        "name": "가알",
+        "role": "세겜에서 아비멜렉을 대적한 사람",
+        "relationships": "에벳의 아들",
+        "actionsInChapter": "세겜 사람들을 이끌고 아비멜렉과 싸우다 패합니다."
+      }
+    ],
+    "sources": [
+      "사사기 9:1–57"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 7,
+        "chapter": 8,
+        "verseStart": 23,
+        "label": "사사기 8:23",
+        "connectionType": "내용 연결",
+        "reason": "기드온이 통치를 거절한 일과 아비멜렉이 왕이 된 일이 이어집니다."
+      }
+    ]
+  }
+}

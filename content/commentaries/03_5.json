@@ -1,0 +1,81 @@
+{
+  "book": 3,
+  "chapter": 5,
+  "summary": {
+    "reviewed": true,
+    "flow": "증언하지 않거나 부정한 것에 접촉하거나 경솔히 맹세한 죄를 깨달으면 죄를 자복하고 속죄제를 드립니다. 형편이 어려운 사람은 새나 고운 가루로 드릴 수 있으며, 성물에 대한 잘못에는 속건제와 배상이 따릅니다.",
+    "statedFacts": "성물에 대한 부지중의 잘못에는 정해진 값에 오분의 일을 더해 배상합니다.",
+    "interpretations": "죄를 인정하는 고백과 형편에 따른 제물은 속죄의 길이 공동체에 열려 있음을 보여 줍니다.",
+    "keyVerses": [
+      {
+        "book": 3,
+        "chapter": 5,
+        "verseStart": 5,
+        "label": "레위기 5:5",
+        "reason": "죄를 자복하는 절차를 보여 줍니다."
+      }
+    ],
+    "sources": [
+      "레위기 5:1–19"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "앞 장의 부지중의 죄 규례가 구체적인 사례와 속건제로 이어집니다.",
+    "interpretations": "제물의 종류보다 잘못을 자복하고 바로잡는 책임이 강조됩니다.",
+    "sources": [
+      "레위기 5:1–19"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "죄의 자복과 속죄제",
+        "description": "증언, 부정, 맹세에 관한 죄와 형편별 제물을 정합니다.",
+        "verseRef": "5:1–13"
+      },
+      {
+        "step": "성물에 대한 속건제",
+        "description": "성물에 관한 잘못의 배상과 속건제 규례를 정합니다.",
+        "verseRef": "5:14–19"
+      }
+    ],
+    "sources": [
+      "레위기 5:1–19"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "속죄와 배상 규례를 전달받는 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "죄를 자복하고 제물을 드리는 규례를 듣습니다."
+      },
+      {
+        "name": "제사장",
+        "role": "속죄제와 속건제 집례자",
+        "relationships": "이스라엘 백성을 위해 섬기는 제사장",
+        "actionsInChapter": "죄를 범한 사람을 위하여 속죄합니다."
+      }
+    ],
+    "sources": [
+      "레위기 5:1–19"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 3,
+        "chapter": 6,
+        "verseStart": 5,
+        "label": "레위기 6:5",
+        "connectionType": "주제 연결",
+        "reason": "속건제에서 배상액에 오분의 일을 더하는 규례가 이어집니다."
+      }
+    ]
+  }
+}

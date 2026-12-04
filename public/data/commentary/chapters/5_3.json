@@ -1,0 +1,88 @@
+{
+  "book": 5,
+  "chapter": 3,
+  "summary": {
+    "reviewed": true,
+    "flow": "바산 왕 옥을 이긴 뒤 요단 동쪽 땅을 나누고, 모세는 여호수아를 격려한 뒤 자신의 입성을 허락받지 못합니다.",
+    "statedFacts": "르우벤·갓·므낫세 반 지파가 요단 동쪽 땅을 받고, 모세는 비스가에서 땅을 바라보라는 말씀을 들었습니다.",
+    "interpretations": "땅을 먼저 받은 지파도 형제들의 싸움에 참여해야 하며 지도자의 교체도 여호와의 말씀을 따릅니다.",
+    "keyVerses": [
+      {
+        "book": 5,
+        "chapter": 3,
+        "verseStart": 28,
+        "label": "신명기 3:28",
+        "reason": "여호수아를 담대하게 하라는 명령이 지도자 계승을 알립니다."
+      }
+    ],
+    "sources": [
+      "신명기 3:1–29"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "시혼의 땅에 이어 옥의 바산 땅을 차지하며 요단 동쪽 기업의 범위가 정해집니다.",
+    "interpretations": "동쪽 기업을 받은 지파도 서쪽 땅을 얻을 형제와 함께 싸워야 합니다.",
+    "sources": [
+      "신명기 3:1–29",
+      "신명기 1:1–5"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "옥을 이기고 동쪽 땅을 분배함",
+        "description": "옥을 이기고 르우벤·갓·므낫세 반 지파에게 땅을 나눕니다.",
+        "verseRef": "3:1–20"
+      },
+      {
+        "step": "여호수아를 격려하고 모세가 간구함",
+        "description": "모세가 여호수아를 격려하고 입성을 간구하나 땅을 바라보라는 응답을 받습니다.",
+        "verseRef": "3:21–29"
+      }
+    ],
+    "sources": [
+      "신명기 3:1–29"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "이스라엘에게 말씀을 전하는 지도자",
+        "relationships": "아론과 미리암의 형제",
+        "actionsInChapter": "바산 왕 옥을 이긴 뒤 요단 동쪽 땅을 나누고, 모세는 여호수아를 격려한 뒤 자신의 입성을 허락받지 못합니다."
+      },
+      {
+        "name": "옥",
+        "role": "바산 왕",
+        "relationships": "이스라엘과 맞선 왕",
+        "actionsInChapter": "에드레이에서 이스라엘을 대적하다 패합니다."
+      },
+      {
+        "name": "여호수아",
+        "role": "차기 인도자",
+        "relationships": "눈의 아들",
+        "actionsInChapter": "모세에게서 요단 서쪽 땅을 향한 격려를 받습니다."
+      }
+    ],
+    "sources": [
+      "신명기 3:1–29"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 5,
+        "chapter": 31,
+        "verseStart": 7,
+        "label": "신명기 31:7",
+        "connectionType": "주제 연결",
+        "reason": "모세가 여호수아를 후계자로 세우며 담대하라고 권합니다."
+      }
+    ]
+  }
+}

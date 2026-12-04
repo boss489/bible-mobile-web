@@ -1,0 +1,76 @@
+{
+  "book": 2,
+  "chapter": 35,
+  "summary": {
+    "reviewed": true,
+    "flow": "모세가 안식일 규례를 전하고 성막에 쓸 예물과 기술자를 부릅니다. 백성은 자원하여 재료를 드리고 하나님은 브살렐과 오홀리압에게 기술과 가르칠 능력을 주십니다.",
+    "statedFacts": "남녀가 마음에 원하는 대로 금과 실, 가죽과 보석 등 성막 재료를 가져왔습니다.",
+    "interpretations": "언약 회복 뒤 백성의 자원하는 예물과 기술이 성막 건축에 모입니다.",
+    "keyVerses": [
+      {
+        "book": 2,
+        "chapter": 35,
+        "verseStart": 30,
+        "label": "출애굽기 35:30",
+        "reason": "하나님이 브살렐을 성막 제작자로 부르셨음을 알립니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 35장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "34장에서 모세가 새 돌판을 받아 내려와 말씀을 백성에게 전했습니다.",
+    "interpretations": "새 돌판을 받은 모세가 산에서 내려와 회중에게 성막 명령을 전달합니다. 제작에 앞서 안식일이 다시 언급됩니다.",
+    "sources": [
+      "출애굽기 34장",
+      "출애굽기 35장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "안식일과 성막 제작 요청",
+        "description": "모세가 안식일을 지키라 하고 성막에 쓸 예물과 필요한 물품을 백성에게 알립니다.",
+        "verseRef": "35:1-19"
+      },
+      {
+        "step": "예물과 기술자",
+        "description": "백성이 자원하여 예물을 가져오고 모세가 브살렐과 오홀리압을 기술자로 소개합니다.",
+        "verseRef": "35:20-35"
+      }
+    ],
+    "sources": [
+      "출애굽기 35장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "브살렐",
+        "role": "성막 제작을 이끌 기술자",
+        "relationships": "유다 지파 훌의 손자이며 우리의 아들",
+        "actionsInChapter": "모세에게 지명되어 성막의 세공과 제작을 맡습니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 35장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 2,
+        "chapter": 31,
+        "verseStart": 2,
+        "label": "출애굽기 31:2",
+        "connectionType": "사건·주제 연결",
+        "reason": "하나님이 브살렐과 오홀리압을 지명하신 명령이 실행됩니다."
+      }
+    ]
+  }
+}

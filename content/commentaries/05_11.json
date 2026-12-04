@@ -1,0 +1,76 @@
+{
+  "book": 5,
+  "chapter": 11,
+  "summary": {
+    "reviewed": true,
+    "flow": "모세가 여호와의 큰 일을 기억하고 명령을 지키라 권하며, 순종과 불순종 앞의 복과 저주를 제시합니다.",
+    "statedFacts": "가나안 땅은 하늘에서 내리는 비를 받는 땅이며, 모세는 그리심 산에 복을, 에발 산에 저주를 선포하라고 명합니다.",
+    "interpretations": "땅의 풍요와 안식은 하나님을 사랑하고 말씀을 지키는 삶과 연결됩니다.",
+    "keyVerses": [
+      {
+        "book": 5,
+        "chapter": 11,
+        "verseStart": 26,
+        "label": "신명기 11:26",
+        "reason": "복과 저주를 백성 앞에 두는 선택의 선언입니다."
+      }
+    ],
+    "sources": [
+      "신명기 11:1–32"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "모세는 앞서 말한 광야의 행적을 다시 들어 땅에서의 순종을 권합니다.",
+    "interpretations": "애굽과 달리 새 땅은 비를 기다리므로 여호와의 돌보심을 기억해야 합니다.",
+    "sources": [
+      "신명기 11:1–32",
+      "신명기 1:1–5"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "하나님의 행적과 땅의 돌보심",
+        "description": "여호와의 큰 일을 기억하고 비를 받는 땅에서 말씀을 지키라 합니다.",
+        "verseRef": "11:1–17"
+      },
+      {
+        "step": "말씀 교육과 복·저주의 선택",
+        "description": "말씀을 자녀에게 가르치고 두 산에서 복과 저주를 선포하라 합니다.",
+        "verseRef": "11:18–32"
+      }
+    ],
+    "sources": [
+      "신명기 11:1–32"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "이스라엘에게 말씀을 전하는 지도자",
+        "relationships": "아론과 미리암의 형제",
+        "actionsInChapter": "모세가 여호와의 큰 일을 기억하고 명령을 지키라 권하며, 순종과 불순종 앞의 복과 저주를 제시합니다."
+      }
+    ],
+    "sources": [
+      "신명기 11:1–32"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 5,
+        "chapter": 27,
+        "verseStart": 12,
+        "label": "신명기 27:12",
+        "connectionType": "주제 연결",
+        "reason": "그리심 산과 에발 산에서의 선언을 구체적으로 명합니다."
+      }
+    ]
+  }
+}

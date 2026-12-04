@@ -1,0 +1,120 @@
+{
+  "book": 1,
+  "chapter": 5,
+  "summary": {
+    "reviewed": true,
+    "flow": "아담부터 노아까지 이어지는 셋의 계보를 기록합니다(1–32절). 각 세대의 출생과 죽음이 반복되는 가운데 에녹은 하나님과 동행하다 하나님이 데려가셨고(21–24절), 라멕은 아들 노아의 이름을 지으며 위로를 기대합니다(28–29절).",
+    "statedFacts": "하나님은 남자와 여자를 자신의 모양대로 지으시고 복을 주셨습니다. 아담은 셋을 낳았고 그 후손의 계보가 노아와 그의 세 아들에게 이릅니다. 에녹에게는 다른 조상들과 달리 죽었다는 표현이 나오지 않습니다.",
+    "interpretations": "반복되는 죽음의 기록은 인간의 유한함을 드러냅니다. 에녹의 하나님과 동행은 이 계보에서 두드러지며, 노아의 출생은 저주받은 땅에서 수고하는 이들의 위로에 대한 기대를 담습니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 5,
+        "verseStart": 24,
+        "label": "창세기 5:24",
+        "reason": "에녹이 하나님과 동행하다 하나님께 데려감을 받았다고 기록합니다."
+      },
+      {
+        "book": 1,
+        "chapter": 5,
+        "verseStart": 29,
+        "label": "창세기 5:29",
+        "reason": "노아의 이름에 담긴 라멕의 기대를 밝힙니다."
+      }
+    ],
+    "sources": [
+      "창세기 5:1–32"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "4장 끝에는 셋과 에노스가 등장합니다. 5장은 아담에서 셋을 거쳐 노아까지의 계보를 따르며, 6장에서 시작되는 홍수 이야기의 주요 인물을 소개합니다.",
+    "interpretations": "계보는 창조와 홍수 이야기를 한 흐름으로 잇습니다. 반복되는 출생과 죽음 사이에서 에녹의 하나님과 동행이 두드러집니다.",
+    "sources": [
+      "창세기 4:25–26, 5:1–32, 6:9–10"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "아담과 셋",
+        "description": "아담의 계보가 셋을 통해 이어짐",
+        "verseRef": "5:1–8"
+      },
+      {
+        "step": "셋의 후손",
+        "description": "에노스에서 야렛까지 세대가 이어짐",
+        "verseRef": "5:9–20"
+      },
+      {
+        "step": "에녹",
+        "description": "하나님과 동행하다 하나님께 데려감을 받음",
+        "verseRef": "5:21–24"
+      },
+      {
+        "step": "노아",
+        "description": "므두셀라와 라멕을 거쳐 노아와 세 아들이 등장함",
+        "verseRef": "5:25–32"
+      }
+    ],
+    "sources": [
+      "창세기 5:1–32"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "아담",
+        "role": "계보의 첫 인물",
+        "relationships": "셋의 아버지입니다.",
+        "actionsInChapter": "자신의 형상과 같은 셋을 낳았다고 기록됩니다."
+      },
+      {
+        "name": "에녹",
+        "role": "하나님과 동행한 사람",
+        "relationships": "야렛의 아들이며 므두셀라의 아버지입니다.",
+        "actionsInChapter": "하나님과 동행하다 하나님께 데려감을 받았습니다."
+      },
+      {
+        "name": "라멕",
+        "role": "노아의 아버지",
+        "relationships": "므두셀라의 아들이며 노아의 아버지입니다.",
+        "actionsInChapter": "아들의 이름을 노아라 짓고 수고에서 위로를 얻기를 바랐습니다.",
+        "disambiguation": "창세기 4장의 가인 후손 라멕과 다른 인물입니다."
+      },
+      {
+        "name": "노아",
+        "role": "계보의 마지막 세대",
+        "relationships": "라멕의 아들이며 셈·함·야벳의 아버지입니다.",
+        "actionsInChapter": "태어나고 세 아들을 낳았다고 기록됩니다."
+      }
+    ],
+    "sources": [
+      "창세기 5:1–32"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 13,
+        "chapter": 1,
+        "verseStart": 1,
+        "verseEnd": 4,
+        "label": "역대상 1:1–4",
+        "connectionType": "계보",
+        "reason": "아담에서 노아의 세 아들까지 이름을 다시 기록합니다."
+      },
+      {
+        "book": 58,
+        "chapter": 11,
+        "verseStart": 5,
+        "label": "히브리서 11:5",
+        "connectionType": "에녹",
+        "reason": "에녹이 믿음으로 옮겨져 죽음을 보지 않았다고 설명합니다."
+      }
+    ]
+  }
+}

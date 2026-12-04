@@ -1,0 +1,76 @@
+{
+  "book": 5,
+  "chapter": 14,
+  "summary": {
+    "reviewed": true,
+    "flow": "모세가 거룩한 백성의 음식 규례를 밝히고, 매년의 십일조와 셋째 해 십일조로 레위인과 가난한 이들을 돌보게 합니다.",
+    "statedFacts": "먹을 수 있는 짐승과 먹지 못할 짐승을 구별하며, 셋째 해 십일조는 레위인·객·고아·과부가 먹도록 성읍에 둡니다.",
+    "interpretations": "거룩함은 식생활의 구별과 공동체의 나눔에 함께 나타납니다.",
+    "keyVerses": [
+      {
+        "book": 5,
+        "chapter": 14,
+        "verseStart": 2,
+        "label": "신명기 14:2",
+        "reason": "이스라엘이 여호와께 선택받은 성민임을 밝힙니다."
+      }
+    ],
+    "sources": [
+      "신명기 14:1–29"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "이스라엘이 여호와의 성민이라는 선언 아래 음식과 십일조의 규례가 이어집니다.",
+    "interpretations": "셋째 해 십일조는 각 성읍에 두어 토지 기업이 없는 이들과 약한 이들이 먹게 합니다.",
+    "sources": [
+      "신명기 14:1–29",
+      "신명기 1:1–5"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "정결한 음식 규례",
+        "description": "먹을 수 있는 짐승과 새·물고기를 구별하고 스스로 죽은 것은 먹지 말라 합니다.",
+        "verseRef": "14:1–21"
+      },
+      {
+        "step": "십일조와 공동체의 나눔",
+        "description": "매년의 십일조와 셋째 해에 성읍에서 나누는 십일조를 정합니다.",
+        "verseRef": "14:22–29"
+      }
+    ],
+    "sources": [
+      "신명기 14:1–29"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "이스라엘에게 말씀을 전하는 지도자",
+        "relationships": "아론과 미리암의 형제",
+        "actionsInChapter": "모세가 거룩한 백성의 음식 규례를 밝히고, 매년의 십일조와 셋째 해 십일조로 레위인과 가난한 이들을 돌보게 합니다."
+      }
+    ],
+    "sources": [
+      "신명기 14:1–29"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 3,
+        "chapter": 11,
+        "verseStart": 1,
+        "label": "레위기 11:1",
+        "connectionType": "주제 연결",
+        "reason": "먹을 수 있는 짐승과 먹지 못할 짐승을 구별합니다."
+      }
+    ]
+  }
+}

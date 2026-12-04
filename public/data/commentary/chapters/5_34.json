@@ -1,0 +1,82 @@
+{
+  "book": 5,
+  "chapter": 34,
+  "summary": {
+    "reviewed": true,
+    "flow": "모세가 느보 산에서 약속의 땅을 바라본 뒤 모압 땅에서 죽고, 이스라엘이 애곡한 후 여호수아를 따릅니다.",
+    "statedFacts": "모세는 백이십 세에 죽었고 장사된 곳을 아는 사람은 없으며, 여호수아는 모세의 안수로 지혜의 영이 충만했습니다.",
+    "interpretations": "모세의 생애를 마무리하면서도 하나님이 약속의 땅으로 이끄시는 일이 여호수아에게 이어집니다.",
+    "keyVerses": [
+      {
+        "book": 5,
+        "chapter": 34,
+        "verseStart": 9,
+        "label": "신명기 34:9",
+        "reason": "모세의 안수 뒤 여호수아가 지혜의 영으로 백성을 이끕니다."
+      }
+    ],
+    "sources": [
+      "신명기 34:1–12"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "앞 장의 축복 뒤에 모세의 죽음과 여호수아의 계승을 전하며 신명기를 맺습니다.",
+    "interpretations": "모세는 느보 산에서 땅을 보았지만 건너가지 못했고, 그의 무덤은 알려져 있지 않습니다.",
+    "sources": [
+      "신명기 34:1–12",
+      "신명기 1:1–5"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "느보 산에서 땅을 보고 죽음",
+        "description": "모세가 느보 산에서 땅을 보고 모압에서 죽자 백성이 애곡합니다.",
+        "verseRef": "34:1–8"
+      },
+      {
+        "step": "여호수아의 계승과 모세의 평가",
+        "description": "여호수아가 모세를 계승하고 모세의 선지자적 삶을 회고합니다.",
+        "verseRef": "34:9–12"
+      }
+    ],
+    "sources": [
+      "신명기 34:1–12"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "광야 여정을 이끈 지도자",
+        "relationships": "아론과 미리암의 형제",
+        "actionsInChapter": "느보 산에서 약속의 땅을 바라보고 모압 땅에서 죽습니다."
+      },
+      {
+        "name": "여호수아",
+        "role": "모세의 뒤를 이은 지도자",
+        "relationships": "눈의 아들",
+        "actionsInChapter": "모세가 안수한 뒤 지혜의 영이 충만하여 백성의 순종을 받습니다."
+      }
+    ],
+    "sources": [
+      "신명기 34:1–12"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 6,
+        "chapter": 1,
+        "verseStart": 1,
+        "label": "여호수아 1:1",
+        "connectionType": "주제 연결",
+        "reason": "모세가 죽은 뒤 여호수아가 백성을 이끌도록 명령을 받습니다."
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "book": 8,
+  "chapter": 3,
+  "summary": {
+    "reviewed": true,
+    "flow": "나오미의 권유에 따라 룻이 밤에 타작 마당으로 가서 보아스에게 기업 무를 책임을 요청합니다. 보아스는 자신보다 더 가까운 친족이 있음을 밝히고 그가 책임을 지지 않으면 자신이 맡겠다고 약속합니다.",
+    "statedFacts": "보아스는 룻에게 보리를 주어 나오미에게 돌려보내고, 나오미는 그날 일이 결론 날 것이라 말합니다.",
+    "interpretations": "룻의 요청과 보아스의 대답은 기업 무를 책임을 성실하게 다루려는 태도를 보여 줍니다.",
+    "keyVerses": [{"book": 8, "chapter": 3, "verseStart": 12, "label": "룻기 3:12", "reason": "보아스가 자신보다 더 가까운 기업 무를 친족이 있음을 밝힙니다."}],
+    "sources": ["룻기 3:1–18"]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "나오미는 룻을 위해 안식할 곳을 구하려 하고, 보아스는 밤에 타작 마당에서 보리를 까붑니다.",
+    "interpretations": "나오미가 2장에서 알게 된 보아스의 친족 관계를 바탕으로 룻에게 행동을 권합니다.",
+    "sources": ["룻기 2:20", "룻기 3:1–4"]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {"step": "나오미의 권유", "description": "나오미가 룻에게 타작 마당에서 보아스를 만나도록 말합니다.", "verseRef": "3:1–5"},
+      {"step": "룻의 요청", "description": "룻이 보아스에게 기업 무를 책임을 요청합니다.", "verseRef": "3:6–11"},
+      {"step": "보아스의 약속", "description": "보아스가 더 가까운 친족의 의사를 먼저 확인하겠다고 하고 룻에게 보리를 줍니다.", "verseRef": "3:12–18"}
+    ],
+    "sources": ["룻기 3:1–18"]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {"name": "나오미", "role": "룻을 위해 안식할 곳을 구하는 시어머니", "relationships": "룻의 시어머니이며 보아스의 친족인 엘리멜렉의 아내", "actionsInChapter": "룻에게 보아스를 찾아갈 방법을 알려 주고 일이 결론 나기를 기다리라고 말합니다."},
+      {"name": "룻", "role": "기업 무를 책임을 요청하는 여인", "relationships": "나오미의 며느리", "actionsInChapter": "나오미의 말대로 타작 마당에 가서 보아스에게 요청하고 돌아와 결과를 알립니다."},
+      {"name": "보아스", "role": "기업 무를 자 가운데 하나", "relationships": "엘리멜렉의 친족이며 더 가까운 기업 무를 친족 다음 순서의 사람", "actionsInChapter": "더 가까운 친족이 책임을 지지 않으면 자신이 맡겠다고 약속합니다."}
+    ],
+    "sources": ["룻기 3:1–18"]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [{"book": 8, "chapter": 4, "verseStart": 1, "label": "룻기 4:1", "connectionType": "이야기 연결", "reason": "보아스가 성문에서 더 가까운 기업 무를 친족을 만납니다."}]
+  }
+}

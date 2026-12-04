@@ -1,0 +1,86 @@
+{
+  "book": 6,
+  "chapter": 8,
+  "summary": {
+    "reviewed": true,
+    "flow": "여호수아가 복병으로 아이를 점령한 뒤 에발 산에 제단을 쌓고 율법을 기록하며 온 회중 앞에서 축복과 저주의 말씀을 낭독합니다.",
+    "statedFacts": "여호와께서는 이번에는 아이의 가축과 노략물을 취하도록 허락하셨습니다.",
+    "interpretations": "아이에서의 승리 뒤 율법을 낭독한 일은 땅의 점령과 말씀에 대한 순종을 연결합니다.",
+    "keyVerses": [
+      {
+        "book": 6,
+        "chapter": 8,
+        "verseStart": 34,
+        "label": "여호수아 8:34",
+        "reason": "여호수아가 온 회중 앞에 축복과 저주의 말씀을 낭독합니다."
+      }
+    ],
+    "sources": [
+      "여호수아 8:1–35"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "7장의 아이 패배와 아간 사건 이후 여호와께서 다시 아이로 올라가라고 명하셨습니다.",
+    "interpretations": "에발 산과 그리심 산 앞에 선 온 회중에는 여자와 아이와 거류민도 포함됩니다.",
+    "sources": [
+      "여호수아 8:1–35"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "복병을 배치함",
+        "description": "여호수아가 군대를 나누어 아이 뒤에 복병을 둡니다.",
+        "verseRef": "8:1–13"
+      },
+      {
+        "step": "아이를 점령함",
+        "description": "복병이 성을 불사르고 이스라엘이 아이 군대를 격파합니다.",
+        "verseRef": "8:14–29"
+      },
+      {
+        "step": "에발 산의 율법 낭독",
+        "description": "제단을 쌓고 온 회중 앞에 축복과 저주의 말씀을 읽습니다.",
+        "verseRef": "8:30–35"
+      }
+    ],
+    "sources": [
+      "여호수아 8:1–35"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "여호수아",
+        "role": "아이 전투와 율법 낭독을 이끈 지도자",
+        "relationships": "이스라엘 장로들과 온 회중 앞에 섬",
+        "actionsInChapter": "복병을 지휘하고 에발 산에서 율법을 낭독합니다."
+      },
+      {
+        "name": "이스라엘 회중",
+        "role": "말씀을 들은 백성",
+        "relationships": "여호수아와 제사장들 앞에 모인 본토인과 거류민",
+        "actionsInChapter": "에발 산과 그리심 산 앞에서 율법 말씀을 듣습니다."
+      }
+    ],
+    "sources": [
+      "여호수아 8:1–35"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 6,
+        "chapter": 7,
+        "verseStart": 11,
+        "label": "여호수아 7:11",
+        "connectionType": "사건 연결",
+        "reason": "앞 장에서 패배의 원인인 바친 물건에 대한 범죄가 드러납니다."
+      }
+    ]
+  }
+}

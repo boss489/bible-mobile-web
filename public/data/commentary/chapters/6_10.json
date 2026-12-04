@@ -1,0 +1,86 @@
+{
+  "book": 6,
+  "chapter": 10,
+  "summary": {
+    "reviewed": true,
+    "flow": "아모리 다섯 왕이 기브온을 공격하자 여호수아가 구원에 나섭니다. 여호와께서 이스라엘을 위해 싸우시고, 남쪽 여러 성읍과 왕들이 점령됩니다.",
+    "statedFacts": "여호와께서 적에게 큰 우박을 내리셨고 여호수아의 말 뒤에 태양과 달이 머문 일을 기록합니다.",
+    "interpretations": "기브온과 맺은 조약은 그들을 보호하는 행동으로 이어지고 전투의 승리는 여호와께 돌려집니다.",
+    "keyVerses": [
+      {
+        "book": 6,
+        "chapter": 10,
+        "verseStart": 14,
+        "label": "여호수아 10:14",
+        "reason": "여호와께서 이스라엘을 위하여 싸우신 일을 요약합니다."
+      }
+    ],
+    "sources": [
+      "여호수아 10:1–43"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "9장에서 기브온이 이스라엘과 화친하자 예루살렘 왕 아도니세덱이 다른 네 왕을 모았습니다.",
+    "interpretations": "장 후반은 막게다에서 드빌까지 이어지는 남쪽 지역의 전투를 차례로 서술합니다.",
+    "sources": [
+      "여호수아 10:1–43"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "기브온을 구원함",
+        "description": "여호수아가 길갈에서 올라가고 여호와께서 연합군을 물리치십니다.",
+        "verseRef": "10:1–15"
+      },
+      {
+        "step": "다섯 왕을 처리함",
+        "description": "왕들이 막게다 굴에 숨었다가 잡혀 처형됩니다.",
+        "verseRef": "10:16–27"
+      },
+      {
+        "step": "남쪽 성읍 전투",
+        "description": "이스라엘이 여러 성읍을 점령한 뒤 길갈로 돌아갑니다.",
+        "verseRef": "10:28–43"
+      }
+    ],
+    "sources": [
+      "여호수아 10:1–43"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "여호수아",
+        "role": "기브온 구원과 남쪽 전투를 이끈 지도자",
+        "relationships": "기브온과 화친한 이스라엘의 지도자",
+        "actionsInChapter": "군대를 이끌고 올라가 다섯 왕과 남쪽 성읍들을 공격합니다."
+      },
+      {
+        "name": "아도니세덱",
+        "role": "기브온 공격을 주도한 예루살렘 왕",
+        "relationships": "헤브론·야르뭇·라기스·에글론 왕과 연합함",
+        "actionsInChapter": "기브온을 치러 나갔다가 패하고 막게다 굴에 숨습니다."
+      }
+    ],
+    "sources": [
+      "여호수아 10:1–43"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 6,
+        "chapter": 9,
+        "verseStart": 15,
+        "label": "여호수아 9:15",
+        "connectionType": "사건 연결",
+        "reason": "기브온이 이스라엘과 맺은 조약이 구원 요청의 배경이 됩니다."
+      }
+    ]
+  }
+}

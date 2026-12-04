@@ -1,0 +1,76 @@
+{
+  "book": 5,
+  "chapter": 26,
+  "summary": {
+    "reviewed": true,
+    "flow": "모세가 땅의 첫 열매를 드리며 출애굽의 은혜를 고백하게 하고, 셋째 해 십일조와 언약 백성의 순종을 명합니다.",
+    "statedFacts": "첫 열매를 드리는 사람은 조상의 방랑과 애굽의 압제, 여호와의 구원과 땅의 선물을 고백합니다.",
+    "interpretations": "소산을 드리는 예배는 받은 땅과 구원을 기억하고 이웃과 나누는 일입니다.",
+    "keyVerses": [
+      {
+        "book": 5,
+        "chapter": 26,
+        "verseStart": 10,
+        "label": "신명기 26:10",
+        "reason": "첫 소산을 여호와 앞에 가져온다는 고백입니다."
+      }
+    ],
+    "sources": [
+      "신명기 26:1–19"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "땅에서 지킬 규례가 첫 열매와 십일조를 드리는 신앙 고백으로 마무리됩니다.",
+    "interpretations": "첫 열매를 드리는 이는 조상의 방랑부터 애굽에서의 구원까지 역사로 고백합니다.",
+    "sources": [
+      "신명기 26:1–19",
+      "신명기 1:1–5"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "첫 열매와 구원 고백",
+        "description": "첫 열매를 드리며 조상의 방랑과 출애굽, 땅의 선물을 고백합니다.",
+        "verseRef": "26:1–11"
+      },
+      {
+        "step": "셋째 해 십일조와 언약 선언",
+        "description": "셋째 해 십일조를 나누고 여호와의 백성으로 살 것을 선언합니다.",
+        "verseRef": "26:12–19"
+      }
+    ],
+    "sources": [
+      "신명기 26:1–19"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "이스라엘에게 말씀을 전하는 지도자",
+        "relationships": "아론과 미리암의 형제",
+        "actionsInChapter": "모세가 땅의 첫 열매를 드리며 출애굽의 은혜를 고백하게 하고, 셋째 해 십일조와 언약 백성의 순종을 명합니다."
+      }
+    ],
+    "sources": [
+      "신명기 26:1–19"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 5,
+        "chapter": 14,
+        "verseStart": 28,
+        "label": "신명기 14:28",
+        "connectionType": "주제 연결",
+        "reason": "셋째 해 십일조를 레위인과 객·고아·과부에게 주라고 합니다."
+      }
+    ]
+  }
+}

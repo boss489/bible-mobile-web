@@ -1,0 +1,89 @@
+{
+  "book": 1,
+  "chapter": 45,
+  "summary": {
+    "reviewed": true,
+    "flow": "요셉은 형제들 앞에서 자신을 밝히고 애굽으로 팔린 일을 하나님의 생명 보존 계획과 연결합니다. 그는 야곱과 온 가족을 고센으로 데려오게 하고, 형제들은 가나안으로 돌아가 요셉이 살아 있음을 알립니다.",
+    "statedFacts": "요셉은 형제들과 함께 울고 베냐민을 끌어안았습니다. 흉년이 아직 다섯 해 남았다고 말했습니다.",
+    "interpretations": "요셉은 형들이 한 악한 일을 감추지 않으면서도 그 사건을 통해 가족의 생명이 보존된 결과를 봅니다. 가족의 화해가 이주의 길을 엽니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 45,
+        "verseStart": 5,
+        "label": "창세기 45:5",
+        "reason": "요셉이 자신이 먼저 애굽에 온 일을 생명 보존과 연결합니다."
+      }
+    ],
+    "sources": [
+      "창세기 45장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "44장에서 유다는 베냐민 대신 자신이 종이 되겠다고 간청했습니다.",
+    "interpretations": "형제들의 책임 있는 행동 뒤 요셉은 자신의 정체를 드러냅니다.",
+    "sources": [
+      "창세기 45장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "정체 공개",
+        "description": "요셉이 형제들에게 자신을 밝힘"
+      },
+      {
+        "step": "가족 초청",
+        "description": "야곱과 가족을 애굽으로 데려오게 함"
+      },
+      {
+        "step": "야곱에게 소식",
+        "description": "형제들이 요셉이 살아 있음을 전함"
+      }
+    ],
+    "sources": [
+      "창세기 45장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "요셉",
+        "role": "애굽의 통치자",
+        "relationships": "야곱의 아들이며 형제들의 동생입니다.",
+        "actionsInChapter": "자신을 밝히고 가족을 애굽으로 초청했습니다."
+      },
+      {
+        "name": "베냐민",
+        "role": "요셉의 친동생",
+        "relationships": "라헬의 아들이며 야곱의 막내입니다.",
+        "actionsInChapter": "요셉과 만나 함께 울었습니다."
+      },
+      {
+        "name": "야곱",
+        "role": "요셉의 아버지",
+        "relationships": "형제들의 아버지입니다.",
+        "actionsInChapter": "요셉이 살아 있다는 소식을 들었습니다."
+      }
+    ],
+    "sources": [
+      "창세기 45장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 1,
+        "chapter": 50,
+        "verseStart": 20,
+        "label": "창세기 50:20",
+        "connectionType": "요셉의 용서",
+        "reason": "야곱이 죽은 뒤 요셉이 형제들에게 다시 두려워하지 말라고 합니다."
+      }
+    ]
+  }
+}

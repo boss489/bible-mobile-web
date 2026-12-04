@@ -1,0 +1,76 @@
+{
+  "book": 2,
+  "chapter": 3,
+  "summary": {
+    "reviewed": true,
+    "flow": "모세가 호렙에서 불붙은 떨기나무 가운데 하나님의 부르심을 듣습니다. 하나님은 이스라엘의 고통을 보셨다고 말씀하시고 모세를 바로에게 보내며 자신의 이름을 알려 주십니다.",
+    "statedFacts": "하나님은 모세에게 신을 벗으라 하시고, 이스라엘을 젖과 꿀이 흐르는 땅으로 인도하겠다고 말씀하셨습니다.",
+    "interpretations": "구원 약속은 조상들에게 세운 언약과 백성의 고통을 들으신 하나님의 응답에 연결됩니다.",
+    "keyVerses": [
+      {
+        "book": 2,
+        "chapter": 3,
+        "verseStart": 12,
+        "label": "출애굽기 3:12",
+        "reason": "하나님이 모세와 함께하시며 이스라엘을 인도해 내겠다고 약속하십니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 3장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "모세는 미디안 제사장 이드로의 양 떼를 치다가 호렙에 이르렀습니다.",
+    "interpretations": "미디안에서 양을 치던 모세가 하나님의 산 호렙에 도착합니다. 애굽으로 돌아가라는 명령은 이 광야에서 주어집니다.",
+    "sources": [
+      "출애굽기 2장",
+      "출애굽기 3장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "호렙의 부르심",
+        "description": "모세가 호렙에서 불붙은 떨기나무를 보고 가까이 가자 하나님이 그를 부르십니다.",
+        "verseRef": "3:1-6"
+      },
+      {
+        "step": "구원 약속과 파송",
+        "description": "하나님은 백성을 건져 가나안으로 인도하겠다고 하시며 모세를 바로에게 보내고 이름을 알려 주십니다.",
+        "verseRef": "3:7-22"
+      }
+    ],
+    "sources": [
+      "출애굽기 3장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "부름받은 이스라엘의 인도자",
+        "relationships": "이드로의 사위이며 아론의 동생",
+        "actionsInChapter": "애굽으로 가라는 명령 앞에서 자신의 자격을 묻고 하나님의 이름을 질문합니다."
+      }
+    ],
+    "sources": [
+      "출애굽기 3장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 2,
+        "chapter": 4,
+        "verseStart": 10,
+        "label": "출애굽기 4:10",
+        "connectionType": "사건·주제 연결",
+        "reason": "모세가 말하기 어렵다고 호소하자 하나님이 아론을 세우십니다."
+      }
+    ]
+  }
+}

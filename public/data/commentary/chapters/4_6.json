@@ -1,0 +1,86 @@
+{
+  "book": 4,
+  "chapter": 6,
+  "summary": {
+    "reviewed": true,
+    "flow": "나실인의 서원과 구별 기간에 관한 규례가 나오고 이어서 제사장의 축복이 주어집니다.",
+    "statedFacts": "나실인은 포도나무 소산과 시체를 멀리하며, 아론과 그의 아들들은 여호와의 이름으로 백성을 축복합니다.",
+    "interpretations": "헌신의 삶과 제사장의 축복은 여호와께 속한 백성의 삶을 보여 줍니다.",
+    "keyVerses": [
+      {
+        "book": 4,
+        "chapter": 6,
+        "verseStart": 24,
+        "label": "민수기 6:24",
+        "reason": "제사장 축복의 첫 선언으로 여호와의 보호를 구합니다."
+      }
+    ],
+    "sources": [
+      "민수기 6:1–27"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "앞 장이 진영의 정결을 다뤘다면 이 장은 개인의 자발적 구별과 공동체의 축복을 다룹니다.",
+    "interpretations": "개인의 서원에 관한 규례 뒤에 공동체 전체를 향한 축복이 이어집니다.",
+    "sources": [
+      "민수기 6:1–27"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "나실인의 구별",
+        "description": "서원 기간의 금지 사항과 뜻하지 않은 부정의 처리를 정합니다.",
+        "verseRef": "6:1–12"
+      },
+      {
+        "step": "서원 완료",
+        "description": "기간이 끝날 때 드릴 제물과 절차를 정합니다.",
+        "verseRef": "6:13–21"
+      },
+      {
+        "step": "제사장 축복",
+        "description": "아론과 그의 아들들이 백성을 축복하게 합니다.",
+        "verseRef": "6:22–27"
+      }
+    ],
+    "sources": [
+      "민수기 6:1–27"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "규례를 전달받는 지도자",
+        "relationships": "아론의 동생",
+        "actionsInChapter": "나실인 규례와 축복 명령을 듣습니다."
+      },
+      {
+        "name": "아론과 그의 아들들",
+        "role": "이스라엘을 축복할 제사장들",
+        "relationships": "아론은 모세의 형이며 아들들은 그의 제사장 후손",
+        "actionsInChapter": "여호와의 이름으로 이스라엘 자손을 축복하라는 명령을 받습니다."
+      }
+    ],
+    "sources": [
+      "민수기 6:1–27"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 4,
+        "chapter": 5,
+        "verseStart": 3,
+        "label": "민수기 5:3",
+        "connectionType": "내용 연결",
+        "reason": "진영 가운데 거하시는 여호와를 위해 정결을 지키라는 앞 장의 명령과 이어집니다."
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "book": 7,
+  "chapter": 11,
+  "summary": {
+    "reviewed": true,
+    "flow": "길르앗 장로들이 쫓겨났던 입다를 불러 암몬과 싸우게 합니다. 입다가 땅의 역사를 설명하고 전투에서 승리하지만, 자신의 서원 때문에 외동딸을 맞아 비통해합니다.",
+    "statedFacts": "입다는 전투 전에 집에서 나와 자신을 맞는 이를 번제물로 드리겠다고 서원했고 돌아왔을 때 딸이 나왔습니다.",
+    "interpretations": "서원과 딸의 결말은 성급한 말이 가족에게까지 미치는 비극을 드러냅니다.",
+    "keyVerses": [
+      {
+        "book": 7,
+        "chapter": 11,
+        "verseStart": 31,
+        "label": "사사기 11:31",
+        "reason": "입다가 승리를 앞두고 집에서 나올 사람을 번제물로 드리겠다고 서원합니다."
+      }
+    ],
+    "sources": [
+      "사사기 11:1–40"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "10장에서 암몬이 길르앗에 진을 치자 길르앗 사람들은 먼저 싸울 지도자를 찾았습니다.",
+    "interpretations": "입다는 암몬 왕의 영토 주장에 맞서 이스라엘이 아모리 왕 시혼에게서 땅을 차지했다고 답합니다.",
+    "sources": [
+      "사사기 11:1–40"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "입다를 부름",
+        "description": "길르앗 장로들이 돕 땅의 입다를 데려와 지도자로 삼습니다.",
+        "verseRef": "11:1–11"
+      },
+      {
+        "step": "암몬 왕과의 논쟁",
+        "description": "입다가 요단 동쪽 땅의 역사를 근거로 암몬의 요구를 거절합니다.",
+        "verseRef": "11:12–28"
+      },
+      {
+        "step": "전투와 서원",
+        "description": "입다가 승리한 뒤 딸을 맞고 서원을 이행합니다.",
+        "verseRef": "11:29–40"
+      }
+    ],
+    "sources": [
+      "사사기 11:1–40"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "입다",
+        "role": "암몬과 싸운 길르앗 지도자",
+        "relationships": "길르앗의 아들이며 외동딸의 아버지",
+        "actionsInChapter": "암몬 왕에게 답하고 전투에서 이긴 뒤 서원 때문에 딸을 맞아 비통해합니다."
+      },
+      {
+        "name": "입다의 딸",
+        "role": "입다를 맞이한 외동딸",
+        "relationships": "입다의 하나뿐인 자녀",
+        "actionsInChapter": "춤추며 아버지를 맞고 두 달 동안 친구들과 애곡합니다."
+      },
+      {
+        "name": "길르앗 장로들",
+        "role": "입다를 불러온 지도자들",
+        "relationships": "전에 입다를 쫓아낸 공동체의 대표",
+        "actionsInChapter": "입다를 찾아가 암몬 전투의 장관이 되어 달라고 청합니다."
+      }
+    ],
+    "sources": [
+      "사사기 11:1–40"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 7,
+        "chapter": 10,
+        "verseStart": 18,
+        "label": "사사기 10:18",
+        "connectionType": "사건 연결",
+        "reason": "앞 장에서 길르앗 백성이 암몬과 싸울 지도자를 찾습니다."
+      }
+    ]
+  }
+}

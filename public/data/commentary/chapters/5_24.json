@@ -1,0 +1,82 @@
+{
+  "book": 5,
+  "chapter": 24,
+  "summary": {
+    "reviewed": true,
+    "flow": "모세가 혼인과 생계·전당물·품삯의 규례를 전하고, 객·고아·과부를 위한 공정한 재판과 남겨 두는 수확을 명합니다.",
+    "statedFacts": "가난한 이의 전당물은 해 질 때 돌려주고, 품꾼의 삯은 그날 지급해야 하며, 밭과 나무의 남은 소산은 약자를 위해 둡니다.",
+    "interpretations": "애굽에서 종이었던 기억은 일상에서 가난한 이의 생계를 지키는 행동으로 이어집니다.",
+    "keyVerses": [
+      {
+        "book": 5,
+        "chapter": 24,
+        "verseStart": 18,
+        "label": "신명기 24:18",
+        "reason": "출애굽 때 종이었던 기억을 약자 보호의 이유로 듭니다."
+      }
+    ],
+    "sources": [
+      "신명기 24:1–22"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "이웃에게 이자를 받지 말라는 규례 뒤에 생계를 지키는 구체적 명령이 이어집니다.",
+    "interpretations": "전당물·품삯·남겨 둔 수확은 모두 가난한 사람의 하루 생활과 관계됩니다.",
+    "sources": [
+      "신명기 24:1–22",
+      "신명기 1:1–5"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "혼인과 생계·전당물·품삯",
+        "description": "혼인·전당물·품삯과 각 사람의 죄에 대한 책임을 정합니다.",
+        "verseRef": "24:1–16"
+      },
+      {
+        "step": "객·고아·과부와 수확의 남은 몫",
+        "description": "객·고아·과부를 억울하게 하지 않고 수확 일부를 남겨 둡니다.",
+        "verseRef": "24:17–22"
+      }
+    ],
+    "sources": [
+      "신명기 24:1–22"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "이스라엘에게 말씀을 전하는 지도자",
+        "relationships": "아론과 미리암의 형제",
+        "actionsInChapter": "모세가 혼인과 생계·전당물·품삯의 규례를 전하고, 객·고아·과부를 위한 공정한 재판과 남겨 두는 수확을 명합니다."
+      },
+      {
+        "name": "미리암",
+        "role": "광야 여정의 인물",
+        "relationships": "모세와 아론의 누이",
+        "actionsInChapter": "애굽에서 나온 길에 그에게 일어난 일을 기억하라는 명령에 언급됩니다."
+      }
+    ],
+    "sources": [
+      "신명기 24:1–22"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 5,
+        "chapter": 15,
+        "verseStart": 11,
+        "label": "신명기 15:11",
+        "connectionType": "주제 연결",
+        "reason": "가난한 형제에게 손을 펴라는 명령과 연결됩니다."
+      }
+    ]
+  }
+}

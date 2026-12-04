@@ -1,0 +1,83 @@
+{
+  "book": 1,
+  "chapter": 13,
+  "summary": {
+    "reviewed": true,
+    "flow": "아브람과 롯은 가축이 많아 함께 살기 어려워지자 서로 다른 땅을 택합니다. 롯은 요단 들을 택하고 아브람은 가나안에 머뭅니다. 하나님은 아브람에게 보이는 땅과 많은 자손을 약속하십니다.",
+    "statedFacts": "아브람은 롯에게 먼저 땅을 고르게 했습니다. 롯은 소돔 가까이 옮겨 갔고 아브람은 헤브론 마므레 상수리나무 근처에 제단을 쌓았습니다.",
+    "interpretations": "아브람은 다툼을 피하려고 선택권을 롯에게 넘깁니다. 눈에 좋아 보이는 땅을 택한 롯의 결정과 하나님의 땅 약속이 나란히 놓입니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 13,
+        "verseStart": 14,
+        "label": "창세기 13:14",
+        "reason": "롯이 떠난 뒤 하나님이 아브람에게 땅을 바라보라고 말씀하십니다."
+      }
+    ],
+    "sources": [
+      "창세기 13장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "애굽에서 돌아온 아브람과 롯은 재산과 가축이 많았습니다.",
+    "interpretations": "가나안 체류 중 목초지와 물을 두고 생긴 갈등이 가족의 분리로 이어집니다.",
+    "sources": [
+      "창세기 13장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "귀환과 갈등",
+        "description": "아브람과 롯의 목자 사이에 다툼이 생김"
+      },
+      {
+        "step": "땅의 선택",
+        "description": "롯은 요단 들을 택하고 아브람은 가나안에 머묾"
+      },
+      {
+        "step": "약속",
+        "description": "하나님이 아브람에게 땅과 자손을 약속하심"
+      }
+    ],
+    "sources": [
+      "창세기 13장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "아브람",
+        "role": "롯의 삼촌",
+        "relationships": "롯의 삼촌입니다.",
+        "actionsInChapter": "롯에게 선택권을 주고 헤브론에 제단을 쌓았습니다."
+      },
+      {
+        "name": "롯",
+        "role": "아브람의 조카",
+        "relationships": "아브람의 조카입니다.",
+        "actionsInChapter": "요단 들을 택해 소돔 가까이 옮겼습니다."
+      }
+    ],
+    "sources": [
+      "창세기 13장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 1,
+        "chapter": 14,
+        "verseStart": 1,
+        "label": "창세기 14:1",
+        "connectionType": "롯의 구출",
+        "reason": "아브람이 전쟁에 휘말린 롯을 구합니다."
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "book": 8,
+  "chapter": 1,
+  "summary": {
+    "reviewed": true,
+    "flow": "흉년을 피해 모압으로 간 엘리멜렉의 가족에게 죽음이 닥칩니다. 나오미가 베들레헴으로 돌아갈 때 오르바는 고향으로 돌아가고, 룻은 나오미와 함께하며 그의 백성과 하나님을 따르겠다고 말합니다.",
+    "statedFacts": "나오미와 룻은 보리 추수가 시작될 때 베들레헴에 이릅니다.",
+    "interpretations": "룻의 선택은 상실 속에서도 나오미와 함께하려는 충실함을 드러냅니다.",
+    "keyVerses": [{"book": 8, "chapter": 1, "verseStart": 16, "label": "룻기 1:16", "reason": "룻이 나오미의 백성과 하나님을 따르겠다고 선언합니다."}],
+    "sources": ["룻기 1:1–22"]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "사사들이 치리하던 때 유다 땅에 흉년이 들었고, 엘리멜렉의 가족은 모압 지방에 거주했습니다.",
+    "interpretations": "흉년과 가족의 죽음은 나오미가 고향으로 돌아오는 이야기의 배경입니다.",
+    "sources": ["룻기 1:1–6"]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {"step": "모압 거주", "description": "엘리멜렉의 가족이 모압으로 가고, 나오미는 남편과 두 아들을 잃습니다.", "verseRef": "1:1–5"},
+      {"step": "귀향 결정", "description": "오르바는 돌아가고 룻은 나오미와 함께 가기로 합니다.", "verseRef": "1:6–18"},
+      {"step": "베들레헴 도착", "description": "나오미와 룻이 보리 추수 시작 무렵 베들레헴에 이릅니다.", "verseRef": "1:19–22"}
+    ],
+    "sources": ["룻기 1:1–22"]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {"name": "나오미", "role": "모압에서 돌아온 과부", "relationships": "엘리멜렉의 아내이며 말론과 기룐의 어머니, 룻과 오르바의 시어머니", "actionsInChapter": "가족을 잃은 뒤 베들레헴으로 돌아가며 두 며느리에게 고향으로 돌아가라고 권합니다."},
+      {"name": "룻", "role": "나오미와 동행한 모압 여인", "relationships": "나오미의 며느리이며 오르바의 동서", "actionsInChapter": "나오미를 떠나지 않고 함께 베들레헴에 갑니다."},
+      {"name": "오르바", "role": "모압으로 돌아간 며느리", "relationships": "나오미의 며느리이며 룻의 동서", "actionsInChapter": "나오미의 권유를 받고 그에게 작별 인사를 합니다."}
+    ],
+    "sources": ["룻기 1:1–22"]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [{"book": 8, "chapter": 2, "verseStart": 2, "label": "룻기 2:2", "connectionType": "이야기 연결", "reason": "베들레헴으로 돌아온 룻이 이삭을 주우러 나갑니다."}]
+  }
+}

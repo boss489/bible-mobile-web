@@ -1,0 +1,76 @@
+{
+  "book": 5,
+  "chapter": 21,
+  "summary": {
+    "reviewed": true,
+    "flow": "모세가 범인을 모르는 살인 사건의 속죄 절차를 정하고, 포로 여인·장자·패역한 아들 및 나무에 단 시체에 관한 규례를 전합니다.",
+    "statedFacts": "포로 여인을 아내로 삼으려면 한 달 동안 부모를 애곡하게 해야 하며, 내보낼 때 돈을 받고 팔 수 없습니다.",
+    "interpretations": "생명과 가족 관계를 다룰 때 공동체의 책임과 약자의 처지를 함께 고려하게 합니다.",
+    "keyVerses": [
+      {
+        "book": 5,
+        "chapter": 21,
+        "verseStart": 14,
+        "label": "신명기 21:14",
+        "reason": "포로 여인을 내보낼 때 팔거나 종으로 삼지 못하게 하는 보호 규정입니다."
+      }
+    ],
+    "sources": [
+      "신명기 21:1–23"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "전쟁 규례에서 가정과 공동체 안의 생명과 권리에 관한 규례로 넘어갑니다.",
+    "interpretations": "범인을 모르는 피살 사건은 가장 가까운 성읍 장로들이 공적으로 다룹니다.",
+    "sources": [
+      "신명기 21:1–23",
+      "신명기 1:1–5"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "범인 모르는 살인과 포로 여인",
+        "description": "범인을 모르는 피살 사건에 대한 속죄와 포로 여인 보호를 정합니다.",
+        "verseRef": "21:1–14"
+      },
+      {
+        "step": "장자·패역한 아들·시체 규례",
+        "description": "장자의 권리와 패역한 아들, 죽은 자의 시체 처리 규례를 전합니다.",
+        "verseRef": "21:15–23"
+      }
+    ],
+    "sources": [
+      "신명기 21:1–23"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "이스라엘에게 말씀을 전하는 지도자",
+        "relationships": "아론과 미리암의 형제",
+        "actionsInChapter": "모세가 범인을 모르는 살인 사건의 속죄 절차를 정하고, 포로 여인·장자·패역한 아들 및 나무에 단 시체에 관한 규례를 전합니다."
+      }
+    ],
+    "sources": [
+      "신명기 21:1–23"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 5,
+        "chapter": 24,
+        "verseStart": 16,
+        "label": "신명기 24:16",
+        "connectionType": "주제 연결",
+        "reason": "죄의 책임을 부모와 자녀에게 각각 적용합니다."
+      }
+    ]
+  }
+}

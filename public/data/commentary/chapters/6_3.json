@@ -1,0 +1,81 @@
+{
+  "book": 6,
+  "chapter": 3,
+  "summary": {
+    "reviewed": true,
+    "flow": "이스라엘이 싯딤에서 요단으로 이동하고, 언약궤를 멘 제사장들이 물에 발을 들이자 강물이 멈추어 백성이 마른 땅으로 건넙니다.",
+    "statedFacts": "요단은 곡식 거두는 시기에 넘쳤으나 궤를 멘 제사장들이 강 가운데 서 있는 동안 온 백성이 건넜습니다.",
+    "interpretations": "요단 도하는 여호와께서 백성과 함께하시고 여호수아를 지도자로 세우심을 보여 줍니다.",
+    "keyVerses": [
+      {
+        "book": 6,
+        "chapter": 3,
+        "verseStart": 13,
+        "label": "여호수아 3:13",
+        "reason": "언약궤를 멘 제사장의 발이 물에 닿으면 요단 물이 멈추리라는 말씀입니다."
+      }
+    ],
+    "sources": [
+      "여호수아 3:1–17"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "이스라엘은 요단 서쪽 땅에 들어가기 위해 강을 건너야 합니다.",
+    "interpretations": "언약궤가 앞서고 백성이 성결을 준비하는 순서는 도하를 여호와의 인도에 따른 사건으로 나타냅니다.",
+    "sources": [
+      "여호수아 3:1–17"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "도하 준비",
+        "description": "백성이 언약궤를 따르고 스스로 성결하게 합니다.",
+        "verseRef": "3:1–13"
+      },
+      {
+        "step": "요단을 건넘",
+        "description": "제사장들이 강 가운데 서 있는 동안 물이 끊기고 백성이 건넙니다.",
+        "verseRef": "3:14–17"
+      }
+    ],
+    "sources": [
+      "여호수아 3:1–17"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "여호수아",
+        "role": "도하를 이끈 지도자",
+        "relationships": "모세 뒤를 이은 눈의 아들",
+        "actionsInChapter": "제사장과 백성에게 여호와의 말씀을 전합니다."
+      },
+      {
+        "name": "언약궤를 멘 제사장들",
+        "role": "요단 도하의 선두에 선 제사장들",
+        "relationships": "언약궤를 따라 건너는 이스라엘 백성의 앞에 섬",
+        "actionsInChapter": "물이 멈춘 요단 가운데 서서 백성이 건너기를 기다립니다."
+      }
+    ],
+    "sources": [
+      "여호수아 3:1–17"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 6,
+        "chapter": 4,
+        "verseStart": 7,
+        "label": "여호수아 4:7",
+        "connectionType": "사건 연결",
+        "reason": "다음 장에서 요단의 돌을 도하의 기념으로 삼습니다."
+      }
+    ]
+  }
+}

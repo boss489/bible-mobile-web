@@ -1,0 +1,89 @@
+{
+  "book": 1,
+  "chapter": 17,
+  "summary": {
+    "reviewed": true,
+    "flow": "하나님은 아브람과 영원한 언약을 세우시고 그의 이름을 아브라함으로, 사래의 이름을 사라로 바꾸십니다. 할례를 언약의 표로 정하시며 사라에게서 이삭이 태어날 것을 약속하십니다.",
+    "statedFacts": "아브라함은 아흔아홉 세 때 언약의 말씀을 들었습니다. 그날 아들 이스마엘과 집안 남자들이 할례를 받았습니다.",
+    "interpretations": "언약은 아브라함 개인을 넘어 후손에게 이어집니다. 사라를 통한 이삭의 출생 약속은 자녀가 없던 가족의 미래를 새롭게 엽니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 17,
+        "verseStart": 19,
+        "label": "창세기 17:19",
+        "reason": "사라가 이삭을 낳고 그와 언약을 세우시겠다는 말씀입니다."
+      }
+    ],
+    "sources": [
+      "창세기 17장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "16장에서 하갈은 이스마엘을 낳았지만 하나님은 사라에게서 아들이 태어날 것을 약속하십니다.",
+    "interpretations": "이름의 변화와 할례는 언약에 속한 가족의 정체성을 나타냅니다.",
+    "sources": [
+      "창세기 17장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "언약과 이름",
+        "description": "아브람을 아브라함으로 부르시고 후손을 약속하심"
+      },
+      {
+        "step": "할례",
+        "description": "언약의 표로 할례를 명하심"
+      },
+      {
+        "step": "이삭 약속",
+        "description": "사라가 아들을 낳을 것이라고 말씀하심"
+      }
+    ],
+    "sources": [
+      "창세기 17장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "아브라함",
+        "role": "언약을 받은 사람",
+        "relationships": "사라의 남편이며 이스마엘과 이삭의 아버지입니다.",
+        "actionsInChapter": "새 이름을 받고 집안 남자들과 할례를 받았습니다."
+      },
+      {
+        "name": "사라",
+        "role": "아브라함의 아내",
+        "relationships": "아브라함의 아내이며 이삭의 어머니가 될 사람입니다.",
+        "actionsInChapter": "새 이름을 받고 이삭을 낳을 것이라는 약속을 받았습니다."
+      },
+      {
+        "name": "이스마엘",
+        "role": "아브라함의 아들",
+        "relationships": "아브라함과 하갈의 아들입니다.",
+        "actionsInChapter": "아버지와 함께 할례를 받았습니다."
+      }
+    ],
+    "sources": [
+      "창세기 17장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 45,
+        "chapter": 4,
+        "verseStart": 11,
+        "label": "로마서 4:11",
+        "connectionType": "할례와 믿음",
+        "reason": "바울은 아브라함이 믿음으로 의롭다 여겨진 뒤 할례를 받았다고 설명합니다."
+      }
+    ]
+  }
+}

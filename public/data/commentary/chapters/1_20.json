@@ -1,0 +1,89 @@
+{
+  "book": 1,
+  "chapter": 20,
+  "summary": {
+    "reviewed": true,
+    "flow": "아브라함은 그랄에서 사라를 누이라고 말하고, 아비멜렉은 사라를 데려갑니다. 하나님이 꿈에서 아비멜렉에게 경고하시자 그는 사라를 돌려보내고 아브라함은 그의 집을 위해 기도합니다.",
+    "statedFacts": "아비멜렉은 사라에게 가까이하지 않았습니다. 아브라함은 사라가 자신의 이복누이이기도 하다고 설명했습니다.",
+    "interpretations": "아브라함의 두려움에서 나온 말이 사라와 다른 가정에 위험을 가져옵니다. 하나님은 꿈으로 아비멜렉을 막고 사라를 돌려보내게 하십니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 20,
+        "verseStart": 6,
+        "label": "창세기 20:6",
+        "reason": "하나님이 아비멜렉을 막아 죄를 범하지 않게 하셨다고 말씀하십니다."
+      }
+    ],
+    "sources": [
+      "창세기 20장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "아브라함과 사라는 소돔 멸망 뒤 그랄에 머물렀습니다.",
+    "interpretations": "사라를 통한 아들 약속이 이루어지기 전, 사라가 다른 집으로 옮겨지는 위기가 생깁니다.",
+    "sources": [
+      "창세기 20장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "그랄 체류",
+        "description": "아브라함이 사라를 누이라고 말함"
+      },
+      {
+        "step": "꿈의 경고",
+        "description": "하나님이 아비멜렉에게 사라를 돌려보내라 하심"
+      },
+      {
+        "step": "회복",
+        "description": "아비멜렉이 사라를 돌려보내고 아브라함이 기도함"
+      }
+    ],
+    "sources": [
+      "창세기 20장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "아브라함",
+        "role": "사라의 남편",
+        "relationships": "사라의 남편입니다.",
+        "actionsInChapter": "사라를 누이라고 말하고 아비멜렉을 위해 기도했습니다."
+      },
+      {
+        "name": "사라",
+        "role": "아브라함의 아내",
+        "relationships": "아브라함의 아내입니다.",
+        "actionsInChapter": "아비멜렉의 집에 갔다가 돌아왔습니다."
+      },
+      {
+        "name": "아비멜렉",
+        "role": "그랄 왕",
+        "relationships": "그랄 왕이며 사라를 데려갔습니다.",
+        "actionsInChapter": "꿈의 경고를 듣고 사라를 돌려보냈습니다."
+      }
+    ],
+    "sources": [
+      "창세기 20장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 1,
+        "chapter": 12,
+        "verseStart": 10,
+        "label": "창세기 12:10",
+        "connectionType": "사라의 보호",
+        "reason": "애굽에서도 아브라함이 사라를 누이라고 말한 일이 있었습니다."
+      }
+    ]
+  }
+}

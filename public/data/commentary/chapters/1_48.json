@@ -1,0 +1,89 @@
+{
+  "book": 1,
+  "chapter": 48,
+  "summary": {
+    "reviewed": true,
+    "flow": "죽음을 앞둔 야곱은 요셉의 두 아들 므낫세와 에브라임을 자신의 아들처럼 받아들입니다. 요셉이 맏아들 므낫세를 오른편에 두지만 야곱은 손을 엇갈려 에브라임에게 오른손을 얹고 두 사람을 축복합니다.",
+    "statedFacts": "야곱은 에브라임과 므낫세를 자신의 자녀로 삼겠다고 했습니다. 요셉은 손을 바로잡으려 했지만 야곱은 뜻을 알고 그렇게 했다고 답했습니다.",
+    "interpretations": "야곱의 축복은 장자 순서와 다르게 에브라임을 앞세웁니다. 요셉의 두 아들은 이스라엘의 지파 계보 안에 들어갑니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 48,
+        "verseStart": 20,
+        "label": "창세기 48:20",
+        "reason": "야곱이 에브라임을 므낫세보다 앞세운 축복을 기록합니다."
+      }
+    ],
+    "sources": [
+      "창세기 48장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "47장에서 야곱은 자신의 죽음이 가까움을 알고 요셉에게 장지를 부탁했습니다.",
+    "interpretations": "죽음을 앞둔 야곱이 요셉의 아들들에게 가족의 유산과 축복을 전합니다.",
+    "sources": [
+      "창세기 48장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "두 아들 소개",
+        "description": "요셉이 므낫세와 에브라임을 데려옴"
+      },
+      {
+        "step": "양자로 받음",
+        "description": "야곱이 두 손자를 자신의 아들로 삼음"
+      },
+      {
+        "step": "엇갈린 축복",
+        "description": "야곱이 에브라임을 앞세워 축복함"
+      }
+    ],
+    "sources": [
+      "창세기 48장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "야곱",
+        "role": "요셉의 아버지",
+        "relationships": "므낫세와 에브라임의 할아버지입니다.",
+        "actionsInChapter": "두 손자를 자신의 아들로 삼고 축복했습니다."
+      },
+      {
+        "name": "요셉",
+        "role": "야곱의 아들",
+        "relationships": "므낫세와 에브라임의 아버지입니다.",
+        "actionsInChapter": "아들들을 데려와 아버지의 손을 바로잡으려 했습니다."
+      },
+      {
+        "name": "에브라임과 므낫세",
+        "role": "요셉의 두 아들",
+        "relationships": "야곱의 손자들입니다.",
+        "actionsInChapter": "야곱의 축복을 받았습니다."
+      }
+    ],
+    "sources": [
+      "창세기 48장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 6,
+        "chapter": 16,
+        "verseStart": 4,
+        "label": "여호수아 16:4",
+        "connectionType": "두 지파",
+        "reason": "여호수아서는 요셉의 두 아들 지파에 땅이 배분되는 일을 기록합니다."
+      }
+    ]
+  }
+}

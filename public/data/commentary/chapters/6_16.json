@@ -1,0 +1,86 @@
+{
+  "book": 6,
+  "chapter": 16,
+  "summary": {
+    "reviewed": true,
+    "flow": "요셉 자손의 공동 경계를 기록하고 에브라임 지파의 기업을 자세히 밝힙니다. 에브라임은 게셀의 가나안 주민을 쫓아내지 못합니다.",
+    "statedFacts": "게셀의 가나안 주민은 에브라임 가운데 거주하며 노역하는 종이 되었습니다.",
+    "interpretations": "기업을 받았다는 사실과 그 안의 주민을 쫓아내지 못했다는 사실이 함께 기록되어 점령의 남은 과제를 드러냅니다.",
+    "keyVerses": [
+      {
+        "book": 6,
+        "chapter": 16,
+        "verseStart": 10,
+        "label": "여호수아 16:10",
+        "reason": "에브라임이 게셀 주민을 쫓아내지 못했음을 기록합니다."
+      }
+    ],
+    "sources": [
+      "여호수아 16:1–10"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "요셉의 두 아들 므낫세와 에브라임은 각각 지파의 기업을 받았습니다.",
+    "interpretations": "공동 경계 뒤에 에브라임의 세부 경계를 두어 요셉 자손의 분깃을 설명합니다.",
+    "sources": [
+      "여호수아 16:1–10"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "요셉 자손의 경계",
+        "description": "요셉 자손의 분깃이 므낫세와 에브라임에게 돌아갑니다.",
+        "verseRef": "16:1–4"
+      },
+      {
+        "step": "에브라임의 기업",
+        "description": "에브라임의 경계와 므낫세 지역의 성읍을 기록합니다.",
+        "verseRef": "16:5–9"
+      },
+      {
+        "step": "게셀의 가나안 주민",
+        "description": "에브라임이 게셀 주민을 쫓아내지 못합니다.",
+        "verseRef": "16:10"
+      }
+    ],
+    "sources": [
+      "여호수아 16:1–10"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "에브라임 자손",
+        "role": "요셉 자손의 한 지파",
+        "relationships": "므낫세 자손과 함께 요셉의 기업을 받음",
+        "actionsInChapter": "자기 지역을 받았지만 게셀의 가나안 주민을 쫓아내지 못합니다."
+      },
+      {
+        "name": "게셀의 가나안 주민",
+        "role": "에브라임 가운데 남은 주민",
+        "relationships": "에브라임 자손과 같은 지역에 거주함",
+        "actionsInChapter": "쫓겨나지 않고 에브라임 가운데에서 노역합니다."
+      }
+    ],
+    "sources": [
+      "여호수아 16:1–10"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 6,
+        "chapter": 17,
+        "verseStart": 1,
+        "label": "여호수아 17:1",
+        "connectionType": "사건 연결",
+        "reason": "다음 장은 요셉의 다른 지파인 므낫세의 기업을 기록합니다."
+      }
+    ]
+  }
+}

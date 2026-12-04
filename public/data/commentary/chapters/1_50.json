@@ -1,0 +1,89 @@
+{
+  "book": 1,
+  "chapter": 50,
+  "summary": {
+    "reviewed": true,
+    "flow": "요셉은 야곱의 장례를 치르고 형제들과 함께 가나안 막벨라 굴에 아버지를 장사합니다. 형제들이 보복을 두려워하자 요셉은 그들을 위로하며 가족을 돌보겠다고 합니다. 요셉은 후손에게 출애굽을 바라보게 하고 애굽에서 죽습니다.",
+    "statedFacts": "요셉은 형들에게 그들이 자신에게 악을 행하려 했지만 하나님이 그것을 선으로 바꾸어 많은 사람의 생명을 구하셨다고 말했습니다. 그는 110세에 죽었습니다.",
+    "interpretations": "형제의 화해는 야곱의 죽음 뒤에도 이어집니다. 요셉의 마지막 말은 가족의 이야기를 훗날 애굽에서 나갈 소망과 연결합니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 50,
+        "verseStart": 20,
+        "label": "창세기 50:20",
+        "reason": "요셉이 형들의 악한 의도와 생명을 보존하신 하나님의 일을 함께 말합니다."
+      }
+    ],
+    "sources": [
+      "창세기 50장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "49장에서 야곱은 자신을 막벨라 굴에 장사하라고 부탁하고 죽었습니다.",
+    "interpretations": "창세기 끝은 야곱의 장례와 요셉의 죽음을 기록하며 출애굽의 미래를 내다봅니다.",
+    "sources": [
+      "창세기 50장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "야곱의 장례",
+        "description": "요셉과 형제들이 가나안에 아버지를 장사함"
+      },
+      {
+        "step": "형제들의 두려움",
+        "description": "요셉이 형제들을 용서하고 가족을 돌보겠다고 함"
+      },
+      {
+        "step": "요셉의 죽음",
+        "description": "후손에게 뼈를 가져가라 부탁하고 죽음"
+      }
+    ],
+    "sources": [
+      "창세기 50장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "요셉",
+        "role": "야곱의 아들",
+        "relationships": "형제들의 동생이며 므낫세와 에브라임의 아버지입니다.",
+        "actionsInChapter": "아버지를 장사하고 형제들을 위로한 뒤 죽었습니다."
+      },
+      {
+        "name": "요셉의 형제들",
+        "role": "야곱의 아들들",
+        "relationships": "요셉의 형들입니다.",
+        "actionsInChapter": "아버지를 장사하고 요셉에게 용서를 구했습니다."
+      },
+      {
+        "name": "야곱",
+        "role": "이스라엘 가족의 아버지",
+        "relationships": "요셉과 형제들의 아버지입니다.",
+        "actionsInChapter": "가나안 막벨라 굴에 장사되었습니다."
+      }
+    ],
+    "sources": [
+      "창세기 50장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 2,
+        "chapter": 13,
+        "verseStart": 19,
+        "label": "출애굽기 13:19",
+        "connectionType": "요셉의 뼈",
+        "reason": "출애굽 때 모세가 요셉의 유골을 가져갑니다."
+      }
+    ]
+  }
+}

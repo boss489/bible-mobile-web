@@ -1,0 +1,88 @@
+{
+  "book": 5,
+  "chapter": 1,
+  "summary": {
+    "reviewed": true,
+    "flow": "모세가 호렙에서 출발한 일과 지도자 임명을 돌아본 뒤, 가데스 바네아에서의 불신과 패배를 회고합니다.",
+    "statedFacts": "정탐꾼들은 땅이 좋다고 보고했으나 백성은 올라가기를 거부했고, 명령을 거슬러 공격하다 아모리 족속에게 패했습니다.",
+    "interpretations": "약속의 땅에 들어가는 일은 적의 크기보다 여호와의 말씀을 신뢰하는 데 달려 있음을 보여 줍니다.",
+    "keyVerses": [
+      {
+        "book": 5,
+        "chapter": 1,
+        "verseStart": 32,
+        "label": "신명기 1:32",
+        "reason": "이스라엘이 여호와를 믿지 않았다는 모세의 평가입니다."
+      }
+    ],
+    "sources": [
+      "신명기 1:1–46"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "모세의 첫 설교는 시혼과 옥을 이긴 뒤 모압 땅에서 시작됩니다. 앞선 세대의 실패가 새 세대에게 다시 전해집니다.",
+    "interpretations": "정탐 이후의 불신과 뒤늦은 공격을 함께 기억하게 하여 순종의 때를 놓치지 말라고 권합니다.",
+    "sources": [
+      "신명기 1:1–46",
+      "신명기 1:1–5"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "호렙에서 출발과 지도자 임명",
+        "description": "모세가 호렙의 출발 명령과 재판장 임명을 회고합니다.",
+        "verseRef": "1:1–18"
+      },
+      {
+        "step": "가데스 바네아의 불신과 패배",
+        "description": "정탐 보고 뒤 백성이 입성을 거부하고 명령을 거슬러 싸우다 패합니다.",
+        "verseRef": "1:19–46"
+      }
+    ],
+    "sources": [
+      "신명기 1:1–46"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "모세",
+        "role": "이스라엘에게 말씀을 전하는 지도자",
+        "relationships": "아론과 미리암의 형제",
+        "actionsInChapter": "모세가 호렙에서 출발한 일과 지도자 임명을 돌아본 뒤, 가데스 바네아에서의 불신과 패배를 회고합니다."
+      },
+      {
+        "name": "갈렙",
+        "role": "여분네의 아들인 정탐꾼",
+        "relationships": "여분네의 아들",
+        "actionsInChapter": "여호와께 온전히 순종하여 그가 밟은 땅을 받으리라는 말씀의 대상이 됩니다."
+      },
+      {
+        "name": "여호수아",
+        "role": "차기 인도자",
+        "relationships": "눈의 아들",
+        "actionsInChapter": "모세가 그를 담대하게 하라는 명령을 받습니다."
+      }
+    ],
+    "sources": [
+      "신명기 1:1–46"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 5,
+        "chapter": 4,
+        "verseStart": 1,
+        "label": "신명기 4:1",
+        "connectionType": "주제 연결",
+        "reason": "광야의 실패를 되새기며 말씀을 지키라고 권합니다."
+      }
+    ]
+  }
+}

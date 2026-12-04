@@ -1,0 +1,89 @@
+{
+  "book": 1,
+  "chapter": 14,
+  "summary": {
+    "reviewed": true,
+    "flow": "동방 왕들과 소돔 왕 등이 싸우는 전쟁에서 롯이 사로잡힙니다. 아브람은 사람들을 이끌고 롯을 구한 뒤 살렘 왕 멜기세덱에게 축복을 받고 소돔 왕의 재물을 거절합니다.",
+    "statedFacts": "아브람은 롯과 재물을 되찾았습니다. 멜기세덱은 떡과 포도주를 가져와 아브람을 축복했고, 아브람은 그에게 십분의 일을 주었습니다.",
+    "interpretations": "아브람의 구출은 가족에 대한 책임을 보여 줍니다. 그는 승리의 공을 하나님께 돌리고 소돔 왕의 재물로 부자가 되었다는 말을 피합니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 14,
+        "verseStart": 19,
+        "label": "창세기 14:19",
+        "reason": "멜기세덱이 아브람을 축복하는 말입니다."
+      }
+    ],
+    "sources": [
+      "창세기 14장"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "롯은 13장에서 소돔 가까이에 거주하게 되었습니다.",
+    "interpretations": "지역 왕들의 전쟁은 롯과 아브람의 삶에 직접 영향을 미칩니다.",
+    "sources": [
+      "창세기 14장"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "왕들의 전쟁",
+        "description": "동방 연합군이 소돔과 주변 왕들을 이김"
+      },
+      {
+        "step": "롯의 구출",
+        "description": "아브람이 추격하여 롯과 재물을 되찾음"
+      },
+      {
+        "step": "멜기세덱",
+        "description": "살렘 왕이 아브람을 축복함"
+      }
+    ],
+    "sources": [
+      "창세기 14장"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "아브람",
+        "role": "롯의 삼촌",
+        "relationships": "롯의 삼촌입니다.",
+        "actionsInChapter": "롯을 구하고 멜기세덱에게 십분의 일을 주었습니다."
+      },
+      {
+        "name": "롯",
+        "role": "아브람의 조카",
+        "relationships": "아브람의 조카입니다.",
+        "actionsInChapter": "전쟁 중 잡혀갔다가 구출되었습니다."
+      },
+      {
+        "name": "멜기세덱",
+        "role": "살렘 왕이자 제사장",
+        "relationships": "살렘 왕이며 지극히 높으신 하나님의 제사장입니다.",
+        "actionsInChapter": "아브람을 축복했습니다."
+      }
+    ],
+    "sources": [
+      "창세기 14장"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 58,
+        "chapter": 7,
+        "verseStart": 1,
+        "label": "히브리서 7:1",
+        "connectionType": "멜기세덱",
+        "reason": "히브리서는 멜기세덱의 제사장 직분을 설명합니다."
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "book": 7,
+  "chapter": 13,
+  "summary": {
+    "reviewed": true,
+    "flow": "이스라엘이 블레셋의 지배를 받는 때에 여호와의 사자가 마노아의 아내에게 아들의 출생을 알립니다. 아이는 태에서부터 나실인으로 구별되고 태어나 삼손이라 이름을 받습니다.",
+    "statedFacts": "마노아의 아내는 임신하지 못했으나 여호와의 사자는 그가 아들을 낳아 블레셋의 손에서 이스라엘을 구원하기 시작할 것이라고 말했습니다.",
+    "interpretations": "삼손의 사명은 태어나기 전부터 여호와의 말씀으로 주어졌고 부모에게도 구별된 삶을 위한 지시가 내려졌습니다.",
+    "keyVerses": [
+      {
+        "book": 7,
+        "chapter": 13,
+        "verseStart": 5,
+        "label": "사사기 13:5",
+        "reason": "삼손이 태에서부터 나실인이며 블레셋으로부터의 구원을 시작할 것이라고 밝힙니다."
+      }
+    ],
+    "sources": [
+      "사사기 13:1–25"
+    ]
+  },
+  "background": {
+    "reviewed": true,
+    "statedFacts": "이스라엘이 다시 악을 행해 블레셋 사람의 손에 사십 년 동안 넘겨졌습니다.",
+    "interpretations": "나실인으로 구별될 아이에게 삭도를 대지 말라는 명령이 부모에게 전해집니다.",
+    "sources": [
+      "사사기 13:1–25"
+    ]
+  },
+  "mapTimeline": {
+    "reviewed": true,
+    "events": [
+      {
+        "step": "출생 예고",
+        "description": "여호와의 사자가 마노아의 아내에게 아들과 나실인 규례를 알립니다.",
+        "verseRef": "13:1–7"
+      },
+      {
+        "step": "마노아의 기도와 제물",
+        "description": "사자가 다시 나타나고 제단 불꽃 속으로 올라갑니다.",
+        "verseRef": "13:8–23"
+      },
+      {
+        "step": "삼손의 출생",
+        "description": "아이가 삼손이라 불리고 여호와의 영이 그를 움직이십니다.",
+        "verseRef": "13:24–25"
+      }
+    ],
+    "sources": [
+      "사사기 13:1–25"
+    ]
+  },
+  "characters": {
+    "reviewed": true,
+    "items": [
+      {
+        "name": "마노아",
+        "role": "삼손의 아버지",
+        "relationships": "단 지파 사람이며 삼손의 어머니의 남편",
+        "actionsInChapter": "아이를 기르는 법을 묻고 여호와께 제물을 드립니다."
+      },
+      {
+        "name": "마노아의 아내",
+        "role": "삼손의 어머니",
+        "relationships": "마노아의 아내로 출산하지 못하던 여인",
+        "actionsInChapter": "사자의 출생 예고를 듣고 아들을 낳아 삼손이라 부릅니다."
+      },
+      {
+        "name": "삼손",
+        "role": "태어날 때부터 구별된 나실인",
+        "relationships": "마노아와 그의 아내의 아들",
+        "actionsInChapter": "태어나 자라며 여호와의 복을 받습니다."
+      }
+    ],
+    "sources": [
+      "사사기 13:1–25"
+    ]
+  },
+  "relatedPassages": {
+    "reviewed": true,
+    "items": [
+      {
+        "book": 7,
+        "chapter": 14,
+        "verseStart": 6,
+        "label": "사사기 14:6",
+        "connectionType": "사건 연결",
+        "reason": "다음 장에서 여호와의 영이 삼손에게 강하게 임합니다."
+      }
+    ]
+  }
+}
