@@ -526,25 +526,14 @@ input {
   cursor: pointer;
 }
 
-.chapter-heading-block {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding: 6px 4px 14px;
-  border-bottom: 1px solid var(--border-soft);
-  margin-bottom: 10px;
-}
-
 .chapter-heading-title {
   margin: 0;
-  font-size: 1.3rem;
-  font-weight: 800;
-}
-
-.chapter-heading-tr {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: var(--ink-muted);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .reading-context-cue {

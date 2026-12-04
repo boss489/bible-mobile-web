@@ -186,12 +186,9 @@ export function ChapterView({
         </div>
       ) : null}
 
-      <div className="chapter-heading-block">
-        <h1 className="chapter-heading-title">
-          {getChapterLabel(chapterData.book, chapterData.chapter, chapterData.translation)}
-        </h1>
-        <span className="chapter-heading-tr">{getTranslationLabel(chapterData.translation)}</span>
-      </div>
+      <h1 className="chapter-heading-title">
+        {getChapterLabel(chapterData.book, chapterData.chapter, chapterData.translation)}
+      </h1>
 
       {(historyDataset && chapterHistoryContext) || hasChapterCommentary ? (
         <ChapterHistorySection
