@@ -158,21 +158,6 @@ const MOCK_GEN1_COMMENTARY: ChapterCommentary = {
     ],
     sources: ['창세기 1:1–31'],
   },
-  // characters는 미수록 -> 검토된 항목만 탭 노출되는지 검증!
-  relatedPassages: {
-    reviewed: true,
-    items: [
-      {
-        book: 43,
-        chapter: 1,
-        verseStart: 1,
-        verseEnd: 3,
-        label: '요한복음 1:1–3',
-        connectionType: '주제·신학 연결',
-        reason: '태초의 말씀 창조와 연결됩니다.',
-      },
-    ],
-  },
 };
 
 beforeEach(() => {

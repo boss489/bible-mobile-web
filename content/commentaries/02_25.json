@@ -18,59 +18,5 @@
     "sources": [
       "출애굽기 25장"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "24장에서 모세가 시내 산에 올라 구름 가운데 머물렀습니다.",
-    "interpretations": "모세가 산에 머무는 동안 하나님은 백성 가운데 거할 성소의 양식을 알려 주십니다. 기물 제작 명령이 증거궤부터 시작됩니다.",
-    "sources": [
-      "출애굽기 24장",
-      "출애굽기 25장"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "예물과 증거궤",
-        "description": "백성이 자원하여 성소 재료를 드리게 하시고 증거궤와 속죄소의 치수와 만드는 법을 알려 주십니다.",
-        "verseRef": "25:1-22"
-      },
-      {
-        "step": "상과 등잔대",
-        "description": "진설병을 놓을 상과 일곱 등잔이 있는 등잔대의 제작법이 주어집니다.",
-        "verseRef": "25:23-40"
-      }
-    ],
-    "sources": [
-      "출애굽기 25장"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "성소 양식을 받는 중재자",
-        "relationships": "아론의 동생",
-        "actionsInChapter": "예물을 받고 성소 기물을 만들라는 명령을 듣습니다."
-      }
-    ],
-    "sources": [
-      "출애굽기 25장"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 37,
-        "verseStart": 1,
-        "label": "출애굽기 37:1",
-        "connectionType": "사건·주제 연결",
-        "reason": "브살렐이 25장의 지시대로 증거궤를 만듭니다."
-      }
-    ]
   }
 }

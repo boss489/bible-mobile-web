@@ -18,59 +18,5 @@
     "sources": [
       "출애굽기 27장"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "26장에서 성막 본체와 지성소 휘장의 제작법이 주어졌습니다.",
-    "interpretations": "성막 안쪽 구조를 설명한 뒤 제사를 드릴 바깥뜰과 번제단이 제시됩니다. 등불 관리의 임무도 함께 명시됩니다.",
-    "sources": [
-      "출애굽기 26장",
-      "출애굽기 27장"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "번제단과 성막 뜰",
-        "description": "조각목으로 번제단을 만들고 포장과 기둥으로 성막 뜰을 세우게 하십니다.",
-        "verseRef": "27:1-19"
-      },
-      {
-        "step": "등불 기름과 관리",
-        "description": "이스라엘이 순수한 감람유를 가져오고 아론과 아들들이 밤새 등불을 돌보게 하십니다.",
-        "verseRef": "27:20-21"
-      }
-    ],
-    "sources": [
-      "출애굽기 27장"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "아론",
-        "role": "등불을 맡을 제사장",
-        "relationships": "모세의 형이며 아들들의 아버지",
-        "actionsInChapter": "아들들과 함께 저녁부터 아침까지 등불을 돌보라는 명령을 받습니다."
-      }
-    ],
-    "sources": [
-      "출애굽기 27장"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 38,
-        "verseStart": 1,
-        "label": "출애굽기 38:1",
-        "connectionType": "사건·주제 연결",
-        "reason": "기술자들이 27장의 지시대로 번제단을 만듭니다."
-      }
-    ]
   }
 }

@@ -18,59 +18,5 @@
     "sources": [
       "출애굽기 4장"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "3장에서 모세는 호렙에서 애굽으로 가라는 부르심을 받았습니다.",
-    "interpretations": "호렙의 부르심 뒤에도 모세는 백성이 자신을 믿지 않을까 걱정합니다. 하나님이 표징과 아론의 도움을 약속하시자 귀환이 시작됩니다.",
-    "sources": [
-      "출애굽기 3장",
-      "출애굽기 4장"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "표징과 아론의 동역",
-        "description": "하나님은 지팡이와 손의 표징을 주시고 모세의 말하기 어려움을 위해 아론을 세우십니다.",
-        "verseRef": "4:1-17"
-      },
-      {
-        "step": "귀환과 백성의 경배",
-        "description": "모세가 가족과 함께 애굽으로 돌아가 아론을 만나고, 장로들과 백성에게 하나님의 말씀을 전합니다.",
-        "verseRef": "4:18-31"
-      }
-    ],
-    "sources": [
-      "출애굽기 4장"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "아론",
-        "role": "모세의 대언자",
-        "relationships": "모세의 형",
-        "actionsInChapter": "모세를 만나 장로들 앞에서 하나님의 말씀을 전합니다."
-      }
-    ],
-    "sources": [
-      "출애굽기 4장"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 5,
-        "verseStart": 1,
-        "label": "출애굽기 5:1",
-        "connectionType": "사건·주제 연결",
-        "reason": "모세와 아론이 함께 바로에게 나아갑니다."
-      }
-    ]
   }
 }

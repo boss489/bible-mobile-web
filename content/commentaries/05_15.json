@@ -18,59 +18,5 @@
     "sources": [
       "신명기 15:1–23"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "십일조를 나누는 규례 뒤에 빚·가난·종의 해방을 다룹니다.",
-    "interpretations": "매 칠 년 끝의 면제와 여섯 해 섬긴 종의 해방은 서로 다른 규례입니다.",
-    "sources": [
-      "신명기 15:1–23",
-      "신명기 1:1–5"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "채무 면제와 가난한 이 돌봄",
-        "description": "면제년에 빚을 면제하고 가난한 형제의 필요를 외면하지 말라 합니다.",
-        "verseRef": "15:1–11"
-      },
-      {
-        "step": "종의 해방과 첫 새끼 규례",
-        "description": "히브리 종을 빈손으로 보내지 않고 첫 새끼를 여호와께 구별합니다.",
-        "verseRef": "15:12–23"
-      }
-    ],
-    "sources": [
-      "신명기 15:1–23"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "이스라엘에게 말씀을 전하는 지도자",
-        "relationships": "아론과 미리암의 형제",
-        "actionsInChapter": "모세가 일곱째 해의 채무 면제와 가난한 형제를 향한 넉넉한 손길을 명하고, 종의 해방과 첫 새끼 규례를 전합니다."
-      }
-    ],
-    "sources": [
-      "신명기 15:1–23"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 21,
-        "verseStart": 2,
-        "label": "출애굽기 21:2",
-        "connectionType": "주제 연결",
-        "reason": "히브리 종을 여섯 해 섬긴 뒤 자유롭게 하라는 규례입니다."
-      }
-    ]
   }
 }

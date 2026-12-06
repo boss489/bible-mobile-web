@@ -171,68 +171,10 @@ export interface ChapterSummarySection {
   sources: string[];
 }
 
-export interface ChapterBackgroundSection {
-  reviewed: boolean;
-  statedFacts: string;
-  interpretations: string;
-  divergentViews?: string;
-  sources: string[];
-}
-
-export interface TimelineEvent {
-  step: string;
-  place?: string;
-  description: string;
-  verseRef?: string;
-}
-
-export interface ChapterMapTimelineSection {
-  reviewed: boolean;
-  mapId?: string;
-  imageUrl?: string;
-  imageAttribution?: string;
-  imageLicense?: string;
-  highlightRegions?: string[];
-  highlightStops?: string[];
-  attestedSequence?: AttestedSequenceStep[];
-  events: TimelineEvent[];
-  chronologyNote?: string;
-  sources: string[];
-}
-
-export interface CharacterItem {
-  name: string;
-  disambiguation?: string;
-  role: string;
-  relationships: string;
-  actionsInChapter: string;
-  motiveNote?: string;
-}
-
-export interface ChapterCharactersSection {
-  reviewed: boolean;
-  items: CharacterItem[];
-  sources: string[];
-}
-
-export interface RelatedPassageItem extends ScriptureRef {
-  connectionType: string;
-  reason: string;
-}
-
-export interface ChapterRelatedSection {
-  reviewed: boolean;
-  items: RelatedPassageItem[];
-}
-
 export interface ChapterCommentary {
   book: number;
   chapter: number;
   summary?: ChapterSummarySection;
-  background?: ChapterBackgroundSection;
-  mapTimeline?: ChapterMapTimelineSection;
-  characters?: ChapterCharactersSection;
-  relatedPassages?: ChapterRelatedSection;
 }
 
 export interface CommentaryIndex {

@@ -18,59 +18,5 @@
     "sources": [
       "출애굽기 40장"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "39장에서 모세는 명령대로 완성된 성막 기물을 확인하고 축복했습니다.",
-    "interpretations": "39장에서 완성된 성막 기물이 모세에게 전달됩니다. 첫째 달 초하루에 성막이 세워지고 출애굽 여정의 인도 표지가 됩니다.",
-    "sources": [
-      "출애굽기 39장",
-      "출애굽기 40장"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "성막을 세운 모세",
-        "description": "모세가 첫째 달 초하루에 성막을 세우고 증거궤와 상, 등잔대와 제단을 제자리에 둡니다.",
-        "verseRef": "40:1-33"
-      },
-      {
-        "step": "구름과 하나님의 영광",
-        "description": "구름이 회막을 덮고 영광이 성막에 충만하며 백성은 구름이 떠오를 때에만 행진합니다.",
-        "verseRef": "40:34-38"
-      }
-    ],
-    "sources": [
-      "출애굽기 40장"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "성막을 세운 인도자",
-        "relationships": "아론의 동생",
-        "actionsInChapter": "하나님의 명령대로 성막을 세우고 기물을 제자리에 놓습니다."
-      }
-    ],
-    "sources": [
-      "출애굽기 40장"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 25,
-        "verseStart": 8,
-        "label": "출애굽기 25:8",
-        "connectionType": "사건·주제 연결",
-        "reason": "하나님이 백성 가운데 거하시겠다 하신 성소의 목적이 성막에 나타납니다."
-      }
-    ]
   }
 }

@@ -45,7 +45,6 @@ interface VerseStudySheetProps {
   onToggleRecord: (type: PersonalRecordType, verse: number, text: string) => void;
   onSwitchTranslation: (next: TranslationId) => void;
   onNavigateToRelated: (ref: ScriptureRef, originVerse: number) => void;
-  onOpenChapterCommentary: () => void;
   onOpenBookOverview: () => void;
   onClose: () => void;
 }
@@ -80,7 +79,6 @@ export function VerseStudySheet({
   onToggleRecord,
   onSwitchTranslation,
   onNavigateToRelated,
-  onOpenChapterCommentary,
   onOpenBookOverview,
   onClose,
 }: VerseStudySheetProps) {
@@ -497,18 +495,6 @@ export function VerseStudySheet({
                       <p className="study-empty-desc">
                         단순 단어 유사도에 따른 무분별한 추천을 배제하고, 문맥상 직접 인용·예언 성취·동일 사건 등 연결 근거가 확인된 구절만 제공합니다.
                       </p>
-                      {chapterCommentary?.relatedPassages?.reviewed ? (
-                        <button
-                          type="button"
-                          className="inline-preview-btn"
-                          onClick={() => {
-                            onClose();
-                            onOpenChapterCommentary();
-                          }}
-                        >
-                          이 장 전체의 관련 장절 보기 →
-                        </button>
-                      ) : null}
                     </div>
                   ) : (
                     <>

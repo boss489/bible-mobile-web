@@ -18,59 +18,5 @@
     "sources": [
       "신명기 30:1–20"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "언약을 어길 때의 흩어짐을 말한 뒤 돌이킴과 회복의 가능성을 선포합니다.",
-    "interpretations": "모세는 생명과 사망, 복과 저주를 백성 앞에 두고 하늘과 땅을 증인으로 부릅니다.",
-    "sources": [
-      "신명기 30:1–20",
-      "신명기 1:1–5"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "돌아옴과 회복의 약속",
-        "description": "흩어진 백성이 돌아오면 여호와께서 모으시고 마음을 새롭게 하십니다.",
-        "verseRef": "30:1–10"
-      },
-      {
-        "step": "가까운 말씀과 생명의 선택",
-        "description": "말씀이 가까이에 있음을 말하고 생명과 복을 택하라 권합니다.",
-        "verseRef": "30:11–20"
-      }
-    ],
-    "sources": [
-      "신명기 30:1–20"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "이스라엘에게 말씀을 전하는 지도자",
-        "relationships": "아론과 미리암의 형제",
-        "actionsInChapter": "모세가 흩어진 뒤 여호와께 돌아오면 회복시키실 것을 전하고, 가까이 있는 말씀 앞에서 생명과 복을 선택하라고 권합니다."
-      }
-    ],
-    "sources": [
-      "신명기 30:1–20"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 5,
-        "chapter": 29,
-        "verseStart": 29,
-        "label": "신명기 29:29",
-        "connectionType": "주제 연결",
-        "reason": "언약의 드러난 말씀을 지키라는 결론과 연결됩니다."
-      }
-    ]
   }
 }

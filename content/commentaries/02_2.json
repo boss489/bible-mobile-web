@@ -18,59 +18,5 @@
     "sources": [
       "출애굽기 2장"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "1장에서 바로는 히브리 남자아이를 나일 강에 던지라고 명했습니다.",
-    "interpretations": "바로의 살해 명령 아래에서도 모세는 살아남아 바로의 궁에서 자랍니다. 성인이 된 뒤에는 애굽을 떠나 미디안에 머뭅니다.",
-    "sources": [
-      "출애굽기 1장",
-      "출애굽기 2장"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "모세의 출생과 구조",
-        "description": "레위 가정의 아기가 갈대 상자에 놓이고 바로의 딸에게 발견되어 모세라는 이름을 얻습니다.",
-        "verseRef": "2:1-10"
-      },
-      {
-        "step": "미디안 피신과 백성의 신음",
-        "description": "모세는 애굽 사람을 죽인 뒤 미디안으로 피신해 십보라와 결혼하고, 하나님은 백성의 신음을 들으십니다.",
-        "verseRef": "2:11-25"
-      }
-    ],
-    "sources": [
-      "출애굽기 2장"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "이스라엘 출신으로 바로의 딸이 기른 사람",
-        "relationships": "레위 가정의 아들이며 십보라의 남편",
-        "actionsInChapter": "동족을 치는 애굽 사람을 죽인 뒤 미디안으로 피신해 가정을 이룹니다."
-      }
-    ],
-    "sources": [
-      "출애굽기 2장"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 3,
-        "verseStart": 10,
-        "label": "출애굽기 3:10",
-        "connectionType": "사건·주제 연결",
-        "reason": "하나님이 모세를 애굽으로 보내십니다."
-      }
-    ]
   }
 }

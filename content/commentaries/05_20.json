@@ -18,59 +18,5 @@
     "sources": [
       "신명기 20:1–20"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "앞 장의 공정한 재판에 이어 적군과 싸울 때의 절차를 정합니다.",
-    "interpretations": "전쟁에 나서는 사람에게 제사장이 격려하고 책임자가 귀가 대상을 알립니다.",
-    "sources": [
-      "신명기 20:1–20",
-      "신명기 1:1–5"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "전쟁 전 권면과 귀가 대상",
-        "description": "제사장이 백성을 격려하고 집·포도원·혼인 등의 사유로 돌아갈 사람을 가립니다.",
-        "verseRef": "20:1–9"
-      },
-      {
-        "step": "성읍 공격과 과목 보호",
-        "description": "먼 성읍에 먼저 화평을 제안하고 포위 중에도 과목을 보존합니다.",
-        "verseRef": "20:10–20"
-      }
-    ],
-    "sources": [
-      "신명기 20:1–20"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "이스라엘에게 말씀을 전하는 지도자",
-        "relationships": "아론과 미리암의 형제",
-        "actionsInChapter": "모세가 전쟁에 나갈 때 두려워하지 말라고 권하고, 집·포도원·혼인과 두려움 때문에 돌아갈 사람을 정하며 성읍을 공격하는 규례를 전합니다."
-      }
-    ],
-    "sources": [
-      "신명기 20:1–20"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 5,
-        "chapter": 21,
-        "verseStart": 10,
-        "label": "신명기 21:10",
-        "connectionType": "주제 연결",
-        "reason": "전쟁 포로 가운데 아내로 삼으려는 여인에 관한 규례로 이어집니다."
-      }
-    ]
   }
 }

@@ -18,59 +18,5 @@
     "sources": [
       "출애굽기 24장"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "20–23장에서 시내 산의 계명과 법규가 주어졌습니다.",
-    "interpretations": "20–23장에서 선포된 말씀을 모세가 기록하고 백성에게 읽어 줍니다. 언약을 맺은 뒤 모세는 돌판을 받으러 다시 산에 오릅니다.",
-    "sources": [
-      "출애굽기 20–23장",
-      "출애굽기 24장"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "언약의 피와 장로들의 식사",
-        "description": "모세가 언약서를 읽자 백성이 순종을 약속하고, 피를 뿌린 뒤 장로들이 하나님 앞에서 먹고 마십니다.",
-        "verseRef": "24:1-11"
-      },
-      {
-        "step": "돌판을 받으러 산에 오른 모세",
-        "description": "모세가 여호수아와 함께 산에 오르고 구름 속에 들어가 사십 일 사십 야를 머뭅니다.",
-        "verseRef": "24:12-18"
-      }
-    ],
-    "sources": [
-      "출애굽기 24장"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "언약의 중재자",
-        "relationships": "아론의 동생",
-        "actionsInChapter": "말씀을 기록하고 피를 뿌린 뒤 돌판을 받으러 산에 오릅니다."
-      }
-    ],
-    "sources": [
-      "출애굽기 24장"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 32,
-        "verseStart": 1,
-        "label": "출애굽기 32:1",
-        "connectionType": "사건·주제 연결",
-        "reason": "모세가 산에서 늦게 내려오자 백성이 금송아지를 요구합니다."
-      }
-    ]
   }
 }

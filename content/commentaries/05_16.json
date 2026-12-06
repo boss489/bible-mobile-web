@@ -18,59 +18,5 @@
     "sources": [
       "신명기 16:1–22"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "앞 장의 첫 새끼 규례에 이어 절기 예배와 공동체의 재판을 다룹니다.",
-    "interpretations": "절기를 지킬 때 가족뿐 아니라 레위인·객·고아·과부도 함께 즐거워하게 합니다.",
-    "sources": [
-      "신명기 16:1–22",
-      "신명기 1:1–5"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "세 절기의 준수",
-        "description": "유월절·칠칠절·초막절에 여호와 앞에서 함께 기뻐합니다.",
-        "verseRef": "16:1–17"
-      },
-      {
-        "step": "공정한 재판과 우상 금지",
-        "description": "각 성읍에 재판장과 지도자를 세우고 공정하게 판결합니다.",
-        "verseRef": "16:18–22"
-      }
-    ],
-    "sources": [
-      "신명기 16:1–22"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "이스라엘에게 말씀을 전하는 지도자",
-        "relationships": "아론과 미리암의 형제",
-        "actionsInChapter": "모세가 유월절·칠칠절·초막절을 지킬 때 모두 함께 기뻐하라고 명하고, 공정한 재판과 우상 금지를 덧붙입니다."
-      }
-    ],
-    "sources": [
-      "신명기 16:1–22"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 5,
-        "chapter": 17,
-        "verseStart": 8,
-        "label": "신명기 17:8",
-        "connectionType": "주제 연결",
-        "reason": "어려운 재판을 제사장과 재판장에게 가져가는 규례로 이어집니다."
-      }
-    ]
   }
 }

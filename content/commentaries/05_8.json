@@ -18,59 +18,5 @@
     "sources": [
       "신명기 8:1–20"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "앞 장의 순종 권면은 광야의 훈련과 장차 누릴 풍요를 기억하는 권면으로 이어집니다.",
-    "interpretations": "만나와 좋은 땅의 소산은 모두 여호와의 공급으로 제시됩니다.",
-    "sources": [
-      "신명기 8:1–20",
-      "신명기 1:1–5"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "광야의 훈련과 좋은 땅",
-        "description": "광야에서의 낮추심과 만나, 들어갈 땅의 풍요를 기억시킵니다.",
-        "verseRef": "8:1–10"
-      },
-      {
-        "step": "풍요 속 교만과 망각 경고",
-        "description": "풍족해질 때 자기 능력을 자랑하며 여호와를 잊지 말라고 경고합니다.",
-        "verseRef": "8:11–20"
-      }
-    ],
-    "sources": [
-      "신명기 8:1–20"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "이스라엘에게 말씀을 전하는 지도자",
-        "relationships": "아론과 미리암의 형제",
-        "actionsInChapter": "모세가 광야의 낮추심과 만나를 기억하게 하고, 좋은 땅에서 풍요를 누릴 때에도 여호와를 잊지 말라고 경고합니다."
-      }
-    ],
-    "sources": [
-      "신명기 8:1–20"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 40,
-        "chapter": 4,
-        "verseStart": 4,
-        "label": "마태복음 4:4",
-        "connectionType": "주제 연결",
-        "reason": "예수께서 시험을 받으실 때 이 말씀을 인용합니다."
-      }
-    ]
   }
 }

@@ -18,59 +18,5 @@
     "sources": [
       "출애굽기 30장"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "29장에서 제사장 위임식과 매일 드릴 번제가 명령되었습니다.",
-    "interpretations": "매일의 제사 명령 뒤에 성소 안팎에서 쓸 기물과 성별된 향품의 규례가 이어집니다.",
-    "sources": [
-      "출애굽기 29장",
-      "출애굽기 30장"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "분향단과 속전",
-        "description": "분향단을 만들고 계수된 사람이 모두 반 세겔의 속전을 드리게 하십니다.",
-        "verseRef": "30:1-16"
-      },
-      {
-        "step": "물두멍과 관유, 향",
-        "description": "제사장이 씻을 물두멍을 만들고 성막과 제사장에게 쓸 관유와 향을 제조하게 하십니다.",
-        "verseRef": "30:17-38"
-      }
-    ],
-    "sources": [
-      "출애굽기 30장"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "아론",
-        "role": "성소에서 섬길 제사장",
-        "relationships": "모세의 형이며 제사장 아들들의 아버지",
-        "actionsInChapter": "아침저녁 향을 피우고 회막에 들어갈 때 씻도록 지시받습니다."
-      }
-    ],
-    "sources": [
-      "출애굽기 30장"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 37,
-        "verseStart": 25,
-        "label": "출애굽기 37:25",
-        "connectionType": "사건·주제 연결",
-        "reason": "브살렐이 분향단과 거룩한 관유, 향을 만듭니다."
-      }
-    ]
   }
 }

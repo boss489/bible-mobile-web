@@ -18,59 +18,5 @@
     "sources": [
       "출애굽기 16장"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "15장에서 백성은 마라의 물과 엘림의 샘을 거쳐 왔습니다.",
-    "interpretations": "마라와 엘림을 지난 백성이 신 광야에 이릅니다. 애굽에서 나온 뒤 둘째 달 십오일이라는 시점이 본문에 적혀 있습니다.",
-    "sources": [
-      "출애굽기 15장",
-      "출애굽기 16장"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "먹을 것에 대한 원망과 만나",
-        "description": "신 광야에서 백성이 먹을 것을 원망하자 하나님이 저녁에는 메추라기, 아침에는 만나를 주십니다.",
-        "verseRef": "16:1-21"
-      },
-      {
-        "step": "안식일과 만나 보관",
-        "description": "여섯째 날 두 배를 거두어 안식일에 먹게 하고, 한 오멜을 후손을 위해 보관하게 합니다.",
-        "verseRef": "16:22-36"
-      }
-    ],
-    "sources": [
-      "출애굽기 16장"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "광야에서 말씀을 전하는 인도자",
-        "relationships": "아론의 동생",
-        "actionsInChapter": "만나를 거두는 규례와 안식일의 지시를 백성에게 전합니다."
-      }
-    ],
-    "sources": [
-      "출애굽기 16장"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 17,
-        "verseStart": 1,
-        "label": "출애굽기 17:1",
-        "connectionType": "사건·주제 연결",
-        "reason": "만나를 받은 뒤 르비딤에서는 물이 없어 다툼이 일어납니다."
-      }
-    ]
   }
 }

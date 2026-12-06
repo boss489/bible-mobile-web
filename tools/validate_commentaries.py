@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """
-사전 작성·검토된 해설 콘텐츠(66권 권별 개관 + 장별 5대 상세 해설 + 지도 라이선스 메타데이터) 검증 및 정적 빌드 도구.
+사전 작성·검토된 해설 콘텐츠(66권 권별 개관 + 장별 요약 + 지도 라이선스 메타데이터) 검증 및 정적 빌드 도구.
 
 요구사항 검증 규칙:
 1. 런타임 AI 호출 없이 사전 검토(reviewed: true)된 항목만 배포 JSON에 포함한다.
 2. 모든 해설은 근거 장절(scriptureRefs) 또는 참고자료(sources)가 반드시 1개 이상 있어야 한다.
-3. 요약·배경 설명은 본문 명시 사실(statedFacts)과 해석(interpretations)을 구분한다.
+3. 장별 요약은 본문 명시 사실(statedFacts)과 해석(interpretations)을 구분한다.
 4. 지도 자료는 웹 게시 허용 라이선스(license, attribution, sourceNote)가 필수다.
-5. 인물 설명은 역할·관계·발언/행동을 포함하며 동명이인 여부가 있으면 disambiguation을 명시한다.
 """
 
 from __future__ import annotations
@@ -127,9 +126,7 @@ def validate_book_overviews(books_dir: pathlib.Path, valid_map_ids: set[str]) ->
     return overviews
 
 
-def validate_chapter_commentaries(
-    chapters_dir: pathlib.Path, valid_map_ids: set[str]
-) -> tuple[dict[str, dict], list[str]]:
+def validate_chapter_commentaries(chapters_dir: pathlib.Path) -> tuple[dict[str, dict], list[str]]:
     published_chapters: dict[str, dict] = {}
     chapter_keys: list[str] = []
 
@@ -141,10 +138,6 @@ def validate_chapter_commentaries(
         if b not in BOOKS_BY_NUMBER or not (1 <= c <= BOOKS_BY_NUMBER[b]["chapters"]):
             raise ValueError(f"[{ctx}] 유효하지 않은 책·장 번호")
 
-        out_sections: dict = {"book": b, "chapter": c}
-        has_any_reviewed = False
-
-        # 1. 장별 요약
         summary = raw.get("summary")
         if summary and summary.get("reviewed"):
             if not summary.get("flow") or not summary.get("statedFacts") or not summary.get("interpretations"):
@@ -157,60 +150,9 @@ def validate_chapter_commentaries(
                     raise ValueError(f"[{ctx}.summary.keyVerse] 선정 이유 누락")
             if not summary.get("sources"):
                 raise ValueError(f"[{ctx}.summary] 근거/참고자료 누락")
-            out_sections["summary"] = summary
-            has_any_reviewed = True
-
-        # 2. 시대 배경
-        bg = raw.get("background")
-        if bg and bg.get("reviewed"):
-            if not bg.get("statedFacts") or not bg.get("interpretations") or not bg.get("sources"):
-                raise ValueError(f"[{ctx}.background] 본문사실·배경설명·참고자료 필수")
-            out_sections["background"] = bg
-            has_any_reviewed = True
-
-        # 3. 지도·연표
-        mt = raw.get("mapTimeline")
-        if mt and mt.get("reviewed"):
-            map_id = mt.get("mapId")
-            if map_id and map_id not in valid_map_ids:
-                raise ValueError(f"[{ctx}.mapTimeline] 알 수 없는 mapId: {map_id}")
-            if not mt.get("events") and not map_id:
-                raise ValueError(f"[{ctx}.mapTimeline] 지도 또는 연표 사건 목록 필수")
-            if not mt.get("sources"):
-                raise ValueError(f"[{ctx}.mapTimeline] 출처·참고자료 필수")
-            for seq in mt.get("attestedSequence", []):
-                if not all(seq.get(k) for k in ("from", "to", "verseRef")):
-                    raise ValueError(f"[{ctx}.mapTimeline] attestedSequence 근거 구절 누락: {seq}")
-            out_sections["mapTimeline"] = mt
-            has_any_reviewed = True
-
-        # 4. 인물 설명
-        chars = raw.get("characters")
-        if chars and chars.get("reviewed"):
-            if not chars.get("items") or not chars.get("sources"):
-                raise ValueError(f"[{ctx}.characters] 인물 목록 및 참고자료 필수")
-            for ch_item in chars["items"]:
-                for k in ("name", "role", "relationships", "actionsInChapter"):
-                    if not ch_item.get(k):
-                        raise ValueError(f"[{ctx}.characters] 필수 필드 누락: {k}")
-            out_sections["characters"] = chars
-            has_any_reviewed = True
-
-        # 5. 관련 장절
-        rel = raw.get("relatedPassages")
-        if rel and rel.get("reviewed"):
-            if not rel.get("items"):
-                raise ValueError(f"[{ctx}.relatedPassages] 관련 구절 목록 필수")
-            for r_item in rel["items"]:
-                validate_ref(r_item, f"{ctx}.relatedPassages")
-                if not r_item.get("connectionType") or not r_item.get("reason"):
-                    raise ValueError(f"[{ctx}.relatedPassages] 연결 유형 및 근거 설명 필수")
-            out_sections["relatedPassages"] = rel
-            has_any_reviewed = True
-
-        if has_any_reviewed:
+        if summary and summary.get("reviewed"):
             key = f"{b}_{c}"
-            published_chapters[key] = out_sections
+            published_chapters[key] = {"book": b, "chapter": c, "summary": summary}
             chapter_keys.append(key)
 
     return published_chapters, sorted(chapter_keys)
@@ -226,7 +168,7 @@ def main() -> None:
 
     maps_by_id = validate_maps(args.maps)
     overviews = validate_book_overviews(args.books_dir, set(maps_by_id.keys()))
-    chapters, chapter_keys = validate_chapter_commentaries(args.chapters_dir, set(maps_by_id.keys()))
+    chapters, chapter_keys = validate_chapter_commentaries(args.chapters_dir)
 
     args.out.mkdir(parents=True, exist_ok=True)
     chapters_out = args.out / "chapters"

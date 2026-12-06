@@ -18,59 +18,5 @@
     "sources": [
       "출애굽기 39장"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "38장에서 성막 뜰과 기물이 완성되고 재료가 계수되었습니다.",
-    "interpretations": "38장에서 성막 건축 재료를 계수한 뒤 제사장 의복을 완성합니다. 성막의 모든 작업이 모세의 확인으로 끝납니다.",
-    "sources": [
-      "출애굽기 38장",
-      "출애굽기 39장"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "제사장 의복 제작",
-        "description": "기술자들이 에봇과 흉패, 겉옷과 관 등 아론과 제사장들이 입을 옷을 만듭니다.",
-        "verseRef": "39:1-31"
-      },
-      {
-        "step": "완성된 성막의 검사",
-        "description": "성막 기물과 옷을 모세에게 가져오자 모세가 명령대로 되었는지 보고 백성을 축복합니다.",
-        "verseRef": "39:32-43"
-      }
-    ],
-    "sources": [
-      "출애굽기 39장"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "성막 작업을 확인한 인도자",
-        "relationships": "아론의 동생",
-        "actionsInChapter": "완성된 기물과 의복을 살펴보고 백성을 축복합니다."
-      }
-    ],
-    "sources": [
-      "출애굽기 39장"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 28,
-        "verseStart": 2,
-        "label": "출애굽기 28:2",
-        "connectionType": "사건·주제 연결",
-        "reason": "아론을 위한 거룩한 옷을 만들라는 명령이 39장에서 실행됩니다."
-      }
-    ]
   }
 }

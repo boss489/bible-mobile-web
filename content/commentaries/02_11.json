@@ -18,59 +18,5 @@
     "sources": [
       "출애굽기 11장"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "10장에서 바로는 모세를 다시 보면 죽이겠다고 위협했습니다.",
-    "interpretations": "바로가 모세에게 다시 얼굴을 보이지 말라고 한 뒤 마지막 재앙이 예고됩니다. 다음 장의 유월절 명령이 그 밤을 준비시킵니다.",
-    "sources": [
-      "출애굽기 10장",
-      "출애굽기 11장"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "마지막 재앙의 예고",
-        "description": "하나님이 마지막 재앙 뒤에 바로가 백성을 완전히 내보낼 것이라고 모세에게 알리십니다.",
-        "verseRef": "11:1-3"
-      },
-      {
-        "step": "장자의 죽음 선포",
-        "description": "모세가 장자의 죽음과 애굽과 이스라엘의 구별을 선포하지만 바로는 여전히 듣지 않습니다.",
-        "verseRef": "11:4-10"
-      }
-    ],
-    "sources": [
-      "출애굽기 11장"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "마지막 재앙을 선포하는 인도자",
-        "relationships": "아론의 동생",
-        "actionsInChapter": "바로에게 애굽의 처음 난 자가 죽을 것이라고 선포합니다."
-      }
-    ],
-    "sources": [
-      "출애굽기 11장"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 12,
-        "verseStart": 29,
-        "label": "출애굽기 12:29",
-        "connectionType": "사건·주제 연결",
-        "reason": "예고한 장자 재앙이 그 밤에 일어납니다."
-      }
-    ]
   }
 }

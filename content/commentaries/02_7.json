@@ -18,59 +18,5 @@
     "sources": [
       "출애굽기 7장"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "6장에서 하나님은 이스라엘을 애굽에서 인도하여 내겠다고 약속하셨습니다.",
-    "interpretations": "모세와 아론의 가계가 소개된 뒤 두 사람이 바로에게 다시 나아갑니다. 7장부터 애굽에 내리는 재앙이 시작됩니다.",
-    "sources": [
-      "출애굽기 6장",
-      "출애굽기 7장"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "바로 앞의 지팡이 표징",
-        "description": "모세와 아론이 바로 앞에 서고 아론의 지팡이가 뱀이 되지만 바로는 듣지 않습니다.",
-        "verseRef": "7:1-13"
-      },
-      {
-        "step": "나일 강의 피 재앙",
-        "description": "아론이 나일 강을 쳐서 물이 피로 변하고 물고기가 죽지만 바로의 마음은 완강합니다.",
-        "verseRef": "7:14-25"
-      }
-    ],
-    "sources": [
-      "출애굽기 7장"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "아론",
-        "role": "모세의 대언자",
-        "relationships": "모세의 형",
-        "actionsInChapter": "바로 앞에서 지팡이를 던지고 나일 강을 쳐서 물이 피로 변하게 합니다."
-      }
-    ],
-    "sources": [
-      "출애굽기 7장"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 8,
-        "verseStart": 1,
-        "label": "출애굽기 8:1",
-        "connectionType": "사건·주제 연결",
-        "reason": "바로의 거절 뒤에 개구리 재앙이 이어집니다."
-      }
-    ]
   }
 }

@@ -18,59 +18,5 @@
     "sources": [
       "신명기 18:1–22"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "왕의 의무 뒤에 레위인의 몫과 말씀을 전달할 선지자에 관한 규례가 놓입니다.",
-    "interpretations": "호렙에서 백성이 하나님의 음성을 직접 듣기를 두려워한 일이 선지자 약속의 배경입니다.",
-    "sources": [
-      "신명기 18:1–22",
-      "신명기 1:1–5"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "레위인과 제사장의 몫",
-        "description": "레위인과 제사장이 받을 몫과 봉사의 권리를 정합니다.",
-        "verseRef": "18:1–8"
-      },
-      {
-        "step": "점술 금지와 참 선지자의 말씀",
-        "description": "점술을 금하고 참 선지자의 말을 들으며 거짓 선지자를 분별합니다.",
-        "verseRef": "18:9–22"
-      }
-    ],
-    "sources": [
-      "신명기 18:1–22"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "이스라엘에게 말씀을 전하는 지도자",
-        "relationships": "아론과 미리암의 형제",
-        "actionsInChapter": "모세가 레위인과 제사장의 몫을 정하고 점술을 금한 뒤, 여호와께서 세우실 선지자의 말을 듣고 거짓 선지자를 분별하라고 명합니다."
-      }
-    ],
-    "sources": [
-      "신명기 18:1–22"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 5,
-        "chapter": 13,
-        "verseStart": 1,
-        "label": "신명기 13:1",
-        "connectionType": "주제 연결",
-        "reason": "다른 신을 섬기게 하는 선지자를 따르지 말라는 규례입니다."
-      }
-    ]
   }
 }

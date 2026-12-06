@@ -1042,16 +1042,6 @@ export function App() {
             onNavigateToRelated={(ref, originVerse) =>
               handleReadFullRelatedChapter(ref, originVerse)
             }
-            onOpenChapterCommentary={() => {
-              setIsChapterExplanationOpen(true);
-              requestAnimationFrame(() => {
-                const section = document.querySelector('.chapter-history-section');
-                const header = document.getElementById('reader-sticky-header');
-                if (section) window.scrollTo(0, Math.max(0,
-                  window.scrollY + section.getBoundingClientRect().top - (header?.getBoundingClientRect().bottom ?? 0) - 12,
-                ));
-              });
-            }}
             onOpenBookOverview={() => setIsCommentaryOpen(true)}
             onClose={() => setStudyVerse(null)}
           />

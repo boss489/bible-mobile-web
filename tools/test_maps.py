@@ -114,22 +114,8 @@ class MapAccuracyTest(unittest.TestCase):
         self.assertGreater(len(exodus["sinai"]["candidates"]), 3)
         self.assertNotIn("lat", exodus["sinai"])
 
-        # 임의 이동 경로선이 어떤 지도나 장별 해설에도 존재하지 않아야 함
+        # 임의 이동 경로선이 지도에 존재하지 않아야 함
         self.assertTrue(all("defaultRoute" not in map_item for map_item in maps.values()))
-        for path in (ROOT / "content/commentaries").glob("*.json"):
-            timeline = json.loads(path.read_text(encoding="utf-8")).get("mapTimeline", {})
-            if not timeline.get("mapId"):
-                continue
-            target_map = maps[timeline["mapId"]]
-            ids = {stop["id"] for stop in target_map["stops"]}
-            reg_ids = {reg["id"] for reg in target_map.get("ancientRegions", [])}
-            self.assertTrue(set(timeline.get("highlightStops", [])) <= ids, path.name)
-            self.assertTrue(set(timeline.get("highlightRegions", [])) <= reg_ids, path.name)
-            for seq in timeline.get("attestedSequence", []):
-                self.assertIn(seq["from"], ids, path.name)
-                self.assertIn(seq["to"], ids, path.name)
-                self.assertTrue(seq.get("verseRef"), path.name)
-            self.assertNotIn("showRoute", timeline, path.name)
 
 
 if __name__ == "__main__":

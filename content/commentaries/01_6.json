@@ -1,8 +1,29 @@
 {
-  "book": 1, "chapter": 6,
-  "summary": {"reviewed": true, "flow": "사람의 악이 땅에 가득하자 하나님은 지으신 것을 쓸어버리기로 하십니다(1–7절). 은혜를 입은 노아는 하나님과 동행하며(8–10절), 하나님의 지시에 따라 가족과 생물을 보존할 방주를 짓습니다(11–22절).", "statedFacts": "하나님은 사람의 마음으로 생각하는 모든 계획이 악함을 보셨습니다. 노아에게 방주의 크기와 구조를 알려 주고 가족 및 각 생물과 함께 들어가도록 명하셨습니다. 노아는 명령대로 행했습니다.", "interpretations": "세상의 부패와 폭력 속에서도 하나님은 노아와 언약을 세우고 생명을 보존할 길을 마련하십니다.", "keyVerses": [{"book": 1, "chapter": 6, "verseStart": 8, "label": "창세기 6:8", "reason": "노아가 하나님께 은혜를 입었음을 밝힙니다."}, {"book": 1, "chapter": 6, "verseStart": 18, "label": "창세기 6:18", "reason": "노아와 언약을 세우고 가족을 방주에 들이겠다는 말씀입니다."}], "sources": ["창세기 6:1–22"]},
-  "background": {"reviewed": true, "statedFacts": "5장은 아담에서 노아까지의 계보로 끝납니다. 6장은 홍수 전 세상의 부패와 노아의 방주 준비를 기록합니다.", "interpretations": "사람의 악과 폭력이 세상에 가득한 가운데, 하나님은 노아에게 방주를 지어 생명을 보존하게 하십니다.", "sources": ["창세기 5:28–32, 6:1–22"]},
-  "mapTimeline": {"reviewed": true, "events": [{"step": "세상의 악", "description": "사람의 악이 가득함을 보심", "verseRef": "6:1–7"}, {"step": "노아", "description": "노아가 하나님께 은혜를 입고 동행함", "verseRef": "6:8–10"}, {"step": "방주 명령", "description": "방주를 만들고 가족과 생물을 들이도록 명하심", "verseRef": "6:11–21"}, {"step": "순종", "description": "노아가 명령대로 행함", "verseRef": "6:22"}], "sources": ["창세기 6:1–22"]},
-  "characters": {"reviewed": true, "items": [{"name": "노아", "role": "방주를 지으라는 명령을 받은 사람", "relationships": "셈·함·야벳의 아버지이며 아내와 세 며느리와 함께 방주에 들어가도록 지시받았습니다.", "actionsInChapter": "하나님과 동행하고 방주 건조 명령을 따랐습니다."}, {"name": "셈·함·야벳", "role": "노아의 세 아들", "relationships": "노아의 아들이며 각자 아내와 함께 방주에 들어갈 가족입니다.", "actionsInChapter": "노아의 가족으로 소개됩니다."}], "sources": ["창세기 6:9–22"]},
-  "relatedPassages": {"reviewed": true, "items": [{"book": 58, "chapter": 11, "verseStart": 7, "label": "히브리서 11:7", "connectionType": "노아의 믿음", "reason": "노아가 믿음으로 방주를 준비했다고 설명합니다."}, {"book": 60, "chapter": 3, "verseStart": 20, "label": "베드로전서 3:20", "connectionType": "방주", "reason": "노아의 때 방주에서 여덟 사람이 물을 통과해 구원받았다고 기록합니다."}]}
+  "book": 1,
+  "chapter": 6,
+  "summary": {
+    "reviewed": true,
+    "flow": "사람의 악이 땅에 가득하자 하나님은 지으신 것을 쓸어버리기로 하십니다(1–7절). 은혜를 입은 노아는 하나님과 동행하며(8–10절), 하나님의 지시에 따라 가족과 생물을 보존할 방주를 짓습니다(11–22절).",
+    "statedFacts": "하나님은 사람의 마음으로 생각하는 모든 계획이 악함을 보셨습니다. 노아에게 방주의 크기와 구조를 알려 주고 가족 및 각 생물과 함께 들어가도록 명하셨습니다. 노아는 명령대로 행했습니다.",
+    "interpretations": "세상의 부패와 폭력 속에서도 하나님은 노아와 언약을 세우고 생명을 보존할 길을 마련하십니다.",
+    "keyVerses": [
+      {
+        "book": 1,
+        "chapter": 6,
+        "verseStart": 8,
+        "label": "창세기 6:8",
+        "reason": "노아가 하나님께 은혜를 입었음을 밝힙니다."
+      },
+      {
+        "book": 1,
+        "chapter": 6,
+        "verseStart": 18,
+        "label": "창세기 6:18",
+        "reason": "노아와 언약을 세우고 가족을 방주에 들이겠다는 말씀입니다."
+      }
+    ],
+    "sources": [
+      "창세기 6:1–22"
+    ]
+  }
 }

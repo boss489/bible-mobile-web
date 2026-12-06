@@ -18,59 +18,5 @@
     "sources": [
       "출애굽기 28장"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "27장에서 등불을 돌보는 아론과 그의 아들들의 임무가 언급되었습니다.",
-    "interpretations": "27장에서 등불을 돌보도록 지명된 아론과 아들들을 위해 성소에서 입을 옷이 상세히 명령됩니다.",
-    "sources": [
-      "출애굽기 27장",
-      "출애굽기 28장"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "제사장 선정과 흉패",
-        "description": "아론과 네 아들을 제사장으로 세우고 에봇과 열두 지파의 이름을 지닌 흉패를 만들게 하십니다.",
-        "verseRef": "28:1-30"
-      },
-      {
-        "step": "겉옷과 관, 속옷",
-        "description": "겉옷과 금패, 속옷과 관을 만들고 제사장이 성소에서 섬길 때 입게 하십니다.",
-        "verseRef": "28:31-43"
-      }
-    ],
-    "sources": [
-      "출애굽기 28장"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "아론",
-        "role": "대제사장으로 세워질 사람",
-        "relationships": "모세의 형이며 나답과 아비후, 엘르아살과 이다말의 아버지",
-        "actionsInChapter": "이스라엘의 이름이 새겨진 옷을 입고 성소에서 섬기도록 지시받습니다."
-      }
-    ],
-    "sources": [
-      "출애굽기 28장"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 39,
-        "verseStart": 1,
-        "label": "출애굽기 39:1",
-        "connectionType": "사건·주제 연결",
-        "reason": "기술자들이 아론을 위한 거룩한 옷을 만듭니다."
-      }
-    ]
   }
 }

@@ -18,59 +18,5 @@
     "sources": [
       "신명기 33:1–29"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "모세가 죽기 전에 남기는 지파별 축복으로, 다음 장에서 그의 죽음이 전해집니다.",
-    "interpretations": "본문은 요셉을 에브라임과 므낫세로 나누어 말하고 시므온에게 별도의 축복을 기록하지 않습니다.",
-    "sources": [
-      "신명기 33:1–29",
-      "신명기 1:1–5"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "여호와의 임재와 지파별 축복",
-        "description": "모세가 여러 지파의 생존과 보호, 일과 땅의 복을 빕니다.",
-        "verseRef": "33:1–25"
-      },
-      {
-        "step": "이스라엘의 피난처와 구원",
-        "description": "여호와가 이스라엘의 피난처이며 구원이심을 찬양합니다.",
-        "verseRef": "33:26–29"
-      }
-    ],
-    "sources": [
-      "신명기 33:1–29"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "이스라엘에게 말씀을 전하는 지도자",
-        "relationships": "아론과 미리암의 형제",
-        "actionsInChapter": "죽기 전에 이스라엘 지파들을 축복합니다."
-      }
-    ],
-    "sources": [
-      "신명기 33:1–29"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 5,
-        "chapter": 34,
-        "verseStart": 1,
-        "label": "신명기 34:1",
-        "connectionType": "주제 연결",
-        "reason": "모세의 축복 뒤에 그의 죽음과 여호수아의 계승을 전합니다."
-      }
-    ]
   }
 }

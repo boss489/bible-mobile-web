@@ -18,59 +18,5 @@
     "sources": [
       "출애굽기 22장"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "21장의 법규는 종과 폭력, 가축으로 인한 피해를 다루었습니다.",
-    "interpretations": "21장의 신체 피해와 가축 책임 규정 뒤에 재산 손해와 공동체의 약한 사람들을 위한 명령이 이어집니다.",
-    "sources": [
-      "출애굽기 21장",
-      "출애굽기 22장"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "재산 손해와 보관 책임",
-        "description": "도둑질과 화재, 맡긴 재산과 빌린 가축의 손해를 누가 배상할지 규정합니다.",
-        "verseRef": "22:1-15"
-      },
-      {
-        "step": "공동체의 거룩함과 약자 보호",
-        "description": "우상 숭배를 금하고 나그네와 과부, 고아와 가난한 자를 보호하라고 명합니다.",
-        "verseRef": "22:16-31"
-      }
-    ],
-    "sources": [
-      "출애굽기 22장"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "법규를 받는 중재자",
-        "relationships": "아론의 동생",
-        "actionsInChapter": "도둑질과 보관 책임, 나그네와 약자 보호에 관한 명령을 받습니다."
-      }
-    ],
-    "sources": [
-      "출애굽기 22장"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 23,
-        "verseStart": 9,
-        "label": "출애굽기 23:9",
-        "connectionType": "사건·주제 연결",
-        "reason": "애굽에서 나그네였던 기억을 들어 나그네 압제를 금합니다."
-      }
-    ]
   }
 }

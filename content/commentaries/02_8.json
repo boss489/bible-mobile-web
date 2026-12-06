@@ -18,59 +18,5 @@
     "sources": [
       "출애굽기 8장"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "7장에서 나일 강 물이 피로 변한 뒤에도 바로는 모세와 아론의 말을 듣지 않았습니다.",
-    "interpretations": "나일 강의 피 재앙 뒤에도 바로가 듣지 않아 재앙이 이어집니다. 재앙이 그칠 때마다 바로의 반응이 다음 대면으로 이어집니다.",
-    "sources": [
-      "출애굽기 7장",
-      "출애굽기 8장"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "개구리와 이 재앙",
-        "description": "개구리가 애굽에 가득하고 이가 일어나자 요술사들은 이 재앙을 하나님의 권능으로 인정합니다.",
-        "verseRef": "8:1-19"
-      },
-      {
-        "step": "파리 재앙과 바로의 번복",
-        "description": "파리가 애굽에 가득하지만 고센은 구별되며, 바로는 재앙이 멈추자 약속을 번복합니다.",
-        "verseRef": "8:20-32"
-      }
-    ],
-    "sources": [
-      "출애굽기 8장"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "재앙을 선포하고 간구하는 인도자",
-        "relationships": "아론의 동생",
-        "actionsInChapter": "바로에게 말씀을 전하고 재앙을 거두어 달라고 하나님께 기도합니다."
-      }
-    ],
-    "sources": [
-      "출애굽기 8장"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 9,
-        "verseStart": 1,
-        "label": "출애굽기 9:1",
-        "connectionType": "사건·주제 연결",
-        "reason": "바로의 거절 뒤에 가축과 사람을 치는 재앙이 이어집니다."
-      }
-    ]
   }
 }

@@ -18,59 +18,5 @@
     "sources": [
       "출애굽기 1장"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "창세기 끝에서 요셉은 후손이 애굽을 떠날 날을 바라보았습니다.",
-    "interpretations": "요셉이 죽은 뒤 새 왕이 등장하며 애굽에 사는 이스라엘의 처지가 바뀝니다. 노역과 영아 살해 명령이 뒤따릅니다.",
-    "sources": [
-      "창세기 50장",
-      "출애굽기 1장"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "새 왕의 노역 강요",
-        "description": "요셉을 알지 못하는 새 왕은 이스라엘의 번성을 두려워해 감독을 세우고 국고성 건축에 동원합니다.",
-        "verseRef": "1:8-14"
-      },
-      {
-        "step": "산파들의 저항과 바로의 명령",
-        "description": "십브라와 부아는 남자아이를 살리고, 바로는 온 백성에게 아이들을 나일 강에 던지라고 명합니다.",
-        "verseRef": "1:15-22"
-      }
-    ],
-    "sources": [
-      "출애굽기 1장"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "십브라와 부아",
-        "role": "히브리 산파",
-        "relationships": "이스라엘의 산모를 돕는 사람들",
-        "actionsInChapter": "바로의 살해 명령을 거부하고 아이들을 살렸습니다."
-      }
-    ],
-    "sources": [
-      "출애굽기 1장"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 2,
-        "verseStart": 2,
-        "label": "출애굽기 2:2",
-        "connectionType": "사건·주제 연결",
-        "reason": "바로의 명령 아래 태어난 모세의 이야기가 이어집니다."
-      }
-    ]
   }
 }

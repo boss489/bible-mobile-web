@@ -18,59 +18,5 @@
     "sources": [
       "출애굽기 31장"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "25–30장에서 성막과 제사장, 성소 기물의 제작법이 주어졌습니다.",
-    "interpretations": "성막 제작법이 모두 주어진 뒤 실제 제작을 맡을 기술자가 지명됩니다. 산에서의 말씀은 증거판을 주는 것으로 마칩니다.",
-    "sources": [
-      "출애굽기 25–30장",
-      "출애굽기 31장"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "성막 기술자 임명",
-        "description": "하나님이 브살렐과 오홀리압을 지명하여 성막의 기물과 옷을 만들게 하십니다.",
-        "verseRef": "31:1-11"
-      },
-      {
-        "step": "안식일과 증거판",
-        "description": "안식일을 지키라는 명령 뒤에 하나님이 친히 쓰신 두 증거판이 모세에게 주어집니다.",
-        "verseRef": "31:12-18"
-      }
-    ],
-    "sources": [
-      "출애굽기 31장"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "브살렐",
-        "role": "성막 제작을 맡은 기술자",
-        "relationships": "유다 지파 훌의 손자이며 우리의 아들",
-        "actionsInChapter": "하나님이 주신 지혜로 성막 기물의 제작을 맡게 됩니다."
-      }
-    ],
-    "sources": [
-      "출애굽기 31장"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 35,
-        "verseStart": 30,
-        "label": "출애굽기 35:30",
-        "connectionType": "사건·주제 연결",
-        "reason": "모세가 브살렐을 백성 앞에 소개합니다."
-      }
-    ]
   }
 }

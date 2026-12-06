@@ -18,59 +18,5 @@
     "sources": [
       "출애굽기 32장"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "31장에서 모세는 하나님이 쓰신 증거판 두 개를 받았습니다.",
-    "interpretations": "모세가 산에서 증거판을 받는 동안 진 아래에서는 그가 돌아오지 않는다고 여긴 백성이 아론에게 신상을 요구합니다.",
-    "sources": [
-      "출애굽기 31장",
-      "출애굽기 32장"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "금송아지와 모세의 간구",
-        "description": "백성이 금송아지를 만들어 제사하자 하나님이 진노하시고 모세가 백성을 위해 간구합니다.",
-        "verseRef": "32:1-14"
-      },
-      {
-        "step": "돌판 파손과 죄의 처리",
-        "description": "모세가 돌판을 깨뜨리고 송아지를 부순 뒤 레위 자손을 부르며 다시 하나님께 속죄를 구합니다.",
-        "verseRef": "32:15-35"
-      }
-    ],
-    "sources": [
-      "출애굽기 32장"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "아론",
-        "role": "금송아지를 만든 제사장",
-        "relationships": "모세의 형",
-        "actionsInChapter": "백성이 가져온 금으로 송아지를 만들고 그 앞에 제단을 쌓습니다."
-      }
-    ],
-    "sources": [
-      "출애굽기 32장"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 34,
-        "verseStart": 1,
-        "label": "출애굽기 34:1",
-        "connectionType": "사건·주제 연결",
-        "reason": "하나님이 모세에게 처음 것과 같은 새 돌판을 준비하게 하십니다."
-      }
-    ]
   }
 }

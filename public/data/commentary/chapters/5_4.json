@@ -18,59 +18,5 @@
     "sources": [
       "신명기 4:1–49"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "광야의 실패와 승리를 회고한 뒤 모세는 언약을 지키는 삶을 권합니다. 뒤에는 십계명 선포가 이어집니다.",
-    "interpretations": "호렙에서 형상 없이 들은 말씀 때문에 우상을 만들지 말아야 합니다.",
-    "sources": [
-      "신명기 4:1–49",
-      "신명기 1:1–5"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "말씀 준행과 우상 금지",
-        "description": "여호와의 말씀을 지키고 우상을 피하며, 흩어진 뒤에도 그를 찾으라고 권합니다.",
-        "verseRef": "4:1–40"
-      },
-      {
-        "step": "요단 동쪽 도피성과 율법 서문",
-        "description": "모세가 요단 동쪽 도피성 세 곳을 구별하고 율법 선포의 장소를 밝힙니다.",
-        "verseRef": "4:41–49"
-      }
-    ],
-    "sources": [
-      "신명기 4:1–49"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "이스라엘에게 말씀을 전하는 지도자",
-        "relationships": "아론과 미리암의 형제",
-        "actionsInChapter": "모세가 말씀을 지키고 우상을 만들지 말라고 권하며, 불순종 뒤에도 여호와를 찾을 길을 말합니다. 이어 요단 동쪽 도피성을 구별합니다."
-      }
-    ],
-    "sources": [
-      "신명기 4:1–49"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 5,
-        "chapter": 19,
-        "verseStart": 1,
-        "label": "신명기 19:1",
-        "connectionType": "주제 연결",
-        "reason": "요단 서쪽의 도피성 규례를 이어 설명합니다."
-      }
-    ]
   }
 }

@@ -18,59 +18,5 @@
     "sources": [
       "출애굽기 13장"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "12장에서 이스라엘은 유월절 밤 뒤에 라암셋을 떠났습니다.",
-    "interpretations": "애굽을 떠난 뒤에도 유월절 밤의 구원을 기억하도록 첫 태생과 무교절 규례가 주어집니다. 광야 길은 바다 도하로 이어집니다.",
-    "sources": [
-      "출애굽기 12장",
-      "출애굽기 13장"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "첫 태생과 무교절",
-        "description": "하나님이 처음 난 것을 구별하게 하시고 모세는 무교절과 첫 태생의 의미를 자녀에게 가르치라고 명합니다.",
-        "verseRef": "13:1-16"
-      },
-      {
-        "step": "광야 길과 구름 기둥",
-        "description": "백성은 블레셋 길을 피하여 광야로 가고 모세가 요셉의 유골을 가져가며 구름과 불 기둥이 앞섭니다.",
-        "verseRef": "13:17-22"
-      }
-    ],
-    "sources": [
-      "출애굽기 13장"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "백성을 광야로 이끄는 인도자",
-        "relationships": "아론의 동생",
-        "actionsInChapter": "요셉의 유골을 가져가고 출애굽을 기념하는 규례를 가르칩니다."
-      }
-    ],
-    "sources": [
-      "출애굽기 13장"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 12,
-        "verseStart": 51,
-        "label": "출애굽기 12:51",
-        "connectionType": "사건·주제 연결",
-        "reason": "이스라엘이 애굽을 떠난 뒤 요셉의 유골을 가져갑니다."
-      }
-    ]
   }
 }

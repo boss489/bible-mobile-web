@@ -12,13 +12,7 @@ import type {
 import { getBookMaps } from '../../config/passageMaps';
 import { PassageMap } from './PassageMap';
 
-type CommentaryTabKey =
-  | 'summary'
-  | 'background'
-  | 'mapTimeline'
-  | 'characters'
-  | 'relatedPassages'
-  | 'bookOverview';
+type CommentaryTabKey = 'bookOverview';
 
 interface CommentarySheetProps {
   isOpen: boolean;
@@ -58,28 +52,13 @@ export function CommentarySheet({
   const availableTabs = useMemo(() => {
     const tabs: { key: CommentaryTabKey; label: string }[] = [];
     if (inline) return tabs;
-    if (chapterCommentary?.summary?.reviewed) {
-      tabs.push({ key: 'summary', label: '장별 요약' });
-    }
-    if (chapterCommentary?.background?.reviewed) {
-      tabs.push({ key: 'background', label: '시대 배경' });
-    }
-    if (chapterCommentary?.mapTimeline?.reviewed) {
-      tabs.push({ key: 'mapTimeline', label: '사건·연표' });
-    }
-    if (chapterCommentary?.characters?.reviewed) {
-      tabs.push({ key: 'characters', label: '인물 설명' });
-    }
-    if (chapterCommentary?.relatedPassages?.reviewed) {
-      tabs.push({ key: 'relatedPassages', label: '관련 장절' });
-    }
     if (bookOverview?.reviewed) {
       tabs.push({ key: 'bookOverview', label: `${getBookMeta(book).nameKo} 개관` });
     }
     return tabs;
-  }, [chapterCommentary, bookOverview, book, inline]);
+  }, [bookOverview, book, inline]);
 
-  const [activeTab, setActiveTab] = useState<CommentaryTabKey>('summary');
+  const [activeTab, setActiveTab] = useState<CommentaryTabKey>('bookOverview');
   const [preview, setPreview] = useState<PreviewState | null>(null);
 
   useEffect(() => {
@@ -237,130 +216,6 @@ export function CommentarySheet({
                     </button>
                   </div>
                 </section>
-              ) : null}
-
-              {!inline && activeTab === 'summary' ? summaryContent : null}
-
-              {activeTab === 'background' && chapterCommentary?.background ? (
-                <article className="commentary-section">
-                  <div className="comm-card">
-                    <span className="comm-tag comm-tag-fact">본문 배경</span>
-                    <p className="comm-body-text">{chapterCommentary.background.statedFacts}</p>
-                  </div>
-
-                  <div className="comm-card">
-                    <span className="comm-tag comm-tag-interp">시대·역사·문화적 설명</span>
-                    <p className="comm-body-text">{chapterCommentary.background.interpretations}</p>
-                  </div>
-
-                  {chapterCommentary.background.divergentViews ? (
-                    <div className="comm-card comm-card-views">
-                      <span className="comm-tag comm-tag-views">학계·해석 견해 차이 안내</span>
-                      <p className="comm-body-text">{chapterCommentary.background.divergentViews}</p>
-                    </div>
-                  ) : null}
-
-                  <footer className="comm-sources-box">
-                    <strong>근거 장절 및 참고자료:</strong>{' '}
-                    {chapterCommentary.background.sources.join(' · ')}
-                  </footer>
-                </article>
-              ) : null}
-
-              {activeTab === 'mapTimeline' && chapterCommentary?.mapTimeline?.reviewed ? (
-                <article className="commentary-section">
-                  <div className="comm-sub-heading">사건 및 이동 순서</div>
-                  <ol className="timeline-list">
-                    {chapterCommentary.mapTimeline.events.map((ev, idx) => (
-                      <li key={idx} className="timeline-item">
-                        <div className="timeline-step-head">
-                          <strong>{ev.step}</strong>
-                          {ev.place ? <span className="timeline-place">{ev.place}</span> : null}
-                          {ev.verseRef ? <span className="timeline-ref">({ev.verseRef})</span> : null}
-                        </div>
-                        <p className="comm-body-text">{ev.description}</p>
-                      </li>
-                    ))}
-                  </ol>
-
-                  {chapterCommentary.mapTimeline.chronologyNote ? (
-                    <div className="comm-card comm-card-views">
-                      <span className="comm-tag comm-tag-views">연대·지리 참고</span>
-                      <p className="comm-body-text">{chapterCommentary.mapTimeline.chronologyNote}</p>
-                    </div>
-                  ) : null}
-
-                  <footer className="comm-sources-box">
-                    <strong>근거 장절 및 참고자료:</strong>{' '}
-                    {chapterCommentary.mapTimeline.sources.join(' · ')}
-                  </footer>
-                </article>
-              ) : null}
-
-              {activeTab === 'characters' && chapterCommentary?.characters ? (
-                <article className="commentary-section">
-                  {chapterCommentary.characters.items.map((person) => (
-                    <div key={person.name} className="comm-card">
-                      <h3 className="char-name">{person.name}</h3>
-                      <p className="char-meta">
-                        <strong>역할:</strong> {person.role} · <strong>관계:</strong> {person.relationships}
-                      </p>
-                      {person.disambiguation ? (
-                        <div className="char-disambig-box">
-                          <strong>동명이인·호칭 구분:</strong> {person.disambiguation}
-                        </div>
-                      ) : null}
-                      <p className="comm-body-text">
-                        <strong>본 장에서의 행적·발언:</strong> {person.actionsInChapter}
-                      </p>
-                      {person.motiveNote ? (
-                        <p className="char-motive-note">
-                          <strong>동기·해석 참고:</strong> {person.motiveNote}
-                        </p>
-                      ) : null}
-                    </div>
-                  ))}
-
-                  <footer className="comm-sources-box">
-                    <strong>근거 장절 및 참고자료:</strong>{' '}
-                    {chapterCommentary.characters.sources.join(' · ')}
-                  </footer>
-                </article>
-              ) : null}
-
-              {activeTab === 'relatedPassages' && chapterCommentary?.relatedPassages ? (
-                <article className="commentary-section">
-                  <p className="related-guide">
-                    관련 구절을 먼저 팝업에서 미리 읽어 보거나, 해당 장 전체로 이동했다가 원래 읽던 번역본과 절로 돌아올 수 있습니다.
-                  </p>
-                  {chapterCommentary.relatedPassages.items.map((item) => (
-                    <div key={item.label} className="comm-card">
-                      <div className="comm-ref-row">
-                        <div>
-                          <strong className="related-ref-title">{item.label}</strong>
-                          <span className="comm-tag comm-tag-link">{item.connectionType}</span>
-                        </div>
-                      </div>
-                      <p className="comm-body-text">{item.reason}</p>
-                      <div className="related-btn-group">
-                        <button
-                          type="button"
-                          className="inline-preview-btn"
-                          onClick={() => handleOpenPreview(item)}
-                        >
-                          팝업에서 미리 읽기
-                        </button>
-                        <button
-                          type="button"
-                          className="read-full-chapter-btn"
-                          onClick={() => onReadFullRelatedChapter(item)}
-                        >
-                          해당 장 전체 읽기
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </article>
               ) : null}
 
               {activeTab === 'bookOverview' && bookOverview ? (

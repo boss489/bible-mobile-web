@@ -18,59 +18,5 @@
     "sources": [
       "출애굽기 6장"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "5장에서 바로가 노역을 가중하자 모세가 하나님께 호소했습니다.",
-    "interpretations": "노역이 심해진 뒤 백성은 마음이 상하여 모세의 말을 듣지 않습니다. 이 상황에서 하나님은 자신의 구원 약속을 다시 말씀하십니다.",
-    "sources": [
-      "출애굽기 5장",
-      "출애굽기 6장"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "언약과 구원 약속",
-        "description": "하나님이 조상과 맺은 언약을 기억하며 백성을 애굽의 노역에서 건져내겠다고 약속하십니다.",
-        "verseRef": "6:1-13"
-      },
-      {
-        "step": "레위 가계와 재파송",
-        "description": "르우벤과 시므온, 레위의 가계가 기록되고 모세와 아론의 혈통이 소개됩니다.",
-        "verseRef": "6:14-30"
-      }
-    ],
-    "sources": [
-      "출애굽기 6장"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "출애굽의 인도자",
-        "relationships": "아므람과 요게벳의 아들이며 아론의 동생",
-        "actionsInChapter": "하나님의 구원 약속을 백성에게 전하고 바로 앞에 설 일을 다시 명령받습니다."
-      }
-    ],
-    "sources": [
-      "출애굽기 6장"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 7,
-        "verseStart": 1,
-        "label": "출애굽기 7:1",
-        "connectionType": "사건·주제 연결",
-        "reason": "하나님이 아론을 모세의 대언자로 세우십니다."
-      }
-    ]
   }
 }

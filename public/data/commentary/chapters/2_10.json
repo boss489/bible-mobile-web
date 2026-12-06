@@ -18,59 +18,5 @@
     "sources": [
       "출애굽기 10장"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "9장의 우박은 애굽의 밭과 나무를 쳤지만 일부 초목이 남았습니다.",
-    "interpretations": "우박이 애굽의 작물을 친 뒤 메뚜기가 남은 것을 먹습니다. 흑암 뒤에는 바로와 모세의 대면이 단절됩니다.",
-    "sources": [
-      "출애굽기 9장",
-      "출애굽기 10장"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "메뚜기 재앙",
-        "description": "메뚜기가 우박 뒤에 남은 초목을 먹고 바로가 죄를 인정하지만 백성을 보내지 않습니다.",
-        "verseRef": "10:1-20"
-      },
-      {
-        "step": "흑암과 마지막 대면",
-        "description": "애굽에 사흘 동안 흑암이 임하고 바로는 가축을 남겨 두라고 요구하다 모세를 위협합니다.",
-        "verseRef": "10:21-29"
-      }
-    ],
-    "sources": [
-      "출애굽기 10장"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "바로에게 말씀을 전하는 인도자",
-        "relationships": "아론의 동생",
-        "actionsInChapter": "메뚜기를 경고하고 가축도 함께 가야 한다고 바로에게 말합니다."
-      }
-    ],
-    "sources": [
-      "출애굽기 10장"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 11,
-        "verseStart": 4,
-        "label": "출애굽기 11:4",
-        "connectionType": "사건·주제 연결",
-        "reason": "모세가 애굽 장자의 죽음을 선포합니다."
-      }
-    ]
   }
 }

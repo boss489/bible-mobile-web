@@ -18,59 +18,5 @@
     "sources": [
       "출애굽기 36장"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "35장에서 백성이 성막 재료를 자원하여 드렸습니다.",
-    "interpretations": "35장에서 모은 예물이 실제 작업으로 이어집니다. 충분한 재료가 모인 뒤 성막 본체가 먼저 제작됩니다.",
-    "sources": [
-      "출애굽기 35장",
-      "출애굽기 36장"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "남을 만큼 모인 예물",
-        "description": "백성이 가져온 재료가 남을 만큼 많아 기술자들이 모세에게 알리고 더 가져오지 말라고 합니다.",
-        "verseRef": "36:1-7"
-      },
-      {
-        "step": "성막의 휘장과 널판 제작",
-        "description": "기술자들이 성막의 휘장과 덮개, 널판과 휘장 문을 만듭니다.",
-        "verseRef": "36:8-38"
-      }
-    ],
-    "sources": [
-      "출애굽기 36장"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "브살렐",
-        "role": "성막 제작 책임자",
-        "relationships": "유다 지파 훌의 손자이며 우리의 아들",
-        "actionsInChapter": "오홀리압과 기술자들과 함께 예물을 받아 성막 제작을 이끕니다."
-      }
-    ],
-    "sources": [
-      "출애굽기 36장"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 26,
-        "verseStart": 1,
-        "label": "출애굽기 26:1",
-        "connectionType": "사건·주제 연결",
-        "reason": "성막 휘장과 구조에 관한 명령이 36장에서 실행됩니다."
-      }
-    ]
   }
 }

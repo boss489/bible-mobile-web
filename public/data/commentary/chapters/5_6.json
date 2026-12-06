@@ -18,59 +18,5 @@
     "sources": [
       "신명기 6:1–25"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "십계명을 다시 들려준 다음, 모세는 그 명령을 일상과 다음 세대에 새기게 합니다.",
-    "interpretations": "구원받은 기억을 자녀에게 설명하는 일이 율법 교육의 중심에 놓입니다.",
-    "sources": [
-      "신명기 6:1–25",
-      "신명기 1:1–5"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "여호와 사랑과 말씀 교육",
-        "description": "여호와를 사랑하고 그 말씀을 집과 길에서 자녀에게 가르칩니다.",
-        "verseRef": "6:1–9"
-      },
-      {
-        "step": "풍요 속 기억과 자녀의 질문",
-        "description": "풍요 속에서 출애굽을 잊지 말고 자녀의 질문에 구원을 말합니다.",
-        "verseRef": "6:10–25"
-      }
-    ],
-    "sources": [
-      "신명기 6:1–25"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "이스라엘에게 말씀을 전하는 지도자",
-        "relationships": "아론과 미리암의 형제",
-        "actionsInChapter": "모세가 여호와를 사랑하고 말씀을 자녀에게 가르치라 명하며, 풍요 속에서 출애굽의 하나님을 잊지 말라고 경고합니다."
-      }
-    ],
-    "sources": [
-      "신명기 6:1–25"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 40,
-        "chapter": 22,
-        "verseStart": 37,
-        "label": "마태복음 22:37",
-        "connectionType": "주제 연결",
-        "reason": "예수께서 여호와를 사랑하라는 이 명령을 가장 큰 계명으로 말씀하십니다."
-      }
-    ]
   }
 }

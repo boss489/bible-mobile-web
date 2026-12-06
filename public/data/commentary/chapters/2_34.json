@@ -18,59 +18,5 @@
     "sources": [
       "출애굽기 34장"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "33장에서 모세는 하나님이 함께 가시고 자신의 영광을 보여 주시기를 구했습니다.",
-    "interpretations": "32장에서 깨진 돌판을 대신할 두 돌판이 준비됩니다. 33장에서 구한 하나님의 영광과 동행에 대한 응답이 이어집니다.",
-    "sources": [
-      "출애굽기 33장",
-      "출애굽기 34장"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "새 돌판과 이름의 선포",
-        "description": "모세가 새 돌판을 들고 산에 오르자 하나님이 이름과 성품을 선포하며 언약을 다시 세우십니다.",
-        "verseRef": "34:1-10"
-      },
-      {
-        "step": "언약 규례와 모세의 광채",
-        "description": "우상 숭배를 피하고 절기를 지키라는 말씀을 받은 모세가 사십 일 뒤 얼굴에 광채를 띠고 내려옵니다.",
-        "verseRef": "34:11-35"
-      }
-    ],
-    "sources": [
-      "출애굽기 34장"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "언약을 다시 받는 중재자",
-        "relationships": "아론의 동생",
-        "actionsInChapter": "새 돌판을 들고 산에 올라 사십 일 머문 뒤 말씀을 백성에게 전합니다."
-      }
-    ],
-    "sources": [
-      "출애굽기 34장"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 32,
-        "verseStart": 19,
-        "label": "출애굽기 32:19",
-        "connectionType": "사건·주제 연결",
-        "reason": "모세가 금송아지를 보고 처음 돌판을 깨뜨린 일이 새 돌판의 배경입니다."
-      }
-    ]
   }
 }

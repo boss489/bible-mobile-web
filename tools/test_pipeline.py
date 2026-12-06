@@ -84,21 +84,22 @@ class ConvertLfaPipelineTest(unittest.TestCase):
             PROJECT_ROOT / "content" / "book-overviews", set(maps.keys())
         )
         self.assertEqual(len(overviews), 66)
-        chapters, keys = validate_chapter_commentaries(
-            PROJECT_ROOT / "content" / "commentaries", set(maps.keys())
-        )
+        chapters, keys = validate_chapter_commentaries(PROJECT_ROOT / "content" / "commentaries")
         self.assertGreaterEqual(len(chapters), 241)
         for book, chapter_count in ((1, 50), (2, 40), (3, 27), (4, 36), (5, 34), (6, 24), (7, 21), (8, 4)):
             for chapter in range(1, chapter_count + 1):
                 key = f"{book}_{chapter}"
                 self.assertIn(key, keys)
-                for section in ("summary", "background", "mapTimeline", "characters", "relatedPassages"):
-                    self.assertTrue(chapters[key][section]["reviewed"], f"{key}: {section}")
-                for ref in chapters[key]["summary"]["keyVerses"] + chapters[key]["relatedPassages"]["items"]:
-                    verses = {verse["verse"] for verse in self.kr_data[(ref["book"], ref["chapter"])]["verses"]}
-                    self.assertIn(ref["verseStart"], verses, f"{key}: {ref['label']}")
-                    if "verseEnd" in ref:
-                        self.assertIn(ref["verseEnd"], verses, f"{key}: {ref['label']}")
+        for key, chapter in chapters.items():
+            self.assertEqual(set(chapter), {"book", "chapter", "summary"}, key)
+            source = PROJECT_ROOT / "content" / "commentaries" / f"{int(chapter['book']):02}_{chapter['chapter']}.json"
+            self.assertEqual(set(json.loads(source.read_text(encoding="utf-8"))), {"book", "chapter", "summary"}, key)
+            self.assertTrue(chapter.get("summary", {}).get("reviewed"), f"{key}: summary")
+            for ref in chapter["summary"]["keyVerses"]:
+                verses = {verse["verse"] for verse in self.kr_data[(ref["book"], ref["chapter"])]["verses"]}
+                self.assertIn(ref["verseStart"], verses, f"{key}: {ref['label']}")
+                if "verseEnd" in ref:
+                    self.assertIn(ref["verseEnd"], verses, f"{key}: {ref['label']}")
         self.assertIn("44_8", keys)
 
 

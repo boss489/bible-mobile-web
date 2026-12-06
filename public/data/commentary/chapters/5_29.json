@@ -18,59 +18,5 @@
     "sources": [
       "신명기 29:1–29"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "복과 저주의 경고 뒤에 모압 땅에서 호렙 언약과 더불어 언약을 세웁니다.",
-    "interpretations": "광야 사십 년의 인도와 시혼·옥에 대한 승리를 언약 갱신의 기억으로 제시합니다.",
-    "sources": [
-      "신명기 29:1–29",
-      "신명기 1:1–5"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "모압 언약과 광야의 기억",
-        "description": "광야에서의 인도와 요단 동쪽 승리를 회고하며 모두 언약에 섭니다.",
-        "verseRef": "29:1–15"
-      },
-      {
-        "step": "우상 숭배에 대한 경고",
-        "description": "우상을 좇으면서도 안전하다고 여기는 마음을 경고합니다.",
-        "verseRef": "29:16–29"
-      }
-    ],
-    "sources": [
-      "신명기 29:1–29"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "이스라엘에게 말씀을 전하는 지도자",
-        "relationships": "아론과 미리암의 형제",
-        "actionsInChapter": "모세가 모압에서 언약을 갱신하며 광야의 인도를 회고하고, 모든 세대를 언약에 참여시키며 우상 숭배의 결과를 경고합니다."
-      }
-    ],
-    "sources": [
-      "신명기 29:1–29"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 5,
-        "chapter": 30,
-        "verseStart": 2,
-        "label": "신명기 30:2",
-        "connectionType": "주제 연결",
-        "reason": "흩어진 자리에서 여호와께 돌아오는 약속으로 이어집니다."
-      }
-    ]
   }
 }

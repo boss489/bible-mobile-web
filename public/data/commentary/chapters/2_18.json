@@ -18,59 +18,5 @@
     "sources": [
       "출애굽기 18장"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "17장에서 백성은 르비딤에서 물을 얻고 아말렉의 공격을 겪었습니다.",
-    "interpretations": "이드로는 미디안으로 피신한 모세가 만난 장인입니다. 그는 출애굽 소식을 듣고 모세의 가족과 함께 광야로 옵니다.",
-    "sources": [
-      "출애굽기 17장",
-      "출애굽기 18장"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "이드로의 방문과 찬송",
-        "description": "이드로가 십보라와 모세의 두 아들을 데리고 와 출애굽 이야기를 듣고 하나님을 찬송합니다.",
-        "verseRef": "18:1-12"
-      },
-      {
-        "step": "재판관 임명",
-        "description": "모세가 홀로 재판하는 것을 본 이드로가 지도자 임명을 권하고 모세가 이를 실행합니다.",
-        "verseRef": "18:13-27"
-      }
-    ],
-    "sources": [
-      "출애굽기 18장"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "이드로",
-        "role": "미디안 제사장이자 모세의 장인",
-        "relationships": "십보라의 아버지이며 모세의 장인",
-        "actionsInChapter": "출애굽의 소식을 듣고 하나님을 찬송하며 재판 업무를 나누라고 조언합니다."
-      }
-    ],
-    "sources": [
-      "출애굽기 18장"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 19,
-        "verseStart": 1,
-        "label": "출애굽기 19:1",
-        "connectionType": "사건·주제 연결",
-        "reason": "이스라엘이 시내 광야에 도착합니다."
-      }
-    ]
   }
 }

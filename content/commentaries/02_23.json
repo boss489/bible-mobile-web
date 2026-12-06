@@ -18,59 +18,5 @@
     "sources": [
       "출애굽기 23장"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "22장에서 재산 피해와 가난한 사람, 나그네를 대하는 법이 주어졌습니다.",
-    "interpretations": "22장에서 나그네와 가난한 자를 보호하라고 한 명령이 재판의 공정성과 쉼의 규례로 이어집니다.",
-    "sources": [
-      "출애굽기 22장",
-      "출애굽기 23장"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "공정한 재판과 쉼",
-        "description": "거짓 증언과 뇌물을 금하고 원수의 가축을 돌려주며 안식년과 안식일을 지키라고 명합니다.",
-        "verseRef": "23:1-13"
-      },
-      {
-        "step": "절기와 땅의 약속",
-        "description": "매년 세 절기를 지키게 하고 하나님의 사자를 따라 가나안에 들어가되 다른 신과 언약하지 말라고 하십니다.",
-        "verseRef": "23:14-33"
-      }
-    ],
-    "sources": [
-      "출애굽기 23장"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "언약 법규를 받는 중재자",
-        "relationships": "아론의 동생",
-        "actionsInChapter": "재판과 절기, 가나안으로 가는 길에 관한 말씀을 듣습니다."
-      }
-    ],
-    "sources": [
-      "출애굽기 23장"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 2,
-        "chapter": 24,
-        "verseStart": 7,
-        "label": "출애굽기 24:7",
-        "connectionType": "사건·주제 연결",
-        "reason": "모세가 언약서를 백성에게 읽어 줍니다."
-      }
-    ]
   }
 }

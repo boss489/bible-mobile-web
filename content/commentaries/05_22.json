@@ -18,59 +18,5 @@
     "sources": [
       "신명기 22:1–30"
     ]
-  },
-  "background": {
-    "reviewed": true,
-    "statedFacts": "가족 규례 뒤에 이웃의 소유물과 일상 안전, 혼인과 성범죄에 관한 판결이 이어집니다.",
-    "interpretations": "들에서 약혼한 여인이 강간당했을 때 구원할 사람이 없었으므로 그에게 죄가 없다고 합니다.",
-    "sources": [
-      "신명기 22:1–30",
-      "신명기 1:1–5"
-    ]
-  },
-  "mapTimeline": {
-    "reviewed": true,
-    "events": [
-      {
-        "step": "이웃 돌봄과 일상 규례",
-        "description": "길 잃은 가축을 돌려주고 난간을 세우며 여러 생활 규례를 지킵니다.",
-        "verseRef": "22:1–12"
-      },
-      {
-        "step": "혼인 관련 고발과 성범죄 규례",
-        "description": "혼인 관련 누명과 간음·강간 사건을 구별하여 판결합니다.",
-        "verseRef": "22:13–30"
-      }
-    ],
-    "sources": [
-      "신명기 22:1–30"
-    ]
-  },
-  "characters": {
-    "reviewed": true,
-    "items": [
-      {
-        "name": "모세",
-        "role": "이스라엘에게 말씀을 전하는 지도자",
-        "relationships": "아론과 미리암의 형제",
-        "actionsInChapter": "모세가 잃어버린 짐승을 돌려주고 위험한 지붕에 난간을 두라고 명한 뒤, 혼인 관계에서 벌어지는 여러 사건의 판결을 전합니다."
-      }
-    ],
-    "sources": [
-      "신명기 22:1–30"
-    ]
-  },
-  "relatedPassages": {
-    "reviewed": true,
-    "items": [
-      {
-        "book": 5,
-        "chapter": 24,
-        "verseStart": 17,
-        "label": "신명기 24:17",
-        "connectionType": "주제 연결",
-        "reason": "객과 고아의 송사를 억울하게 하지 말라는 명령입니다."
-      }
-    ]
   }
 }
