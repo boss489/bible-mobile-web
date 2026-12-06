@@ -131,13 +131,7 @@ export function ChapterView({
 
   const prevTarget = getAdjacentChapter(chapterData.book, chapterData.chapter, 'prev');
   const nextTarget = getAdjacentChapter(chapterData.book, chapterData.chapter, 'next');
-  const keyVerse = chapterCommentary?.summary?.reviewed
-    ? chapterCommentary.summary.keyVerses[0]
-    : null;
-  const hasChapterCommentary = [
-    chapterCommentary?.summary, chapterCommentary?.background, chapterCommentary?.mapTimeline,
-    chapterCommentary?.characters, chapterCommentary?.relatedPassages,
-  ].some((section) => section?.reviewed);
+  const hasChapterCommentary = Boolean(chapterCommentary?.summary?.reviewed);
   const selectedItems = chapterData.verses.filter((verse) => !verse.isOmitted && multiSelected.has(verse.verse));
   const singleSelected = selectedItems.length === 1 ? selectedItems[0] : null;
   const singleBookmarked = singleSelected !== null && recordIds.has(
@@ -295,7 +289,7 @@ export function ChapterView({
                 </span>
               </button>
 
-              {!keyVerse && chapterData.translation === 'kr' && readingFact?.verse === v.verse ? (
+              {chapterData.translation === 'kr' && readingFact?.verse === v.verse ? (
                 <aside className="reading-fact" aria-label={`${readingFact.term} 설명`}>
                   <strong>{readingFact.term}</strong>
                   <span>{readingFact.text}</span>

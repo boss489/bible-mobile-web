@@ -57,6 +57,7 @@ export function CommentarySheet({
 
   const availableTabs = useMemo(() => {
     const tabs: { key: CommentaryTabKey; label: string }[] = [];
+    if (inline) return tabs;
     if (chapterCommentary?.summary?.reviewed) {
       tabs.push({ key: 'summary', label: '장별 요약' });
     }
@@ -76,7 +77,7 @@ export function CommentarySheet({
       tabs.push({ key: 'bookOverview', label: `${getBookMeta(book).nameKo} 개관` });
     }
     return tabs;
-  }, [chapterCommentary, bookOverview, book]);
+  }, [chapterCommentary, bookOverview, book, inline]);
 
   const [activeTab, setActiveTab] = useState<CommentaryTabKey>('summary');
   const [preview, setPreview] = useState<PreviewState | null>(null);
@@ -128,6 +129,29 @@ export function CommentarySheet({
 
   if (!isOpen) return null;
 
+  const summaryContent = chapterCommentary?.summary?.reviewed ? (
+    <article className="commentary-section">
+      <div className="comm-card">
+        <span className="comm-tag comm-tag-neutral">장별 흐름</span>
+        <p className="comm-body-text">{chapterCommentary.summary.flow}</p>
+      </div>
+
+      <div className="comm-card">
+        <span className="comm-tag comm-tag-fact">본문 명시 사실</span>
+        <p className="comm-body-text">{chapterCommentary.summary.statedFacts}</p>
+      </div>
+
+      <div className="comm-card">
+        <span className="comm-tag comm-tag-interp">해설 및 신학적 의미</span>
+        <p className="comm-body-text">{chapterCommentary.summary.interpretations}</p>
+      </div>
+
+      <footer className="comm-sources-box">
+        <strong>근거 장절 및 참고자료:</strong> {chapterCommentary.summary.sources.join(' · ')}
+      </footer>
+    </article>
+  ) : null;
+
   return (
     <div
       className={inline ? 'chapter-commentary-inline' : 'layer-backdrop'}
@@ -146,13 +170,14 @@ export function CommentarySheet({
           </button>
         </div> : null}
 
-        {availableTabs.length === 0 ? (
+        {availableTabs.length === 0 && !summaryContent ? (
           <div className="layer-scroll-body">
             <p className="empty-state-msg">현재 해설 자료가 없습니다.</p>
           </div>
         ) : (
           <>
-            <div className="commentary-tabs" role="tablist" aria-label="해설 항목">
+            {inline ? summaryContent : null}
+            {availableTabs.length > 0 ? <div className="commentary-tabs" role="tablist" aria-label="해설 항목">
               {availableTabs.map((tab) => (
                 <button
                   key={tab.key}
@@ -170,9 +195,9 @@ export function CommentarySheet({
                   {tab.label}
                 </button>
               ))}
-            </div>
+            </div> : null}
 
-            <div className="layer-scroll-body commentary-scroll-body">
+            {availableTabs.length > 0 || preview ? <div className="layer-scroll-body commentary-scroll-body">
               {/* 구절 미리보기 카드 (이어서 읽기 위치를 절대 갱신하지 않음) */}
               {preview ? (
                 <section className="related-preview-box" aria-live="polite">
@@ -214,45 +239,7 @@ export function CommentarySheet({
                 </section>
               ) : null}
 
-              {activeTab === 'summary' && chapterCommentary?.summary ? (
-                <article className="commentary-section">
-                  <div className="comm-card">
-                    <span className="comm-tag comm-tag-neutral">장별 흐름</span>
-                    <p className="comm-body-text">{chapterCommentary.summary.flow}</p>
-                  </div>
-
-                  <div className="comm-card">
-                    <span className="comm-tag comm-tag-fact">본문 명시 사실</span>
-                    <p className="comm-body-text">{chapterCommentary.summary.statedFacts}</p>
-                  </div>
-
-                  <div className="comm-card">
-                    <span className="comm-tag comm-tag-interp">해설 및 신학적 의미</span>
-                    <p className="comm-body-text">{chapterCommentary.summary.interpretations}</p>
-                  </div>
-
-                  <div className="comm-sub-heading">핵심 구절과 선정 이유</div>
-                  {chapterCommentary.summary.keyVerses.map((kv) => (
-                    <div key={kv.label} className="comm-card">
-                      <div className="comm-ref-row">
-                        <strong>{kv.label}</strong>
-                        <button
-                          type="button"
-                          className="inline-preview-btn"
-                          onClick={() => handleOpenPreview(kv)}
-                        >
-                          구절 미리보기
-                        </button>
-                      </div>
-                      <p className="comm-body-text">{kv.reason}</p>
-                    </div>
-                  ))}
-
-                  <footer className="comm-sources-box">
-                    <strong>근거 장절 및 참고자료:</strong> {chapterCommentary.summary.sources.join(' · ')}
-                  </footer>
-                </article>
-              ) : null}
+              {!inline && activeTab === 'summary' ? summaryContent : null}
 
               {activeTab === 'background' && chapterCommentary?.background ? (
                 <article className="commentary-section">
@@ -450,7 +437,7 @@ export function CommentarySheet({
                   </footer>
                 </article>
               ) : null}
-            </div>
+            </div> : null}
           </>
         )}
       </div>

@@ -120,7 +120,6 @@ export function ChapterHistorySection({
 
       {isHistoryOpen ? (
         <div className="chapter-history-drawer">
-          {children}
           {dataset && context ? <>
           {/* 1. 12시대 중 현재 본문 시대 위치 미니 스펙트럼 */}
           <div className="chapter-history-spectrum-box">
@@ -157,6 +156,9 @@ export function ChapterHistorySection({
             </div>
           </div>
 
+          {children}
+
+          {!children ? <>
           {/* 2. 현재 장절의 역사적 시점 요약 */}
           <div className="timeline-embedded-meta-row">
             <span className="comm-tag comm-tag-fact">
@@ -292,6 +294,7 @@ export function ChapterHistorySection({
 
           </div>
           </> : null}
+          </> : children}
         </div>
       ) : null}
     </section>

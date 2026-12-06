@@ -102,13 +102,14 @@ describe('본문별 원본 지도', () => {
     expect(getBookMaps(19)).toEqual([]);
   });
 
-  it('이 장의 해설에서는 지도 없이 사건과 연표를 표시한다', async () => {
-    const user = userEvent.setup();
+  it('이 장의 해설에서는 장별 요약만 표시한다', () => {
     render(<CommentarySheet isOpen inline book={1} chapter={12} translation="kr"
       chapterCommentary={chapterCommentary} bookOverview={null}
       onReadFullRelatedChapter={vi.fn()} onClose={vi.fn()} />);
-    await user.click(screen.getByRole('tab', { name: '사건·연표' }));
-    expect(screen.getByText('사건 및 이동 순서')).toBeInTheDocument();
+    expect(screen.getByText(chapterCommentary.summary!.flow)).toBeInTheDocument();
+    expect(screen.queryByRole('tab')).not.toBeInTheDocument();
+    expect(screen.queryByText('핵심 구절과 선정 이유')).not.toBeInTheDocument();
+    expect(screen.queryByText('사건 및 이동 순서')).not.toBeInTheDocument();
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /장 지도 보기/ })).not.toBeInTheDocument();
   });

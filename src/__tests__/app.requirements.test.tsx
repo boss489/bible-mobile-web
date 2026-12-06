@@ -234,7 +234,8 @@ describe('성경 모바일 웹사이트 핵심 요구사항 검증', () => {
     await user.click(within(overview).getByRole('button', { name: '해설 팝업 닫기' }));
     await user.click(toggle);
     const explanation = screen.getByRole('region', { name: '창세기 1장 해설' });
-    expect(within(explanation).getByRole('tab', { name: '장별 요약' })).toBeInTheDocument();
+    expect(within(explanation).queryByRole('tab', { name: '장별 요약' })).not.toBeInTheDocument();
+    expect(within(explanation).getAllByText('엿새 동안의 창조 흐름입니다.')).toHaveLength(1);
     expect(within(explanation).queryByRole('tab', { name: '창세기 개관' })).not.toBeInTheDocument();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(JSON.parse(window.localStorage.getItem('bible_web_v1:last_read')!).verse).toBe(1);
@@ -345,7 +346,7 @@ describe('성경 모바일 웹사이트 핵심 요구사항 검증', () => {
     expect(banner).toHaveTextContent("37절 본문이 '(없음)'으로 표기되어 있어 같은 장의 인접 구절(36절)");
   });
 
-  it('4. 장별 해설 펼치기: 검토된 항목만 표시, 관련 구절 미리보기 시 이어읽기 미갱신, 장 전체 이동 후 원래 번역본·절 복귀', async () => {
+  it('4. 장별 해설 펼치기: 장별 요약만 표시하고 이어읽기 위치를 유지한다', async () => {
     window.localStorage.setItem(
       'bible_web_v1:unlocked_hash',
       '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4',
@@ -373,44 +374,18 @@ describe('성경 모바일 웹사이트 핵심 요구사항 검증', () => {
     expect(window.scrollY).toBe(240);
 
     const dialog = screen.getByRole('region', { name: '창세기 1장 해설' });
-    // 검토 완료된 장별 요약·관련 장절·창세기 개관은 표시되고, 미검토/미수록 인물 설명 탭은 없어야 함
-    expect(within(dialog).getByRole('tab', { name: '장별 요약' })).toBeInTheDocument();
-    expect(within(dialog).getByRole('tab', { name: '관련 장절' })).toBeInTheDocument();
-    expect(within(dialog).queryByRole('tab', { name: '창세기 개관' })).not.toBeInTheDocument();
-    expect(within(dialog).queryByRole('tab', { name: '인물 설명' })).not.toBeInTheDocument();
+    expect(within(dialog).queryByRole('tab')).not.toBeInTheDocument();
+    expect(within(dialog).getAllByText('엿새 동안의 창조 흐름입니다.')).toHaveLength(1);
+    expect(within(dialog).queryByText('핵심 구절과 선정 이유')).not.toBeInTheDocument();
+    expect(within(dialog).queryByRole('button', { name: '구절 미리보기' })).not.toBeInTheDocument();
 
-    // 관련 장절 탭 -> 팝업에서 미리 읽기
-    await user.click(within(dialog).getByRole('tab', { name: '관련 장절' }));
-    await user.click(within(dialog).getByRole('button', { name: '팝업에서 미리 읽기' }));
-
-    expect(
-      await within(dialog).findByText('태초에 말씀이 계시니라 이 말씀이 하나님과 함께 계셨으니'),
-    ).toBeInTheDocument();
-
-    // 중요: 팝업에서 미리 보는 동안 '이어서 읽기' 위치(창 1:3)는 갱신되지 않아야 함!
+    // 해설을 펼쳐도 이어읽기 위치(창 1:3)는 갱신되지 않는다.
     expect(JSON.parse(window.localStorage.getItem('bible_web_v1:last_read')!)).toEqual({
       translation: 'kr',
       book: 1,
       chapter: 1,
       verse: 3,
     });
-
-    // '해당 장 전체 읽기' 클릭 -> 요한복음 1장으로 이동
-    const readFullButtons = within(dialog).getAllByRole('button', { name: /해당 장 전체 읽기/ });
-    await user.click(readFullButtons[0]);
-
-    expect(await screen.findByRole('heading', { name: '요한복음 1장' })).toBeInTheDocument();
-    // 요한복음 1장에서 번역본을 NIV로 바꿔 보더라도
-    await user.click(screen.getByRole('button', { name: 'NIV' }));
-    expect(
-      await screen.findByText('In the beginning was the Word, and the Word was with God.'),
-    ).toBeInTheDocument();
-
-    // '원래 본문으로 돌아가기' 선택 시 출발했던 번역본(개역개정)과 구절(창세기 1:3)로 복귀!
-    await user.click(screen.getByRole('button', { name: '원래 본문으로 돌아가기' }));
-    expect(await screen.findByRole('heading', { name: '창세기 1장' })).toBeInTheDocument();
-    expect(screen.getByText('하나님이 이르시되 빛이 있으라 하시니 빛이 있었고')).toBeInTheDocument();
-    expect(document.getElementById('verse-3')).toHaveClass('verse-row-highlighted');
   });
 
   it('5. 개인 읽기 기록: 책갈피와 밑줄 개별 추가/해제, 본문 밑줄 표시, 내 기록 안내 문구 및 저장 당시 번역본 이동', async () => {

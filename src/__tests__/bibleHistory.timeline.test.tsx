@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
+import { ChapterHistorySection } from '../components/HistoryTimeline/ChapterHistorySection';
 import { HistoryTimeline } from '../components/HistoryTimeline/HistoryTimeline';
 import { clearDataCaches } from '../services/dataLoader';
 import {
@@ -119,6 +120,19 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
         return { ok: false, status: 404, json: async () => ({}) };
       }),
     );
+  });
+
+  it('장별 요약이 있으면 역사 위치 아래에 요약만 표시한다', () => {
+    const context = findChapterHistoryContext(REAL_HISTORY_DATASET, 1, 38)!;
+    render(<ChapterHistorySection dataset={REAL_HISTORY_DATASET} context={context} translation="kr"
+      chapterKey="1_38" isOpen onOpenChange={vi.fn()} onOpenTimelineModal={vi.fn()}>
+      <p>장별 요약 내용</p>
+    </ChapterHistorySection>);
+    const position = screen.getByText('요약 위치 표시');
+    const summary = screen.getByText('장별 요약 내용');
+    expect(position.compareDocumentPosition(summary) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByText(context.contextSummaryKo)).not.toBeInTheDocument();
+    expect(screen.queryByText('이 시점 연대표 크게 열기')).not.toBeInTheDocument();
   });
 
   it('현재 교회력 절기를 날짜 경계와 해마다 이동하는 부활절에 맞춰 계산한다', () => {
