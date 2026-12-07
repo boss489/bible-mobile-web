@@ -1323,6 +1323,20 @@ add_dated_item(
     contemporaries=["item-jehu", "item-joash-judah"],
 )
 add_dated_item(
+    "item-jehoiada",
+    "여호야다",
+    "prophet_priest",
+    "divided_kingdom",
+    -841,
+    -796,
+    [("2CHR.22.11-12", "여호세바가 어린 요아스를 숨겨 아달랴를 피하게 한 기록입니다."), ("2KGS.11.4-17", "여호야다가 요아스를 왕으로 세우고 왕과 백성이 여호와의 백성이 되기로 언약한 기록입니다."), ("2CHR.24.14-16", "요아스가 성전을 수리하던 시기에 여호야다가 제사장 직무를 맡았고 130세에 죽은 기록입니다.")],
+    "어린 요아스를 성전에서 보호하고 왕으로 세운 제사장입니다. 요아스가 왕위에 오른 뒤에도 성전 예배를 이끌었습니다.",
+    scale="uncertainty_window",
+    display_period="아달랴 통치기부터 요아스 재위 중",
+    role_label="남유다 제사장",
+    contemporaries=["item-athaliah", "item-joash-judah"],
+)
+add_dated_item(
     "item-joash-judah",
     "유다 요아스",
     "ruler",
@@ -1333,7 +1347,7 @@ add_dated_item(
     "아달랴의 학살에서 살아남아 7세에 즉위한 남유다 왕으로, 대제사장 여호야다 생전에는 성전을 수리하며 정직히 행했습니다.",
     precision="estimated",
     role_label="남유다 왕",
-    contemporaries=["item-jehu", "item-elisha", "item-joash-israel"],
+    contemporaries=["item-jehu", "item-elisha", "item-jehoiada", "item-joash-israel"],
 )
 add_dated_item(
     "item-joash-israel",
@@ -2898,7 +2912,7 @@ for item_id, name, start, end, ref, summary, related_ids, basis in [
     ("event-ramoth-gilead", "아합·여호사밧의 길르앗 라못 전투", -853, -853, "1KGS.22.29-38", "아합과 여호사밧이 함께 아람과 싸웠으나 아합은 전사하고 여호사밧은 추격을 벗어났습니다.", ["item-ahab", "item-jehoshaphat"], "아합 재위 마지막 해, BC 853년경."),
     ("event-jehoshaphat-deliverance", "여호사밧과 모압·암몬 연합군 격파", -852, -852, "2CHR.20.20-26", "유다 백성이 찬양하며 나아갈 때 침공한 모압·암몬·세일 연합군이 서로 싸워 무너졌고, 백성은 브라가 골짜기에서 여호와를 송축했습니다.", ["item-jehoshaphat"], "BC 852년경 추정. 길르앗 라못 전투와 여호사밧의 귀환·개혁 이후, 아하시야와의 선박 동맹 이전의 사건입니다."),
     ("event-athaliah-coup", "아달랴의 왕위 찬탈과 요아스 구출", -841, -841, "2KGS.11.1-3", "아하시야가 죽자 아달랴가 왕족을 죽이고 권력을 잡았으나, 여호세바가 어린 요아스를 구하여 성전에 숨겼습니다.", ["item-ahaziah-judah", "item-athaliah", "item-joash-judah"], "아하시야 사후 아달랴가 통치를 시작한 BC 841년경."),
-    ("event-joash-crowned", "요아스 즉위와 여호야다의 언약 갱신", -835, -835, "2KGS.11.12-20", "여호야다가 요아스를 왕으로 세우고 아달랴를 몰아냈습니다. 왕과 백성은 여호와의 백성이 되기로 언약하고 바알 신당을 허물었습니다.", ["item-athaliah", "item-joash-judah"], "아달랴의 6년 통치 후 요아스가 즉위한 BC 835년경."),
+    ("event-joash-crowned", "요아스 즉위와 여호야다의 언약 갱신", -835, -835, "2KGS.11.12-20", "여호야다가 요아스를 왕으로 세우고 아달랴를 몰아냈습니다. 왕과 백성은 여호와의 백성이 되기로 언약하고 바알 신당을 허물었습니다.", ["item-athaliah", "item-joash-judah", "item-jehoiada"], "아달랴의 6년 통치 후 요아스가 즉위한 BC 835년경."),
     ("event-amaziah-beth-shemesh", "아마샤의 벧세메스 패배와 성벽 훼손", -790, -790, "2KGS.14.8-14", "유다 왕 아마샤가 북이스라엘 왕 요아스와 싸우다 패하여 사로잡혔고, 예루살렘 성벽 일부와 성전·왕궁의 재물이 훼손되거나 약탈되었습니다.", ["item-amaziah", "item-joash-israel"], "BC 790년경 추정. 아마샤의 에돔 원정 이후, 북이스라엘 요아스가 죽은 BC 782년경 이전의 사건입니다."),
     ("event-isaiah-call", "웃시야 사망과 이사야의 소명", -740, -740, "ISA.6.1-8", "웃시야 왕이 죽던 해 이사야가 성전에서 주의 영광을 보고 정결함을 받은 뒤 부르심에 응답했습니다.", ["item-uzziah", "item-isaiah"], "웃시야가 죽던 해, BC 740년경."),
 ]:

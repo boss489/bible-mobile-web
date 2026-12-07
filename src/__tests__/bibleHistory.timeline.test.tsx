@@ -493,6 +493,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     // 잠언 1장으로 이동 시 '역사적 배경' 버튼 및 임의 연대가 일절 표시되지 않아야 함!
     await user.click(screen.getByRole('button', { name: /책·장·절 이동 열기/ }));
     const navDialog = screen.getByRole('dialog', { name: '책·장·절 선택' });
+    await user.click(within(navDialog).getByRole('tab', { name: /1\. 책/ }));
     await user.click(within(navDialog).getByRole('button', { name: /잠언/ }));
     await user.click(within(navDialog).getByRole('button', { name: '1' }));
     await user.click(within(navDialog).getByRole('button', { name: '1절부터 바로 읽기' }));
@@ -727,6 +728,13 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       .toBe('아달랴의 왕위 찬탈과 요아스 구출');
     expect(REAL_HISTORY_DATASET.items.find((item) => item.id === 'event-joash-crowned')?.nameKo)
       .toBe('요아스 즉위와 여호야다의 언약 갱신');
+    const jehoiada = REAL_HISTORY_DATASET.items.find((item) => item.id === 'item-jehoiada')!;
+    expect(jehoiada.roleLabelKo).toBe('남유다 제사장');
+    expect(jehoiada.eraIds).toContain('divided_kingdom');
+    expect(REAL_HISTORY_DATASET.items.find((item) => item.id === 'event-joash-crowned')?.relatedItemIds)
+      .toContain('item-jehoiada');
+    expect(buildVerticalEraSections(REAL_HISTORY_DATASET, 'ALL', 'divided_kingdom')[0].entries
+      .some((entry) => entry.item.id === 'item-jehoiada')).toBe(true);
   });
 
   it('통일왕국은 왕국 체제 행 없이 이스라엘 왕과 네 선지자를 표시한다', () => {
@@ -834,7 +842,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       }
     }
 
-    // 분열왕국: 북이스라엘 왕 / 남유다 왕 / 활동 선지자 맞춤 행 분리 검증
+    // 분열왕국: 북이스라엘 왕 / 남유다 왕 / 선지자·제사장 맞춤 행 분리 검증
     const dividedEra = REAL_HISTORY_DATASET.eras.find((e) => e.id === 'divided_kingdom')!;
     const dividedLayout = buildDedicatedEraChartLayout(
       dividedEra,
@@ -844,8 +852,10 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     );
     const dividedTrackNames = dividedLayout.tracks.map((t) => t.labelKo);
     expect(dividedTrackNames).toEqual(
-      expect.arrayContaining(['북이스라엘 왕', '남유다 왕', '활동 선지자']),
+      expect.arrayContaining(['북이스라엘 왕', '남유다 왕', '선지자 · 제사장']),
     );
+    expect(dividedLayout.tracks.find((track) => track.key === 'dk_prophets')?.items
+      .some((entry) => entry.item.id === 'item-jehoiada')).toBe(true);
 
     const earlyChurchEra = REAL_HISTORY_DATASET.eras.find((e) => e.id === 'early_church')!;
     const earlyChurchLayout = buildDedicatedEraChartLayout(earlyChurchEra, REAL_HISTORY_DATASET.items, 2, 'ALL');

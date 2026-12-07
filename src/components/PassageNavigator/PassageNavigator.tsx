@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { BOOKS_LIST, getBookMeta } from '../../config/books';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 import { loadChapterData } from '../../services/dataLoader';
@@ -33,22 +33,29 @@ export function PassageNavigator({
 }: PassageNavigatorProps) {
   useBodyScrollLock(mode === 'sheet' && isOpen);
 
-  const [step, setStep] = useState<Step>('book');
+  const [step, setStep] = useState<Step>(mode === 'sheet' ? 'chapter' : 'book');
   const [testamentFilter, setTestamentFilter] = useState<'ALL' | 'OT' | 'NT'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBook, setSelectedBook] = useState(currentBook);
   const [selectedChapter, setSelectedChapter] = useState(currentChapter);
+  const currentChapterButton = useRef<HTMLButtonElement>(null);
   const [verseNumbers, setVerseNumbers] = useState<number[]>([]);
   const [loadingVerses, setLoadingVerses] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
-      setStep('book');
+      setStep(mode === 'sheet' ? 'chapter' : 'book');
       setSelectedBook(currentBook);
       setSelectedChapter(currentChapter);
       setSearchQuery('');
     }
-  }, [isOpen, currentBook, currentChapter]);
+  }, [isOpen, mode, currentBook, currentChapter]);
+
+  useEffect(() => {
+    if (isOpen && mode === 'sheet' && step === 'chapter' && selectedBook === currentBook) {
+      currentChapterButton.current?.scrollIntoView?.({ block: 'center' });
+    }
+  }, [isOpen, mode, step, selectedBook, currentBook, currentChapter]);
 
   useEffect(() => {
     if (!isOpen || step !== 'verse') return;
@@ -227,6 +234,7 @@ export function PassageNavigator({
                 <button
                   key={ch}
                   type="button"
+                  ref={selectedBook === currentBook && ch === currentChapter ? currentChapterButton : undefined}
                   className={`number-cell-btn ${
                     selectedBook === currentBook && ch === currentChapter ? 'grid-btn-selected' : ''
                   }`}

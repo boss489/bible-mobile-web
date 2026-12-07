@@ -527,6 +527,7 @@ describe('성경 모바일 웹사이트 핵심 요구사항 검증', () => {
     // 책·장·절 선택기를 열어 요한복음 1장 3절로 직접 이동
     await user.click(screen.getByRole('button', { name: /책·장·절 이동 열기/ }));
     const navDialog = screen.getByRole('dialog', { name: '책·장·절 선택' });
+    await user.click(within(navDialog).getByRole('tab', { name: /1\. 책/ }));
     await user.click(within(navDialog).getByRole('button', { name: /요한복음/ }));
     await user.click(within(navDialog).getByRole('button', { name: '1' }));
     await user.click(within(navDialog).getByRole('button', { name: '3' }));

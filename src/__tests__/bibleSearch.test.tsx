@@ -236,6 +236,7 @@ describe('성경 본문 검색 및 장절 바로가기 검증', () => {
     // 2) 책·장·절 이동 시트의 책 이름 검색에 '목자' 입력 -> 일치하는 책 0개 -> 본문 전체 검색 연동 확인
     await user.click(screen.getByRole('button', { name: /책·장·절 이동 열기/ }));
     const navDialog = screen.getByRole('dialog', { name: '책·장·절 선택' });
+    await user.click(within(navDialog).getByRole('tab', { name: /1\. 책/ }));
     await user.type(within(navDialog).getByLabelText('성경 책 이름 검색'), '목자');
 
     const fallbackBtn = within(navDialog).getByRole('button', {

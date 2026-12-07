@@ -3848,6 +3848,49 @@
       ]
     },
     {
+      "id": "item-jehoiada",
+      "nameKo": "여호야다",
+      "roleLabelKo": "남유다 제사장",
+      "category": "prophet_priest",
+      "eraIds": [
+        "divided_kingdom"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "ministry",
+      "periodScale": "uncertainty_window",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "아달랴 통치기부터 요아스 재위 중",
+      "startYear": -841,
+      "endYear": -796,
+      "summaryKo": "어린 요아스를 성전에서 보호하고 왕으로 세운 제사장입니다. 요아스가 왕위에 오른 뒤에도 성전 예배를 이끌었습니다.",
+      "passages": [
+        {
+          "verseId": "2CHR.22.11-12",
+          "titleKo": "역대하",
+          "roleKo": "여호세바가 어린 요아스를 숨겨 아달랴를 피하게 한 기록입니다."
+        },
+        {
+          "verseId": "2KGS.11.4-17",
+          "titleKo": "열왕기하",
+          "roleKo": "여호야다가 요아스를 왕으로 세우고 왕과 백성이 여호와의 백성이 되기로 언약한 기록입니다."
+        },
+        {
+          "verseId": "2CHR.24.14-16",
+          "titleKo": "역대하",
+          "roleKo": "요아스가 성전을 수리하던 시기에 여호야다가 제사장 직무를 맡았고 130세에 죽은 기록입니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "contemporaryItemIds": [
+        "item-athaliah",
+        "item-joash-judah"
+      ]
+    },
+    {
       "id": "item-joash-judah",
       "nameKo": "유다 요아스",
       "roleLabelKo": "남유다 왕",
@@ -3883,6 +3926,7 @@
       "contemporaryItemIds": [
         "item-jehu",
         "item-elisha",
+        "item-jehoiada",
         "item-joash-israel"
       ]
     },
@@ -11785,7 +11829,8 @@
       "dateHypothesesKo": "아달랴의 6년 통치 후 요아스가 즉위한 BC 835년경.",
       "relatedItemIds": [
         "item-athaliah",
-        "item-joash-judah"
+        "item-joash-judah",
+        "item-jehoiada"
       ]
     },
     {

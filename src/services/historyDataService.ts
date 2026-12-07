@@ -531,7 +531,7 @@ export const ERA_CUSTOM_TRACKS: Readonly<Record<HistoryEraId, readonly EraCustom
     { key: 'dk_events', labelKo: '분열 · 함락 사건', subLabelKo: '역사 분기점', color: '#9a4d24' },
     { key: 'dk_israel', labelKo: '북이스라엘 왕', subLabelKo: '', color: '#476b88' },
     { key: 'dk_judah', labelKo: '남유다 왕', subLabelKo: '다윗 왕조 계승', color: '#7d5260' },
-    { key: 'dk_prophets', labelKo: '활동 선지자', subLabelKo: '', color: '#8f6b3e' },
+    { key: 'dk_prophets', labelKo: '선지자 · 제사장', subLabelKo: '', color: '#8f6b3e' },
     { key: 'dk_polities', labelKo: '주변 왕국 · 통치자', subLabelKo: '', color: '#526b7a' },
   ],
   judah_alone: [
