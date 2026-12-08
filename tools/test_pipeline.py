@@ -86,8 +86,8 @@ class ConvertLfaPipelineTest(unittest.TestCase):
         )
         self.assertEqual(len(overviews), 66)
         chapters, keys = validate_chapter_commentaries(PROJECT_ROOT / "content" / "commentaries")
-        self.assertGreaterEqual(len(chapters), 750)
-        for book in BOOKS_META[:23]:
+        self.assertEqual(len(chapters), 1189)
+        for book in BOOKS_META:
             for chapter in range(1, book["chapters"] + 1):
                 key = f"{book['book']}_{chapter}"
                 self.assertIn(key, keys)
@@ -95,6 +95,7 @@ class ConvertLfaPipelineTest(unittest.TestCase):
             self.assertEqual(set(chapter), {"book", "chapter", "summary"}, key)
             source = PROJECT_ROOT / "content" / "commentaries" / f"{int(chapter['book']):02}_{chapter['chapter']}.json"
             self.assertEqual(set(json.loads(source.read_text(encoding="utf-8"))), {"book", "chapter", "summary"}, key)
+            self.assertEqual(set(chapter["summary"]), {"reviewed", "flow", "statedFacts", "interpretations", "keyVerses", "sources"}, key)
             self.assertTrue(chapter.get("summary", {}).get("reviewed"), f"{key}: summary")
             for ref in chapter["summary"]["keyVerses"]:
                 verses = {verse["verse"] for verse in self.kr_data[(ref["book"], ref["chapter"])]["verses"]}
