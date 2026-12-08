@@ -77,6 +77,7 @@ class ConvertLfaPipelineTest(unittest.TestCase):
             validate_chapter_commentaries,
             validate_maps,
         )
+        from books_meta import BOOKS_META
 
         maps = validate_maps(PROJECT_ROOT / "content" / "maps-meta.json")
         self.assertGreaterEqual(len(maps), 6)
@@ -85,10 +86,10 @@ class ConvertLfaPipelineTest(unittest.TestCase):
         )
         self.assertEqual(len(overviews), 66)
         chapters, keys = validate_chapter_commentaries(PROJECT_ROOT / "content" / "commentaries")
-        self.assertGreaterEqual(len(chapters), 241)
-        for book, chapter_count in ((1, 50), (2, 40), (3, 27), (4, 36), (5, 34), (6, 24), (7, 21), (8, 4)):
-            for chapter in range(1, chapter_count + 1):
-                key = f"{book}_{chapter}"
+        self.assertGreaterEqual(len(chapters), 750)
+        for book in BOOKS_META[:23]:
+            for chapter in range(1, book["chapters"] + 1):
+                key = f"{book['book']}_{chapter}"
                 self.assertIn(key, keys)
         for key, chapter in chapters.items():
             self.assertEqual(set(chapter), {"book", "chapter", "summary"}, key)

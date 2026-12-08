@@ -1,0 +1,22 @@
+{
+  "book": 19,
+  "chapter": 150,
+  "summary": {
+    "reviewed": true,
+    "flow": "성소와 궁창에서 다양한 악기와 춤으로 하나님을 찬양하라 부릅니다.",
+    "statedFacts": "6절은 “호흡이 있는 자마다 여호와를 찬양할지어다 할렐루야”라고 말합니다.",
+    "interpretations": "시편의 마지막은 호흡 있는 모든 자의 찬양으로 끝납니다.",
+    "keyVerses": [
+      {
+        "book": 19,
+        "chapter": 150,
+        "verseStart": 6,
+        "label": "시편 150:6",
+        "reason": "시편의 마지막은 호흡 있는 모든 자의 찬양으로 끝납니다."
+      }
+    ],
+    "sources": [
+      "시편 150:1–6"
+    ]
+  }
+}

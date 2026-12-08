@@ -1,0 +1,22 @@
+{
+  "book": 19,
+  "chapter": 3,
+  "summary": {
+    "reviewed": true,
+    "flow": "많은 대적의 조롱 가운데 부르짖고, 잠에서 깨어 구원을 고백합니다.",
+    "statedFacts": "5절은 “내가 누워 자고 깨었으니 여호와께서 나를 붙드심이로다”라고 말합니다.",
+    "interpretations": "위협의 크기보다 자신을 붙드시는 여호와를 신뢰하는 기도입니다.",
+    "keyVerses": [
+      {
+        "book": 19,
+        "chapter": 3,
+        "verseStart": 5,
+        "label": "시편 3:5",
+        "reason": "위협의 크기보다 자신을 붙드시는 여호와를 신뢰하는 기도입니다."
+      }
+    ],
+    "sources": [
+      "시편 3:1–8"
+    ]
+  }
+}

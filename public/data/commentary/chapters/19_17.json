@@ -1,0 +1,22 @@
+{
+  "book": 19,
+  "chapter": 17,
+  "summary": {
+    "reviewed": true,
+    "flow": "결백을 살펴 달라며 원수에게서 눈동자처럼 지켜 달라고 청합니다.",
+    "statedFacts": "8절은 “나를 눈동자 같이 지키시고 주의 날개 그늘 아래에 감추사”라고 말합니다.",
+    "interpretations": "현재의 위협 속에서도 하나님의 얼굴을 뵐 만족을 기대합니다.",
+    "keyVerses": [
+      {
+        "book": 19,
+        "chapter": 17,
+        "verseStart": 8,
+        "label": "시편 17:8",
+        "reason": "현재의 위협 속에서도 하나님의 얼굴을 뵐 만족을 기대합니다."
+      }
+    ],
+    "sources": [
+      "시편 17:1–15"
+    ]
+  }
+}

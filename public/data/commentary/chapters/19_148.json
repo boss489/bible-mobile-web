@@ -1,0 +1,22 @@
+{
+  "book": 19,
+  "chapter": 148,
+  "summary": {
+    "reviewed": true,
+    "flow": "천사와 해와 별에서 산과 동물과 모든 사람까지 찬양으로 부릅니다.",
+    "statedFacts": "1절은 “할렐루야 하늘에서 여호와를 찬양하며 높은 데서 그를 찬양할지어다”라고 말합니다.",
+    "interpretations": "높으신 이름 앞에서 하늘과 땅이 함께 응답합니다.",
+    "keyVerses": [
+      {
+        "book": 19,
+        "chapter": 148,
+        "verseStart": 1,
+        "label": "시편 148:1",
+        "reason": "높으신 이름 앞에서 하늘과 땅이 함께 응답합니다."
+      }
+    ],
+    "sources": [
+      "시편 148:1–14"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "book": 19,
+  "chapter": 38,
+  "summary": {
+    "reviewed": true,
+    "flow": "죄와 몸의 고통, 친구들의 거리두기와 원수의 위협을 차례로 토로합니다.",
+    "statedFacts": "18절은 “내 죄악을 아뢰고 내 죄를 슬퍼함이니이다”라고 말합니다.",
+    "interpretations": "허물을 인정하는 탄식이 구원을 기다리는 기도로 이어집니다.",
+    "keyVerses": [
+      {
+        "book": 19,
+        "chapter": 38,
+        "verseStart": 18,
+        "label": "시편 38:18",
+        "reason": "허물을 인정하는 탄식이 구원을 기다리는 기도로 이어집니다."
+      }
+    ],
+    "sources": [
+      "시편 38:1–22"
+    ]
+  }
+}
