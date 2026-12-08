@@ -992,7 +992,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
         'event-solomon-idolatry',
       ],
       divided_kingdom: [
-        'event-golden-calves-dan-bethel', 'event-samaria-capital', 'event-carmel',
+        'event-golden-calves-dan-bethel', 'event-samaria-capital', 'event-carmel', 'event-elijah-ascension',
         'event-jehu', 'event-joash-temple-repair', 'event-amos-justice',
         'event-ahaz-assyria', 'event-galilee-captivity',
         'event-shishak-jerusalem', 'event-asa-covenant', 'event-jehoshaphat-teaching',
@@ -1015,7 +1015,10 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
         'event-lazarus', 'event-triumphal-entry', 'event-last-supper',
         'item-crucifixion', 'event-ascension',
       ],
-      early_church: ['event-pentecost', 'event-stephen-martyrdom', 'event-cornelius'],
+      early_church: [
+        'event-pentecost', 'event-stephen-martyrdom', 'event-paul-conversion',
+        'event-cornelius', 'event-antioch-church', 'event-paul-arrest',
+      ],
     };
     for (const era of REAL_HISTORY_DATASET.eras.filter((e) => newKeyEvents[e.id])) {
       const layout = buildDedicatedEraChartLayout(era, REAL_HISTORY_DATASET.items, 2, 'ALL');

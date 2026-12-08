@@ -10597,6 +10597,35 @@
       ]
     },
     {
+      "id": "event-elijah-ascension",
+      "nameKo": "엘리야의 승천과 엘리사의 계승",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "divided_kingdom"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 BC 850년",
+      "startYear": -850,
+      "endYear": -850,
+      "summaryKo": "엘리야가 하늘로 올라간 뒤 엘리사가 그의 겉옷을 받아 선지자 사역을 이어 갔습니다.",
+      "passages": [
+        {
+          "verseId": "2KGS.2.9-15",
+          "titleKo": "열왕기하",
+          "roleKo": "엘리야가 하늘로 올라간 뒤 엘리사가 그의 겉옷을 받아 선지자 사역을 이어 갔습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ]
+    },
+    {
       "id": "event-jehu",
       "nameKo": "예후의 쿠데타",
       "roleLabelKo": "역사적 사건",
@@ -11273,6 +11302,35 @@
       ]
     },
     {
+      "id": "event-paul-conversion",
+      "nameKo": "사울의 회심",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "early_church"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 AD 35년",
+      "startYear": 35,
+      "endYear": 35,
+      "summaryKo": "다메섹으로 가던 사울이 부활하신 예수님을 만나 회심하고 세례를 받았습니다.",
+      "passages": [
+        {
+          "verseId": "ACTS.9.3-19",
+          "titleKo": "사도행전",
+          "roleKo": "다메섹으로 가던 사울이 부활하신 예수님을 만나 회심하고 세례를 받았습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ]
+    },
+    {
       "id": "event-cornelius",
       "nameKo": "고넬료 집의 이방인 성령 강림",
       "roleLabelKo": "역사적 사건",
@@ -11293,6 +11351,64 @@
           "verseId": "ACTS.10.44-48",
           "titleKo": "사도행전",
           "roleKo": "베드로의 설교를 듣던 이방인들에게도 성령이 임했습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ]
+    },
+    {
+      "id": "event-antioch-church",
+      "nameKo": "안디옥 교회의 성장",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "early_church"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 AD 42년",
+      "startYear": 42,
+      "endYear": 42,
+      "summaryKo": "흩어진 성도들이 안디옥에서 이방인에게 복음을 전했고, 바나바와 사울이 교회를 가르쳤습니다.",
+      "passages": [
+        {
+          "verseId": "ACTS.11.19-26",
+          "titleKo": "사도행전",
+          "roleKo": "흩어진 성도들이 안디옥에서 이방인에게 복음을 전했고, 바나바와 사울이 교회를 가르쳤습니다."
+        }
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ]
+    },
+    {
+      "id": "event-paul-arrest",
+      "nameKo": "바울의 예루살렘 체포",
+      "roleLabelKo": "역사적 사건",
+      "category": "event",
+      "eraIds": [
+        "early_church"
+      ],
+      "recordType": "biblical_record",
+      "periodKind": "event",
+      "periodScale": "point_or_brief",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 AD 57년",
+      "startYear": 57,
+      "endYear": 57,
+      "summaryKo": "바울이 예루살렘 성전에서 붙잡혀 로마 군대의 구금 아래 변론하게 됐습니다.",
+      "passages": [
+        {
+          "verseId": "ACTS.21.27-36",
+          "titleKo": "사도행전",
+          "roleKo": "바울이 예루살렘 성전에서 붙잡혀 로마 군대의 구금 아래 변론하게 됐습니다."
         }
       ],
       "sourceIds": [

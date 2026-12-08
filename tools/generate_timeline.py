@@ -2820,6 +2820,7 @@ for item_id, name, era, year, ref, summary in [
     ("event-golden-calves-dan-bethel", "단·벧엘 금송아지", "divided_kingdom", -930, "1KGS.12.28-30", "여로보암이 단과 벧엘에 금송아지를 세워 북왕국의 예배를 예루살렘에서 분리했습니다."),
     ("event-samaria-capital", "사마리아 수도 건설", "divided_kingdom", -880, "1KGS.16.24", "오므리가 사마리아 산을 사서 성읍을 세우고 북왕국의 수도로 삼았습니다."),
     ("event-carmel", "갈멜산 대결", "divided_kingdom", -860, "1KGS.18.36-39", "엘리야의 기도에 불이 내려와 백성이 여호와를 하나님으로 고백했습니다."),
+    ("event-elijah-ascension", "엘리야의 승천과 엘리사의 계승", "divided_kingdom", -850, "2KGS.2.9-15", "엘리야가 하늘로 올라간 뒤 엘리사가 그의 겉옷을 받아 선지자 사역을 이어 갔습니다."),
     ("event-jehu", "예후의 쿠데타", "divided_kingdom", -841, "2KGS.9.21-29", "예후가 요람과 아하시야를 죽이며 북이스라엘 왕조가 바뀌었습니다."),
     ("event-joash-temple-repair", "요아스의 성전 수리", "divided_kingdom", -812, "2KGS.12.9-12", "남유다 요아스가 헌금을 모아 훼손된 예루살렘 성전을 수리하게 했습니다."),
     ("event-amos-justice", "아모스의 공의 선포", "divided_kingdom", -760, "AMOS.5.21-24", "아모스가 북왕국의 형식적 예배와 사회 불의를 꾸짖고 공의를 촉구했습니다."),
@@ -2842,7 +2843,10 @@ for item_id, name, era, year, ref, summary in [
     ("event-triumphal-entry", "예루살렘 입성", "jesus_life", 30, "MATT.21.1-11", "예수님이 나귀를 타고 예루살렘에 들어가셨습니다."),
     ("event-pentecost", "오순절 성령 강림", "early_church", 30, "ACTS.2.1-4", "오순절에 성령이 임해 예루살렘 교회의 복음 증언이 시작됐습니다."),
     ("event-stephen-martyrdom", "스데반 순교와 교회 흩어짐", "early_church", 34, "ACTS.8.1-4", "스데반의 순교 뒤 박해로 흩어진 성도들이 곳곳에 복음을 전했습니다."),
+    ("event-paul-conversion", "사울의 회심", "early_church", 35, "ACTS.9.3-19", "다메섹으로 가던 사울이 부활하신 예수님을 만나 회심하고 세례를 받았습니다."),
     ("event-cornelius", "고넬료 집의 이방인 성령 강림", "early_church", 40, "ACTS.10.44-48", "베드로의 설교를 듣던 이방인들에게도 성령이 임했습니다."),
+    ("event-antioch-church", "안디옥 교회의 성장", "early_church", 42, "ACTS.11.19-26", "흩어진 성도들이 안디옥에서 이방인에게 복음을 전했고, 바나바와 사울이 교회를 가르쳤습니다."),
+    ("event-paul-arrest", "바울의 예루살렘 체포", "early_church", 57, "ACTS.21.27-36", "바울이 예루살렘 성전에서 붙잡혀 로마 군대의 구금 아래 변론하게 됐습니다."),
 ]:
     add_dated_item(
         item_id, name, "event", era, year, year, [(ref, summary)], summary,
