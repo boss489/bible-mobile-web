@@ -14942,6 +14942,420 @@
       ]
     },
     {
+      "id": "history-44-2-2-1-41",
+      "book": 44,
+      "chapterStart": 2,
+      "chapterEnd": 2,
+      "eraId": "early_church",
+      "periodKind": "narrative_time",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 AD 30년",
+      "focusStartYear": 30,
+      "focusEndYear": 30,
+      "contextSummaryKo": "오순절에 성령이 임해 예루살렘 교회의 복음 증언이 시작됐습니다.",
+      "primaryItemIds": [
+        "event-pentecost"
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "verseStart": 1,
+      "verseEnd": 41
+    },
+    {
+      "id": "history-44-7-7-54-60",
+      "book": 44,
+      "chapterStart": 7,
+      "chapterEnd": 7,
+      "eraId": "early_church",
+      "periodKind": "narrative_time",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 AD 34년",
+      "focusStartYear": 34,
+      "focusEndYear": 34,
+      "contextSummaryKo": "스데반의 순교 뒤 박해로 흩어진 성도들이 곳곳에 복음을 전했습니다.",
+      "primaryItemIds": [
+        "event-stephen-martyrdom"
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "verseStart": 54,
+      "verseEnd": 60
+    },
+    {
+      "id": "history-44-8-8-1-4",
+      "book": 44,
+      "chapterStart": 8,
+      "chapterEnd": 8,
+      "eraId": "early_church",
+      "periodKind": "narrative_time",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 AD 34년",
+      "focusStartYear": 34,
+      "focusEndYear": 34,
+      "contextSummaryKo": "스데반의 순교 뒤 박해로 흩어진 성도들이 곳곳에 복음을 전했습니다.",
+      "primaryItemIds": [
+        "event-stephen-martyrdom"
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "verseStart": 1,
+      "verseEnd": 4
+    },
+    {
+      "id": "history-44-9-9-1-19",
+      "book": 44,
+      "chapterStart": 9,
+      "chapterEnd": 9,
+      "eraId": "early_church",
+      "periodKind": "narrative_time",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 AD 35년",
+      "focusStartYear": 35,
+      "focusEndYear": 35,
+      "contextSummaryKo": "다메섹으로 가던 사울이 부활하신 예수님을 만나 회심하고 세례를 받았습니다.",
+      "primaryItemIds": [
+        "event-paul-conversion"
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "verseStart": 1,
+      "verseEnd": 19
+    },
+    {
+      "id": "history-44-10-10-1-48",
+      "book": 44,
+      "chapterStart": 10,
+      "chapterEnd": 10,
+      "eraId": "early_church",
+      "periodKind": "narrative_time",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 AD 40년",
+      "focusStartYear": 40,
+      "focusEndYear": 40,
+      "contextSummaryKo": "베드로의 설교를 듣던 이방인들에게도 성령이 임했습니다.",
+      "primaryItemIds": [
+        "event-cornelius"
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "verseStart": 1,
+      "verseEnd": 48
+    },
+    {
+      "id": "history-44-11-11-19-30",
+      "book": 44,
+      "chapterStart": 11,
+      "chapterEnd": 11,
+      "eraId": "early_church",
+      "periodKind": "narrative_time",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 AD 42년",
+      "focusStartYear": 42,
+      "focusEndYear": 42,
+      "contextSummaryKo": "흩어진 성도들이 안디옥에서 이방인에게 복음을 전했고, 바나바와 사울이 교회를 가르쳤습니다.",
+      "primaryItemIds": [
+        "event-antioch-church"
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "verseStart": 19,
+      "verseEnd": 30
+    },
+    {
+      "id": "history-44-13-13-1-52",
+      "book": 44,
+      "chapterStart": 13,
+      "chapterEnd": 13,
+      "eraId": "early_church",
+      "periodKind": "narrative_time",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 AD 46–48년",
+      "focusStartYear": 46,
+      "focusEndYear": 48,
+      "contextSummaryKo": "바울과 바나바가 구브로 섬과 남갈라디아(비시디아 안디옥·이고니온·루스드라·더베) 지역에 이방 교회를 개척한 첫 선교 여정입니다.",
+      "primaryItemIds": [
+        "item-first-journey"
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "verseStart": 1,
+      "verseEnd": 52
+    },
+    {
+      "id": "history-44-14-14-1-28",
+      "book": 44,
+      "chapterStart": 14,
+      "chapterEnd": 14,
+      "eraId": "early_church",
+      "periodKind": "narrative_time",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 AD 46–48년",
+      "focusStartYear": 46,
+      "focusEndYear": 48,
+      "contextSummaryKo": "바울과 바나바가 구브로 섬과 남갈라디아(비시디아 안디옥·이고니온·루스드라·더베) 지역에 이방 교회를 개척한 첫 선교 여정입니다.",
+      "primaryItemIds": [
+        "item-first-journey"
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "verseStart": 1,
+      "verseEnd": 28
+    },
+    {
+      "id": "history-44-15-15-1-35",
+      "book": 44,
+      "chapterStart": 15,
+      "chapterEnd": 15,
+      "eraId": "early_church",
+      "periodKind": "narrative_time",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 AD 49년 (AD 48–50년경)",
+      "focusStartYear": 49,
+      "focusEndYear": 49,
+      "contextSummaryKo": "이방인 그리스도인에게 모세 율법의 할례를 부과할 것인지를 논의해 은혜로 말미암는 구원 원칙과 교회 일치를 확정한 공의회입니다.",
+      "primaryItemIds": [
+        "item-council"
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "verseStart": 1,
+      "verseEnd": 35
+    },
+    {
+      "id": "history-44-16-16-1-40",
+      "book": 44,
+      "chapterStart": 16,
+      "chapterEnd": 16,
+      "eraId": "early_church",
+      "periodKind": "narrative_time",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 AD 49–52년",
+      "focusStartYear": 49,
+      "focusEndYear": 52,
+      "contextSummaryKo": "바울과 실라가 루스드라에서 디모데와 합류하고 드로아에서 누가를 만나 마게도냐(빌립보·데살로니가·베뢰아)와 아가야(아덴·고린도)에 복음을 전한 여정입니다.",
+      "primaryItemIds": [
+        "item-second-journey"
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "verseStart": 1,
+      "verseEnd": 40
+    },
+    {
+      "id": "history-44-17-17-1-34",
+      "book": 44,
+      "chapterStart": 17,
+      "chapterEnd": 17,
+      "eraId": "early_church",
+      "periodKind": "narrative_time",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 AD 49–52년",
+      "focusStartYear": 49,
+      "focusEndYear": 52,
+      "contextSummaryKo": "바울과 실라가 루스드라에서 디모데와 합류하고 드로아에서 누가를 만나 마게도냐(빌립보·데살로니가·베뢰아)와 아가야(아덴·고린도)에 복음을 전한 여정입니다.",
+      "primaryItemIds": [
+        "item-second-journey"
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "verseStart": 1,
+      "verseEnd": 34
+    },
+    {
+      "id": "history-44-18-18-1-22",
+      "book": 44,
+      "chapterStart": 18,
+      "chapterEnd": 18,
+      "eraId": "early_church",
+      "periodKind": "narrative_time",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 AD 49–52년",
+      "focusStartYear": 49,
+      "focusEndYear": 52,
+      "contextSummaryKo": "바울과 실라가 루스드라에서 디모데와 합류하고 드로아에서 누가를 만나 마게도냐(빌립보·데살로니가·베뢰아)와 아가야(아덴·고린도)에 복음을 전한 여정입니다.",
+      "primaryItemIds": [
+        "item-second-journey"
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "verseStart": 1,
+      "verseEnd": 22
+    },
+    {
+      "id": "history-44-19-19-1-41",
+      "book": 44,
+      "chapterStart": 19,
+      "chapterEnd": 19,
+      "eraId": "early_church",
+      "periodKind": "narrative_time",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 AD 53–57년",
+      "focusStartYear": 53,
+      "focusEndYear": 57,
+      "contextSummaryKo": "에베소 약 3년 집중 사역을 중심으로 마게도냐와 고린도를 순회하며 고린도전·후서, 로마서를 집필하고 예루살렘 구제 헌금을 모은 여정입니다.",
+      "primaryItemIds": [
+        "item-third-journey"
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "verseStart": 1,
+      "verseEnd": 41
+    },
+    {
+      "id": "history-44-20-20-1-38",
+      "book": 44,
+      "chapterStart": 20,
+      "chapterEnd": 20,
+      "eraId": "early_church",
+      "periodKind": "narrative_time",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 AD 53–57년",
+      "focusStartYear": 53,
+      "focusEndYear": 57,
+      "contextSummaryKo": "에베소 약 3년 집중 사역을 중심으로 마게도냐와 고린도를 순회하며 고린도전·후서, 로마서를 집필하고 예루살렘 구제 헌금을 모은 여정입니다.",
+      "primaryItemIds": [
+        "item-third-journey"
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "verseStart": 1,
+      "verseEnd": 38
+    },
+    {
+      "id": "history-44-21-21-27-40",
+      "book": 44,
+      "chapterStart": 21,
+      "chapterEnd": 21,
+      "eraId": "early_church",
+      "periodKind": "narrative_time",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 AD 57년",
+      "focusStartYear": 57,
+      "focusEndYear": 57,
+      "contextSummaryKo": "바울이 예루살렘 성전에서 붙잡혀 로마 군대의 구금 아래 변론하게 됐습니다.",
+      "primaryItemIds": [
+        "event-paul-arrest"
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "verseStart": 27,
+      "verseEnd": 40
+    },
+    {
+      "id": "history-44-27-27-1-44",
+      "book": 44,
+      "chapterStart": 27,
+      "chapterEnd": 27,
+      "eraId": "early_church",
+      "periodKind": "narrative_time",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 AD 59–60년",
+      "focusStartYear": 59,
+      "focusEndYear": 60,
+      "contextSummaryKo": "가이사랴를 출발해 유라굴로 태풍 난파와 멜리데 섬 겨울 체류를 거쳐 로마에 도착한 바울과 누가 일행의 항해 여정입니다.",
+      "primaryItemIds": [
+        "item-rome-journey"
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "verseStart": 1,
+      "verseEnd": 44
+    },
+    {
+      "id": "history-44-28-28-1-16",
+      "book": 44,
+      "chapterStart": 28,
+      "chapterEnd": 28,
+      "eraId": "early_church",
+      "periodKind": "narrative_time",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 AD 59–60년",
+      "focusStartYear": 59,
+      "focusEndYear": 60,
+      "contextSummaryKo": "가이사랴를 출발해 유라굴로 태풍 난파와 멜리데 섬 겨울 체류를 거쳐 로마에 도착한 바울과 누가 일행의 항해 여정입니다.",
+      "primaryItemIds": [
+        "item-rome-journey"
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "verseStart": 1,
+      "verseEnd": 16
+    },
+    {
+      "id": "history-44-28-28-17-31",
+      "book": 44,
+      "chapterStart": 28,
+      "chapterEnd": 28,
+      "eraId": "early_church",
+      "periodKind": "narrative_time",
+      "datePrecision": "estimated",
+      "displayPeriodKo": "약 AD 60–62년 (2년간)",
+      "focusStartYear": 60,
+      "focusEndYear": 62,
+      "contextSummaryKo": "바울이 로마 셋집에서 2년간 가택 연금 상태로 복음을 전하고 옥중서신(에베소서·빌립보서·골로새서·빌레몬서)을 보낸 시기입니다.",
+      "primaryItemIds": [
+        "item-rome-custody"
+      ],
+      "sourceIds": [
+        "biblical-internal-text",
+        "standard-biblical-intro",
+        "ane-epigraphic-chronology"
+      ],
+      "verseStart": 17,
+      "verseEnd": 31
+    },
+    {
       "id": "history-45-1-16",
       "book": 45,
       "chapterStart": 1,

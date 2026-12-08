@@ -3022,13 +3022,16 @@ def add_mapping(
     related: list[str] | None = None,
     written_note: str | None = None,
     divergent: str | None = None,
+    verse_start: int | None = None,
+    verse_end: int | None = None,
 ) -> None:
     assert book not in {18, 20, 21, 22}, f"비역사 지혜서 매핑 금지: {book}"
     assert 1 <= first_ch <= last_ch <= BOOKS_BY_NUMBER[book]["chapters"]
     for pid in primaries:
         assert pid in ITEM_IDS, f"없는 primary item: {pid}"
     row: dict = {
-        "id": f"history-{book}-{first_ch}-{last_ch}",
+        "id": f"history-{book}-{first_ch}-{last_ch}"
+        + (f"-{verse_start}-{verse_end}" if verse_start is not None else ""),
         "book": book,
         "chapterStart": first_ch,
         "chapterEnd": last_ch,
@@ -3044,6 +3047,9 @@ def add_mapping(
     }
     if relative_order is not None:
         row["focusRelativeOrder"] = relative_order
+    if verse_start is not None and verse_end is not None:
+        row["verseStart"] = verse_start
+        row["verseEnd"] = verse_end
     if contemporaries:
         row["contemporaryItemIds"] = contemporaries
     if related:
@@ -3280,6 +3286,34 @@ for b, c1, c2, era_id, prims, sy, ey, prec, summ, conts, rels, w_note, div_note 
         related=rels,
         written_note=w_note,
         divergent=div_note,
+    )
+
+for item_id, chapter, first_verse, last_verse in [
+    ("event-pentecost", 2, 1, 41),
+    ("event-stephen-martyrdom", 7, 54, 60),
+    ("event-stephen-martyrdom", 8, 1, 4),
+    ("event-paul-conversion", 9, 1, 19),
+    ("event-cornelius", 10, 1, 48),
+    ("event-antioch-church", 11, 19, 30),
+    ("item-first-journey", 13, 1, 52),
+    ("item-first-journey", 14, 1, 28),
+    ("item-council", 15, 1, 35),
+    ("item-second-journey", 16, 1, 40),
+    ("item-second-journey", 17, 1, 34),
+    ("item-second-journey", 18, 1, 22),
+    ("item-third-journey", 19, 1, 41),
+    ("item-third-journey", 20, 1, 38),
+    ("event-paul-arrest", 21, 27, 40),
+    ("item-rome-journey", 27, 1, 44),
+    ("item-rome-journey", 28, 1, 16),
+    ("item-rome-custody", 28, 17, 31),
+]:
+    event = next(item for item in items if item["id"] == item_id)
+    add_mapping(
+        44, chapter, chapter, "early_church", [item_id],
+        event["displayPeriodKo"], event["summaryKo"],
+        precision=event["datePrecision"], start=event["startYear"], end=event["endYear"],
+        verse_start=first_verse, verse_end=last_verse,
     )
 
 for book_num, start_y, end_y, rel_ids, _sec_note in EPISTLE_SPECS:

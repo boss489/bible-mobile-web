@@ -442,6 +442,22 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     expect(screen.getByText('연결된 사건 · 배경')).toBeInTheDocument();
   });
 
+  it('사도행전 사건은 해당 절에 연결하고 다른 절은 기존 장별 배경을 유지한다', () => {
+    for (const [chapter, verse, eventId] of [
+      [9, 1, 'event-paul-conversion'],
+      [11, 19, 'event-antioch-church'],
+      [13, 1, 'item-first-journey'],
+      [21, 27, 'event-paul-arrest'],
+      [28, 16, 'item-rome-journey'],
+      [28, 17, 'item-rome-custody'],
+    ] as const) {
+      expect(findChapterHistoryContext(REAL_HISTORY_DATASET, 44, chapter, verse)?.primaryItemIds).toEqual([eventId]);
+    }
+    for (const [chapter, verse] of [[9, 20], [11, 18], [21, 26]] as const) {
+      expect(findChapterHistoryContext(REAL_HISTORY_DATASET, 44, chapter, verse)?.primaryItemIds[0]).not.toMatch(/^event-/);
+    }
+  });
+
   it('5. 본문 화면 역사적 배경: 역사 배경이 있는 장(아모스 1장, 창세기 1장)에만 기본 접힘 배너를 제공하고, 비역사 지혜서(잠언 1장)에는 임의 연대를 표시하지 않는다', async () => {
     // 데이터 레벨 검증: 잠언(20), 욥기(18)은 null, 요엘·오바댜는 해당 선지자에 연결
     expect(findChapterHistoryContext(REAL_HISTORY_DATASET, 20, 1)).toBeNull();
