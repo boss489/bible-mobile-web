@@ -52,9 +52,12 @@ export function ChapterHistorySection({
     () => dataset?.eras.find((e) => e.id === context?.eraId) ?? null,
     [dataset?.eras, context?.eraId],
   );
-  const primaryEvent = context?.primaryItemIds
-    .map((id) => itemsById.get(id))
-    .find((item) => item?.category === 'event');
+  const primaryEventNames = context?.primaryItemIds
+    .flatMap((id) => {
+      const item = itemsById.get(id);
+      return item?.category === 'event' ? [item.nameKo] : [];
+    })
+    .join(' · ');
 
   const contextPeopleAndEvents = useMemo(() => {
     const primaryAndContempIds = [
@@ -113,7 +116,7 @@ export function ChapterHistorySection({
           <strong className="chapter-history-badge">이 장의 해설</strong>
           {context ? <span className="chapter-history-period">{context.displayPeriodKo}</span> : null}
           {historyEra ? (
-            <span className="chapter-history-era">· {primaryEvent?.nameKo ?? historyEra.nameKo}</span>
+            <span className="chapter-history-era">· {primaryEventNames || historyEra.nameKo}</span>
           ) : null}
         </span>
         <span className="chapter-history-chevron" aria-hidden="true">

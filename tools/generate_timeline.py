@@ -3022,16 +3022,13 @@ def add_mapping(
     related: list[str] | None = None,
     written_note: str | None = None,
     divergent: str | None = None,
-    verse_start: int | None = None,
-    verse_end: int | None = None,
 ) -> None:
     assert book not in {18, 20, 21, 22}, f"비역사 지혜서 매핑 금지: {book}"
     assert 1 <= first_ch <= last_ch <= BOOKS_BY_NUMBER[book]["chapters"]
     for pid in primaries:
         assert pid in ITEM_IDS, f"없는 primary item: {pid}"
     row: dict = {
-        "id": f"history-{book}-{first_ch}-{last_ch}"
-        + (f"-{verse_start}-{verse_end}" if verse_start is not None else ""),
+        "id": f"history-{book}-{first_ch}-{last_ch}",
         "book": book,
         "chapterStart": first_ch,
         "chapterEnd": last_ch,
@@ -3047,9 +3044,6 @@ def add_mapping(
     }
     if relative_order is not None:
         row["focusRelativeOrder"] = relative_order
-    if verse_start is not None and verse_end is not None:
-        row["verseStart"] = verse_start
-        row["verseEnd"] = verse_end
     if contemporaries:
         row["contemporaryItemIds"] = contemporaries
     if related:
@@ -3288,32 +3282,125 @@ for b, c1, c2, era_id, prims, sy, ey, prec, summ, conts, rels, w_note, div_note 
         divergent=div_note,
     )
 
-for item_id, chapter, first_verse, last_verse in [
-    ("event-pentecost", 2, 1, 41),
-    ("event-stephen-martyrdom", 7, 54, 60),
-    ("event-stephen-martyrdom", 8, 1, 4),
-    ("event-paul-conversion", 9, 1, 19),
-    ("event-cornelius", 10, 1, 48),
-    ("event-antioch-church", 11, 19, 30),
-    ("item-first-journey", 13, 1, 52),
-    ("item-first-journey", 14, 1, 28),
-    ("item-council", 15, 1, 35),
-    ("item-second-journey", 16, 1, 40),
-    ("item-second-journey", 17, 1, 34),
-    ("item-second-journey", 18, 1, 22),
-    ("item-third-journey", 19, 1, 41),
-    ("item-third-journey", 20, 1, 38),
-    ("event-paul-arrest", 21, 27, 40),
-    ("item-rome-journey", 27, 1, 44),
-    ("item-rome-journey", 28, 1, 16),
-    ("item-rome-custody", 28, 17, 31),
+# 마가복음 장별 사건 매핑
+for chapter, item_ids, summary in [
+    (1, ["event-jesus-baptism", "event-jesus-temptation", "event-first-disciples"], "예수님이 세례를 받고 광야에서 시험을 받으신 뒤 갈릴리에서 첫 제자들을 부르십니다."),
+    (2, ["event-paralytic-healed"], "예수님이 중풍병자의 죄를 사하고 고치십니다."),
+    (3, ["event-twelve-apostles"], "예수님이 열두 사도를 세우십니다."),
+    (4, ["event-storm-calmed"], "예수님이 갈릴리 호수의 풍랑을 잠잠하게 하십니다."),
+    (6, ["event-feeding-five-thousand"], "예수님이 떡 다섯 개와 물고기 두 마리로 무리를 먹이십니다."),
+    (8, ["event-peter-confession"], "베드로가 예수님을 그리스도로 고백합니다."),
+    (9, ["event-transfiguration"], "예수님이 산 위에서 영광스러운 모습으로 변화되십니다."),
+    (11, ["event-triumphal-entry"], "예수님이 나귀를 타고 예루살렘에 들어가십니다."),
+    (14, ["event-last-supper", "event-gethsemane-arrest"], "예수님이 제자들과 마지막 만찬을 나누고 겟세마네에서 기도하신 뒤 체포되십니다."),
+    (15, ["event-pilate-trial", "item-crucifixion"], "예수님이 빌라도의 재판을 받고 십자가에 달려 죽으십니다."),
+    (16, ["event-resurrection"], "여인들이 빈 무덤에서 예수님의 부활 소식을 듣습니다."),
 ]:
-    event = next(item for item in items if item["id"] == item_id)
+    events = [next(item for item in items if item["id"] == item_id) for item_id in item_ids]
+    start = min(event["startYear"] for event in events)
+    end = max(event["endYear"] for event in events)
+    precision = "range" if start != end else events[0]["datePrecision"]
     add_mapping(
-        44, chapter, chapter, "early_church", [item_id],
-        event["displayPeriodKo"], event["summaryKo"],
+        41, chapter, chapter, "jesus_life", item_ids,
+        format_year_span(start, end, precision) if start != end else events[-1]["displayPeriodKo"],
+        summary, precision=precision, start=start, end=end,
+    )
+
+for chapter, item_ids, summary in [
+    (1, ["event-jesus-birth"], "예수님의 계보와 마리아에게서 나신 예수님의 탄생을 기록합니다."),
+    (3, ["event-jesus-baptism"], "세례 요한이 회개를 선포하고 예수님이 요단강에서 세례를 받으십니다."),
+    (4, ["event-jesus-temptation", "event-first-disciples"], "예수님이 광야 시험을 이기시고 갈릴리에서 첫 제자들을 부르십니다."),
+    (5, ["event-sermon-mount"], "예수님이 산상수훈에서 팔복과 율법의 참뜻을 가르치십니다."),
+    (6, ["event-sermon-mount"], "예수님이 구제와 기도와 금식, 재물과 염려에 관해 가르치십니다."),
+    (7, ["event-sermon-mount"], "예수님이 판단과 기도, 좁은 문과 말씀을 행하는 삶을 가르치십니다."),
+    (8, ["event-storm-calmed"], "예수님이 병자들을 고치시고 갈릴리 호수의 풍랑을 잠잠하게 하십니다."),
+    (9, ["event-paralytic-healed"], "예수님이 중풍병자의 죄를 사하고 고치시며 마태를 부르십니다."),
+    (10, ["event-twelve-apostles"], "예수님이 열두 사도를 세우고 이스라엘의 마을로 보내십니다."),
+    (14, ["event-feeding-five-thousand"], "세례 요한이 죽은 뒤 예수님이 오병이어로 무리를 먹이고 물 위를 걸으십니다."),
+    (16, ["event-peter-confession"], "베드로가 예수님을 그리스도로 고백하고 예수님은 고난과 부활을 예고하십니다."),
+    (17, ["event-transfiguration"], "예수님이 산에서 영광스러운 모습으로 변화되시고 귀신 들린 아이를 고치십니다."),
+    (21, ["event-triumphal-entry"], "예수님이 예루살렘에 입성하고 성전을 깨끗하게 하십니다."),
+    (26, ["event-last-supper", "event-gethsemane-arrest"], "예수님이 제자들과 마지막 만찬을 나누고 겟세마네에서 기도하신 뒤 체포되십니다."),
+    (27, ["event-pilate-trial", "item-crucifixion"], "예수님이 빌라도의 재판을 받고 골고다에서 십자가에 달려 죽으십니다."),
+    (28, ["event-resurrection"], "예수님이 부활하시고 제자들에게 모든 민족을 제자로 삼으라고 명하십니다."),
+]:
+    event = next(item for item in items if item["id"] == item_ids[0])
+    add_mapping(
+        40, chapter, chapter, "jesus_life", item_ids,
+        event["displayPeriodKo"], summary,
         precision=event["datePrecision"], start=event["startYear"], end=event["endYear"],
-        verse_start=first_verse, verse_end=last_verse,
+    )
+
+# 누가복음에서 사건이 기록된 장을 기존 시대 매핑 위에 연결한다.
+for chapter, item_ids, summary in [
+    (2, ["event-jesus-birth", "event-jesus-temple-child"], "예수님이 베들레헴에서 태어나시고 열두 살에 예루살렘 성전을 방문하십니다."),
+    (3, ["event-jesus-baptism"], "세례 요한이 회개를 선포하고 예수님이 요단강에서 세례를 받으십니다."),
+    (4, ["event-jesus-temptation"], "예수님이 광야에서 시험을 이기시고 갈릴리에서 사역을 시작하십니다."),
+    (5, ["event-first-disciples", "event-paralytic-healed"], "예수님이 갈릴리 호숫가에서 제자들을 부르시고 중풍병자의 죄를 사하며 고치십니다."),
+    (6, ["event-twelve-apostles"], "예수님이 밤새 기도하신 뒤 열두 사도를 세우십니다."),
+    (8, ["event-storm-calmed"], "예수님이 제자들과 호수를 건너다 풍랑을 잠잠하게 하십니다."),
+    (9, ["event-feeding-five-thousand", "event-peter-confession", "event-transfiguration"], "예수님이 오병이어로 무리를 먹이시고, 베드로의 고백 뒤 산에서 영광스러운 모습으로 변화되십니다."),
+    (19, ["event-triumphal-entry"], "예수님이 나귀를 타고 예루살렘에 들어가십니다."),
+    (22, ["event-last-supper", "event-gethsemane-arrest"], "예수님이 마지막 만찬을 나누고 감람산에서 기도하신 뒤 체포되십니다."),
+    (23, ["event-pilate-trial", "item-crucifixion"], "예수님이 빌라도와 헤롯 앞에서 재판을 받고 십자가에 달려 죽으십니다."),
+    (24, ["event-resurrection", "event-emmaus", "event-ascension"], "예수님이 부활하시고 엠마오 제자들에게 나타나신 뒤 제자들을 축복하시며 승천하십니다."),
+]:
+    events = [next(item for item in items if item["id"] == item_id) for item_id in item_ids]
+    start = min(event["startYear"] for event in events)
+    end = max(event["endYear"] for event in events)
+    precision = "range" if start != end else events[0]["datePrecision"]
+    add_mapping(
+        42, chapter, chapter, "jesus_life", item_ids,
+        format_year_span(start, end, precision) if start != end else events[0]["displayPeriodKo"], summary,
+        precision=precision, start=start, end=end,
+    )
+
+# 요한복음의 사건을 장마다 한 번씩 연결한다.
+for chapter, item_ids, summary in [
+    (2, ["event-cana"], None),
+    (4, ["event-samaritan-woman"], None),
+    (6, ["event-feeding-five-thousand"], None),
+    (11, ["event-lazarus"], None),
+    (12, ["event-triumphal-entry"], None),
+    (13, ["event-last-supper"], "예수님이 제자들의 발을 씻기시고 유다가 떠날 일을 알리셨습니다."),
+    (18, ["event-gethsemane-arrest", "event-pilate-trial"], "예수님이 동산에서 붙잡히신 뒤 빌라도 앞에서 심문을 받으셨습니다."),
+    (19, ["event-pilate-trial", "item-crucifixion"], "빌라도가 예수님을 십자가형에 넘겼고, 예수님은 골고다에서 죽으셨습니다."),
+    (20, ["event-resurrection"], "막달라 마리아가 빈 무덤을 발견하고 부활하신 예수님을 만났습니다."),
+]:
+    event = next(item for item in items if item["id"] == item_ids[0])
+    add_mapping(
+        43, chapter, chapter, "jesus_life", item_ids,
+        event["displayPeriodKo"], summary or event["summaryKo"],
+        precision=event["datePrecision"], start=event["startYear"], end=event["endYear"],
+    )
+
+for chapter, item_ids, summary in [
+    (2, ["event-pentecost"], "오순절에 성령이 임하고 베드로의 설교로 예루살렘 교회가 시작됩니다."),
+    (7, ["event-stephen-martyrdom"], "스데반이 공회 앞에서 증언하고 순교합니다."),
+    (8, ["event-stephen-martyrdom"], "스데반의 죽음 뒤 박해로 흩어진 성도들이 복음을 전하고 빌립이 사마리아와 에티오피아 내시에게 전도합니다."),
+    (9, ["event-paul-conversion"], "사울이 다메섹 길에서 예수님을 만나 회심하고, 베드로는 룻다와 욥바에서 사역합니다."),
+    (10, ["event-cornelius"], "베드로가 고넬료의 집에서 복음을 전하고 이방인에게도 성령이 임합니다."),
+    (11, ["event-antioch-church"], "베드로가 이방인에게 복음을 전한 일을 설명하고, 안디옥에 교회가 세워집니다."),
+    (13, ["item-first-journey"], "바나바와 바울이 파송되어 구브로와 비시디아 안디옥에서 복음을 전합니다."),
+    (14, ["item-first-journey"], "바울과 바나바가 이고니온과 루스드라와 더베에서 전도하고 안디옥으로 돌아옵니다."),
+    (15, ["item-council"], "예루살렘 공의회가 이방인 신자의 할례 문제를 논의하고 결의합니다."),
+    (16, ["item-second-journey"], "바울이 디모데와 실라와 함께 마게도냐로 건너가 빌립보에서 복음을 전합니다."),
+    (17, ["item-second-journey"], "바울이 데살로니가와 베뢰아와 아덴에서 복음을 전합니다."),
+    (18, ["item-second-journey"], "바울이 고린도에서 사역한 뒤 안디옥으로 돌아가고 다시 전도 여행을 시작합니다."),
+    (19, ["item-third-journey"], "바울이 에베소에서 복음을 전하고 두란노 서원에서 가르칩니다."),
+    (20, ["item-third-journey"], "바울이 마게도냐와 헬라를 거쳐 밀레도에서 에베소 장로들에게 권면합니다."),
+    (21, ["event-paul-arrest"], "바울이 예루살렘에 도착한 뒤 성전에서 체포됩니다."),
+    (27, ["item-rome-journey"], "바울이 로마로 향하는 항해 중 폭풍과 난파를 겪습니다."),
+    (28, ["item-rome-journey", "item-rome-custody"], "바울이 멜리데를 거쳐 로마에 도착하고 가택 연금 중에도 복음을 전합니다."),
+]:
+    events = [next(item for item in items if item["id"] == item_id) for item_id in item_ids]
+    start = min(event["startYear"] for event in events)
+    end = max(event["endYear"] for event in events)
+    precision = events[0]["datePrecision"] if len(events) == 1 else "range"
+    add_mapping(
+        44, chapter, chapter, "early_church", item_ids,
+        format_year_span(start, end, precision), summary,
+        precision=precision, start=start, end=end,
     )
 
 for book_num, start_y, end_y, rel_ids, _sec_note in EPISTLE_SPECS:
