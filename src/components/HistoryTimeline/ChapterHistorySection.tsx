@@ -288,18 +288,12 @@ export function ChapterHistorySection({
             </div>
           ) : null}
 
-          {/* 4. 현재 시점의 연대표 크게 열기 */}
+          </> : null}
           <div className="chapter-history-action-row">
-            <button
-              type="button"
-              className="timeline-open-modal-btn"
-              onClick={onOpenTimelineModal}
-            >
+            <button type="button" className="timeline-open-modal-btn" onClick={onOpenTimelineModal}>
               <span>⤢ 이 시점 연대표 크게 열기</span>
             </button>
-
           </div>
-          </> : null}
           </> : children}
         </div>
       ) : null}

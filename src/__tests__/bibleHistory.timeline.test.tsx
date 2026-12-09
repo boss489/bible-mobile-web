@@ -122,17 +122,20 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     );
   });
 
-  it('장별 요약이 있으면 역사 위치 아래에 요약만 표시한다', () => {
+  it('장별 요약이 있어도 연대표 이동 버튼을 표시한다', async () => {
     const context = findChapterHistoryContext(REAL_HISTORY_DATASET, 1, 38)!;
+    const onOpenTimelineModal = vi.fn();
+    const user = userEvent.setup();
     render(<ChapterHistorySection dataset={REAL_HISTORY_DATASET} context={context} translation="kr"
-      chapterKey="1_38" isOpen onOpenChange={vi.fn()} onOpenTimelineModal={vi.fn()}>
+      chapterKey="1_38" isOpen onOpenChange={vi.fn()} onOpenTimelineModal={onOpenTimelineModal}>
       <p>장별 요약 내용</p>
     </ChapterHistorySection>);
     const position = screen.getByText('요약 위치 표시');
     const summary = screen.getByText('장별 요약 내용');
     expect(position.compareDocumentPosition(summary) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.queryByText(context.contextSummaryKo)).not.toBeInTheDocument();
-    expect(screen.queryByText('이 시점 연대표 크게 열기')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /이 시점 연대표 크게 열기/ }));
+    expect(onOpenTimelineModal).toHaveBeenCalledOnce();
   });
 
   it('현재 교회력 절기를 날짜 경계와 해마다 이동하는 부활절에 맞춰 계산한다', () => {
