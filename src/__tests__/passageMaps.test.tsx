@@ -41,10 +41,12 @@ describe('본문별 원본 지도', () => {
     }
   });
 
-  it('연결한 이미지는 실제 JPEG이며 여러 권에서 원본을 재사용한다', () => {
+  it('연결한 이미지가 올바른 형식이며 여러 권에서 원본을 재사용한다', () => {
     for (const map of Object.values(PASSAGE_MAPS)) {
       const bytes = fs.readFileSync(path.resolve(__dirname, '../../public', map.imageUrl));
-      expect([...bytes.subarray(0, 3)]).toEqual([0xff, 0xd8, 0xff]);
+      expect([...bytes.subarray(0, map.imageUrl.endsWith('.png') ? 8 : 3)]).toEqual(
+        map.imageUrl.endsWith('.png') ? [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a] : [0xff, 0xd8, 0xff],
+      );
     }
     expect(getPassageMap(2, 14)).toBe(getPassageMap(4, 10));
     expect(getPassageMap(40, 1)).toBe(getPassageMap(43, 1));
@@ -82,6 +84,23 @@ describe('본문별 원본 지도', () => {
     rerender(<CommentarySheet {...props} isOpen={false} />);
     rerender(<CommentarySheet {...props} />);
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
+  });
+
+  it('사도행전 개관에서 여행별 지도를 열고 겹치는 장을 각각 제공한다', async () => {
+    const user = userEvent.setup();
+    render(<CommentarySheet isOpen book={44} chapter={18} translation="kr"
+      chapterCommentary={null} bookOverview={overviews['44']}
+      onReadFullRelatedChapter={vi.fn()} onClose={vi.fn()} />);
+    for (const [range, map] of [
+      ['13~14', PASSAGE_MAPS.paulFirst],
+      ['15~18', PASSAGE_MAPS.paulSecond],
+      ['18~21', PASSAGE_MAPS.paulThird],
+    ] as const) {
+      await user.click(screen.getByRole('button', { name: `${range}장 지도 보기 · ${map.title}` }));
+      expect(screen.getByRole('img', { name: map.title })).toHaveAttribute('src', map.imageUrl);
+      expect(screen.queryByText(/American Bible Society/)).not.toBeInTheDocument();
+    }
+    expect(screen.getByRole('button', { name: '13~28장 지도 보기 · 바울 선교 여행' })).toBeInTheDocument();
   });
 
   it('여러 지도가 있는 권은 지도별 버튼을 제공하고 선택한 지도를 표시한다', async () => {

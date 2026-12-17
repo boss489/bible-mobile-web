@@ -25,10 +25,10 @@ export function PassageMap({ map }: { map: PassageMapSource }) {
         <img className={`bible-map-svg${expanded ? ' bible-map-svg-expanded' : ''}`}
           src={map.imageUrl} alt={map.title} onError={() => setFailed(true)} />
       </div>
-      <figcaption className="bible-map-caption">
+      {map.sourceUrl ? <figcaption className="bible-map-caption">
         <a href={map.sourceUrl} target="_blank" rel="noopener noreferrer">American Bible Society, 1888 · GodWeb</a>
         {' · Public Domain'}
-      </figcaption>
+      </figcaption> : null}
     </figure>
   );
 }

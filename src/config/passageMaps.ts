@@ -3,7 +3,7 @@ import { getBookMeta } from './books';
 export interface PassageMapSource {
   title: string;
   imageUrl: string;
-  sourceUrl: string;
+  sourceUrl?: string;
 }
 
 const atlas = 'https://www.godweb.org/maps/';
@@ -18,6 +18,9 @@ export const PASSAGE_MAPS = {
   empires: { title: '앗수르·바벨론·페르시아', imageUrl: `${asset}patriarchs-empires.jpg`, sourceUrl: `${atlas}114.htm` },
   gospels: { title: '예수 시대 팔레스타인', imageUrl: `${asset}palestine-jesus.jpg`, sourceUrl: `${atlas}115.htm` },
   paul: { title: '바울 선교 여행', imageUrl: `${asset}paul-journeys.jpg`, sourceUrl: `${atlas}117.htm` },
+  paulFirst: { title: '바울의 1차 전도여행', imageUrl: `${asset}journey-1-illustrated.png` },
+  paulSecond: { title: '바울의 2차 전도여행', imageUrl: `${asset}journey-2-illustrated.png` },
+  paulThird: { title: '바울의 3차 전도여행', imageUrl: `${asset}journey-3-illustrated.png` },
 } satisfies Record<string, PassageMapSource>;
 
 export function getPassageMap(book: number, chapter: number): PassageMapSource | null {
@@ -36,6 +39,12 @@ export function getPassageMap(book: number, chapter: number): PassageMapSource |
 }
 
 export function getBookMaps(book: number) {
+  if (book === 44) return [
+    { map: PASSAGE_MAPS.paulFirst, chapterStart: 13, chapterEnd: 14 },
+    { map: PASSAGE_MAPS.paulSecond, chapterStart: 15, chapterEnd: 18 },
+    { map: PASSAGE_MAPS.paulThird, chapterStart: 18, chapterEnd: 21 },
+    { map: PASSAGE_MAPS.paul, chapterStart: 13, chapterEnd: 28 },
+  ];
   const maps: { map: PassageMapSource; chapterStart: number; chapterEnd: number }[] = [];
   for (let chapter = 1; chapter <= getBookMeta(book).chapters; chapter++) {
     const map = getPassageMap(book, chapter);

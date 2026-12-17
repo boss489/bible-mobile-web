@@ -249,13 +249,13 @@ export function CommentarySheet({
                             type="button"
                             className="inline-preview-btn"
                             aria-expanded={openMapUrl === map.imageUrl}
-                            aria-controls={`book-map-${book}-${chapterStart}`}
+                            aria-controls={`book-map-${book}-${chapterStart}-${chapterEnd}`}
                             onClick={() => setOpenMapUrl(openMapUrl === map.imageUrl ? null : map.imageUrl)}
                           >
                             {chapterStart === chapterEnd ? chapterStart : `${chapterStart}~${chapterEnd}`}장 지도 보기 · {map.title}
                           </button>
                           {openMapUrl === map.imageUrl ? (
-                            <div id={`book-map-${book}-${chapterStart}`}>
+                            <div id={`book-map-${book}-${chapterStart}-${chapterEnd}`}>
                               <PassageMap map={map} />
                             </div>
                           ) : null}
