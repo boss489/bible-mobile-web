@@ -77,6 +77,131 @@ const EMPTY_COMMENTARY_INDEX: CommentaryIndex = {
 };
 
 describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 요구사항 검증', () => {
+  it('세로 읽기의 관련 서신 버튼은 서신 카드로 스크롤하고 초점과 선택을 옮긴다', async () => {
+    render(<HistoryTimeline dataset={REAL_HISTORY_DATASET} translation="kr" onSelectPassage={vi.fn()}
+      initialViewState={{ scrollLeft: 0, scrollTop: 0, zoomIndex: 3, categoryFilter: 'ALL', activeEraId: 'early_church', selection: null, displayMode: 'vertical', activeChronicle: { kind: 'era', id: 'early_church' } }} />);
+    const viewport = screen.getByRole('region', { name: '모바일 세로 읽기 연대기' });
+    const group = within(viewport).getByRole('group', { name: '바울 3차 전도여행 관련 서신' });
+    expect(within(group).getAllByRole('button')).toHaveLength(3);
+    expect(within(viewport).getByRole('group', { name: '바울의 로마 연금 관련 서신' })).toBeInTheDocument();
+    expect(within(viewport).queryByRole('group', { name: '바울의 가이사랴 구금 관련 서신' })).not.toBeInTheDocument();
+    const target = viewport.querySelector<HTMLElement>('[data-item-id="epistle-45"]')!;
+    vi.spyOn(viewport, 'getBoundingClientRect').mockReturnValue({ top: 100 } as DOMRect);
+    vi.spyOn(target, 'getBoundingClientRect').mockReturnValue({ top: 650 } as DOMRect);
+    viewport.scrollTop = 200;
+    await userEvent.click(within(group).getByRole('button', { name: '로마서 카드로 이동' }));
+    expect(viewport.scrollTop).toBe(750);
+    expect(target).toHaveClass('vertical-event-card-selected');
+    expect(target.querySelector('.vertical-card-title-btn')).toHaveFocus();
+    expect(screen.queryByRole('button', { name: '상세 시트 닫기' })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: '12시대 전체 연속' }));
+    const allGroup = within(viewport).getByRole('group', { name: '바울 3차 전도여행 관련 서신' });
+    await userEvent.click(within(allGroup).getByRole('button', { name: '고린도전서 카드로 이동' }));
+    expect(viewport.querySelector('[data-item-id="epistle-46"]')).toHaveClass('vertical-event-card-selected');
+  });
+
+  it('초대교회 AD 70–85년을 압축하되 요한 서신의 기록 연대와 순서를 유지한다', () => {
+    const era = REAL_HISTORY_DATASET.eras.find((entry) => entry.id === 'early_church')!;
+    for (const preset of TIMELINE_ZOOM_PRESETS) {
+      const layout = buildDedicatedEraChartLayout(era, REAL_HISTORY_DATASET.items, preset.index, 'ALL');
+      const x = layout.yearOrOrderToX;
+      expect(x(85) - x(70)).toBeCloseTo((x(65) - x(50)) * 0.1);
+      const letters = layout.tracks.find((track) => track.key === 'ec_general_nt')!.items
+        .filter((entry) => ['epistle-62', 'epistle-63', 'epistle-64'].includes(entry.item.id));
+      expect(letters).toHaveLength(3);
+      for (const letter of letters) {
+        expect(letter.item.startYear).toBe(85);
+        expect(letter.item.endYear).toBe(95);
+        expect(letter.barX).toBeCloseTo(x(85));
+      }
+      expect(new Set(letters.map((letter) => letter.subLane)).size).toBe(3);
+      expect(layout.scaleBreaks).toEqual([expect.objectContaining({ labelKo: 'AD 70–85년 축척 압축' })]);
+    }
+  });
+
+  it('교회 주요 사건 네 개를 본문에 연결하고 같은 해의 사건 순서와 파송 위치를 유지한다', () => {
+    const additions = ['event-seven-chosen', 'event-samaria-gospel', 'event-herod-persecution', 'event-antioch-commission'];
+    for (const [index, chapter] of [6, 8, 12, 13].entries()) {
+      expect(findChapterHistoryContext(REAL_HISTORY_DATASET, 44, chapter)?.primaryItemIds).toContain(additions[index]);
+    }
+    const era = REAL_HISTORY_DATASET.eras.find((entry) => entry.id === 'early_church')!;
+    for (const scope of ['all', 'acts'] as const) {
+      for (const preset of TIMELINE_ZOOM_PRESETS) {
+        const layout = buildDedicatedEraChartLayout(era, [...REAL_HISTORY_DATASET.items].reverse(), preset.index, 'ALL', scope);
+        const events = layout.tracks.find((track) => track.key === 'ec_events')!.items;
+        expect(events.map((entry) => entry.item.id)).toEqual(expect.arrayContaining(additions));
+        const order = ['event-seven-chosen', 'event-stephen-martyrdom', 'event-samaria-gospel'].map((id) => events.find((entry) => entry.item.id === id)!.barX);
+        expect(order[0]).toBeLessThan(order[1]);
+        expect(order[1]).toBeLessThan(order[2]);
+        const firstJourney = layout.tracks.find((track) => track.key === 'ec_journeys')!.items.find((entry) => entry.item.id === 'item-first-journey')!;
+        expect(events.find((entry) => entry.item.id === 'event-antioch-commission')!.barX).toBeCloseTo(firstJourney.barX);
+      }
+    }
+    expect(REAL_HISTORY_DATASET.items.find((item) => item.id === 'event-herod-persecution')!.relatedItemIds).not.toContain('item-james');
+  });
+
+  it('사도행전 범위에서 구금과 로마행을 연결하고 이후 서신은 전체 범위에 보존한다', () => {
+    const era = REAL_HISTORY_DATASET.eras.find((entry) => entry.id === 'early_church')!;
+    for (const preset of TIMELINE_ZOOM_PRESETS) {
+      const layout = buildDedicatedEraChartLayout(era, REAL_HISTORY_DATASET.items, preset.index, 'ALL', 'acts');
+      const journeys = layout.tracks.find((track) => track.key === 'ec_journeys')!;
+      const custody = journeys.items.find((entry) => entry.item.id === 'item-caesarea-custody')!;
+      const rome = journeys.items.find((entry) => entry.item.id === 'item-rome-journey')!;
+      expect(custody.barX).toBeCloseTo(layout.yearOrOrderToX(57));
+      expect(custody.barX + custody.barWidth).toBeCloseTo(rome.barX);
+      expect(layout.ticks.every((tick) => tick.year <= 62)).toBe(true);
+      const entries = layout.tracks.flatMap((track) => track.items);
+      expect(entries.some((entry) => entry.item.id === 'epistle-66')).toBe(false);
+      expect(entries.find((entry) => entry.item.id === 'item-luke')?.clippedRight).toBe(true);
+      expect(layout.tracks.find((track) => track.key === 'ec_events')?.items.some((entry) => entry.item.id === 'event-pentecost')).toBe(true);
+      for (const track of layout.tracks) {
+        for (const entry of track.items) {
+          const next = track.items.find((candidate) => candidate.subLane === entry.subLane && candidate.barX > entry.barX);
+          if (next) expect(entry.footprintEndX).toBeLessThanOrEqual(next.barX);
+        }
+      }
+    }
+    const full = buildDedicatedEraChartLayout(era, REAL_HISTORY_DATASET.items, 3, 'ALL');
+    expect(full.tracks.flatMap((track) => track.items).some((entry) => entry.item.id === 'epistle-66')).toBe(true);
+  });
+
+  it('여행 선택 시 관련 서신을 강조하고 사도행전 범위를 복원한다', async () => {
+    const onViewStateChange = vi.fn();
+    const props = { dataset: REAL_HISTORY_DATASET, translation: 'kr' as const, onSelectPassage: vi.fn(), onViewStateChange };
+    const view = render(<HistoryTimeline {...props} initialViewState={{ scrollLeft: 0, scrollTop: 0, zoomIndex: 3, categoryFilter: 'ALL', activeEraId: 'early_church', selection: null, activeChronicle: { kind: 'era', id: 'early_church' } }} />);
+    await userEvent.click(screen.getByRole('button', { name: '사도행전 · AD 30–62년경' }));
+    const chart = screen.getByRole('region', { name: '초대교회 전용 역사 시간축' });
+    expect(within(chart).queryByText('사도')).not.toBeInTheDocument();
+    expect(within(chart).queryByText('예루살렘 교회')).not.toBeInTheDocument();
+    expect(chart.querySelectorAll('.timeline-epistle-connection')).toHaveLength(10);
+    await userEvent.click(chart.querySelector('[data-item-id="item-third-journey"]')!);
+    for (const id of ['epistle-45', 'epistle-46', 'epistle-47']) {
+      expect(chart.querySelector(`[data-item-id="${id}"]`)).toHaveClass('timeline-item-hit-related');
+      expect(chart.querySelector(`[data-journey-id="item-third-journey"][data-epistle-id="${id}"]`)).toHaveClass('timeline-epistle-connection-active');
+      expect(chart.querySelector(`[data-item-id="${id}"]`)).toHaveAccessibleName(/관련 여정: 바울 3차 전도여행/);
+    }
+    await userEvent.click(screen.getByRole('button', { name: '상세 시트 닫기' }));
+    const state = onViewStateChange.mock.calls.at(-1)![0];
+    expect(state.earlyChurchScope).toBe('acts');
+    view.unmount();
+    render(<HistoryTimeline {...props} initialViewState={state} />);
+    expect(screen.getByRole('button', { name: '사도행전 · AD 30–62년경' })).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.click(screen.getByRole('button', { name: '초대교회 전체' }));
+    expect(screen.getByRole('region', { name: '초대교회 전용 역사 시간축' }).querySelector('[data-item-id="epistle-66"]')).not.toBeNull();
+  });
+
+  it('사도행전 이후 본문 시점을 범위 끝으로 잘못 표시하지 않고 위치 복귀 시 전체를 연다', async () => {
+    render(<HistoryTimeline dataset={REAL_HISTORY_DATASET} translation="kr" onSelectPassage={vi.fn()}
+      anchorMapping={{ id: 'late-anchor', book: 66, chapterStart: 1, chapterEnd: 1, eraId: 'early_church', periodKind: 'composition_time', datePrecision: 'estimated', displayPeriodKo: 'AD 95년경', focusStartYear: 95, focusEndYear: 95, contextSummaryKo: '', primaryItemIds: ['epistle-66'], sourceIds: [] }}
+      initialViewState={{ scrollLeft: 0, scrollTop: 0, zoomIndex: 3, categoryFilter: 'ALL', activeEraId: 'early_church', selection: null, earlyChurchScope: 'acts', activeChronicle: { kind: 'era', id: 'early_church' } }} />);
+    const chart = screen.getByRole('region', { name: '초대교회 전용 역사 시간축' });
+    expect(chart.querySelector('rect[fill="rgba(217, 119, 6, 0.13)"]')).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: '현재 본문 시점 켜짐' }));
+    await userEvent.click(screen.getByRole('button', { name: '현재 본문 시점 꺼짐' }));
+    expect(screen.getByRole('button', { name: '초대교회 전체' })).toHaveAttribute('aria-pressed', 'true');
+    expect(chart.querySelector('[data-item-id="epistle-66"]')).not.toBeNull();
+  });
+
   beforeEach(() => {
     window.localStorage.clear();
     clearDataCaches();
@@ -251,7 +376,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     expect(within(chart).getByText('로마 지방 통치자')).toBeInTheDocument();
     expect(within(chart).queryByText('로마 총독')).not.toBeInTheDocument();
     expect(chart.querySelector('.timeline-track-count')).not.toBeInTheDocument();
-    for (const label of ['사도', '예루살렘 교회', '선교 동역자', '로마 황제', '로마 지방 통치자', '헤롯 가문']) {
+    for (const label of ['선교 동역자', '로마 황제', '로마 지방 통치자', '헤롯 가문']) {
       const cell = within(chart).getByText(label).closest('.timeline-track-label-cell')!;
       expect(cell.textContent).toBe(label);
     }
@@ -449,7 +574,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     for (const [chapter, eventIds] of [
       [9, ['event-paul-conversion']],
       [11, ['event-antioch-church']],
-      [13, ['item-first-journey']],
+      [13, ['event-antioch-commission', 'item-first-journey']],
       [21, ['event-paul-arrest']],
       [28, ['item-rome-journey', 'item-rome-custody']],
     ] as const) {
@@ -816,7 +941,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
         !(era.id === 'united_kingdom' && it.category === 'polity') &&
         !(era.id === 'judah_alone' && it.id === 'item-judah') &&
         !(era.id === 'divided_kingdom' && ['item-north-israel', 'item-judah'].includes(it.id)) &&
-        !(era.id === 'early_church' && hiddenEarlyChurchPeople.has(it.id)),
+        !(era.id === 'early_church' && (hiddenEarlyChurchPeople.has(it.id) || ['item-peter', 'item-john-apostle', 'item-paul', 'item-stephen', 'item-james'].includes(it.id))),
       );
 
       for (const preset of TIMELINE_ZOOM_PRESETS) {
@@ -894,22 +1019,16 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     const earlyChurchEra = REAL_HISTORY_DATASET.eras.find((e) => e.id === 'early_church')!;
     const earlyChurchLayout = buildDedicatedEraChartLayout(earlyChurchEra, REAL_HISTORY_DATASET.items, 2, 'ALL');
     expect(earlyChurchLayout.tracks.map((t) => t.labelKo)).toEqual([
-      '선교여행 · 교회 사건',
+      '교회 주요 사건',
+      '바울의 여정',
       '바울 서신 작성',
       '일반서신 · 계시록',
-      '사도',
-      '예루살렘 교회',
       '선교 동역자',
       '로마 황제',
       '로마 지방 통치자',
       '헤롯 가문',
     ]);
-    expect(earlyChurchLayout.tracks.find((track) => track.key === 'ec_apostles')?.items.map((entry) => entry.item.id)).toEqual(
-      expect.arrayContaining(['item-peter', 'item-john-apostle', 'item-paul']),
-    );
-    expect(earlyChurchLayout.tracks.find((track) => track.key === 'ec_jerusalem')?.items.map((entry) => entry.item.id)).toEqual(
-      expect.arrayContaining(['item-stephen', 'item-james']),
-    );
+    expect(earlyChurchLayout.tracks.some((track) => ['ec_apostles', 'ec_jerusalem'].includes(track.key))).toBe(false);
     expect(earlyChurchLayout.tracks.find((track) => track.key === 'ec_coworkers')?.items.map((entry) => entry.item.id)).toEqual(
       expect.arrayContaining(['item-barnabas', 'item-timothy', 'item-luke']),
     );

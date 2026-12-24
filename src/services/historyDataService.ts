@@ -566,7 +566,8 @@ export const ERA_CUSTOM_TRACKS: Readonly<Record<HistoryEraId, readonly EraCustom
     { key: 'jl_judea', labelKo: '유대 통치자', subLabelKo: '', color: '#8f6b3e' },
   ],
   early_church: [
-    { key: 'ec_journeys', labelKo: '선교여행 · 교회 사건', subLabelKo: '공의회·1~3차 여행', color: '#9a4d24' },
+    { key: 'ec_events', labelKo: '교회 주요 사건', subLabelKo: '오순절·회심·예루살렘 회의', color: '#9a4d24' },
+    { key: 'ec_journeys', labelKo: '바울의 여정', subLabelKo: '전도여행·구금·로마행', color: '#2c6252' },
     { key: 'ec_pauline', labelKo: '바울 서신 작성', subLabelKo: '로마서~목회서신', color: '#7b5e3b' },
     { key: 'ec_general_nt', labelKo: '일반서신 · 계시록', subLabelKo: '히브리서~요한계시록', color: '#6b5876' },
     { key: 'ec_apostles', labelKo: '사도', subLabelKo: '', color: '#2c6252' },
@@ -710,7 +711,7 @@ export function resolveEraCustomTrackDef(
         if (bookNum >= 45 && bookNum <= 57) return byKey('ec_pauline');
         return byKey('ec_general_nt');
       }
-      if (item.category === 'event') return byKey('ec_journeys');
+      if (item.category === 'event') return byKey(item.periodScale === 'actual_duration' ? 'ec_journeys' : 'ec_events');
       return byKey(EARLY_CHURCH_PERSON_TRACKS[item.id] ?? 'ec_jerusalem');
     }
   }
@@ -790,10 +791,10 @@ const ERA_NUMERIC_SPECS: Partial<Record<HistoryEraId, EraNumericAxisSpec>> = {
   early_church: {
     domainStartYear: 29,
     domainEndYear: 98,
-    baseCanvasPx: 1180,
+    baseCanvasPx: 1066,
     tickYears: [30, 35, 40, 45, 50, 55, 60, 65, 70, 85, 95],
     compressedStretches: [
-      { startYear: 71, endYear: 83, factor: 0.38, labelKo: 'AD 70 이후 축척 압축' },
+      { startYear: 70, endYear: 85, factor: 0.1, labelKo: 'AD 70–85년 축척 압축' },
     ],
   },
 };
@@ -987,7 +988,10 @@ const ERA_EVENT_ORDER_GROUPS: Partial<Record<HistoryEraId, readonly (readonly st
     ['event-nehemiah-return', 'event-wall-complete', 'event-torah-reading', 'event-return-covenant'],
   ],
   jesus_life: [JESUS_EVENT_ORDER],
-  early_church: [['item-council', 'item-second-journey']],
+  early_church: [
+    ['event-seven-chosen', 'event-stephen-martyrdom', 'event-samaria-gospel'],
+    ['item-council', 'item-second-journey'],
+  ],
 };
 
 function findEventOrder(eraId: HistoryEraId, itemId: string): readonly string[] | undefined {
@@ -999,7 +1003,9 @@ export function buildDedicatedEraChartLayout(
   allItems: readonly TimelineItem[],
   zoomIndex: number,
   categoryFilter: TimelineCategoryFilter,
+  earlyChurchScope: 'all' | 'acts' = 'all',
 ): DedicatedEraChartLayout {
+  const actsOnly = era.id === 'early_church' && earlyChurchScope === 'acts';
   const zFactor = ERA_ZOOM_FACTORS[Math.max(0, Math.min(ERA_ZOOM_FACTORS.length - 1, zoomIndex))] ?? 1.0;
   const leftPad = 24;
   const rightPad = 150;
@@ -1008,6 +1014,8 @@ export function buildDedicatedEraChartLayout(
     (it) =>
       it.eraIds.includes(era.id) &&
       isVisibleEraItem(era.id, it) &&
+      !(era.id === 'early_church' && ['ec_apostles', 'ec_jerusalem'].includes(resolveEraCustomTrackDef(era.id, it).key)) &&
+      (!actsOnly || (it.startYear ?? 30) <= 62) &&
       (categoryFilter === 'ALL' || it.category === categoryFilter),
   );
 
@@ -1018,7 +1026,9 @@ export function buildDedicatedEraChartLayout(
   let mapSpan: DedicatedEraChartLayout['spanToGeometry'];
   let mapPoint: DedicatedEraChartLayout['yearOrOrderToX'];
 
-  const numericSpec = ERA_NUMERIC_SPECS[era.id];
+  const numericSpec = actsOnly
+    ? { ...ERA_NUMERIC_SPECS.early_church!, baseCanvasPx: 1180, domainEndYear: 62, tickYears: [30, 35, 40, 45, 50, 55, 60, 62], compressedStretches: [] }
+    : ERA_NUMERIC_SPECS[era.id];
 
   if (era.id === 'patriarchs') {
     innerWidth = Math.round(600 * zFactor);
@@ -1223,7 +1233,8 @@ export function buildDedicatedEraChartLayout(
       const narrative = era.id === 'conquest_judges' ? JUDGES_NARRATIVE[item.id] : undefined;
       const label = genealogy && item.category === 'person'
         ? `${item.nameKo} (${genealogy.end - genealogy.start}세)`
-        : item.shortLabelKo ?? item.nameKo;
+        : item.shortLabelKo ?? (era.id === 'early_church' && item.recordType === 'epistle_background'
+          ? item.nameKo.replace(/ 작성$/, '') : item.nameKo);
       const displayLabel = ['dk_israel', 'dk_judah', 'ja_judah'].includes(def.key)
         ? label.replace(/^(?:남유다|유다|북이스라엘)\s+|\s*\((?:남유다|북이스라엘)(?: 왕)?\)$/g, '')
         : label;
@@ -1331,7 +1342,7 @@ export function buildDedicatedEraChartLayout(
   });
 
   return {
-    era,
+    era: actsOnly ? { ...era, displayPeriodKo: 'AD 30–62년경' } : era,
     canvasWidth,
     ticks,
     scaleBreaks,

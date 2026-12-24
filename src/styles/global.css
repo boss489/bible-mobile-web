@@ -3179,6 +3179,27 @@ input {
   pointer-events: none;
 }
 
+.timeline-epistle-connections {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.timeline-epistle-connection {
+  fill: none;
+  stroke: #2c6252;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  opacity: 0.4;
+}
+
+.timeline-epistle-connection-active {
+  stroke-width: 2.5;
+  opacity: 1;
+}
+
 .timeline-item-hit {
   position: absolute;
   height: 30px;
@@ -3261,6 +3282,19 @@ input {
 
 .timeline-item-hit-related .timeline-bar-shape {
   box-shadow: 0 0 0 1.5px var(--accent-primary);
+}
+
+.timeline-item-hit-related .timeline-bar-label-outside {
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.timeline-acts-scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 12px;
 }
 
 .timeline-event-diamond {
@@ -4388,6 +4422,10 @@ input {
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 2px;
+}
+
+.vertical-related-epistles .vertical-passage-chip {
+  min-height: 44px;
 }
 
 .vertical-passage-chip {

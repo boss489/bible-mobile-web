@@ -83,7 +83,16 @@ export function DedicatedEraChartView({
   const isPatriarchChart = mode === 'era' && eraLayout?.era.id === 'patriarchs';
   const isJudgesChart = mode === 'era' && eraLayout?.era.id === 'conquest_judges';
   const isExodusChart = mode === 'era' && eraLayout?.era.id === 'exodus';
-  const rulerHeight = isJesusChart || isExodusChart ? 76 : 54;
+  const rulerHeight = isJesusChart || isExodusChart || (eraLayout?.era.id === 'early_church' && hasScaleBreaks) ? 76 : 54;
+  const journeyTrack = eraLayout?.era.id === 'early_church'
+    ? eraLayout.tracks.find((track) => track.key === 'ec_journeys') : undefined;
+  const epistleTrack = eraLayout?.era.id === 'early_church'
+    ? eraLayout.tracks.find((track) => track.key === 'ec_pauline') : undefined;
+  const epistleConnections = journeyTrack?.items.flatMap((journey) =>
+    (epistleTrack?.items ?? [])
+      .filter((epistle) => journey.item.relatedItemIds?.includes(epistle.item.id))
+      .map((epistle) => ({ journey, epistle })),
+  ) ?? [];
   const dayColumns = specialChronicle?.layout === 'day_columns'
     ? specialChronicle.groups.map((group) => ({
         ...group,
@@ -313,6 +322,31 @@ export function DedicatedEraChartView({
                     className="timeline-track-canvas"
                     style={{ width: `${eraLayout.canvasWidth}px`, height: isExodusChart ? undefined : `${laneHeight}px`, minHeight: isExodusChart ? `${laneHeight}px` : undefined }}
                   >
+                    {track.key === 'ec_journeys' && epistleTrack ? (
+                      <svg
+                        className="timeline-epistle-connections"
+                        width={eraLayout.canvasWidth}
+                        height={laneHeight + 1 + epistleTrack.subLaneCount * SUB_LANE_HEIGHT_PX + TRACK_PAD_Y_PX * 2}
+                        aria-hidden="true"
+                      >
+                        {epistleConnections.map(({ journey, epistle }) => {
+                          const endX = epistle.barX;
+                          const startX = Math.max(journey.barX + 2, Math.min(endX, journey.barX + journey.barWidth - 2));
+                          const startY = TRACK_PAD_Y_PX + journey.subLane * SUB_LANE_HEIGHT_PX + 30;
+                          const endY = laneHeight + 1 + TRACK_PAD_Y_PX + epistle.subLane * SUB_LANE_HEIGHT_PX + 7;
+                          const active = selection?.kind === 'item' && (selection.id === journey.item.id || selection.id === epistle.item.id);
+                          return (
+                            <path
+                              key={`${journey.item.id}-${epistle.item.id}`}
+                              data-journey-id={journey.item.id}
+                              data-epistle-id={epistle.item.id}
+                              className={`timeline-epistle-connection${active ? ' timeline-epistle-connection-active' : ''}`}
+                              d={`M ${startX} ${startY} C ${startX} ${startY + 16}, ${endX} ${endY - 16}, ${endX} ${endY}`}
+                            />
+                          );
+                        })}
+                      </svg>
+                    ) : null}
                     <svg
                       className="timeline-track-bg-svg"
                       width={eraLayout.canvasWidth}
@@ -394,6 +428,7 @@ export function DedicatedEraChartView({
                       const isExternal = item.recordType === 'external_history';
                       const clipPrefix = packed.clippedLeft ? '◀ ' : '';
                       const clipSuffix = packed.clippedRight ? ' ▶' : '';
+                      const linkedJourneys = epistleConnections.filter(({ epistle }) => epistle.item.id === item.id).map(({ journey }) => journey.item.nameKo);
 
                       return (
                         <button
@@ -412,7 +447,7 @@ export function DedicatedEraChartView({
                             width: `${packed.visualWidth}px`,
                           }}
                           aria-pressed={isSelected}
-                          aria-label={`${eventOrder ? `${eventOrder}번째 사건, ` : ''}${packed.displayLabel}, ${packed.customTrackLabelKo}, ${PERIOD_KIND_LABELS_KO[item.periodKind]} ${item.displayPeriodKo}`}
+                          aria-label={`${eventOrder ? `${eventOrder}번째 사건, ` : ''}${item.recordType === 'epistle_background' ? item.nameKo : packed.displayLabel}, ${packed.customTrackLabelKo}, ${PERIOD_KIND_LABELS_KO[item.periodKind]} ${item.displayPeriodKo}${linkedJourneys.length ? `, 관련 여정: ${linkedJourneys.join(', ')}` : ''}`}
                           onClick={() => onSelectItem(item)}
                         >
                           <span

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 import pathlib
 import sys
@@ -65,6 +66,24 @@ class ConvertLfaPipelineTest(unittest.TestCase):
         self.assertNotIn("：", gen1[11])
         self.assertIn("vegetation: seed-bearing", gen1[11])
         self.assertEqual(self.en_stats.fullwidth_colons_normalized, 2657)
+
+    def test_verified_korean_text_corrections(self) -> None:
+        exo35 = self.kr_data[(2, 35)]["verses"][6]["text"]
+        peter2 = self.kr_data[(60, 2)]["verses"][6]["text"]
+        peter3 = self.kr_data[(60, 3)]["verses"][6]["text"]
+        self.assertIn("해달의 가죽", exo35)
+        self.assertTrue(peter2.endswith("머릿돌이 되고"))
+        self.assertTrue(peter3.endswith("이는 너희 기도가 막히지 아니하게 하려 함이라"))
+        self.assertNotIn("또는 그 아내를", peter3)
+        matthew19 = self.kr_data[(40, 19)]["verses"][28]["text"]
+        self.assertTrue(matthew19.endswith("또 영생을 상속하리라"))
+        self.assertEqual(sum("대조 출처" in fix for fix in self.kr_stats.applied_fixes), 4)
+
+    def test_text_patch_rejects_unexpected_source_text(self) -> None:
+        patches = copy.deepcopy(self.patches)
+        patches["textFixes"][0]["expectedText"] = "다른 원문"
+        with self.assertRaisesRegex(ValueError, "본문 패치 검증 불일치"):
+            parse_lfa_archive(self.kr_path, "kr", patches=patches)
 
     def test_omitted_verses_marked(self) -> None:
         acts8 = {v["verse"]: v for v in self.kr_data[(44, 8)]["verses"]}

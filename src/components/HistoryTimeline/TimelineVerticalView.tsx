@@ -30,6 +30,7 @@ interface TimelineVerticalViewProps {
   onScrollContainer: () => void;
   onChangeVerticalScope: (next: 'selected' | 'all') => void;
   onSelectItem: (item: TimelineItem) => void;
+  onJumpToItem: (item: TimelineItem) => void;
   onSelectSpecialEvent: (chronicle: SpecialChronicle, ev: SpecialChronicleEvent) => void;
   onSelectPassage: (link: HistoryPassageLink) => void;
 }
@@ -48,6 +49,7 @@ export function TimelineVerticalView({
   onScrollContainer,
   onChangeVerticalScope,
   onSelectItem,
+  onJumpToItem,
   onSelectSpecialEvent,
   onSelectPassage,
 }: TimelineVerticalViewProps) {
@@ -280,6 +282,9 @@ export function TimelineVerticalView({
           ) : (
             <div className="vertical-card-list">
               {entries.map(({ item, customTrackLabelKo, customTrackColor }) => {
+                const relatedEpistles = era.id === 'early_church' && item.category === 'event' && item.periodScale === 'actual_duration'
+                  ? entries.filter(({ item: related }) => related.recordType === 'epistle_background' && item.relatedItemIds?.includes(related.id))
+                  : [];
                 const isSelected = selection?.kind === 'item' && selection.id === item.id;
                 const isPrimary = primaryHighlightIds.has(item.id);
                 const isUncertain =
@@ -288,6 +293,7 @@ export function TimelineVerticalView({
                 return (
                   <div
                     key={item.id}
+                    data-item-id={item.id}
                     className={`vertical-event-card ${
                       isSelected ? 'vertical-event-card-selected' : ''
                     } ${isPrimary ? 'vertical-event-card-primary' : ''} ${
@@ -327,6 +333,32 @@ export function TimelineVerticalView({
                     </div>
 
                     <p className="vertical-card-summary">{item.summaryKo}</p>
+
+                    {relatedEpistles.length > 0 ? (
+                      <div className="vertical-related-epistles" role="group" aria-label={`${item.nameKo} 관련 서신`}>
+                        <strong className="vertical-card-role">관련 서신</strong>
+                        <div className="vertical-card-passages">
+                          {relatedEpistles.map(({ item: epistle }) => (
+                            <button
+                              key={epistle.id}
+                              type="button"
+                              className="vertical-passage-chip"
+                              aria-label={`${epistle.nameKo.replace(/ 작성$/, '')} 카드로 이동`}
+                              onClick={() => {
+                                const viewport = scrollContainerRef.current;
+                                const target = viewport?.querySelector<HTMLElement>(`[data-item-id="${epistle.id}"]`);
+                                if (!viewport || !target) return;
+                                viewport.scrollTop += target.getBoundingClientRect().top - viewport.getBoundingClientRect().top;
+                                target.querySelector<HTMLButtonElement>('.vertical-card-title-btn')?.focus({ preventScroll: true });
+                                onJumpToItem(epistle);
+                              }}
+                            >
+                              {epistle.nameKo.replace(/ 작성$/, '')} ↓
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    ) : null}
 
                     <div className="vertical-card-meta-badges">
                       <span className="vertical-mini-badge">

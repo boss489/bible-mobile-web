@@ -134,6 +134,7 @@ export function HistoryTimeline({
     initialViewState?.verticalScope ?? 'selected',
   );
   const [zoomIndex, setZoomIndex] = useState<number>(defaultZoomIndex);
+  const [earlyChurchScope, setEarlyChurchScope] = useState<'all' | 'acts'>(initialViewState?.earlyChurchScope ?? 'all');
   const categoryFilter: TimelineCategoryFilter = 'ALL';
   const [activeEraId, setActiveEraId] = useState<HistoryEraId | null>(defaultEraId);
   const [selection, setSelection] = useState<TimelineSelection | null>(defaultSelection);
@@ -217,8 +218,9 @@ export function HistoryTimeline({
       dataset.items,
       zoomIndex,
       categoryFilter,
+      earlyChurchScope,
     );
-  }, [activeChronicle, categoryFilter, dataset.items, dedicatedEraObj, displayMode, zoomIndex]);
+  }, [activeChronicle, categoryFilter, dataset.items, dedicatedEraObj, displayMode, zoomIndex, earlyChurchScope]);
 
   const activeSpecialChronicle = useMemo(
     () =>
@@ -269,6 +271,7 @@ export function HistoryTimeline({
       displayMode,
       activeChronicle,
       verticalScope,
+      earlyChurchScope,
     };
   }, [
     zoomIndex,
@@ -279,6 +282,7 @@ export function HistoryTimeline({
     displayMode,
     activeChronicle,
     verticalScope,
+    earlyChurchScope,
   ]);
 
   // 상태 변경 시 부모에 최신 연대표 상태 동기화
@@ -354,7 +358,8 @@ export function HistoryTimeline({
   const anchorGeometry = useMemo(() => getAnchorGeometry(zoom), [getAnchorGeometry, zoom]);
 
   const dedicatedAnchorXRange = useMemo(() => {
-    if (!showAnchor || !anchorMapping || !dedicatedEraLayout || anchorMapping.eraId !== dedicatedEraLayout.era.id) {
+    if (!showAnchor || !anchorMapping || !dedicatedEraLayout || anchorMapping.eraId !== dedicatedEraLayout.era.id ||
+      (anchorMapping.eraId === 'early_church' && earlyChurchScope === 'acts' && (anchorMapping.focusStartYear ?? 0) > 62)) {
       return null;
     }
     const g = dedicatedEraLayout.spanToGeometry(
@@ -368,7 +373,7 @@ export function HistoryTimeline({
       width: Math.max(24, g.width),
       centerX: g.x + g.width / 2,
     };
-  }, [anchorMapping, dedicatedEraLayout, showAnchor]);
+  }, [anchorMapping, dedicatedEraLayout, showAnchor, earlyChurchScope]);
 
   // 초기 마운트·뷰 전환·스크롤 복원 처리
   useLayoutEffect(() => {
@@ -615,6 +620,7 @@ export function HistoryTimeline({
 
   const handleReturnToCurrentPosition = () => {
     if (anchorMapping) {
+      if ((anchorMapping.focusEndYear ?? 0) > 62) setEarlyChurchScope('all');
       const era = erasById.get(anchorMapping.eraId);
       setActiveEraId(anchorMapping.eraId);
       setActiveChronicle({ kind: 'era', id: anchorMapping.eraId });
@@ -742,6 +748,7 @@ export function HistoryTimeline({
   };
 
   const handleSelectItem = (item: TimelineItem, shouldScroll = false) => {
+    if ((item.startYear ?? 0) > 62 && item.eraIds.includes('early_church')) setEarlyChurchScope('all');
     setSelection({ kind: 'item', id: item.id });
     setIsDetailSheetOpen(true);
     const itemEraId = activeChronicle.kind === 'era' && item.eraIds.includes(activeChronicle.id)
@@ -780,16 +787,19 @@ export function HistoryTimeline({
     () => new Set<string>(showAnchor ? anchorMapping?.primaryItemIds ?? [] : []),
     [anchorMapping, showAnchor],
   );
+  const selectedItem = selection?.kind === 'item' ? itemsById.get(selection.id) ?? null : null;
   const relatedHighlightIds = useMemo(
     () =>
-      new Set<string>(showAnchor ? [
-        ...(anchorMapping?.contemporaryItemIds ?? []),
-        ...(anchorMapping?.relatedItemIds ?? []),
-      ] : []),
-    [anchorMapping, showAnchor],
+      new Set<string>([
+        ...(selectedItem?.eraIds.includes('early_church') ? selectedItem.relatedItemIds ?? [] : []),
+        ...(showAnchor ? [
+          ...(anchorMapping?.contemporaryItemIds ?? []),
+          ...(anchorMapping?.relatedItemIds ?? []),
+        ] : []),
+      ]),
+    [anchorMapping, showAnchor, selectedItem],
   );
 
-  const selectedItem = selection?.kind === 'item' ? itemsById.get(selection.id) ?? null : null;
   const selectedSpecialPair = useMemo(() => {
     if (selection?.kind !== 'special_event') return null;
     const ch = specialsById.get(selection.chronicleId);
@@ -1014,6 +1024,29 @@ export function HistoryTimeline({
         </div>
 
       </div>
+
+      {displayMode === 'era' && activeChronicle.kind === 'era' && activeChronicle.id === 'early_church' ? (
+        <div className="timeline-acts-scope" role="group" aria-label="초대교회 연대표 범위">
+          {(['all', 'acts'] as const).map((scope) => (
+            <button
+              key={scope}
+              type="button"
+              className={`vertical-scope-btn ${earlyChurchScope === scope ? 'vertical-scope-btn-active' : ''}`}
+              aria-pressed={earlyChurchScope === scope}
+              onClick={() => {
+                if (earlyChurchScope === scope) return;
+                pendingScrollLeftRef.current = 0;
+                pendingScrollTopRef.current = 0;
+                setEarlyChurchScope(scope);
+                setSelection({ kind: 'era', id: 'early_church' });
+                setIsDetailSheetOpen(false);
+              }}
+            >
+              {scope === 'all' ? '초대교회 전체' : '사도행전 · AD 30–62년경'}
+            </button>
+          ))}
+        </div>
+      ) : null}
 
       {/* 3. 메인 뷰포트 프레임 */}
       <div className="timeline-viewport-frame">
@@ -1379,6 +1412,10 @@ export function HistoryTimeline({
             onChangeVerticalScope={(next) => {
               setVerticalScope(next);
               if (viewportRef.current) viewportRef.current.scrollTop = 0;
+            }}
+            onJumpToItem={(item) => {
+              setSelection({ kind: 'item', id: item.id });
+              setIsDetailSheetOpen(false);
             }}
             onSelectItem={(it) => handleSelectItem(it, false)}
             onSelectSpecialEvent={handleSelectSpecialEvent}

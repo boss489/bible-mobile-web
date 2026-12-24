@@ -1,5 +1,5 @@
 {
-  "description": "kornkrv.lfa 원본 파일 내 절 번호 오기재·줄 병합 보정 및 누락 절 슬롯 정의 (원본 .lfa 파일은 수정하지 않음)",
+  "description": "kornkrv.lfa 원본 파일 내 절 번호·본문 오기재·줄 병합 보정 및 누락 절 슬롯 정의 (원본 .lfa 파일은 수정하지 않음)",
   "verseNumberFixes": [
     {
       "entry": "kornkrv01_29.lfb",
@@ -45,6 +45,40 @@
       "verse": 63,
       "patchedText": null,
       "reason": "원본 kornkrv26_16.lfb가 62절에서 끝나 63절이 수록되어 있지 않음. 운영자가 원문 확보 후 patchedText에 문자열을 입력하면 자동 반영되며, null인 동안에는 부재 안내 및 인접 절(62절) 표시로 처리함"
+    }
+  ],
+  "textFixes": [
+    {
+      "entry": "kornkrv02_35.lfb",
+      "verse": 7,
+      "expectedText": "붉은 물 들인 숫양의 가죽과 달의 가죽과 조각목과",
+      "correctedText": "붉은 물 들인 숫양의 가죽과 해달의 가죽과 조각목과",
+      "reason": "누락 글자 복원: 달의 가죽 → 해달의 가죽",
+      "sourceUrl": "https://bible.bskorea.or.kr/bible/NKRV/EXO.35"
+    },
+    {
+      "entry": "kornkrv60_2.lfb",
+      "verse": 7,
+      "expectedText": "그러므로 믿는 너희에게는 보배이나 믿지 아니하는 자에게는 건축자들이 버린 그 돌이 모퉁이의 머릿돌이 되고시",
+      "correctedText": "그러므로 믿는 너희에게는 보배이나 믿지 아니하는 자에게는 건축자들이 버린 그 돌이 모퉁이의 머릿돌이 되고",
+      "reason": "본문 말미의 불필요한 글자 제거: 되고시 → 되고",
+      "sourceUrl": "https://bible.bskorea.or.kr/bible/NKRV/1PE.2"
+    },
+    {
+      "entry": "kornkrv60_3.lfb",
+      "verse": 7,
+      "expectedText": "남편들아 이와 같이 지식을 따라 너희 아내와 동거하고 그를 더 연약한 그릇이요 또 생명의 은혜를 함께 이어받을 자로 알아 귀히 여기라 이는 너희 기도가 막히지 아니하게 하려 함이라 또는 그 아내를 더 연약한 그릇 같이 여겨 지식을 따라 동거하고",
+      "correctedText": "남편들아 이와 같이 지식을 따라 너희 아내와 동거하고 그를 더 연약한 그릇이요 또 생명의 은혜를 함께 이어받을 자로 알아 귀히 여기라 이는 너희 기도가 막히지 아니하게 하려 함이라",
+      "reason": "본문 뒤에 병합된 대안 번역 문구 제거",
+      "sourceUrl": "https://bible.bskorea.or.kr/bible/NKRV/1PE.3"
+    },
+    {
+      "entry": "kornkrv40_19.lfb",
+      "verse": 29,
+      "expectedText": "또 내 이름을 위하여 집이나 형제나 자매나 부모나 자식이나 전토를 버린 자마다 여러 배를 받고 또 영생을 상속하리라 어떤 사본에는, '부모나' 아래에 '아내나'가 있음",
+      "correctedText": "또 내 이름을 위하여 집이나 형제나 자매나 부모나 자식이나 전토를 버린 자마다 여러 배를 받고 또 영생을 상속하리라",
+      "reason": "기존 수정 유지: 본문 뒤에 병합된 사본 주석 제거",
+      "sourceUrl": "https://bible.bskorea.or.kr/bible/NKRV/MAT.19"
     }
   ]
 }

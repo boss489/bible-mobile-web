@@ -216,4 +216,5 @@ export interface TimelineViewState {
   displayMode?: TimelineDisplayMode;
   activeChronicle?: ActiveChronicleTarget;
   verticalScope?: 'selected' | 'all';
+  earlyChurchScope?: 'all' | 'acts';
 }

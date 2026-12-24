@@ -3,7 +3,7 @@
 .lfa 성경 데이터 아카이브(kornkrv.lfa, engNIV.lfa) 변환 및 원본 1:1 대조 검증기.
 
 - 원본 .lfa 파일은 읽기 전용으로만 접근한다.
-- 패치 규칙(patches/kornkrv-fixes.json)을 적용해 절 번호 오기재·줄 병합을 보정한다.
+- 패치 규칙(patches/kornkrv-fixes.json)을 적용해 절 번호·본문 오기재·줄 병합을 보정한다.
 - 장별 JSON(public/data/bible/{kr|en}/{book}/{chapter}.json)과 manifest.json을 생성한다.
 - 글자 깨짐(U+FFFD), 수록 권·장 수(66권 1,189장), 절 번호 연속성 및 번역본 간 차이를 대조해 리포트를 작성한다.
 """
@@ -70,6 +70,10 @@ def parse_lfa_archive(
     line_splits = {
         (item["entry"], item["lineIndex1Based"]): item
         for item in patches.get("mergedLineSplits", [])
+    }
+    text_fixes = {
+        (item["entry"], item["verse"]): item
+        for item in patches.get("textFixes", [])
     }
     missing_by_entry: dict[str, list[dict]] = {}
     for item in patches.get("missingVerses", []):
@@ -160,6 +164,14 @@ def parse_lfa_archive(
             verse_objs: list[dict] = []
             prev_v = 0
             for v_num, v_text in parsed_verses:
+                text_fix = text_fixes.get((entry, v_num))
+                if text_fix:
+                    if v_text != text_fix["expectedText"]:
+                        raise ValueError(f"본문 패치 검증 불일치: {entry}:{v_num}")
+                    v_text = text_fix["correctedText"]
+                    stats.applied_fixes.append(
+                        f"{BOOKS_BY_NUMBER[book_num]['nameKo']} {chapter_num}:{v_num} {text_fix['reason']} ([대조 출처]({text_fix['sourceUrl']}))"
+                    )
                 if normalize_fullwidth_colon and "：" in v_text:
                     cnt = v_text.count("：")
                     stats.fullwidth_colons_normalized += cnt
