@@ -15,7 +15,7 @@ export { loadBibleHistoryDataset, loadBibleSearchIndex };
 
 const chapterCache = new Map<string, Promise<ChapterData>>();
 let commentaryIndexPromise: Promise<CommentaryIndex> | null = null;
-let readingFactsPromise: Promise<Record<string, ReadingFact>> | null = null;
+let readingFactsPromise: Promise<Record<string, ReadingFact[]>> | null = null;
 const chapterCommentaryCache = new Map<string, Promise<ChapterCommentary | null>>();
 let studyIndexPromise: Promise<StudyIndex> | null = null;
 const bookStudyCache = new Map<number, Promise<BookStudyBundle | null>>();
@@ -38,10 +38,10 @@ export function clearDataCaches(): void {
   clearSearchDataCache();
 }
 
-export function loadReadingFacts(): Promise<Record<string, ReadingFact>> {
+export function loadReadingFacts(): Promise<Record<string, ReadingFact[]>> {
   if (readingFactsPromise) return readingFactsPromise;
   readingFactsPromise = fetch('./data/reading-facts/index.json').then(async (res) =>
-    res.ok ? (await res.json()) as Record<string, ReadingFact> : {},
+    res.ok ? (await res.json()) as Record<string, ReadingFact[]> : {},
   );
   readingFactsPromise.catch(() => { readingFactsPromise = null; });
   return readingFactsPromise;

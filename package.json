@@ -12,6 +12,7 @@
     "data:search": "python3 tools/build_search_index.py --bible-dir public/data/bible",
     "data:survey": "node tools/collect_bskorea_catalog.mjs",
     "data:resources": "python3 tools/build_chapter_resource_audit.py",
+    "data:reading-facts": "python3 tools/validate_reading_facts.py",
     "data:build": "npm run data:convert && npm run data:search && npm run data:commentary && npm run data:study && npm run data:history && npm run data:resources",
     "test:data": "python3 -m unittest discover -s tools -p 'test_*.py' -v",
     "dev": "vite",

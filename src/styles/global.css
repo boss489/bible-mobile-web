@@ -569,9 +569,10 @@ input {
 }
 
 .reading-fact {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
-  gap: 7px;
+  gap: 4px 7px;
   margin: 3px 0 9px 28px;
   padding: 7px 9px;
   border-left: 2px solid var(--accent-primary);
@@ -581,8 +582,9 @@ input {
   line-height: 1.4;
 }
 
-.reading-fact strong { color: var(--accent-primary); white-space: nowrap; }
-.reading-fact a { margin-left: auto; white-space: nowrap; color: inherit; }
+.reading-fact strong { color: var(--accent-primary); }
+.reading-fact > span { grid-column: 1 / -1; }
+.reading-fact a { grid-column: 2; grid-row: 1; white-space: nowrap; color: inherit; }
 
 .verses-list {
   display: flex;

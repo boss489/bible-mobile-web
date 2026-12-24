@@ -179,10 +179,10 @@ beforeEach(() => {
         return {
           ok: true,
           json: async () => ({
-            '1_2': {
+            '1_2': [{
               term: '천지', verse: 1, text: '본문에 등장하는 말의 짧은 설명입니다.',
               sourceUrl: 'https://bible.bskorea.or.kr/resources/study/nkt_glossary',
-            },
+            }],
           }),
         };
       }

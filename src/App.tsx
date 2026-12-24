@@ -135,7 +135,7 @@ export function App() {
   const [studyComparisonVerses, setStudyComparisonVerses] = useState<readonly number[] | undefined>();
 
   const [commentaryIndex, setCommentaryIndex] = useState<CommentaryIndex | null>(null);
-  const [readingFacts, setReadingFacts] = useState<Record<string, ReadingFact>>({});
+  const [readingFacts, setReadingFacts] = useState<Record<string, ReadingFact[]>>({});
   const [chapterCommentary, setChapterCommentary] = useState<ChapterCommentary | null>(null);
   const [studyIndex, setStudyIndex] = useState<StudyIndex | null>(null);
 
@@ -991,7 +991,7 @@ export function App() {
             }
             isChapterExplanationOpen={isChapterExplanationOpen}
             onChapterExplanationOpenChange={setIsChapterExplanationOpen}
-            readingFact={readingFacts[`${book}_${chapter}`]}
+            readingFacts={readingFacts[`${book}_${chapter}`]}
             historyDataset={historyDataset}
             chapterHistoryContext={currentChapterHistoryContext}
             onDismissNotice={() => setVerseNotice(null)}

@@ -9,6 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 from books_meta import BOOKS_META
+from validate_reading_facts import validate_reading_facts
 
 ROOT = Path(__file__).resolve().parent.parent
 OFFICIAL_CODES = "GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV".split()
@@ -23,6 +24,7 @@ def first_match(verses: list[dict], term: str) -> int | None:
 
 
 def main() -> None:
+    live = validate_reading_facts(ROOT / "content/reading-facts", ROOT / "public/data/bible/kr")
     catalog = json.loads((ROOT / "content/bskorea-resource-catalog.json").read_text())
     assert catalog["expected"] == len(catalog["resources"]) + len(catalog["failures"])
     catalog_urls = {item["url"] for item in catalog["resources"]}
@@ -51,8 +53,6 @@ def main() -> None:
         })
     index = {"collectedAt": catalog["collectedAt"], "scope": "공식 사이트맵의 공개 상세 자료", "resources": resources}
     (ROOT / "content/bskorea-resource-index.json").write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    facts = json.loads((ROOT / "content/bskorea-inline-facts.json").read_text())
-    assert all(fact["sourceUrl"] in catalog_urls for fact in facts)
     commentary = json.loads((ROOT / "public/data/commentary/index.json").read_text())
     study = json.loads((ROOT / "public/data/study/index.json").read_text())
     reviewed = set(commentary["chaptersWithCommentary"])
@@ -73,11 +73,7 @@ def main() -> None:
                 verse = first_match(verses, term)
                 if verse is not None:
                     candidates.append({"term": term, "kind": resource["kind"], "verse": verse, "summary": resource["summary"], "sourceUrl": resource["sourceUrl"]})
-            ready = []
-            for fact in facts:
-                verse = first_match(verses, fact["term"])
-                if verse is not None:
-                    ready.append({"term": fact["term"], "verse": verse, "text": fact["text"], "sourceUrl": fact["sourceUrl"]})
+            ready = live[key]
             assert all(any(v["verse"] == item["verse"] for v in verses) for item in candidates + ready)
             chapters.append({
                 "book": book["book"],
@@ -105,20 +101,9 @@ def main() -> None:
     }
     dest = ROOT / "docs/chapter-resource-audit.json"
     dest.write_text(json.dumps(output, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    live = {}
-    seen_terms: dict[int, set[str]] = {}
-    for chapter in chapters:
-        if chapter["existingCommentary"]:
-            continue
-        seen = seen_terms.setdefault(chapter["book"], set())
-        fresh = [fact for fact in chapter["readyFacts"] if fact["term"] not in seen]
-        if fresh:
-            fact = min(fresh, key=lambda item: item["verse"])
-            live[f'{chapter["book"]}_{chapter["chapter"]}'] = fact
-            seen.add(fact["term"])
     live_path = ROOT / "public/data/reading-facts/index.json"
     live_path.parent.mkdir(parents=True, exist_ok=True)
-    live_path.write_text(json.dumps(live, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    live_path.write_text(json.dumps(live, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     lines = [
         "# 66권 장별 자료 조사 현황",
         "",
@@ -128,8 +113,8 @@ def main() -> None:
         "",
         f'- 상세 해설: {len(reviewed)}장',
         f'- 절별 탐구: {sum(bool(c["existingStudyVerses"]) for c in chapters)}장',
-        f'- 짧은 설명의 용어 일치: {sum(bool(c["readyFacts"]) for c in chapters)}장',
-        f'- 실제 읽기 화면의 짧은 설명: {len(live)}장 (같은 책에서 같은 용어 반복 제외)',
+        f'- 절에 연결한 짧은 설명: {sum(bool(c["readyFacts"]) for c in chapters)}장',
+        f'- 실제 읽기 화면의 짧은 설명: {len(live)}장, {sum(map(len, live.values()))}건',
         f'- 추가 문맥 검수 후보: {sum(bool(c["resourceCandidates"]) for c in chapters)}장',
         f'- 절별 후보 연결: {sum(len(c["resourceCandidates"]) for c in chapters)}건',
         f'- 자료 확인 실패: {len(catalog["failures"])}개',

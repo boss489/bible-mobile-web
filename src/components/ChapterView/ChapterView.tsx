@@ -43,7 +43,7 @@ interface ChapterViewProps {
   chapterCommentary?: ChapterCommentary | null;
   isChapterExplanationOpen: boolean;
   onChapterExplanationOpenChange: (open: boolean) => void;
-  readingFact?: ReadingFact;
+  readingFacts?: readonly ReadingFact[];
   historyDataset?: BibleHistoryDataset | null;
   chapterHistoryContext?: ChapterHistoryMapping | null;
   onDismissNotice: () => void;
@@ -71,7 +71,7 @@ export function ChapterView({
   chapterCommentary,
   isChapterExplanationOpen,
   onChapterExplanationOpenChange,
-  readingFact,
+  readingFacts = [],
   historyDataset = null,
   chapterHistoryContext = null,
   onDismissNotice,
@@ -289,13 +289,13 @@ export function ChapterView({
                 </span>
               </button>
 
-              {chapterData.translation === 'kr' && readingFact?.verse === v.verse ? (
-                <aside className="reading-fact" aria-label={`${readingFact.term} 설명`}>
+              {chapterData.translation === 'kr' && readingFacts.filter((fact) => fact.verse === v.verse).map((readingFact) => (
+                <aside key={readingFact.term} className="reading-fact" aria-label={`${readingFact.term} 설명`}>
                   <strong>{readingFact.term}</strong>
                   <span>{readingFact.text}</span>
-                  <a href={readingFact.sourceUrl} target="_blank" rel="noopener noreferrer">출처</a>
+                  <a href={readingFact.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`${readingFact.term} 설명 출처`}>출처</a>
                 </aside>
-              ) : null}
+              ))}
             </div>
           );
         })}

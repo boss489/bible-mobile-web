@@ -1,7 +1,10 @@
 # Dependencies & build output
 node_modules/
 dist/
-docs/
+docs/*
+!docs/reading-facts-research/
+!docs/reading-facts-research.md
+!docs/bskorea-reading-context.md
 coverage/
 *.tsbuildinfo
 __pycache__/
