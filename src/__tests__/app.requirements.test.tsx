@@ -225,7 +225,7 @@ describe('성경 모바일 웹사이트 핵심 요구사항 검증', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(JSON.parse(window.localStorage.getItem('bible_web_v1:last_read')!).verse).toBe(1);
     await user.click(screen.getByRole('button', { name: /다음 장/ }));
-    await screen.findByText('천지와 만물이 다 이루어지니라');
+    await screen.findByText('와 만물이 다 이루어지니라');
     expect(screen.queryByRole('button', { name: /이 장의 해설/ })).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: '창세기 이해' }));
     expect(screen.getByRole('dialog', { name: '창세기 이해' })).toBeInTheDocument();
@@ -408,7 +408,7 @@ describe('성경 모바일 웹사이트 핵심 요구사항 검증', () => {
       expect(screen.getByText('태초에 하나님이 천지를 창조하시니라')).toBeInTheDocument(),
     );
     await user.click(screen.getByRole('button', { name: /다음 장/ }));
-    expect(await screen.findByText('천지와 만물이 다 이루어지니라')).toBeInTheDocument();
+    expect(await screen.findByText('와 만물이 다 이루어지니라')).toBeInTheDocument();
 
     // 내 기록 열기 -> 필수 안내 문구 원문 확인 -> 밑줄 탭에서 항목 클릭 시 저장 당시 번역본(NIV)과 창 1:2로 이동!
     await user.click(screen.getByRole('button', { name: '더보기' }));
@@ -472,7 +472,7 @@ describe('성경 모바일 웹사이트 핵심 요구사항 검증', () => {
     await user.click(screen.getByRole('button', { name: /1절 선택/ }));
     await user.click(screen.getByRole('button', { name: /2절 선택/ }));
     await user.click(screen.getByRole('button', { name: /다음 장/ }));
-    expect(await screen.findByText('천지와 만물이 다 이루어지니라')).toBeInTheDocument();
+    expect(await screen.findByText('와 만물이 다 이루어지니라')).toBeInTheDocument();
     expect(screen.queryByRole('toolbar', { name: '선택 구절 도구' })).not.toBeInTheDocument();
   });
 

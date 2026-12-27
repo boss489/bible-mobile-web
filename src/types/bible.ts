@@ -18,6 +18,7 @@ export interface ChapterData {
 
 export interface ReadingFact {
   term: string;
+  anchor?: string;
   verse: number;
   text: string;
   sourceUrl: string;

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import {
   formatVerseRef,
   getAdjacentChapter,
@@ -150,8 +150,12 @@ export function ChapterView({
   const multiText = `${multiTitle}\n${selectedItems.map((verse) => `${verse.verse} ${verse.text}`).join('\n')}`;
   const numberedFacts = chapterData.translation === 'kr'
     ? chapterData.verses.filter((verse) => !verse.isOmitted).flatMap((verse) =>
-      readingFacts.filter((fact) => fact.verse === verse.verse),
-    ).map((fact, index) => ({ fact, number: index + 1 }))
+      readingFacts.filter((fact) => fact.verse === verse.verse).flatMap((fact) => {
+        const anchor = fact.anchor ?? fact.term;
+        const start = verse.text.indexOf(anchor);
+        return anchor && start >= 0 ? [{ fact, offset: start + anchor.length }] : [];
+      }).sort((a, b) => a.offset - b.offset),
+    ).map((entry, index) => ({ ...entry, number: index + 1 }))
     : [];
 
   return (
@@ -255,6 +259,7 @@ export function ChapterView({
           const hasStudyNotes = Boolean(studyVersesInChapter?.has(v.verse));
           const isSelected = multiSelected.has(v.verse);
           const isHighlighted = highlightedVerse === v.verse;
+          const verseFacts = numberedFacts.filter(({ fact }) => fact.verse === v.verse);
 
           return (
             <div
@@ -267,7 +272,16 @@ export function ChapterView({
               } ${v.isOmitted ? 'verse-row-omitted' : ''}`}
             >
               <div className="verse-tap-area" onClick={() => { if (!v.isOmitted) toggleMultiVerse(v.verse); }}>
-                <span className="verse-num-wrap">
+                <button
+                  id={`verse-btn-${v.verse}`}
+                  type="button"
+                  className="verse-num-wrap"
+                  aria-pressed={isSelected}
+                  disabled={v.isOmitted}
+                  aria-label={`${v.verse}절 ${isSelected ? '선택 해제' : '선택'}${isBookmarked ? ', 책갈피됨' : ''}${
+                    isUnderlined ? ', 밑줄됨' : ''
+                  }${hasStudyNotes ? ', 탐구 해설 있음' : ''}`}
+                >
                   <span className="verse-num">{v.verse}</span>
                   {hasStudyNotes ? (
                     <span
@@ -281,42 +295,39 @@ export function ChapterView({
                       🔖
                     </span>
                   ) : null}
-                </span>
+                </button>
                 <span className="verse-text">
+                  {verseFacts.map((entry, index) => {
+                    const text = v.text.slice(index === 0 ? 0 : verseFacts[index - 1].offset, entry.offset);
+                    const wordStart = text.lastIndexOf(' ') + 1;
+                    return (
+                      <Fragment key={entry.fact.term}>
+                        <span
+                          className={isUnderlined ? 'verse-text-underlined' : ''}
+                          data-underlined={isUnderlined ? 'true' : 'false'}
+                        >{text.slice(0, wordStart)}</span>
+                        <span className="reading-fact-anchor">
+                          <span
+                            className={isUnderlined ? 'verse-text-underlined' : ''}
+                            data-underlined={isUnderlined ? 'true' : 'false'}
+                          >{text.slice(wordStart)}</span>
+                          <button
+                            type="button"
+                            className="reading-fact-ref"
+                            aria-label={`${v.verse}절 각주 ${entry.number}: ${entry.fact.term}`}
+                            aria-haspopup="dialog"
+                            onClick={(event) => { event.stopPropagation(); setActiveFact(entry); }}
+                          >
+                            [{entry.number}]
+                          </button>
+                        </span>
+                      </Fragment>
+                    );
+                  })}
                   <span
-                    id={`verse-btn-${v.verse}`}
-                    role="button"
-                    tabIndex={v.isOmitted ? -1 : 0}
-                    className="verse-text-select"
-                    onKeyDown={(event) => {
-                      if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault();
-                        if (!v.isOmitted && !event.repeat) toggleMultiVerse(v.verse);
-                      }
-                    }}
-                    aria-pressed={isSelected}
-                    aria-disabled={v.isOmitted || undefined}
-                    aria-label={`${v.verse}절 ${isSelected ? '선택 해제' : '선택'}${isBookmarked ? ', 책갈피됨' : ''}${
-                      isUnderlined ? ', 밑줄됨' : ''
-                    }${hasStudyNotes ? ', 탐구 해설 있음' : ''}`}
-                  >
-                    <span
-                      className={isUnderlined ? 'verse-text-underlined' : ''}
-                      data-underlined={isUnderlined ? 'true' : 'false'}
-                    >{v.text}</span>
-                  </span>
-                  {numberedFacts.filter(({ fact }) => fact.verse === v.verse).map((entry) => (
-                    <button
-                      key={entry.fact.term}
-                      type="button"
-                      className="reading-fact-ref"
-                      aria-label={`${v.verse}절 각주 ${entry.number}: ${entry.fact.term}`}
-                      aria-haspopup="dialog"
-                      onClick={(event) => { event.stopPropagation(); setActiveFact(entry); }}
-                    >
-                      [{entry.number}]
-                    </button>
-                  ))}
+                    className={isUnderlined ? 'verse-text-underlined' : ''}
+                    data-underlined={isUnderlined ? 'true' : 'false'}
+                  >{v.text.slice(verseFacts.at(-1)?.offset ?? 0)}</span>
                 </span>
               </div>
             </div>

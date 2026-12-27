@@ -568,6 +568,8 @@ input {
   line-height: 1.4;
 }
 
+.reading-fact-anchor { white-space: nowrap; }
+
 .reading-fact-ref {
   min-width: 28px;
   min-height: 32px;
@@ -643,6 +645,9 @@ input {
   align-items: center;
   gap: 2px;
   flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
 
 .verse-num {
@@ -663,20 +668,6 @@ input {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-
-.verse-text-select {
-  display: inline;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: inherit;
-  cursor: pointer;
-}
-
-.verse-text-select[aria-disabled='true'] { cursor: default; }
-.verse-text-select:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 3px; }
 
 .verse-text-underlined {
   background-image: linear-gradient(transparent 72%, var(--underline-bg) 72%);
