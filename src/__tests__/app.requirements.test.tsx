@@ -231,7 +231,7 @@ describe('성경 모바일 웹사이트 핵심 요구사항 검증', () => {
     expect(screen.getByRole('dialog', { name: '창세기 이해' })).toBeInTheDocument();
   });
 
-  it('장별로 연결된 짧은 용어 설명을 해당 절 뒤에만 표시한다', async () => {
+  it('장별 각주 번호는 해당 절에 표시하고 설명은 눌렀을 때 연다', async () => {
     window.localStorage.setItem(
       'bible_web_v1:unlocked_hash',
       '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4',
@@ -240,9 +240,15 @@ describe('성경 모바일 웹사이트 핵심 요구사항 검증', () => {
     render(<App />);
     await screen.findByText('태초에 하나님이 천지를 창조하시니라');
     await user.click(screen.getByRole('button', { name: /다음 장/ }));
-    const fact = await screen.findByLabelText('천지 설명');
+    const fact = await screen.findByRole('button', { name: '1절 각주 1: 천지' });
     expect(document.getElementById('verse-1')).toContainElement(fact);
-    expect(fact).toHaveTextContent('본문에 등장하는 말의 짧은 설명입니다.');
+    expect(screen.queryByText('본문에 등장하는 말의 짧은 설명입니다.')).not.toBeInTheDocument();
+    await user.click(fact);
+    expect(screen.getByRole('dialog', { name: '천지' })).toHaveTextContent('본문에 등장하는 말의 짧은 설명입니다.');
+    await user.click(screen.getByRole('button', { name: '각주 닫기' }));
+    await user.click(screen.getByRole('button', { name: /이전 장/ }));
+    await screen.findByText('태초에 하나님이 천지를 창조하시니라');
+    expect(screen.queryByRole('button', { name: /각주/ })).not.toBeInTheDocument();
   });
 
   it('1. 공용 비밀번호 검증: 오입력 시 재입력 가능하며, 정답 입력 시 메인 화면으로 진입해 성경순 목차로 창세기 1장을 연다', async () => {

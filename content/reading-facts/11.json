@@ -85,15 +85,33 @@
   ],
   "7": [
     {
+      "verse": 2,
+      "term": "레바논 나무로 왕궁",
+      "text": "히브리어 명칭은 레바논 숲의 집이다. 백향목 기둥이 줄지어 선 건물을 숲에 견준 이름으로, 예루살렘의 왕궁 시설을 가리킨다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=1%20Kings%207&version=NET"
+    },
+    {
       "verse": 13,
       "term": "히람",
       "text": "성전의 놋 기구를 제작한 기술자로, 앞서 목재를 공급한 두로 왕 히람과는 다른 사람이다. 역대기에서는 후람이라는 이름으로도 나온다.",
       "sourceUrl": "https://www.biblegateway.com/passage/?search=1%20Kings%207&version=NET"
     },
     {
+      "verse": 21,
+      "term": "야긴",
+      "text": "그가 세우신다는 뜻으로 풀이되는 기둥 이름이다. 다른 기둥의 이름 보아스를 힘으로라는 뜻으로 읽어, 두 이름을 하나의 문장처럼 이해하기도 한다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=1%20Kings%207&version=NET"
+    },
+    {
       "verse": 23,
       "term": "바다",
       "text": "바닷물을 뜻하는 것이 아니라 성전에 둔 큰 놋 물통의 이름이다. 제사장들이 몸을 씻는 데 쓰였으며 열두 놋 소가 받치고 있었다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=1%20Kings%207&version=NET"
+    },
+    {
+      "verse": 26,
+      "term": "밧",
+      "text": "물이나 기름 같은 액체의 양을 재는 옛 부피 단위다. 한 밧을 약 22리터로 잡으면 이천 밧은 약 4만 4천 리터에 해당한다.",
       "sourceUrl": "https://www.biblegateway.com/passage/?search=1%20Kings%207&version=NET"
     }
   ],

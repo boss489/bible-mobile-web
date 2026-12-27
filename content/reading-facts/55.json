@@ -49,10 +49,22 @@
   ],
   "4": [
     {
+      "verse": 3,
+      "term": "귀가 가려워서",
+      "text": "자기가 듣고 싶은 말을 끊임없이 찾는 태도를 나타내는 비유다. 바른 가르침을 받아들이기보다 자신의 욕망에 맞는 교사를 골라 따르는 모습을 지적한다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=2%20Timothy%204&version=NET"
+    },
+    {
       "verse": 6,
       "term": "전제",
       "text": "포도주를 부어 하나님께 드리는 제사를 뜻한다. 바울은 가까워진 자신의 죽음을 하나님께 자신을 부어 드리는 제물에 빗댄다.",
       "sourceUrl": "https://enduringword.com/bible-commentary/2-timothy-4/"
+    },
+    {
+      "verse": 6,
+      "term": "떠날 시각",
+      "text": "바울이 자신의 죽음을 여행을 떠나는 일에 빗댄 말이다. 이어지는 경주를 마쳤다는 고백과 함께 생애와 사역의 끝이 다가왔음을 표현한다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=2%20Timothy%204&version=NET"
     },
     {
       "verse": 8,
@@ -64,6 +76,12 @@
       "verse": 13,
       "term": "가죽 종이",
       "text": "글을 쓰도록 동물의 가죽을 가공한 기록 재료를 가리킨다. 바울이 요청한 문서에 어떤 내용이 적혀 있었는지는 알려져 있지 않다.",
+      "sourceUrl": "https://biblehub.com/commentaries/2_timothy/4-13.htm"
+    },
+    {
+      "verse": 13,
+      "term": "겉옷",
+      "text": "추위를 막으려고 걸치는 두꺼운 외투다. 21절에서 겨울 전에 와 달라고 요청하는 것과 함께, 갇혀 있는 바울의 생활에 필요한 물품을 보여 준다.",
       "sourceUrl": "https://biblehub.com/commentaries/2_timothy/4-13.htm"
     }
   ]

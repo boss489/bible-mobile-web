@@ -1,6 +1,18 @@
 {
   "1": [
     {
+      "verse": 5,
+      "term": "덕",
+      "text": "도덕적으로 훌륭한 성품과 행실을 뜻한다. 이 덕에 지식과 절제, 인내와 사랑을 더하라는 권면은 믿음이 삶의 성숙으로 이어져야 함을 보여 준다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=2%20Peter%201&version=NET"
+    },
+    {
+      "verse": 8,
+      "term": "흡족한즉",
+      "text": "앞에서 열거한 성품들이 계속 늘어나고 풍성해지는 것을 뜻한다. 그리스도를 아는 지식이 삶에서 열매 맺도록 이런 성품을 길러 가라는 문맥이다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=2%20Peter%201&version=NET"
+    },
+    {
       "verse": 13,
       "term": "장막",
       "text": "장막은 베드로의 육체를 가리키는 비유다. 이어지는 장막을 벗어난다는 말과 떠난다는 말은 자신의 죽음을 뜻한다.",
@@ -16,6 +28,12 @@
       "verse": 19,
       "term": "샛별",
       "text": "샛별에 해당하는 그리스어는 보통 새벽에 빛나는 금성을 가리켰다. 여기서는 그리스도의 오심을 빛에 비유하며, 야곱에게서 별이 나온다는 민수기 24:17과도 연결된다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=2%20Peter%201&version=NET"
+    },
+    {
+      "verse": 21,
+      "term": "성령의 감동하심을 받은",
+      "text": "원문에는 성령에 이끌리거나 움직여진다는 뜻이 담겨 있다. 예언이 인간의 생각에서 시작된 것이 아니라 하나님께 받은 말씀임을 설명한다.",
       "sourceUrl": "https://www.biblegateway.com/passage/?search=2%20Peter%201&version=NET"
     }
   ],

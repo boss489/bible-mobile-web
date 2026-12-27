@@ -26,6 +26,7 @@ import type {
 import type { BibleHistoryDataset, ChapterHistoryMapping } from '../../types/history';
 import { CommentarySheet } from '../CommentarySheet/CommentarySheet';
 import { ChapterHistorySection } from '../HistoryTimeline/ChapterHistorySection';
+import { ReadingFactDialog } from './ReadingFactDialog';
 
 export type VerseStudyOpenMode = 'default' | 'translations';
 
@@ -88,8 +89,13 @@ export function ChapterView({
     () => new Set(selectedVerse === null ? [] : [selectedVerse]),
   );
   const [multiFeedback, setMultiFeedback] = useState<string | null>(null);
+  const [activeFact, setActiveFact] = useState<{ fact: ReadingFact; number: number } | null>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const fontMeta = FONT_SIZE_OPTIONS.find((f) => f.level === fontSize) ?? FONT_SIZE_OPTIONS[2];
+
+  useEffect(() => {
+    setActiveFact(null);
+  }, [chapterData?.book, chapterData?.chapter, chapterData?.translation, loading, error]);
 
   useEffect(() => {
     setMultiSelected((prev) => selectedVerse === null
@@ -142,6 +148,11 @@ export function ChapterView({
   );
   const multiTitle = `${getChapterLabel(chapterData.book, chapterData.chapter, chapterData.translation)} ${selectedItems.map((verse) => verse.verse).join(', ')}절 (${getTranslationLabel(chapterData.translation)})`;
   const multiText = `${multiTitle}\n${selectedItems.map((verse) => `${verse.verse} ${verse.text}`).join('\n')}`;
+  const numberedFacts = chapterData.translation === 'kr'
+    ? chapterData.verses.filter((verse) => !verse.isOmitted).flatMap((verse) =>
+      readingFacts.filter((fact) => fact.verse === verse.verse),
+    ).map((fact, index) => ({ fact, number: index + 1 }))
+    : [];
 
   return (
     <main
@@ -255,17 +266,7 @@ export function ChapterView({
                 isSelected ? 'verse-row-selected' : ''
               } ${v.isOmitted ? 'verse-row-omitted' : ''}`}
             >
-              <button
-                id={`verse-btn-${v.verse}`}
-                type="button"
-                className="verse-tap-area"
-                onClick={() => toggleMultiVerse(v.verse)}
-                aria-pressed={isSelected}
-                disabled={v.isOmitted}
-                aria-label={`${v.verse}절 ${isSelected ? '선택 해제' : '선택'}${isBookmarked ? ', 책갈피됨' : ''}${
-                  isUnderlined ? ', 밑줄됨' : ''
-                }${hasStudyNotes ? ', 탐구 해설 있음' : ''}`}
-              >
+              <div className="verse-tap-area" onClick={() => { if (!v.isOmitted) toggleMultiVerse(v.verse); }}>
                 <span className="verse-num-wrap">
                   <span className="verse-num">{v.verse}</span>
                   {hasStudyNotes ? (
@@ -281,25 +282,56 @@ export function ChapterView({
                     </span>
                   ) : null}
                 </span>
-                <span
-                  className={`verse-text ${isUnderlined ? 'verse-text-underlined' : ''}`}
-                  data-underlined={isUnderlined ? 'true' : 'false'}
-                >
-                  {v.text}
+                <span className="verse-text">
+                  <span
+                    id={`verse-btn-${v.verse}`}
+                    role="button"
+                    tabIndex={v.isOmitted ? -1 : 0}
+                    className="verse-text-select"
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        if (!v.isOmitted && !event.repeat) toggleMultiVerse(v.verse);
+                      }
+                    }}
+                    aria-pressed={isSelected}
+                    aria-disabled={v.isOmitted || undefined}
+                    aria-label={`${v.verse}절 ${isSelected ? '선택 해제' : '선택'}${isBookmarked ? ', 책갈피됨' : ''}${
+                      isUnderlined ? ', 밑줄됨' : ''
+                    }${hasStudyNotes ? ', 탐구 해설 있음' : ''}`}
+                  >
+                    <span
+                      className={isUnderlined ? 'verse-text-underlined' : ''}
+                      data-underlined={isUnderlined ? 'true' : 'false'}
+                    >{v.text}</span>
+                  </span>
+                  {numberedFacts.filter(({ fact }) => fact.verse === v.verse).map((entry) => (
+                    <button
+                      key={entry.fact.term}
+                      type="button"
+                      className="reading-fact-ref"
+                      aria-label={`${v.verse}절 각주 ${entry.number}: ${entry.fact.term}`}
+                      aria-haspopup="dialog"
+                      onClick={(event) => { event.stopPropagation(); setActiveFact(entry); }}
+                    >
+                      [{entry.number}]
+                    </button>
+                  ))}
                 </span>
-              </button>
-
-              {chapterData.translation === 'kr' && readingFacts.filter((fact) => fact.verse === v.verse).map((readingFact) => (
-                <aside key={readingFact.term} className="reading-fact" aria-label={`${readingFact.term} 설명`}>
-                  <strong>{readingFact.term}</strong>
-                  <span>{readingFact.text}</span>
-                  <a href={readingFact.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`${readingFact.term} 설명 출처`}>출처</a>
-                </aside>
-              ))}
+              </div>
             </div>
           );
         })}
       </div>
+
+      {activeFact ? (
+        <ReadingFactDialog
+          fact={activeFact.fact}
+          number={activeFact.number}
+          verseLabel={formatVerseRef(chapterData.book, chapterData.chapter, activeFact.fact.verse, 'kr')}
+          onClose={() => setActiveFact(null)}
+        />
+      ) : null}
 
       {selectedItems.length > 0 ? (
         <div className="multi-verse-toolbar" role="toolbar" aria-label="선택 구절 도구">

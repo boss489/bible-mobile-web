@@ -568,23 +568,35 @@ input {
   line-height: 1.4;
 }
 
-.reading-fact {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 4px 7px;
-  margin: 3px 0 9px 28px;
-  padding: 7px 9px;
-  border-left: 2px solid var(--accent-primary);
-  background: var(--surface-soft, #f7f5f0);
-  color: var(--ink-secondary);
-  font-size: 0.78rem;
-  line-height: 1.4;
+.reading-fact-ref {
+  min-width: 28px;
+  min-height: 32px;
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--accent-primary);
+  font: 700 0.8rem/1.2 system-ui, sans-serif;
+  vertical-align: baseline;
+  cursor: pointer;
 }
 
-.reading-fact strong { color: var(--accent-primary); }
-.reading-fact > span { grid-column: 1 / -1; }
-.reading-fact a { grid-column: 2; grid-row: 1; white-space: nowrap; color: inherit; }
+.reading-fact-dialog {
+  width: min(520px, calc(100% - 32px));
+  max-width: none;
+  max-height: 80dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: var(--bg-paper);
+  color: var(--ink-primary);
+}
+
+.reading-fact-dialog::backdrop { background: rgba(24, 21, 18, 0.52); }
+.reading-fact-dialog .reading-fact-sheet { height: auto; max-height: 80dvh; border-radius: 16px; }
+.reading-fact-dialog .layer-scroll-body { font-size: 1rem; line-height: 1.7; }
+.reading-fact-dialog .layer-scroll-body p { margin: 0 0 16px; }
+.reading-fact-dialog a { color: var(--accent-primary); }
 
 .verses-list {
   display: flex;
@@ -651,6 +663,20 @@ input {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
+
+.verse-text-select {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.verse-text-select[aria-disabled='true'] { cursor: default; }
+.verse-text-select:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 3px; }
 
 .verse-text-underlined {
   background-image: linear-gradient(transparent 72%, var(--underline-bg) 72%);

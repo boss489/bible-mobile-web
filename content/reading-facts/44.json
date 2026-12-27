@@ -247,10 +247,22 @@
       "sourceUrl": "https://www.biblegateway.com/passage/?search=Acts%2016&version=NET"
     },
     {
+      "verse": 16,
+      "term": "점치는 귀신",
+      "text": "그리스어는 피톤의 영이라는 표현을 쓴다. 피톤은 델포이 신탁과 연결된 뱀의 이름이며, 여기서는 점을 쳐 신의 말을 전한다고 여긴 영을 가리킨다.",
+      "sourceUrl": "https://bible.usccb.org/bible/acts/16"
+    },
+    {
       "verse": 24,
       "term": "차꼬",
       "text": "죄수의 발을 고정하여 움직이지 못하게 하는 나무 형구이다.",
       "sourceUrl": "https://www.biblegateway.com/passage/?search=Acts%2016&version=NET"
+    },
+    {
+      "verse": 35,
+      "term": "부하",
+      "text": "로마 관리의 명령을 집행하던 집행관들이다. 사람을 체포하거나 형벌을 집행하는 일을 맡았으며, 여기서는 석방 명령을 감옥에 전달한다.",
+      "sourceUrl": "https://bible.usccb.org/bible/acts/16"
     },
     {
       "verse": 37,

@@ -333,6 +333,12 @@
   ],
   "29": [
     {
+      "verse": 7,
+      "term": "다릭",
+      "text": "금의 양을 나타내는 옛 단위다. 한 다릭을 약 8~9g으로 계산하면 만 다릭은 금 약 80~90kg에 해당한다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=1%20Chronicles%2029&version=NET"
+    },
+    {
       "verse": 15,
       "term": "이방 나그네와 거류민",
       "text": "하나님 앞에서 땅을 빌려 사는 손님과 같은 처지를 나타낸다. 레위기 25:23처럼 땅의 주인은 하나님이며 백성은 그분에게 의존한다는 뜻이다.",
@@ -342,6 +348,18 @@
       "verse": 22,
       "term": "다시 왕으로 삼아",
       "text": "23:1에서 다윗이 솔로몬을 왕으로 세운 일이 먼저 기록되어 있다. 여기서는 온 회중이 함께하는 왕위 계승 의식이 이어진다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=1%20Chronicles%2029&version=NET"
+    },
+    {
+      "verse": 23,
+      "term": "여호와께서 주신 왕위",
+      "text": "히브리어는 여호와의 보좌라고 표현한다. 솔로몬의 왕권이 하나님에게서 맡겨진 것임을 나타내며, 앞의 기도에서 하나님을 만물의 통치자로 고백한 말과 이어진다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=1%20Chronicles%2029&version=NET"
+    },
+    {
+      "verse": 24,
+      "term": "복종하니",
+      "text": "히브리어로는 솔로몬 왕 아래에 손을 두었다는 표현이다. 왕자와 관리들이 새 왕의 권위를 받아들이고 충성을 다짐했다는 뜻이다.",
       "sourceUrl": "https://www.biblegateway.com/passage/?search=1%20Chronicles%2029&version=NET"
     }
   ]

@@ -161,9 +161,27 @@
   ],
   "12": [
     {
+      "verse": 5,
+      "term": "흠 없고",
+      "text": "제물로 드릴 짐승에게 병이나 몸의 결함이 없어야 한다는 뜻이다. 이어지는 나이와 성별도 유월절 제물을 고르는 조건이다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Exodus%2012&version=NET"
+    },
+    {
+      "verse": 8,
+      "term": "무교병",
+      "text": "누룩을 넣어 부풀리지 않고 구운 빵이다. 반죽이 부풀기를 기다릴 필요가 없어, 급히 애굽을 떠나던 상황과 연결된다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Exodus%2012&version=NET"
+    },
+    {
       "verse": 11,
       "term": "유월절",
       "text": "유월절의 히브리어 이름 페사흐는 이 장에서 하나님이 피를 바른 집을 ‘넘어가다’라는 표현과 연결된다. 애굽에서 구원받은 일을 해마다 기념하는 절기다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Exodus%2012&version=NET"
+    },
+    {
+      "verse": 11,
+      "term": "허리에 띠를 띠고",
+      "text": "긴 옷자락을 허리띠로 여며 곧바로 움직일 수 있게 하는 차림이다. 신을 신고 지팡이를 든 모습과 함께, 출발할 준비를 갖추고 식사하라는 뜻이다.",
       "sourceUrl": "https://www.biblegateway.com/passage/?search=Exodus%2012&version=NET"
     },
     {

@@ -35,9 +35,27 @@
   ],
   "3": [
     {
+      "verse": 3,
+      "term": "재갈",
+      "text": "말의 입에 물려 움직임을 조절하는 도구다. 작은 재갈로 큰 몸을 이끄는 모습은 작은 혀가 사람의 행동 전체에 영향을 준다는 비유로 이어진다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=James%203&version=NET"
+    },
+    {
+      "verse": 4,
+      "term": "키",
+      "text": "배의 진행 방향을 조절하는 장치다. 작은 키가 큰 배의 방향을 바꾸듯, 말이 삶 전체의 방향을 움직일 수 있음을 보여 준다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=James%203&version=NET"
+    },
+    {
       "verse": 6,
       "term": "지옥 불",
       "text": "‘지옥’으로 옮긴 게헨나는 예루살렘 남쪽의 힌놈 골짜기라는 지명에서 나온 말이다. 구약에서 우상에게 사람을 제물로 바치던 이곳은 이후 하나님의 심판을 나타내는 표현으로 쓰였다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=James%203&version=NET"
+    },
+    {
+      "verse": 6,
+      "term": "삶의 수레바퀴",
+      "text": "사람이 살아가는 과정 전체를 수레바퀴에 빗댄 표현이다. 혀의 불이 여기에 번진다는 말은 해로운 말이 삶 전반을 망가뜨릴 수 있음을 강조한다.",
       "sourceUrl": "https://www.biblegateway.com/passage/?search=James%203&version=NET"
     }
   ],

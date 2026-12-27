@@ -49,6 +49,18 @@
   ],
   "4": [
     {
+      "verse": 3,
+      "term": "전도할 문",
+      "text": "복음을 전할 수 있는 기회를 열린 문에 비유한 말이다. 바울은 감옥에 갇힌 상황에서도 그리스도에 관한 말씀을 분명히 전할 길이 열리도록 기도를 요청한다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Colossians%204&version=NET"
+    },
+    {
+      "verse": 5,
+      "term": "세월을 아끼라",
+      "text": "주어진 기회를 놓치지 말고 잘 활용하라는 뜻이다. 여기서는 교회 밖의 사람들과 지혜롭게 관계 맺으며 말하고 행동하는 문맥에 쓰인다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Colossians%204&version=NET"
+    },
+    {
       "verse": 6,
       "term": "소금으로 맛을 냄",
       "text": "고대 그리스어 표현에서 소금은 말에 생기를 더하는 재치와 분별력을 비유하기도 했다. 여기서는 은혜로운 태도로 상대에게 알맞고 지혜롭게 대답하는 말을 가리킨다.",
@@ -59,6 +71,12 @@
       "term": "그 여자의 집에 있는 교회",
       "text": "초기 그리스도인들은 신자의 집에 모여 예배하고 교제했다. 이 표현은 눔바의 집을 모임 장소로 삼던 신자 공동체를 가리킨다.",
       "sourceUrl": "https://enduringword.com/bible-commentary/colossians-4/"
+    },
+    {
+      "verse": 16,
+      "term": "라오디게아로부터 오는 편지",
+      "text": "골로새와 라오디게아 교회가 편지를 서로 돌려 읽도록 하는 지시다. 편지는 한 공동체에만 보관되지 않고 다른 교회에서도 낭독되어 가르침을 나누는 데 쓰였다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Colossians%204&version=NET"
     }
   ]
 }
