@@ -141,6 +141,12 @@
   ],
   "11": [
     {
+      "verse": 3,
+      "term": "다베라",
+      "text": "‘불타다’라는 히브리어와 연결되는 지명이다. 진영 끝에서 불이 일어났던 일을 이 이름으로 기억했다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Numbers%2011&version=NET"
+    },
+    {
       "verse": 23,
       "term": "여호와의 손이 짧으냐",
       "text": "하나님의 능력이 부족하겠느냐는 뜻의 비유이다. ‘손’은 일을 이루는 힘을 가리키며, 고기를 공급할 수 있는지를 묻는 모세에게 한 대답이다.",
@@ -151,6 +157,12 @@
       "term": "호멜",
       "text": "마른 물건의 부피를 재는 큰 단위이다. 열 호멜은 약 2,000리터에 해당하여, 사람들이 매우 많은 메추라기를 모았음을 나타낸다.",
       "sourceUrl": "https://www.biblegateway.com/passage/?search=Numbers+11&version=NET"
+    },
+    {
+      "verse": 34,
+      "term": "기브롯 핫다아와",
+      "text": "‘탐욕을 품은 이들의 무덤’이라는 뜻이다. 고기를 갈망하던 사람들이 죽어 묻힌 곳에 붙인 이름이다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Numbers%2011&version=NET"
     }
   ],
   "12": [
@@ -268,6 +280,12 @@
     }
   ],
   "21": [
+    {
+      "verse": 3,
+      "term": "호르마",
+      "text": "본문에서 성읍을 ‘멸하다’고 할 때 쓰는 말과 같은 히브리어 뿌리를 지닌 지명이다. 이스라엘이 서원한 대로 행한 일을 이름에 담았다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Numbers%2021&version=NET"
+    },
     {
       "verse": 6,
       "term": "불뱀",

@@ -41,6 +41,12 @@
   ],
   "3": [
     {
+      "verse": 17,
+      "term": "보아너게",
+      "text": "예수가 세베대의 두 아들 야고보와 요한에게 함께 붙여 준 별명이다. 마가는 독자를 위해 ‘우레의 아들들’이라고 그 뜻을 풀어 준다.",
+      "sourceUrl": "https://bible.usccb.org/bible/mark/3"
+    },
+    {
       "verse": 18,
       "term": "가나나인",
       "text": "여기서는 가나나 가나안 출신이라는 뜻이 아니라, 아람어에서 유래한 ‘열심 있는 사람’이라는 별칭이다. 시몬이 로마에 맞선 특정 열심당 조직의 일원이었는지는 확실하지 않다.",
@@ -79,6 +85,12 @@
       "term": "혈루증",
       "text": "출혈이 오래 지속되는 증상으로, 이 여자의 경우 만성적인 자궁이나 질 출혈로 이해된다. 당시 정결 규정에 따라 종교 활동과 사람들과의 접촉에도 제약을 받았다.",
       "sourceUrl": "https://www.biblegateway.com/passage/?search=Mark%205&version=NET"
+    },
+    {
+      "verse": 41,
+      "term": "달리다굼",
+      "text": "예수가 야이로의 딸에게 일어나라고 건넨 아람어 말이다. 마가는 그때의 말소리를 적고 이어서 그 뜻을 풀어 준다.",
+      "sourceUrl": "https://bible.usccb.org/bible/mark/5"
     }
   ],
   "6": [
@@ -230,6 +242,12 @@
       "verse": 16,
       "term": "브라이도리온",
       "text": "로마 총독의 관저를 가리키는 말이다. 예루살렘에서 이 관저가 헤롯 궁전이었는지 안토니아 요새였는지는 논의가 있다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Mark%2015&version=NET"
+    },
+    {
+      "verse": 22,
+      "term": "골고다",
+      "text": "‘해골’을 뜻하는 아람어 지명이다. 예루살렘 성 밖에서 예수가 십자가에 달린 곳을 가리킨다.",
       "sourceUrl": "https://www.biblegateway.com/passage/?search=Mark%2015&version=NET"
     },
     {

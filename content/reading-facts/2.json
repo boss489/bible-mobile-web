@@ -25,6 +25,12 @@
       "term": "모세",
       "text": "이야기는 모세라는 이름을 히브리어로 ‘건져 내다’라는 말과 연결한다. 이름 자체는 ‘태어나다’와 관련된 이집트 이름에서 왔을 가능성이 크다.",
       "sourceUrl": "https://www.biblegateway.com/passage/?search=Exodus%202&version=NET"
+    },
+    {
+      "verse": 22,
+      "term": "게르솜",
+      "text": "모세는 미디안에서 얻은 첫아들의 이름에 자신이 낯선 땅의 나그네라는 사정을 담았다. 이름의 첫소리가 히브리어로 나그네를 뜻하는 ‘게르’와 같다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Exodus%202&version=NET"
     }
   ],
   "3": [
@@ -236,6 +242,12 @@
       "sourceUrl": "https://www.biblegateway.com/passage/?search=Exodus%2016&version=NET"
     },
     {
+      "verse": 31,
+      "term": "만나",
+      "text": "15절에서 백성이 처음 본 양식을 두고 ‘이것이 무엇이냐’고 묻는다. 그 물음의 첫소리와 양식의 히브리어 이름 ‘만’이 이어진다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Exodus%2016&version=NET"
+    },
+    {
       "verse": 36,
       "term": "오멜",
       "text": "곡식 같은 마른 물품의 부피를 재는 단위로, 한 에바의 십분의 일이다. 이름이 비슷한 호멜과는 다른 단위이며, 현대 리터로 환산한 정확한 크기는 확정하기 어렵다.",
@@ -257,6 +269,12 @@
     }
   ],
   "18": [
+    {
+      "verse": 4,
+      "term": "엘리에셀",
+      "text": "‘나의 하나님이 도우신다’라는 뜻이다. 모세는 바로의 칼에서 살아난 일을 이 아들의 이름에 담았다.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Exodus%2018&version=NET"
+    },
     {
       "verse": 21,
       "term": "불의한 이익",
