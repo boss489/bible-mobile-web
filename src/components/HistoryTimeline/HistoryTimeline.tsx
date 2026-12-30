@@ -26,7 +26,9 @@ import {
   TIMELINE_ZOOM_PRESETS,
   yearToX,
 } from '../../services/historyDataService';
-import type { ScriptureRef, TranslationId } from '../../types/bible';
+import { EraFocus } from './EraFocus';
+import { focusGroups, scaleNote } from '../../services/eraFocus';
+import type { BibleMapMeta, ScriptureRef, TranslationId } from '../../types/bible';
 import type {
   ActiveChronicleTarget,
   BibleHistoryDataset,
@@ -56,6 +58,7 @@ interface HistoryTimelineProps {
   anchorMapping?: ChapterHistoryMapping | null;
   initialViewState?: TimelineViewState | null;
   preferredMode?: Exclude<TimelineDisplayMode, 'all'>;
+  journeyMap?: BibleMapMeta;
   preferredTarget?: string;
   onViewStateChange?: (state: TimelineViewState) => void;
   onSelectPassage: (ref: ScriptureRef, currentState: TimelineViewState) => void;
@@ -81,7 +84,8 @@ export function HistoryTimeline({
   variant = 'page',
   anchorMapping = null,
   initialViewState = null,
-  preferredMode = 'era',
+  journeyMap,
+  preferredMode,
   preferredTarget,
   onViewStateChange,
   onSelectPassage,
@@ -132,7 +136,8 @@ export function HistoryTimeline({
   const [displayMode, setDisplayMode] = useState<TimelineDisplayMode>(
     initialViewState?.displayMode && initialViewState.displayMode !== 'all'
       ? initialViewState.displayMode
-      : preferredMode,
+      : preferredMode ?? (variant === 'page' && !preferredSpecial &&
+        window.matchMedia?.('(max-width: 768px), (max-width: 1024px) and (max-height: 520px)').matches ? 'focus' : 'era'),
   );
   const [activeChronicle, setActiveChronicle] = useState<ActiveChronicleTarget>(
     initialViewState?.activeChronicle ?? (preferredSpecial
@@ -148,6 +153,8 @@ export function HistoryTimeline({
   const categoryFilter: TimelineCategoryFilter = 'ALL';
   const [activeEraId, setActiveEraId] = useState<HistoryEraId | null>(defaultEraId);
   const [selection, setSelection] = useState<TimelineSelection | null>(defaultSelection);
+  const [focusGroup, setFocusGroup] = useState(initialViewState?.focusGroup);
+  const [focusYear, setFocusYear] = useState(initialViewState?.focusYear);
   const [today, setToday] = useState(() => new Date());
 
   useEffect(() => {
@@ -174,6 +181,10 @@ export function HistoryTimeline({
 
   const viewportRef = useRef<HTMLDivElement>(null);
   const chroniclePillsRef = useRef<HTMLDivElement>(null);
+  const modePositions = useRef(new Map<TimelineDisplayMode, TimelineViewState>());
+  const pendingItem = useRef<string | null>(null);
+  const pendingYear = useRef<number | null>(null);
+  const openChart = useRef(initialViewState == null);
   const pendingScrollLeftRef = useRef<number | null>(
     initialViewState ? initialViewState.scrollLeft : null,
   );
@@ -237,6 +248,17 @@ export function HistoryTimeline({
       activeChronicle.kind === 'special' ? specialsById.get(activeChronicle.id) ?? null : null,
     [activeChronicle, specialsById],
   );
+  const comparisonYear = focusYear != null && dedicatedEraLayout &&
+    dedicatedEraObj.startYear != null && dedicatedEraObj.endYear != null &&
+    focusYear >= dedicatedEraObj.startYear && focusYear <= dedicatedEraObj.endYear
+    ? focusYear : undefined;
+  const currentAnchor = comparisonYear == null && anchorMapping &&
+    activeChronicle.id === anchorMapping.eraId && showAnchor;
+  const chartScale = activeSpecialChronicle?.nameKo ?? (
+    earlyChurchScope === 'acts' && dedicatedEraObj.id === 'early_church'
+      ? '서신은 동시대 집필 자료'
+      : comparisonYear != null ? `비교 시점 · BC ${-comparisonYear}년경` : scaleNote(dedicatedEraObj.id)
+  );
   const currentChurchSeason = getCurrentChurchSeason(today);
   const festivalTodayLabel = `오늘(${today.getMonth() + 1}.${today.getDate()}) · ${currentChurchSeason.label}`;
 
@@ -278,7 +300,7 @@ export function HistoryTimeline({
       activeEraId,
       selection,
       isDetailOpen: isDetailSheetOpen,
-      displayMode,
+      displayMode, focusGroup, focusYear,
       activeChronicle,
       verticalScope,
       notesScope,
@@ -290,7 +312,7 @@ export function HistoryTimeline({
     activeEraId,
     selection,
     isDetailSheetOpen,
-    displayMode,
+    displayMode, focusGroup, focusYear,
     activeChronicle,
     verticalScope,
     notesScope,
@@ -370,6 +392,10 @@ export function HistoryTimeline({
   const anchorGeometry = useMemo(() => getAnchorGeometry(zoom), [getAnchorGeometry, zoom]);
 
   const dedicatedAnchorXRange = useMemo(() => {
+    if (comparisonYear != null && dedicatedEraLayout) {
+      const x = dedicatedEraLayout.yearOrOrderToX(comparisonYear);
+      return { x, width: 2, centerX: x };
+    }
     if (!showAnchor || !anchorMapping || !dedicatedEraLayout || anchorMapping.eraId !== dedicatedEraLayout.era.id ||
       (anchorMapping.eraId === 'early_church' && earlyChurchScope === 'acts' && (anchorMapping.focusStartYear ?? 0) > 62)) {
       return null;
@@ -385,18 +411,35 @@ export function HistoryTimeline({
       width: Math.max(24, g.width),
       centerX: g.x + g.width / 2,
     };
-  }, [anchorMapping, dedicatedEraLayout, showAnchor, earlyChurchScope]);
+  }, [anchorMapping, dedicatedEraLayout, showAnchor, earlyChurchScope, comparisonYear]);
 
   useLayoutEffect(() => {
     const bar = chroniclePillsRef.current;
     const active = bar?.querySelector<HTMLElement>('[aria-pressed="true"]');
     if (!bar || !active) return;
-    const bounds = bar.getBoundingClientRect();
-    const pill = active.getBoundingClientRect();
-    if (pill.left < bounds.left || pill.right > bounds.right) {
-      bar.scrollLeft += pill.left - bounds.left - (bounds.width - pill.width) / 2;
-    }
+    const resize = () => {
+      const rect = active.getBoundingClientRect();
+      const area = bar.getBoundingClientRect();
+      if (rect.left < area.left || rect.right > area.right) bar.scrollLeft += rect.left - area.left - (area.width - rect.width) / 2;
+    };
+    resize();
+    window.addEventListener('resize', resize);
+    return () => window.removeEventListener('resize', resize);
   }, [activeChronicle]);
+
+  const revealItem = useCallback((id: string) => {
+    const vp = viewportRef.current;
+    const target = vp?.querySelector<HTMLElement>(`[data-item-id="${id}"]`);
+    if (!vp || !target || !vp.clientWidth) return;
+    const box = target.getBoundingClientRect();
+    const bounds = vp.getBoundingClientRect();
+    const ruler = vp.querySelector('.timeline-sticky-header')?.clientHeight ?? 0;
+    const left = ruler ? getLeftColWidth() : 0;
+    if (ruler) vp.scrollLeft += box.left - bounds.left - left + (box.width - (vp.clientWidth-left)) / 2;
+    if (box.top < bounds.top + ruler || box.bottom > bounds.bottom) {
+      vp.scrollTop += box.top - bounds.top - ruler - Math.max(0, (vp.clientHeight-ruler-box.height)/2);
+    }
+  }, [getLeftColWidth]);
 
   // 초기 마운트·뷰 전환·스크롤 복원 처리
   useLayoutEffect(() => {
@@ -426,7 +469,26 @@ export function HistoryTimeline({
         vp.scrollLeft = computeCenterScrollForX(yearToX(-800, zoom));
       }
     }
-  }, [anchorGeometry, computeCenterScrollForX, displayMode, zoom, dedicatedEraLayout]);
+  }, [anchorGeometry, computeCenterScrollForX, displayMode, zoom, dedicatedEraLayout, activeChronicle]);
+
+  useLayoutEffect(() => {
+    if (pendingYear.current != null && dedicatedEraLayout && viewportRef.current) {
+      const x = dedicatedEraLayout.yearOrOrderToX(pendingYear.current);
+      viewportRef.current.scrollLeft = computeCenterScrollForX(x);
+      pendingYear.current = null;
+    }
+    // On small screens the contextual years before the birth can fill the viewport.
+    if (openChart.current && dedicatedEraLayout) {
+      openChart.current = false;
+      if (dedicatedEraObj.id === 'jesus_life' && !pendingItem.current &&
+          viewportRef.current && viewportRef.current.clientWidth <= 480 && !dedicatedAnchorXRange) {
+        pendingItem.current = 'event-jesus-birth';
+      }
+    }
+    if (!pendingItem.current) return;
+    revealItem(pendingItem.current);
+    pendingItem.current = null;
+  }, [displayMode, activeChronicle, earlyChurchScope, zoomIndex, revealItem, dedicatedEraLayout, computeCenterScrollForX, dedicatedEraObj.id, dedicatedAnchorXRange]);
 
   useLayoutEffect(() => {
     const chronicle = pendingChronicleScrollRef.current;
@@ -471,6 +533,18 @@ export function HistoryTimeline({
 
   const handleChangeDisplayMode = (nextMode: TimelineDisplayMode) => {
     if (nextMode === displayMode) return;
+    modePositions.current.set(displayMode, buildCurrentState());
+    if (nextMode === 'focus') {
+      setIsFullscreen(false);
+      if (modePositions.current.get('focus')?.activeChronicle?.id !== dedicatedEraObj.id) {
+        setFocusGroup(undefined);
+        setFocusYear(undefined);
+      }
+    }
+    if (nextMode === 'focus' && activeChronicle.kind === 'special') {
+      setActiveChronicle({ kind: 'era', id: dedicatedEraObj.id });
+      setSelection({ kind: 'era', id: dedicatedEraObj.id });
+    }
     setIsDetailSheetOpen(false);
     pendingChronicleScrollRef.current =
       nextMode === 'notes' || (nextMode === 'vertical' && verticalScope === 'all')
@@ -501,14 +575,35 @@ export function HistoryTimeline({
         }
         pendingScrollLeftRef.current = computeCenterScrollForX(centerX);
       }
-    } else if (nextMode === 'era') {
-      pendingScrollLeftRef.current = 0;
-      pendingScrollTopRef.current = 0;
     } else {
       pendingScrollLeftRef.current = 0;
       pendingScrollTopRef.current = 0;
     }
 
+    const saved = modePositions.current.get(nextMode);
+    const sameTarget = saved?.activeChronicle?.id === activeChronicle.id;
+    const sameGroup = saved?.focusGroup === focusGroup && saved?.focusYear === focusYear;
+    openChart.current = nextMode === 'era' && !sameTarget;
+    if (saved && sameTarget && sameGroup && JSON.stringify(saved.selection) === JSON.stringify(selection)) {
+      pendingScrollTopRef.current = saved.scrollTop;
+      pendingScrollLeftRef.current = saved.scrollLeft;
+      pendingChronicleScrollRef.current = null;
+    } else if (selection?.kind === 'item' && nextMode !== 'notes') {
+      pendingItem.current = selection.id;
+      pendingChronicleScrollRef.current = null;
+      if (nextMode === 'focus') {
+        setFocusGroup(undefined);
+        setFocusYear(undefined);
+      }
+    }
+    if (displayMode === 'focus' && nextMode === 'era' && selection?.kind !== 'item' && (!saved || !sameGroup)) {
+      const group = focusGroups(dataset, dedicatedEraObj).find(g => g.label === focusGroup);
+      if (focusYear != null) pendingYear.current = focusYear;
+      else if (group) pendingItem.current = group.items.find(i => i.eraIds.includes(dedicatedEraObj.id))?.id ?? null;
+      if (dedicatedEraObj.id === 'early_church' && group?.items.some(i => (i.startYear ?? 0) > 62)) {
+        setEarlyChurchScope('all');
+      }
+    }
     setDisplayMode(nextMode);
   };
 
@@ -518,7 +613,13 @@ export function HistoryTimeline({
 
     const vp = viewportRef.current;
     const nextZoom = TIMELINE_ZOOM_PRESETS[clamped];
-    if (vp && displayMode === 'all') {
+    if (vp && dedicatedEraLayout) {
+      const next = buildDedicatedEraChartLayout(dedicatedEraObj, dataset.items, clamped, categoryFilter, earlyChurchScope);
+      const half = Math.max(0, vp.clientWidth - getLeftColWidth()) / 2;
+      const fraction = (vp.scrollLeft + half - dedicatedEraLayout.axisStart) / dedicatedEraLayout.axisWidth;
+      pendingScrollLeftRef.current = next.axisStart + fraction * next.axisWidth - half;
+      if (selection?.kind === 'item') pendingItem.current = selection.id;
+    } else if (vp && displayMode === 'all') {
       const leftColW = getLeftColWidth();
       const usableW = Math.max(180, (vp.clientWidth || 640) - leftColW);
       const currentCenterX = vp.scrollLeft + usableW / 2;
@@ -563,6 +664,10 @@ export function HistoryTimeline({
   );
 
   const handleJumpToEra = (era: TimelineEra) => {
+    setFocusGroup(undefined);
+    setFocusYear(undefined);
+    modePositions.current.clear();
+    openChart.current = true;
     setActiveEraId(era.id);
     setActiveChronicle({ kind: 'era', id: era.id });
     setSelection({ kind: 'era', id: era.id });
@@ -615,7 +720,7 @@ export function HistoryTimeline({
     if (sp.events[0]) {
       setSelection({ kind: 'special_event', chronicleId: sp.id, eventId: sp.events[0].id });
     }
-    if (displayMode === 'all') {
+    if (displayMode === 'all' || displayMode === 'focus') {
       pendingScrollLeftRef.current = 0;
       pendingScrollTopRef.current = 0;
       setDisplayMode('era');
@@ -642,7 +747,17 @@ export function HistoryTimeline({
   };
 
   const handleReturnToCurrentPosition = () => {
+    if (comparisonYear != null && selection?.kind !== 'item' && !anchorMapping && viewportRef.current && dedicatedEraLayout) {
+      viewportRef.current.scrollLeft = computeCenterScrollForX(dedicatedEraLayout.yearOrOrderToX(comparisonYear));
+      return;
+    }
+    if (!anchorMapping && selection?.kind === 'item' && displayMode !== 'all') {
+      revealItem(selection.id);
+      return;
+    }
     if (anchorMapping) {
+      setFocusYear(undefined);
+      setFocusGroup(undefined);
       if ((anchorMapping.focusEndYear ?? 0) > 62) setEarlyChurchScope('all');
       const era = erasById.get(anchorMapping.eraId);
       setActiveEraId(anchorMapping.eraId);
@@ -650,6 +765,7 @@ export function HistoryTimeline({
       const firstPrimary = anchorMapping.primaryItemIds[0];
       if (firstPrimary && itemsById.has(firstPrimary)) {
         setSelection({ kind: 'item', id: firstPrimary });
+        if (displayMode !== 'all') pendingItem.current = firstPrimary;
       }
       if (displayMode === 'all') {
         const targetIdx = era ? Math.max(zoomIndex, getRecommendedZoomIndexForEra(era)) : zoomIndex;
@@ -903,27 +1019,34 @@ export function HistoryTimeline({
       className={`history-timeline-root ${variantClass} ${
         isFullscreen ? 'history-timeline-fullscreen' : ''
       }`}
+      data-view={displayMode}
       aria-label="성경 역사 연대표"
     >
       {/* 상단 압축 컨트롤 영역: 표시 방식 + 시대·특집 선택 + 현재 위치 복귀 */}
       <div className="timeline-top-bars">
         {/* 0. 표시 방식 선택 */}
-        <div className="timeline-mode-switch-bar" role="group" aria-label="연대표 표시 방식 선택">
-          {DISPLAY_MODE_TABS.map((tab) => {
-            const active = displayMode === tab.mode;
-            return (
-              <button
-                key={tab.mode}
-                type="button"
-                className={`timeline-mode-tab ${active ? 'timeline-mode-tab-active' : ''}`}
-                aria-pressed={active}
-                title={tab.shortDescKo}
-                onClick={() => handleChangeDisplayMode(tab.mode)}
-              >
-                {tab.labelKo}
-              </button>
-            );
-          })}
+        <div className="era-modes">
+          {variant === 'page' && <button type="button" aria-pressed={displayMode === 'focus'}
+            className="ef-tab" onClick={() => handleChangeDisplayMode('focus')}>시대 맞춤</button>}
+          <div className="timeline-mode-switch-bar" role="group" aria-label="연대표 표시 방식 선택">
+            {DISPLAY_MODE_TABS.map((tab) => {
+              const active = displayMode === tab.mode;
+              return (
+                <button
+                  key={tab.mode}
+                  type="button"
+                  className={`timeline-mode-tab ${active ? 'timeline-mode-tab-active' : ''}`}
+                  aria-pressed={active}
+                  aria-label={tab.labelKo}
+                  title={tab.shortDescKo}
+                  onClick={() => handleChangeDisplayMode(tab.mode)}
+                >
+                  <span className="tl-wide-label">{tab.labelKo}</span>
+                  <span className="tl-short-label" aria-hidden="true" data-short={tab.mode === 'era' ? '차트' : tab.mode === 'vertical' ? '세로' : '노트'} />
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* 1. 12시대 + 특집 빠른 이동 개요 바 */}
@@ -1003,7 +1126,7 @@ export function HistoryTimeline({
           <div className="timeline-scale-meta-row">
             <span className="timeline-scale-short">
               {displayMode === 'era'
-                ? '시대별 연대표 · ≈ 구간 압축'
+                ? chartScale
                 : displayMode === 'vertical'
                   ? '시대별 역사와 관련 말씀'
                   : displayMode === 'notes'
@@ -1014,18 +1137,18 @@ export function HistoryTimeline({
               {(displayMode === 'era' || displayMode === 'vertical') && (
                 <button
                   type="button"
-                  className={`timeline-ctrl-btn timeline-ctrl-locate ${anchorMapping && showAnchor ? 'timeline-ctrl-locate-active' : ''}`}
-                  aria-pressed={anchorMapping ? showAnchor : undefined}
+                  className={`timeline-ctrl-btn timeline-ctrl-locate ${currentAnchor ? 'timeline-ctrl-locate-active' : ''}`}
+                  aria-pressed={anchorMapping ? Boolean(currentAnchor) : undefined}
                   onClick={() => {
                     if (anchorMapping) {
-                      if (!showAnchor) handleReturnToCurrentPosition();
-                      setShowAnchor((prev) => !prev);
+                      if (!currentAnchor) handleReturnToCurrentPosition();
+                      setShowAnchor(!currentAnchor);
                     } else {
                       handleReturnToCurrentPosition();
                     }
                   }}
                 >
-                  {anchorMapping ? `현재 본문 시점 ${showAnchor ? '켜짐' : '꺼짐'}` : '현재 위치 복귀'}
+                  {anchorMapping ? `현재 본문 시점 ${currentAnchor ? '켜짐' : '꺼짐'}` : '현재 위치 복귀'}
                 </button>
               )}
               <button
@@ -1042,6 +1165,11 @@ export function HistoryTimeline({
           {isScaleNoticeOpen ? (
             <p className="timeline-scale-notice">
               {dataset.overviewNoticeKo}
+              {displayMode === 'era' && !activeSpecialChronicle && <>
+                {' '}● 사건　━ 기간　┄ 추정 연대　▨ 가능한 시기　≈ 축척 변경
+                {dedicatedEraObj.id === 'exile' && ' 연보라색 바탕은 포로기 앞뒤의 배경입니다.'}
+              </>}
+              {!activeSpecialChronicle && dedicatedEraObj.id === 'jesus_life' && ' 공생애의 연도와 사건 순서는 추정이며 수난 연대에는 AD 30년설과 33년설이 있습니다.'}
             </p>
           ) : null}
         </div>
@@ -1058,10 +1186,15 @@ export function HistoryTimeline({
               aria-pressed={earlyChurchScope === scope}
               onClick={() => {
                 if (earlyChurchScope === scope) return;
-                pendingScrollLeftRef.current = 0;
-                pendingScrollTopRef.current = 0;
+                const selected = selection?.kind === 'item' ? itemsById.get(selection.id) : undefined;
+                if (selected && (scope === 'all' || (selected.startYear ?? 0) <= 62)) {
+                  pendingItem.current = selected.id;
+                } else {
+                  pendingScrollLeftRef.current = 0;
+                  pendingScrollTopRef.current = 0;
+                  setSelection({ kind: 'era', id: 'early_church' });
+                }
                 setEarlyChurchScope(scope);
-                setSelection({ kind: 'era', id: 'early_church' });
                 setIsDetailSheetOpen(false);
               }}
             >
@@ -1073,6 +1206,27 @@ export function HistoryTimeline({
 
       {/* 3. 메인 뷰포트 프레임 */}
       <div className="timeline-viewport-frame">
+        {displayMode === 'focus' && (
+          <EraFocus dataset={dataset} era={dedicatedEraObj} translation={translation}
+            group={focusGroup} year={focusYear} map={journeyMap}
+            selectedId={selection?.kind === 'item' ? selection.id : undefined}
+            viewport={viewportRef} onScroll={() => onViewStateChange?.(buildCurrentState())}
+            onChange={(group, year) => {
+              setFocusGroup(group);
+              setFocusYear(year);
+              setSelection({ kind: 'era', id: dedicatedEraObj.id });
+              if (viewportRef.current) viewportRef.current.scrollTop = 0;
+            }}
+            onExile={() => {
+              const exile = erasById.get('exile');
+              if (exile) handleJumpToEra(exile);
+            }}
+            onPassion={() => {
+              const special = specialsById.get('passion_week');
+              if (special) handleSelectSpecialChronicle(special);
+            }}
+            onItem={handleSelectItem} onPassage={handlePassageClick} />
+        )}
         {/* A. 전체 12시대 통합 가로 차트 */}
         {displayMode === 'all' ? (
           <div
@@ -1475,66 +1629,67 @@ export function HistoryTimeline({
           />
         ) : null}
 
-        {/* 뷰포트 우측 하단 플로팅 배율 · 좌우 이동 · 전체화면 컨트롤 */}
-        {showZoomHud || variant === 'page' ? (
-          <div className="timeline-floating-hud" role="group" aria-label="연대표 배율 및 화면 제어">
-            {showZoomHud ? (
-              <div className="timeline-zoom-group">
-                <button
-                  type="button"
-                  className="timeline-hud-btn"
-                  onClick={() => handleStepPan(-1)}
-                  aria-label="연대표 왼쪽으로 스크롤"
-                >
-                  ←
-                </button>
-                <button
-                  type="button"
-                  className="timeline-hud-btn"
-                  disabled={zoomIndex <= 0}
-                  onClick={() => handleChangeZoom(zoomIndex - 1)}
-                  aria-label="연대표 축소"
-                >
-                  −
-                </button>
-                <span className="timeline-zoom-label" aria-live="polite">
-                  배율: {zoom.labelKo}
-                </span>
-                <button
-                  type="button"
-                  className="timeline-hud-btn"
-                  disabled={zoomIndex >= TIMELINE_ZOOM_PRESETS.length - 1}
-                  onClick={() => handleChangeZoom(zoomIndex + 1)}
-                  aria-label="연대표 확대"
-                >
-                  +
-                </button>
-                <button
-                  type="button"
-                  className="timeline-hud-btn"
-                  onClick={() => handleStepPan(1)}
-                  aria-label="연대표 오른쪽으로 스크롤"
-                >
-                  →
-                </button>
-              </div>
-            ) : null}
+      </div>
 
-            {variant === 'page' ? (
+      {/* 배율 · 좌우 이동 · 전체화면 컨트롤 */}
+      {showZoomHud || (variant === 'page' && displayMode !== 'focus') ? (
+        <div className="timeline-floating-hud" role="group" aria-label="연대표 배율 및 화면 제어">
+          {showZoomHud ? (
+            <div className="timeline-zoom-group">
               <button
                 type="button"
-                className={`timeline-hud-btn timeline-fullscreen-btn ${
-                  isFullscreen ? 'timeline-fullscreen-btn-active' : ''
-                }`}
-                aria-pressed={isFullscreen}
-                onClick={() => setIsFullscreen((prev) => !prev)}
+                className="timeline-hud-btn"
+                onClick={() => handleStepPan(-1)}
+                aria-label="연대표 왼쪽으로 스크롤"
               >
-                {isFullscreen ? '전체화면 종료' : '⤢ 크게 보기'}
+                ←
               </button>
-            ) : null}
-          </div>
-        ) : null}
-      </div>
+              <button
+                type="button"
+                className="timeline-hud-btn"
+                disabled={zoomIndex <= 0}
+                onClick={() => handleChangeZoom(zoomIndex - 1)}
+                aria-label="연대표 축소"
+              >
+                −
+              </button>
+              <span className="timeline-zoom-label" aria-live="polite">
+                배율: {zoom.labelKo}
+              </span>
+              <button
+                type="button"
+                className="timeline-hud-btn"
+                disabled={zoomIndex >= TIMELINE_ZOOM_PRESETS.length - 1}
+                onClick={() => handleChangeZoom(zoomIndex + 1)}
+                aria-label="연대표 확대"
+              >
+                +
+              </button>
+              <button
+                type="button"
+                className="timeline-hud-btn"
+                onClick={() => handleStepPan(1)}
+                aria-label="연대표 오른쪽으로 스크롤"
+              >
+                →
+              </button>
+            </div>
+          ) : null}
+
+          {variant === 'page' ? (
+            <button
+              type="button"
+              className={`timeline-hud-btn timeline-fullscreen-btn ${
+                isFullscreen ? 'timeline-fullscreen-btn-active' : ''
+              }`}
+              aria-pressed={isFullscreen}
+              onClick={() => setIsFullscreen((prev) => !prev)}
+            >
+              {isFullscreen ? '전체화면 종료' : '⤢ 크게 보기'}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
 
       {/* embedded 직접 사용 시 하위 호환 컨텍스트 스트립 */}
       {variant === 'embedded' && anchorMapping ? (

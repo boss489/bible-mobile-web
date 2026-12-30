@@ -194,7 +194,7 @@ export interface BibleHistoryDataset {
 
 export type TimelineCategoryFilter = 'ALL' | TimelineItemCategory;
 
-export type TimelineDisplayMode = 'all' | 'era' | 'vertical' | 'notes';
+export type TimelineDisplayMode = 'focus' | 'all' | 'era' | 'vertical' | 'notes';
 
 export type ActiveChronicleTarget =
   | { kind: 'era'; id: HistoryEraId }
@@ -213,6 +213,8 @@ export interface TimelineViewState {
   activeEraId: HistoryEraId | null;
   selection: TimelineSelection | null;
   isDetailOpen?: boolean;
+  focusGroup?: string;
+  focusYear?: number;
   displayMode?: TimelineDisplayMode;
   activeChronicle?: ActiveChronicleTarget;
   notesScope?: 'selected' | 'all';

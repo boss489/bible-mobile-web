@@ -152,7 +152,11 @@ export function App() {
 
   // 연대표 상태 보존 및 양방향 이동 복귀 상태
   const latestTimelineStateRef = useRef<TimelineViewState | null>(null);
-  const [savedTimelineState, setSavedTimelineState] = useState<TimelineViewState | null>(null);
+  const [savedTimelineState, setSavedTimelineState] = useState<TimelineViewState | null>(
+    () => screen === 'timeline' ? window.history.state?.timeline ?? null : null,
+  );
+  const timelineSaveTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timelineSaveTimer.current), []);
   const [timelineAnchorOverride, setTimelineAnchorOverride] =
     useState<ChapterHistoryMapping | null>(null);
   const [readerBackSource, setReaderBackSource] = useState<'timeline' | 'story' | 'canon' | null>(
@@ -219,8 +223,9 @@ export function App() {
   useEffect(() => {
     const onPopState = () => {
       const next = parseScreenFromHash(window.location.hash);
-      if (next === 'timeline' && latestTimelineStateRef.current) {
-        setSavedTimelineState(latestTimelineStateRef.current);
+      window.clearTimeout(timelineSaveTimer.current);
+      if (next === 'timeline') {
+        setSavedTimelineState(window.history.state?.timeline ?? latestTimelineStateRef.current);
       }
       if (next === 'reader' && window.history.state?.fromStory) setReaderBackSource('story');
       setScreen(next);
@@ -733,6 +738,10 @@ export function App() {
   // 연대표에서 말씀 클릭 -> 본문 화면으로 이동 (뒤로 가기용 연대표 상태 저장)
   const handleSelectPassageFromTimeline = (ref: ScriptureRef, viewState: TimelineViewState) => {
     latestTimelineStateRef.current = viewState;
+    window.clearTimeout(timelineSaveTimer.current);
+    if (screen === 'timeline') {
+      window.history.replaceState({ ...window.history.state, timeline: viewState }, '');
+    }
     setSavedTimelineState(viewState);
     setReaderBackSource('timeline');
     setTimelineBackToReader(null);
@@ -997,6 +1006,7 @@ export function App() {
                 onChoose={openStory} onChart={openTimeline} scrollY={storyScroll.current} />
             ) : (
               <HistoryTimeline
+                journeyMap={commentaryIndex?.maps['paul-mediterranean']}
                 preferredTarget={timelineAnchorOverride || timelineBackToReader ? undefined : chronology.target}
                 preferredMode={timelineAnchorOverride || timelineBackToReader ? 'era' : chronology.mode}
                 variant="page"
@@ -1006,6 +1016,13 @@ export function App() {
                 initialViewState={savedTimelineState}
                 onViewStateChange={(st) => {
                   latestTimelineStateRef.current = st;
+                  // Keep per-entry scroll/zoom without writing every scroll event to local storage.
+                  window.clearTimeout(timelineSaveTimer.current);
+                  timelineSaveTimer.current = window.setTimeout(() => {
+                    if (window.location.hash === '#/timeline') {
+                      window.history.replaceState({ ...window.history.state, screen: 'timeline', timeline: st }, '');
+                    }
+                  }, 100);
                   const mode = st.displayMode;
                   const target = st.activeChronicle?.id;
                   if (mode && mode !== 'all' && !timelineBackToReader &&

@@ -851,6 +851,8 @@ export interface PackedEraCustomTrack {
 }
 
 export interface DedicatedEraChartLayout {
+  axisStart: number;
+  axisWidth: number;
   era: TimelineEra;
   canvasWidth: number;
   ticks: AxisTick[];
@@ -867,10 +869,10 @@ export interface DedicatedEraChartLayout {
 
 const ERA_ZOOM_FACTORS = [0.76, 1.0, 1.32, 1.72, 2.25] as const;
 
-const EXODUS_JOURNEY_STAGES = ['애굽 · 부르심', '출애굽 · 구원', '시내산 · 언약', '광야 · 훈련', '모압 · 계승'] as const;
+export const EXODUS_JOURNEY_STAGES = ['애굽 · 부르심', '출애굽 · 구원', '시내산 · 언약', '광야 · 훈련', '모압 · 계승'] as const;
 
 // 여정 단계 안의 서사 위치이며, 실제 경과 연수나 인물의 전체 생애 길이가 아니다.
-const EXODUS_JOURNEY_POSITIONS: Record<string, readonly [number, number]> = {
+export const EXODUS_JOURNEY_POSITIONS: Record<string, readonly [number, number]> = {
   'event-moses-call': [0.35, 0.35], 'event-passover': [1.1, 1.1],
   'item-exodus': [1.3, 1.3], 'event-red-sea': [1.5, 1.5],
   'event-manna': [1.7, 1.7], 'event-amalek': [1.88, 1.88],
@@ -885,7 +887,7 @@ const EXODUS_JOURNEY_POSITIONS: Record<string, readonly [number, number]> = {
 };
 
 // 창 21:5; 25:26; 41:46; 45:6; 47:9의 나이·연수를 아브라함 출생 기준으로 연결한다.
-const PATRIARCH_CHRONOLOGY: Record<string, { start: number; end: number; trackKey: string }> = {
+export const PATRIARCH_CHRONOLOGY: Record<string, { start: number; end: number; trackKey: string }> = {
   'item-abraham': { start: 0, end: 175, trackKey: 'pat_abraham' },
   'item-isaac': { start: 100, end: 280, trackKey: 'pat_isaac' },
   'item-jacob': { start: 160, end: 307, trackKey: 'pat_jacob' },
@@ -926,7 +928,7 @@ export const JESUS_EVENT_ORDER = [
 ];
 
 // 인물별 본문 순서이며 실제 연수나 동시대 여부를 나타내지 않는다. 룻은 사사 시대 안의 추정 배치다.
-const JUDGES_NARRATIVE: Record<string, { start: number; end: number; trackKey: string }> = {
+export const JUDGES_NARRATIVE: Record<string, { start: number; end: number; trackKey: string }> = {
   'item-joshua': { start: 17, end: 18.7, trackKey: 'jud_leaders' },
   'item-othniel': { start: 19, end: 19.95, trackKey: 'jud_leaders' },
   'item-ehud': { start: 20, end: 20.95, trackKey: 'jud_leaders' },
@@ -1072,7 +1074,7 @@ export function buildDedicatedEraChartLayout(
     const [slotMin, slotMax] = era.relativeRange;
     const slotCount = Math.max(1, slotMax - slotMin + 1);
     const pxPerSlot = Math.max(92, Math.round(118 * zFactor));
-    innerWidth = Math.max(Math.round(520 * zFactor), slotCount * pxPerSlot);
+    innerWidth = Math.max(1, slotCount - 1) * pxPerSlot;
 
     const slotToX = (slot: number) => leftPad + (slot - slotMin) * pxPerSlot;
 
@@ -1244,9 +1246,8 @@ export function buildDedicatedEraChartLayout(
         item.relativeOrder,
         item.relativeSpan,
       );
-      const estimatedPosition = era.id === 'exile' && item.category === 'event' && item.periodScale === 'uncertainty_window'
-        ? (geom.x + mapPoint(item.endYear)) / 2
-        : undefined;
+      // A possible date is an interval, not the midpoint or a fixed event order.
+      const isRange = item.category === 'event' && item.periodScale === 'uncertainty_window';
       const eventOrder = findEventOrder(era.id, item.id);
       const sameSlotEvents =
         era.id === 'conquest_judges' && !narrative && item.category === 'event'
@@ -1259,19 +1260,19 @@ export function buildDedicatedEraChartLayout(
                 (!genealogy || PATRIARCH_CHRONOLOGY[candidate.id]?.start === genealogy.start))
                 .sort((a, b) => eventOrder.indexOf(a.id) - eventOrder.indexOf(b.id))
           : [];
-      const barX = estimatedPosition ?? (sameSlotEvents.length > 1
+      const barX = !isRange && sameSlotEvents.length > 1
         ? geom.x + Math.round(
             (eventOrder ? mapPoint((genealogy?.start ?? item.startYear ?? 0) + 1) - geom.x : geom.width)
             * 0.75 * sameSlotEvents.indexOf(item) / (sameSlotEvents.length - 1),
           )
-        : geom.x);
+        : geom.x;
       const isSuccessiveRuler = ['ret_persia', 'ec_emperors', 'jl_emperors'].includes(def.key) && item.category === 'ruler';
       // 실제 활동 기간은 종료 연도의 경계에서 끝내어 다음 활동과 겹치지 않는다.
       const durationWidth = numericSpec && (isSuccessiveRuler || def.key === 'ec_governors' || (item.category === 'event' && item.periodScale === 'actual_duration')) &&
         item.startYear !== null && item.endYear !== null && item.endYear > item.startYear
         ? Math.max(1, mapPoint(Math.min(item.endYear, numericSpec.domainEndYear + 1)) - barX)
         : null;
-      const barWidth = durationWidth ?? (item.category === 'event' && item.periodScale !== 'actual_duration'
+      const barWidth = isRange ? geom.width : durationWidth ?? (item.category === 'event' && item.periodScale !== 'actual_duration'
         ? 14
         : item.periodScale === 'point_or_brief'
           ? Math.min(26, Math.max(MIN_BAR_VISUAL_PX, geom.width))
@@ -1294,15 +1295,17 @@ export function buildDedicatedEraChartLayout(
         footprintEndX: barX + totalInteractiveWidth,
         clippedLeft: geom.clippedLeft,
         clippedRight: geom.clippedRight,
-        hasUncertaintyWhisker:
-          item.category !== 'event' &&
-          (item.periodScale === 'uncertainty_window' || item.datePrecision === 'range'),
+        hasUncertaintyWhisker: item.periodScale === 'uncertainty_window' ||
+          (item.category !== 'event' && item.datePrecision === 'range'),
         customTrackKey: itemTrack.key,
         customTrackLabelKo: itemTrack.labelKo,
       };
     });
 
     measured.sort((a, b) => {
+      if (era.id === 'jesus_life' && a.item.category === 'event' && b.item.category === 'event') {
+        return JESUS_EVENT_ORDER.indexOf(a.item.id) - JESUS_EVENT_ORDER.indexOf(b.item.id);
+      }
       if (def.key === 'ec_governors') {
         const provinceOrder = Number(b.item.roleLabelKo.includes('유대')) - Number(a.item.roleLabelKo.includes('유대'));
         if (provinceOrder !== 0) return provinceOrder;
@@ -1344,6 +1347,8 @@ export function buildDedicatedEraChartLayout(
   return {
     era: actsOnly ? { ...era, displayPeriodKo: 'AD 30–62년경' } : era,
     canvasWidth,
+    axisStart: leftPad,
+    axisWidth: innerWidth,
     ticks,
     scaleBreaks,
     tracks: packedTracks,

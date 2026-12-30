@@ -39,7 +39,7 @@ interface DedicatedEraChartViewProps {
   onSelectPassage: (link: HistoryPassageLink) => void;
 }
 
-const SUB_LANE_HEIGHT_PX = 34;
+const SUB_LANE_HEIGHT_PX = 46;
 const TRACK_PAD_Y_PX = 6;
 export function DedicatedEraChartView({
   mode,
@@ -162,7 +162,7 @@ export function DedicatedEraChartView({
                 <span className="tl-legend-diamond" aria-hidden="true">
                   ○
                 </span>
-                사건·서신
+                사건
               </span>
               {hasScaleBreaks ? (
                 <span className="tl-legend-item tl-legend-break">
@@ -218,6 +218,9 @@ export function DedicatedEraChartView({
                 className="timeline-ruler-cell"
                 style={{ width: `${eraLayout.canvasWidth}px`, height: `${rulerHeight}px` }}
               >
+                <span className="era-ruler-title" aria-hidden="true">
+                  {eraLayout.era.nameKo} · {eraLayout.era.displayPeriodKo}
+                </span>
                 <svg
                   className="timeline-ruler-svg"
                   width={eraLayout.canvasWidth}
@@ -234,16 +237,6 @@ export function DedicatedEraChartView({
                     fill={eraLayout.era.color}
                     opacity={0.92}
                   />
-                  <text
-                    x={24}
-                    y={18}
-                    fill="#ffffff"
-                    fontSize="11"
-                    fontWeight="700"
-                  >
-                    {`${eraLayout.era.nameKo} (${eraLayout.era.displayPeriodKo})`}
-                  </text>
-
                   <line
                     x1={12}
                     y1={50}
@@ -332,8 +325,8 @@ export function DedicatedEraChartView({
                         {epistleConnections.map(({ journey, epistle }) => {
                           const endX = epistle.barX;
                           const startX = Math.max(journey.barX + 2, Math.min(endX, journey.barX + journey.barWidth - 2));
-                          const startY = TRACK_PAD_Y_PX + journey.subLane * SUB_LANE_HEIGHT_PX + 30;
-                          const endY = laneHeight + 1 + TRACK_PAD_Y_PX + epistle.subLane * SUB_LANE_HEIGHT_PX + 7;
+                          const startY = TRACK_PAD_Y_PX + journey.subLane * SUB_LANE_HEIGHT_PX + 36;
+                          const endY = laneHeight + 1 + TRACK_PAD_Y_PX + epistle.subLane * SUB_LANE_HEIGHT_PX + 15;
                           const active = selection?.kind === 'item' && (selection.id === journey.item.id || selection.id === epistle.item.id);
                           return (
                             <path
@@ -369,12 +362,18 @@ export function DedicatedEraChartView({
                           strokeWidth={tick.isBoundary ? 1.5 : 1}
                         />
                       ))}
+                      {eraLayout.era.id === 'exile' && (
+                        <g fill="#756085" opacity="0.09">
+                          <rect width={eraLayout.yearOrOrderToX(eraLayout.era.startYear)} height={laneHeight} />
+                          <rect x={eraLayout.yearOrOrderToX(eraLayout.era.endYear! + 1)} width={eraLayout.canvasWidth} height={laneHeight} />
+                        </g>
+                      )}
                       {life ? track.items.filter((entry) => entry.item.category === 'event').map((entry) => {
                         const connectedLife = isJudgesChart
                           ? track.items.find((candidate) => candidate.item.category !== 'event' && entry.barX >= candidate.barX && entry.barX <= candidate.barX + candidate.barWidth) ?? life
                           : life;
                         return (
-                          <line key={`event-${entry.item.id}`} className="timeline-event-connector" x1={entry.barX} x2={entry.barX} y1={TRACK_PAD_Y_PX + connectedLife.subLane * SUB_LANE_HEIGHT_PX + 30} y2={TRACK_PAD_Y_PX + entry.subLane * SUB_LANE_HEIGHT_PX + 15} stroke={track.defaultColor} strokeWidth="1" opacity="0.65" />
+                          <line key={`event-${entry.item.id}`} className="timeline-event-connector" x1={entry.barX} x2={entry.barX} y1={TRACK_PAD_Y_PX + connectedLife.subLane * SUB_LANE_HEIGHT_PX + 36} y2={TRACK_PAD_Y_PX + entry.subLane * SUB_LANE_HEIGHT_PX + 22} stroke={track.defaultColor} strokeWidth="1" opacity="0.65" />
                         );
                       }) : null}
 
@@ -421,8 +420,8 @@ export function DedicatedEraChartView({
                       const baseColor = item.accentColor ?? resolveEraCustomTrackDef(eraLayout.era.id, item).color;
                       const topPx = TRACK_PAD_Y_PX + packed.subLane * SUB_LANE_HEIGHT_PX;
                       const isEvent = item.category === 'event';
-                      const isPointEvent = isEvent && item.periodScale !== 'actual_duration';
-                      const isWindow = !isPointEvent && item.periodScale === 'uncertainty_window';
+                      const isWindow = item.periodScale === 'uncertainty_window';
+                      const isPointEvent = isEvent && !isWindow && item.periodScale !== 'actual_duration';
                       const isUncertain =
                         !isPointEvent && (item.datePrecision === 'estimated' || item.datePrecision === 'range');
                       const isExternal = item.recordType === 'external_history';
@@ -436,7 +435,7 @@ export function DedicatedEraChartView({
                           type="button"
                           data-item-id={item.id}
                           data-sub-lane={packed.subLane}
-                          className={`timeline-item-hit ${isPointEvent ? 'timeline-event-point' : ''} ${isPatriarchChart ? isEvent ? 'timeline-patriarch-event' : 'timeline-patriarch-life' : ''} ${isJudgesChart && !isEvent ? 'timeline-ministry' : ''} ${isExodusChart ? isEvent ? 'timeline-journey-event' : 'timeline-ministry' : ''} ${
+                          className={`timeline-item-hit ${isPointEvent ? 'timeline-event-point' : isWindow && isEvent ? 'timeline-event-range' : ''} ${isPatriarchChart ? isEvent ? 'timeline-patriarch-event' : 'timeline-patriarch-life' : ''} ${isJudgesChart && !isEvent ? 'timeline-ministry' : ''} ${isExodusChart ? isEvent ? 'timeline-journey-event' : 'timeline-ministry' : ''} ${
                             isSelected ? 'timeline-item-hit-selected' : ''
                           } ${isPrimary ? 'timeline-item-hit-primary' : ''} ${
                             isRelated && !isPrimary ? 'timeline-item-hit-related' : ''

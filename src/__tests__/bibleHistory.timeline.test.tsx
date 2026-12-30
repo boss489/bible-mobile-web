@@ -978,6 +978,13 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
           expect(custody.barX + custody.barWidth).toBeCloseTo(layout.yearOrOrderToX(62));
         }
         for (const event of layout.tracks.flatMap((track) => track.items).filter((entry) => entry.item.category === 'event' && entry.item.periodScale !== 'actual_duration')) {
+          if (event.item.periodScale === 'uncertainty_window') {
+            const geometry = layout.spanToGeometry(event.item.startYear, event.item.endYear);
+            expect(event.barX).toBeCloseTo(geometry.x);
+            expect(event.barWidth).toBeCloseTo(geometry.width);
+            expect(event.hasUncertaintyWhisker).toBe(true);
+            continue;
+          }
           expect(event.barWidth).toBe(14);
           expect(event.labelInside).toBe(false);
           expect(event.hasUncertaintyWhisker).toBe(false);
@@ -1233,16 +1240,18 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     expect(jesusLayout.tracks.map((track) => track.labelKo)).toEqual([
       '탄생 · 공생애 준비', '가르침 · 제자 사역', '표적 · 치유', '수난 · 부활 · 승천', '로마 황제', '유대 통치자',
     ]);
-    expect(jesusEvents.every((entry) => entry.barWidth <= 26 && !entry.hasUncertaintyWhisker)).toBe(true);
+    expect(jesusEvents.filter(e => e.hasUncertaintyWhisker)).toHaveLength(7);
+    expect(jesusEvents.filter(e => !e.hasUncertaintyWhisker).every(e => e.barWidth === 14)).toBe(true);
     expect(jesusEvents.find((entry) => entry.item.id === 'event-sermon-mount')?.item.displayPeriodKo).toBe('약 AD 27–29년');
     for (const [ids, nextYear] of [
       [['event-jesus-baptism', 'event-jesus-temptation', 'event-first-disciples', 'event-cana', 'event-samaritan-woman', 'event-paralytic-healed', 'event-twelve-apostles', 'event-sermon-mount'], 28],
       [['event-storm-calmed', 'event-feeding-five-thousand', 'event-peter-confession', 'event-transfiguration'], 29],
       [['event-lazarus', 'event-triumphal-entry', 'event-last-supper', 'event-gethsemane-arrest', 'event-pilate-trial', 'item-crucifixion', 'event-resurrection', 'event-emmaus', 'event-ascension'], 31],
     ] as const) {
-      const positions = ids.map((id) => jesusEvents.find((entry) => entry.item.id === id)!.barX);
+      const positions = ids.map((id) => jesusEvents.find((entry) => entry.item.id === id)!)
+        .filter(e => !e.hasUncertaintyWhisker).map(e => e.barX);
       expect(positions).toEqual([...positions].sort((a, b) => a - b));
-      expect(new Set(positions).size).toBe(ids.length);
+      expect(new Set(positions).size).toBe(positions.length);
       expect(positions.at(-1)).toBeLessThan(jesusLayout.yearOrOrderToX(nextYear));
     }
     expect(jesusLayout.tracks.map((track) => track.labelKo)).not.toContain('예수 그리스도');
@@ -1318,9 +1327,14 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       for (const preset of TIMELINE_ZOOM_PRESETS) {
         const layout = buildDedicatedEraChartLayout(era, reversedItems, preset.index, 'ALL');
         const entries = layout.tracks.flatMap((track) => track.items);
-        const positions = ordered.map((id) => entries.find((entry) => entry.item.id === id)!.barX);
-        for (let index = 1; index < positions.length; index += 1) {
-          expect(positions[index]).toBeGreaterThan(positions[index - 1]);
+        const group = ordered.map(id => entries.find(entry => entry.item.id === id)!);
+        if (group.some(entry => entry.hasUncertaintyWhisker)) {
+          // Different scenes share a possible start year, not invented sub-year dates.
+          expect(group.every(entry => entry.barX === layout.yearOrOrderToX(27))).toBe(true);
+        } else {
+          for (let index = 1; index < group.length; index += 1) {
+            expect(group[index].barX).toBeGreaterThan(group[index - 1].barX);
+          }
         }
         if (eraId === 'early_church') {
           const secondJourney = entries.find((entry) => entry.item.id === 'item-second-journey')!;
@@ -1338,13 +1352,13 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     const entries = layout.tracks.flatMap((track) => track.items);
     const fall = entries.find((entry) => entry.item.id === 'item-jerusalem-fall')!;
     const dryBones = entries.find((entry) => entry.item.id === 'event-dry-bones')!;
-    expect(dryBones.barX).toBeGreaterThan(fall.barX);
-    expect(dryBones.barX).toBeLessThan(layout.yearOrOrderToX(-571));
+    expect(dryBones.barX).toBeCloseTo(fall.barX);
+    expect(dryBones.barX + dryBones.barWidth).toBeCloseTo(layout.yearOrOrderToX(-570));
     expect(dryBones.displayLabel).toContain('시기 추정');
     for (const id of ['event-fiery-furnace', 'event-nebuchadnezzar-restored']) {
       const event = entries.find((entry) => entry.item.id === id)!;
-      expect(event.barX).toBeGreaterThan(layout.yearOrOrderToX(-605));
-      expect(event.barX).toBeLessThan(layout.yearOrOrderToX(-562));
+      expect(event.barX).toBeCloseTo(layout.yearOrOrderToX(-605));
+      expect(event.barX + event.barWidth).toBeCloseTo(layout.yearOrOrderToX(-561));
       expect(event.displayLabel).toContain('시기 미상');
       expect(event.item.displayPeriodKo).toContain('함락 전후 미정');
     }
@@ -1518,8 +1532,8 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     await user.click(within(screen.getByRole('navigation', { name: '시대 빠른 이동' })).getByRole('button', { name: /포로/ }));
     const exileChart = screen.getByRole('region', { name: '포로 전용 역사 시간축' });
     expect(within(exileChart).queryByRole('group', { name: '연도 미상 사건' })).not.toBeInTheDocument();
-    expect(exileChart.querySelectorAll('.timeline-event-point')).toHaveLength(6);
-    expect(exileChart.querySelectorAll('.timeline-event-range')).toHaveLength(0);
+    expect(exileChart.querySelectorAll('.timeline-event-point')).toHaveLength(3);
+    expect(exileChart.querySelectorAll('.timeline-event-range')).toHaveLength(3);
     expect(within(exileChart).getByText('세 친구와 풀무불 (시기 미상)')).toBeInTheDocument();
     await user.click(within(exileChart).getByRole('button', { name: /세 친구와 풀무불/ }));
     const exileDetail = screen.getByRole('article', { name: '선택된 역사 항목 상세 정보' });

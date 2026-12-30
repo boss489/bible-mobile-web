@@ -206,7 +206,7 @@ export interface ChronologyPreference {
   reading?: string;
   view?: 'story' | 'timeline';
   target?: string;
-  mode?: 'era' | 'vertical' | 'notes';
+  mode?: 'focus' | 'era' | 'vertical' | 'notes';
 }
 
 export function loadChronology(): ChronologyPreference {
@@ -217,7 +217,7 @@ export function loadChronology(): ChronologyPreference {
       reading: typeof value.reading === 'string' ? value.reading : undefined,
       view: value.view === 'timeline' ? 'timeline' : 'story',
       target: typeof value.target === 'string' ? value.target : undefined,
-      mode: value.mode === 'notes' || value.mode === 'vertical' ? value.mode : 'era',
+      mode: ['era', 'vertical', 'notes', 'focus'].includes(value.mode) ? value.mode : undefined,
     };
   } catch {
     return {};
