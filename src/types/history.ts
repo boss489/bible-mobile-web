@@ -205,7 +205,13 @@ export type TimelineSelection =
   | { kind: 'item'; id: string }
   | { kind: 'special_event'; chronicleId: SpecialChronicleId; eventId: string };
 
-export interface TimelineViewState {
+export interface TimelineViewState extends TimelinePosition {
+  positions?: Partial<Record<TimelineDisplayMode, TimelinePosition>>;
+}
+
+interface TimelinePosition {
+  showAnchor?: boolean;
+  specialBackgroundOrigin?: 'era' | 'vertical';
   scrollLeft: number;
   scrollTop: number;
   zoomIndex: number;

@@ -68,7 +68,12 @@ interface HistoryTimelineProps {
 const SUB_LANE_HEIGHT_PX = 34;
 const TRACK_PAD_Y_PX = 6;
 
-const DISPLAY_MODE_TABS: readonly {
+const PRIMARY_MODES = [
+  { mode: 'focus', labelKo: '시대 맞춤', shortDescKo: '시대별 주요 인물과 사건' },
+  { mode: 'era', labelKo: '차트', shortDescKo: '시대별 가로 연대표' },
+] as const;
+
+const MODAL_MODES: readonly {
   mode: TimelineDisplayMode;
   labelKo: string;
   shortDescKo: string;
@@ -174,14 +179,19 @@ export function HistoryTimeline({
     );
   });
   const [isScaleNoticeOpen, setIsScaleNoticeOpen] = useState<boolean>(false);
-  const [showAnchor, setShowAnchor] = useState(true);
+  const [showAnchor, setShowAnchor] = useState(initialViewState?.showAnchor ?? true);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
 
   useBodyScrollLock(isFullscreen);
 
   const viewportRef = useRef<HTMLDivElement>(null);
   const chroniclePillsRef = useRef<HTMLDivElement>(null);
-  const modePositions = useRef(new Map<TimelineDisplayMode, TimelineViewState>());
+  const modePositions = useRef<NonNullable<TimelineViewState['positions']>>({ ...initialViewState?.positions });
+  const [specialBackgroundOrigin, setSpecialBackgroundOrigin] = useState<'era' | 'vertical'>(
+    initialViewState?.specialBackgroundOrigin ?? 'era',
+  );
+  const backgroundControlRef = useRef<HTMLButtonElement>(null);
+  const focusBackgroundControl = useRef(false);
   const pendingItem = useRef<string | null>(null);
   const pendingYear = useRef<number | null>(null);
   const openChart = useRef(initialViewState == null);
@@ -191,7 +201,9 @@ export function HistoryTimeline({
   const pendingScrollTopRef = useRef<number | null>(
     initialViewState ? initialViewState.scrollTop : null,
   );
-  const pendingChronicleScrollRef = useRef<ActiveChronicleTarget | null>(null);
+  const pendingChronicleScrollRef = useRef<ActiveChronicleTarget | null>(
+    !initialViewState && displayMode === 'notes' ? activeChronicle : null,
+  );
   const didInitialAutoScrollRef = useRef<boolean>(false);
   const pillDragRef = useRef({ pointerId: -1, startX: 0, startLeft: 0, moved: false });
   const suppressPillClickRef = useRef(false);
@@ -290,7 +302,7 @@ export function HistoryTimeline({
     return 118;
   }, []);
 
-  const buildCurrentState = useCallback((): TimelineViewState => {
+  const currentPosition = useCallback(() => {
     const vp = viewportRef.current;
     return {
       scrollLeft: vp ? vp.scrollLeft : 0,
@@ -300,7 +312,7 @@ export function HistoryTimeline({
       activeEraId,
       selection,
       isDetailOpen: isDetailSheetOpen,
-      displayMode, focusGroup, focusYear,
+      displayMode, focusGroup, focusYear, showAnchor, specialBackgroundOrigin,
       activeChronicle,
       verticalScope,
       notesScope,
@@ -312,12 +324,18 @@ export function HistoryTimeline({
     activeEraId,
     selection,
     isDetailSheetOpen,
-    displayMode, focusGroup, focusYear,
+    displayMode, focusGroup, focusYear, showAnchor, specialBackgroundOrigin,
     activeChronicle,
     verticalScope,
     notesScope,
     earlyChurchScope,
   ]);
+
+  // Keep one flat snapshot per view when a passage unmounts the timeline.
+  const buildCurrentState = useCallback((): TimelineViewState => ({
+    ...currentPosition(),
+    positions: { ...modePositions.current },
+  }), [currentPosition]);
 
   // 상태 변경 시 부모에 최신 연대표 상태 동기화
   useEffect(() => {
@@ -533,10 +551,10 @@ export function HistoryTimeline({
 
   const handleChangeDisplayMode = (nextMode: TimelineDisplayMode) => {
     if (nextMode === displayMode) return;
-    modePositions.current.set(displayMode, buildCurrentState());
+    modePositions.current[displayMode] = currentPosition();
     if (nextMode === 'focus') {
       setIsFullscreen(false);
-      if (modePositions.current.get('focus')?.activeChronicle?.id !== dedicatedEraObj.id) {
+      if (modePositions.current.focus?.activeChronicle?.id !== dedicatedEraObj.id) {
         setFocusGroup(undefined);
         setFocusYear(undefined);
       }
@@ -580,7 +598,7 @@ export function HistoryTimeline({
       pendingScrollTopRef.current = 0;
     }
 
-    const saved = modePositions.current.get(nextMode);
+    const saved = modePositions.current[nextMode];
     const sameTarget = saved?.activeChronicle?.id === activeChronicle.id;
     const sameGroup = saved?.focusGroup === focusGroup && saved?.focusYear === focusYear;
     openChart.current = nextMode === 'era' && !sameTarget;
@@ -606,6 +624,27 @@ export function HistoryTimeline({
     }
     setDisplayMode(nextMode);
   };
+
+  const backgroundParent = activeSpecialChronicle ? specialBackgroundOrigin : 'focus';
+  const activeMode = variant === 'page' && displayMode === 'notes' ? backgroundParent : displayMode;
+  const toggleBackground = () => {
+    if (displayMode !== 'notes') {
+      setSpecialBackgroundOrigin(displayMode === 'vertical' ? 'vertical' : 'era');
+    }
+    focusBackgroundControl.current = true;
+    handleChangeDisplayMode(displayMode === 'notes' ? backgroundParent : 'notes');
+  };
+  const backgroundLink = (
+    <button type="button" className="era-background" ref={backgroundControlRef} onClick={toggleBackground}>
+      역사적 배경 더 보기 <span aria-hidden="true">›</span>
+    </button>
+  );
+
+  useLayoutEffect(() => {
+    if (!focusBackgroundControl.current) return;
+    focusBackgroundControl.current = false;
+    backgroundControlRef.current?.focus({ preventScroll: true });
+  }, [displayMode]);
 
   const handleChangeZoom = (nextIdx: number) => {
     const clamped = Math.max(0, Math.min(TIMELINE_ZOOM_PRESETS.length - 1, nextIdx));
@@ -666,7 +705,7 @@ export function HistoryTimeline({
   const handleJumpToEra = (era: TimelineEra) => {
     setFocusGroup(undefined);
     setFocusYear(undefined);
-    modePositions.current.clear();
+    modePositions.current = {};
     openChart.current = true;
     setActiveEraId(era.id);
     setActiveChronicle({ kind: 'era', id: era.id });
@@ -1026,27 +1065,37 @@ export function HistoryTimeline({
       <div className="timeline-top-bars">
         {/* 0. 표시 방식 선택 */}
         <div className="era-modes">
-          {variant === 'page' && <button type="button" aria-pressed={displayMode === 'focus'}
-            className="ef-tab" onClick={() => handleChangeDisplayMode('focus')}>시대 맞춤</button>}
           <div className="timeline-mode-switch-bar" role="group" aria-label="연대표 표시 방식 선택">
-            {DISPLAY_MODE_TABS.map((tab) => {
-              const active = displayMode === tab.mode;
+            {(variant === 'page' ? PRIMARY_MODES : MODAL_MODES).map((tab) => {
+              const active = activeMode === tab.mode;
               return (
                 <button
                   key={tab.mode}
                   type="button"
-                  className={`timeline-mode-tab ${active ? 'timeline-mode-tab-active' : ''}`}
+                  className={`timeline-mode-tab ${tab.mode === 'focus' ? 'ef-tab' : ''} ${active ? 'timeline-mode-tab-active' : ''}`}
                   aria-pressed={active}
                   aria-label={tab.labelKo}
                   title={tab.shortDescKo}
                   onClick={() => handleChangeDisplayMode(tab.mode)}
                 >
-                  <span className="tl-wide-label">{tab.labelKo}</span>
-                  <span className="tl-short-label" aria-hidden="true" data-short={tab.mode === 'era' ? '차트' : tab.mode === 'vertical' ? '세로' : '노트'} />
+                  {variant === 'page' ? tab.labelKo : <>
+                    <span className="tl-wide-label">{tab.labelKo}</span>
+                    <span className="tl-short-label" aria-hidden="true" data-short={tab.mode === 'era' ? '차트' : tab.mode === 'vertical' ? '세로' : '노트'} />
+                  </>}
                 </button>
               );
             })}
           </div>
+          {variant === 'page' && (
+            <button type="button" className="era-vertical-option" aria-pressed={activeMode === 'vertical'}
+              onClick={() => handleChangeDisplayMode('vertical')}>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <rect x="2" y="2" width="12" height="4.5" rx="1" />
+                <rect x="2" y="9.5" width="12" height="4.5" rx="1" />
+              </svg>
+              세로 읽기
+            </button>
+          )}
         </div>
 
         {/* 1. 12시대 + 특집 빠른 이동 개요 바 */}
@@ -1124,15 +1173,25 @@ export function HistoryTimeline({
           </div>
 
           <div className="timeline-scale-meta-row">
-            <span className="timeline-scale-short">
-              {displayMode === 'era'
-                ? chartScale
-                : displayMode === 'vertical'
-                  ? '시대별 역사와 관련 말씀'
-                  : displayMode === 'notes'
-                    ? '성경 시대별 역사 해설'
-                    : '왕정 이전은 사건 순서 · 통일왕국 이후는 연도'}
-            </span>
+            {variant === 'page' && displayMode === 'notes' ? (
+              <div className="era-background-heading">
+                <button type="button" ref={backgroundControlRef} onClick={toggleBackground}>
+                  <span aria-hidden="true">‹</span>
+                  {backgroundParent === 'focus' ? '시대 맞춤으로 돌아가기'
+                    : backgroundParent === 'vertical' ? '세로 읽기로 돌아가기' : '특집 차트로 돌아가기'}
+                </button>
+                <strong>역사적 배경</strong>
+              </div>
+            ) : variant === 'page' && activeSpecialChronicle ? (
+              backgroundLink
+            ) : (
+              <span className="timeline-scale-short">
+                {displayMode === 'era' ? chartScale
+                  : displayMode === 'vertical' ? '시대별 역사와 관련 말씀'
+                  : displayMode === 'notes' ? '성경 시대별 역사 해설'
+                  : '왕정 이전은 사건 순서 · 통일왕국 이후는 연도'}
+              </span>
+            )}
             <div className="timeline-scale-actions">
               {(displayMode === 'era' || displayMode === 'vertical') && (
                 <button
@@ -1217,6 +1276,7 @@ export function HistoryTimeline({
               setSelection({ kind: 'era', id: dedicatedEraObj.id });
               if (viewportRef.current) viewportRef.current.scrollTop = 0;
             }}
+            backgroundLink={backgroundLink}
             onExile={() => {
               const exile = erasById.get('exile');
               if (exile) handleJumpToEra(exile);
@@ -1611,18 +1671,23 @@ export function HistoryTimeline({
             scrollContainerRef={viewportRef}
             onScrollContainer={() => onViewStateChange?.(buildCurrentState())}
             onOpenEraChart={(eraId) => {
-              setActiveEraId(eraId);
-              setActiveChronicle({ kind: 'era', id: eraId });
-              setSelection({ kind: 'era', id: eraId });
-              pendingScrollLeftRef.current = 0;
-              pendingScrollTopRef.current = 0;
-              setDisplayMode('era');
+              if (activeChronicle.id === eraId) {
+                handleChangeDisplayMode('era');
+              } else {
+                const era = erasById.get(eraId);
+                if (era) handleJumpToEra(era);
+                pendingChronicleScrollRef.current = null;
+                setDisplayMode('era');
+              }
             }}
             onOpenSpecialChart={(specialId) => {
               const sp = specialsById.get(specialId);
-              if (sp) {
-                handleSelectSpecialChronicle(sp);
+              if (activeChronicle.id === specialId) {
                 handleChangeDisplayMode('era');
+              } else if (sp) {
+                handleSelectSpecialChronicle(sp);
+                pendingChronicleScrollRef.current = null;
+                setDisplayMode('era');
               }
             }}
             onSelectPassage={handlePassageClick}

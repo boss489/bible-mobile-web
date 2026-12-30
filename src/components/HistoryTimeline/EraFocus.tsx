@@ -1,4 +1,4 @@
-import { useMemo, type RefObject } from 'react';
+import { useMemo, type ReactNode, type RefObject } from 'react';
 import type { BibleMapMeta, TranslationId } from '../../types/bible';
 import type { BibleHistoryDataset, HistoryPassageLink, TimelineEra, TimelineItem } from '../../types/history';
 import { canonicalIdToScriptureRef } from '../../utils/verseId';
@@ -21,10 +21,11 @@ interface Props {
   onPassage: (link: HistoryPassageLink) => void;
   onPassion: () => void;
   onExile: () => void;
+  backgroundLink: ReactNode;
 }
 
 export function EraFocus({ dataset, era, translation, map, group, year, selectedId, viewport,
-  onChange, onItem, onPassage, onPassion, onExile, onScroll }: Props) {
+  onChange, onItem, onPassage, onPassion, onExile, backgroundLink, onScroll }: Props) {
   const { id } = era;
   const { template, heading, axis } = designs[id];
   const subtitle = id === 'exodus' ? '여정 순서'
@@ -115,7 +116,10 @@ export function EraFocus({ dataset, era, translation, map, group, year, selected
       <div className="ef-inner">
         <header className="ef-head">
           <small>{era.order} / 12　{era.nameKo} · {subtitle}</small>
-          <h2>{heading}</h2>
+          <div className="ef-title-row">
+            <h2>{heading}</h2>
+            {backgroundLink}
+          </div>
         </header>
         {template === 'family' ? (
           <div className="ef-life" role="group" aria-label="족장별 생애와 사건">
