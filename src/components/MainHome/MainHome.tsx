@@ -7,6 +7,9 @@ interface MainHomeProps {
   recordsCount: number;
   onSelectCanonicalPath: () => void;
   onSelectChronologicalPath: () => void;
+  onOpenStory: () => void;
+  preferTimeline: boolean;
+  storyLabel?: string;
   onResumeReading: (pos: ReadingPosition) => void;
   onSwitchTranslation: (next: TranslationId) => void;
   onOpenSearch: () => void;
@@ -19,6 +22,9 @@ export function MainHome({
   recordsCount,
   onSelectCanonicalPath,
   onSelectChronologicalPath,
+  onOpenStory,
+  preferTimeline,
+  storyLabel,
   onResumeReading,
   onSwitchTranslation,
   onOpenSearch,
@@ -128,22 +134,23 @@ export function MainHome({
                 <span className="home-path-glyph home-path-glyph-history" aria-hidden="true">
                   ▥
                 </span>
-                <span className="home-path-kicker">12시대 통합 시간축</span>
+                <span className="home-path-kicker">12시대 · 본문 30곳</span>
               </div>
               <h2 className="home-path-title">연대순 읽기</h2>
-              <p className="home-path-subtitle">시대 · 인물 · 사건을 따라 읽기</p>
+              <p className="home-path-subtitle">창세기부터 초대교회까지</p>
               <p className="home-path-desc">
-                원역사와 족장 시대부터 왕국·선지자, 중간기, 예수님의 생애와 초대교회까지 역사 흐름 속에서 말씀을 읽습니다.
+                다윗의 이야기와 시편, 사도행전과 편지처럼 서로 이어지는 말씀을 시대별로 읽습니다.
               </p>
             </div>
-            <button
-              type="button"
-              className="home-path-cta home-path-cta-history"
-              onClick={onSelectChronologicalPath}
-            >
-              <span>역사 연대표</span>
-              <span aria-hidden="true">→</span>
-            </button>
+            {storyLabel && <span className="home-story-location">이야기 위치 · {storyLabel}</span>}
+            <div className="home-history-actions">
+              {(preferTimeline ? ['timeline', 'story'] : ['story', 'timeline']).map(path => (
+                <button key={path} type="button" className={`home-path-cta home-path-cta-${path === 'timeline' ? 'history' : 'story'}`}
+                  onClick={path === 'timeline' ? onSelectChronologicalPath : onOpenStory}>
+                  {path === 'timeline' ? '역사 연대표' : '이야기 따라 읽기'}
+                </button>
+              ))}
+            </div>
           </article>
         </section>
 

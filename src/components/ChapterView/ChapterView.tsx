@@ -31,6 +31,7 @@ import { ReadingFactDialog } from './ReadingFactDialog';
 export type VerseStudyOpenMode = 'default' | 'translations';
 
 interface ChapterViewProps {
+  continuation?: { verse: number; content: React.ReactNode };
   chapterData: ChapterData | null;
   loading: boolean;
   error: string | null;
@@ -73,6 +74,7 @@ export function ChapterView({
   isChapterExplanationOpen,
   onChapterExplanationOpenChange,
   readingFacts = [],
+  continuation,
   historyDataset = null,
   chapterHistoryContext = null,
   onDismissNotice,
@@ -330,6 +332,7 @@ export function ChapterView({
                   >{v.text.slice(verseFacts.at(-1)?.offset ?? 0)}</span>
                 </span>
               </div>
+              {continuation?.verse === v.verse && continuation.content}
             </div>
           );
         })}

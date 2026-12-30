@@ -3,6 +3,8 @@ import { BibleSearchModal } from './components/BibleSearchModal/BibleSearchModal
 import { ChapterView, type VerseStudyOpenMode } from './components/ChapterView/ChapterView';
 import { CommentarySheet } from './components/CommentarySheet/CommentarySheet';
 import { EntryGate } from './components/EntryGate/EntryGate';
+import { StoryContinuation, StoryGuide } from './components/HistoryTimeline/StoryGuide';
+import { buildStoryGuide, type StoryStep } from './services/storyGuide';
 import { HistoryTimeline } from './components/HistoryTimeline/HistoryTimeline';
 import { HistoryTimelineModal } from './components/HistoryTimeline/HistoryTimelineModal';
 import { MainHome } from './components/MainHome/MainHome';
@@ -25,10 +27,12 @@ import { findChapterHistoryContext } from './services/historyDataService';
 import {
   addUnderlineRecords,
   isSessionUnlocked,
+  loadChronology,
   loadFontSize,
   loadLastReadPosition,
   loadPersonalRecords,
   removePersonalRecord,
+  saveChronology,
   saveFontSize,
   saveLastReadPosition,
   saveUnlockedSession,
@@ -56,7 +60,7 @@ import type {
   TimelineViewState,
 } from './types/history';
 
-export type AppScreen = 'home' | 'canon' | 'timeline' | 'reader';
+export type AppScreen = 'home' | 'canon' | 'timeline' | 'story' | 'reader';
 
 interface PendingVerseIntent {
   verse: number;
@@ -71,6 +75,7 @@ interface ReaderReturnSnapshot extends ReadingPosition {
 }
 
 function parseScreenFromHash(hash: string): AppScreen {
+  if (hash === '#/timeline/story') return 'story';
   if (hash.startsWith('#/timeline')) return 'timeline';
   if (hash.startsWith('#/canon')) return 'canon';
   if (hash.startsWith('#/read')) return 'reader';
@@ -79,6 +84,8 @@ function parseScreenFromHash(hash: string): AppScreen {
 
 function screenToHash(screen: AppScreen): string {
   switch (screen) {
+    case 'story':
+      return '#/timeline/story';
     case 'timeline':
       return '#/timeline';
     case 'canon':
@@ -148,7 +155,27 @@ export function App() {
   const [savedTimelineState, setSavedTimelineState] = useState<TimelineViewState | null>(null);
   const [timelineAnchorOverride, setTimelineAnchorOverride] =
     useState<ChapterHistoryMapping | null>(null);
-  const [readerBackSource, setReaderBackSource] = useState<'timeline' | 'canon' | null>(null);
+  const [readerBackSource, setReaderBackSource] = useState<'timeline' | 'story' | 'canon' | null>(
+    () => screen === 'reader' && window.history.state?.fromStory ? 'story' : null,
+  );
+  const [chronology, setChronology] = useState(loadChronology);
+  const storyScroll = useRef(0);
+  const steps = useMemo(() => historyDataset ? buildStoryGuide(historyDataset, translation) : [],
+    [historyDataset, translation]);
+  const storyIndex = Math.max(0, steps.findIndex(s => s.era.id === chronology.era));
+  const story = steps[storyIndex];
+  const reading = story?.readings.find(r => r.id === chronology.reading);
+
+  useEffect(() => {
+    if (unlocked) saveChronology(chronology);
+  }, [chronology, unlocked]);
+
+  useEffect(() => {
+    if (unlocked && (screen === 'story' || screen === 'timeline')) {
+      setChronology(prev => prev.view === screen ? prev : { ...prev, view: screen });
+    }
+  }, [screen, unlocked]);
+
   const [timelineBackToReader, setTimelineBackToReader] = useState<ReaderReturnSnapshot | null>(
     null,
   );
@@ -195,6 +222,7 @@ export function App() {
       if (next === 'timeline' && latestTimelineStateRef.current) {
         setSavedTimelineState(latestTimelineStateRef.current);
       }
+      if (next === 'reader' && window.history.state?.fromStory) setReaderBackSource('story');
       setScreen(next);
     };
     window.addEventListener('popstate', onPopState);
@@ -312,6 +340,9 @@ export function App() {
       return;
     }
 
+    if (readerBackSource === 'story') {
+      document.getElementById(`verse-btn-${targetV}`)?.focus({ preventScroll: true });
+    }
     if (targetV <= 1) {
       window.scrollTo(0, 0);
       return;
@@ -324,7 +355,7 @@ export function App() {
     const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 0;
     const targetTop = window.scrollY + verseEl.getBoundingClientRect().top - headerHeight - 12;
     window.scrollTo(0, Math.max(0, targetTop));
-  }, [screen, chapterData]);
+  }, [screen, chapterData, readerBackSource]);
 
   // 글자 크기 변경 직후 읽던 절이 화면 같은 위치에 남도록 스크롤 보정
   useLayoutEffect(() => {
@@ -627,7 +658,7 @@ export function App() {
     }
 
     setReaderBackSource(
-      screen === 'timeline' ? 'timeline' : screen === 'canon' ? 'canon' : null,
+      screen === 'timeline' || screen === 'story' || screen === 'canon' ? screen : null,
     );
     navigateTo(targetTranslation, nextBook, nextChapter, nextVerse, {
       highlight: true,
@@ -712,8 +743,43 @@ export function App() {
     });
   };
 
+  function openStory(step?: StoryStep, passage?: StoryStep['readings'][number]) {
+    if (step) {
+      setChronology(prev => ({ ...prev, view: 'story', era: step.era.id, reading: passage?.id }));
+    }
+    storyScroll.current = screen === 'story' && passage ? window.scrollY : 0;
+    if (passage) {
+      const { book, chapter, verseStart } = passage.ref;
+      setReaderBackSource('story');
+      navigateTo(translation, book, chapter, verseStart, { highlight: true, clearReturnOrigin: true });
+      window.history.replaceState({ screen: 'reader', fromStory: true }, '');
+    } else {
+      navigateScreen('story');
+    }
+  }
+
+  function openTimeline(eraId?: StoryStep['era']['id']) {
+    setTimelineBackToReader(null);
+    setTimelineAnchorOverride(null);
+    const latest = latestTimelineStateRef.current;
+    if (eraId && (latest?.activeChronicle?.id !== eraId || latest.displayMode !== 'era')) {
+      setSavedTimelineState({
+        scrollLeft: 0, scrollTop: 0, zoomIndex: 3, categoryFilter: 'ALL', displayMode: 'era',
+        activeEraId: eraId, activeChronicle: { kind: 'era', id: eraId }, selection: { kind: 'era', id: eraId },
+      });
+    } else {
+      setSavedTimelineState(latest);
+    }
+    navigateScreen('timeline');
+    window.scrollTo(0, 0);
+  }
+
   // 본문 화면 헤더에서 '← 연대표' 또는 '← 성경 목차' 클릭 시 복귀
   const handleReaderBack = () => {
+    if (readerBackSource === 'story') {
+      navigateScreen('story');
+      return;
+    }
     if (readerBackSource === 'timeline') {
       if (latestTimelineStateRef.current) {
         setSavedTimelineState(latestTimelineStateRef.current);
@@ -775,12 +841,10 @@ export function App() {
             navigateScreen('canon');
             window.scrollTo(0, 0);
           }}
-          onSelectChronologicalPath={() => {
-            setTimelineBackToReader(null);
-            setTimelineAnchorOverride(null);
-            navigateScreen('timeline');
-            window.scrollTo(0, 0);
-          }}
+          onSelectChronologicalPath={() => openTimeline()}
+          onOpenStory={() => openStory()}
+          preferTimeline={chronology.view === 'timeline'}
+          storyLabel={chronology.era === story?.era.id ? reading?.ref.label ?? story?.era.nameKo : undefined}
           onResumeReading={(pos) => {
             setReaderBackSource(null);
             navigateTo(pos.translation, pos.book, pos.chapter, pos.verse, {
@@ -820,7 +884,7 @@ export function App() {
         />
       ) : null}
 
-      {screen === 'timeline' ? (
+      {screen === 'timeline' || screen === 'story' ? (
         <div className="timeline-page-shell">
           <header className="subpage-header">
             <div className="subpage-header-left">
@@ -837,7 +901,7 @@ export function App() {
                 홈
               </button>
 
-              {timelineBackToReader ? (
+              {screen === 'timeline' && timelineBackToReader ? (
                 <button
                   type="button"
                   className="reader-back-route-btn"
@@ -856,11 +920,17 @@ export function App() {
               ) : null}
 
               <div>
-                <h1 className="subpage-title">연대순 읽기 · 역사 연대표</h1>
+                <h1 className="subpage-title">{screen === 'story' ? '이야기 따라 읽기' : '연대순 읽기 · 역사 연대표'}</h1>
                 <p className="subpage-subtitle">
-                  시대 · 왕국 · 인물 · 사건을 선택해 연결된 성경 본문으로 바로 이동합니다
+                  {screen === 'story' ? '12시대의 주요 본문 30곳을 따라 읽습니다.' : '시대 · 왕국 · 인물 · 사건을 선택해 연결된 성경 본문으로 바로 이동합니다'}
                 </p>
               </div>
+              <button type="button" className="nav-back-btn story-switch"
+                onClick={() => screen === 'story'
+                  ? openTimeline(chronology.target ? undefined : story?.era.id)
+                  : openStory()}>
+                {screen === 'story' ? '역사 연대표' : '이야기 읽기'}
+              </button>
             </div>
 
             <div className="subpage-header-right">
@@ -922,8 +992,13 @@ export function App() {
                   다시 시도
                 </button>
               </div>
+            ) : screen === 'story' ? (
+              <StoryGuide steps={steps} index={storyIndex} dataset={historyDataset} savedId={reading?.id}
+                onChoose={openStory} onChart={openTimeline} scrollY={storyScroll.current} />
             ) : (
               <HistoryTimeline
+                preferredTarget={timelineAnchorOverride || timelineBackToReader ? undefined : chronology.target}
+                preferredMode={timelineAnchorOverride || timelineBackToReader ? 'era' : chronology.mode}
                 variant="page"
                 dataset={historyDataset}
                 translation={translation}
@@ -931,6 +1006,12 @@ export function App() {
                 initialViewState={savedTimelineState}
                 onViewStateChange={(st) => {
                   latestTimelineStateRef.current = st;
+                  const mode = st.displayMode;
+                  const target = st.activeChronicle?.id;
+                  if (mode && mode !== 'all' && !timelineBackToReader &&
+                    (mode !== chronology.mode || target !== chronology.target)) {
+                    setChronology(prev => ({ ...prev, mode, target }));
+                  }
                 }}
                 onSelectPassage={handleSelectPassageFromTimeline}
               />
@@ -948,11 +1029,9 @@ export function App() {
             fontSize={fontSize}
             recordsCount={records.length}
             backLabel={
-              readerBackSource === 'timeline'
-                ? '연대표'
-                : readerBackSource === 'canon'
-                  ? '성경 목차'
-                  : null
+              readerBackSource === 'story' ? '이야기 따라 읽기'
+                : readerBackSource === 'timeline' ? '연대표'
+                : readerBackSource === 'canon' ? '성경 목차' : null
             }
             onBack={readerBackSource ? handleReaderBack : null}
             onGoHome={() => {
@@ -991,6 +1070,11 @@ export function App() {
             }
             isChapterExplanationOpen={isChapterExplanationOpen}
             onChapterExplanationOpenChange={setIsChapterExplanationOpen}
+            continuation={readerBackSource === 'story' && !returnOrigin &&
+              reading?.ref.book === book && reading.ref.chapter === chapter ? {
+                verse: reading.ref.verseEnd ?? reading.ref.verseStart,
+                content: <StoryContinuation steps={steps} index={storyIndex} reading={reading} onChoose={openStory} />,
+              } : undefined}
             readingFacts={readingFacts[`${book}_${chapter}`]}
             historyDataset={historyDataset}
             chapterHistoryContext={currentChapterHistoryContext}

@@ -215,6 +215,7 @@ export interface TimelineViewState {
   isDetailOpen?: boolean;
   displayMode?: TimelineDisplayMode;
   activeChronicle?: ActiveChronicleTarget;
+  notesScope?: 'selected' | 'all';
   verticalScope?: 'selected' | 'all';
   earlyChurchScope?: 'all' | 'acts';
 }

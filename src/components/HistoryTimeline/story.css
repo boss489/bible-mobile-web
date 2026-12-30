@@ -1,0 +1,102 @@
+.home-history-actions, .story-pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.home-history-actions button { flex: 1 0 auto; font-size: .92rem; padding: 9px 12px; justify-content: center; }
+.home-history-actions button + button { background: var(--bg-card); color: var(--accent-primary); border-color: var(--border-soft); }
+.story-layout, .story-continuation {
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.story-layout { width: min(100%, 970px); margin: 14px auto; display: grid; grid-template-columns: 235px minmax(0,1fr); gap: 32px; align-items: start; }
+.story-layout button, .story-continuation button {
+  cursor: pointer; color: var(--accent-primary); background: none; border: 0; padding: 0;
+  min-height: 44px; text-align: left; font-weight: 700;
+}
+.story-layout :focus-visible, .story-continuation :focus-visible { outline: 3px solid var(--accent-warm); outline-offset: 2px; }
+.story-layout :is(h2,h3,p,ol), .story-continuation p { margin: 0; }
+.story-index { padding: 16px 12px; border: 1px solid var(--border-soft); background: var(--bg-card); border-radius: 18px; }
+.story-index h2 { font-size: 1rem; padding: 0 12px 10px; }
+.story-index ol { list-style: none; padding: 0; }
+.story-index button { width: 100%; padding: 7px 12px; border-radius: 10px; font-size: .95rem; }
+.story-index li span { margin-right: 10px; font-variant-numeric: tabular-nums; font-size: .78rem; }
+.story-index [aria-current] { background: var(--accent-primary); color: white; }
+.story-toggle { display: none; }
+.story-index li button:not([aria-current]):hover, .story-related:hover, .story-pager button:hover { background: var(--bg-subtle); }
+.story-content { min-width: 0; }
+.story-hero {
+  padding: 26px 28px 66px; position: relative; isolation: isolate; overflow: hidden; color: var(--bg-card);
+  border-radius: 20px 20px 0 0; background: linear-gradient(120deg,#1d4037,#33564b);
+}
+.story-hero svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 86px; z-index: -1; }
+.story-hero::after { content: ''; position: absolute; z-index: -2; bottom: 21px; right: 14%; width: 34px; height: 34px; border-radius: 50%; background: #f2d394; }
+.story-hero p:first-of-type { color: #f5dcab; font-weight: 700; font-size: .86rem; }
+.story-hero h2 { margin: 6px 0 10px; font-size: clamp(1.36rem, 3vw, 1.8rem); line-height: 1.35; letter-spacing: -.035em; text-wrap: balance; }
+.story-hero h2:focus { outline: none; }
+.story-passages,.story-events { padding: 18px 22px 0; background: var(--bg-card); border: solid var(--border-soft); border-width: 0 1px 1px; border-radius: 0 0 18px 18px; }
+.story-passages button { width: 100%; display: grid; gap: 4px; padding: 15px 0; }
+.story-passages .story-main { padding: 13px 18px; background: #f5ead6; border: 1px solid #e3c99e; border-radius: 12px; color: #683a1f; }
+.story-main:hover { background: #efe0c3; }
+.story-main span { font-size: .86rem; }
+.story-main strong { font-size: 1.12rem; }
+.story-content h3 { font-size: .94rem; color: var(--accent-warm); }
+.story-passages h3 { margin-top: 20px; }
+.story-related + .story-related { border-top: 1px solid var(--border-soft); }
+.story-related b { color: var(--ink-primary); font-size: 1.04rem; }
+.story-related span, .story-background p, .story-continuation p { font-size: .96rem; color: var(--ink-secondary); font-weight: 400; }
+.story-related strong { margin-top: 4px; }
+.story-events { list-style: none; padding-bottom: 16px; }
+.story-events li { display: flex; gap: 12px; padding-block: 8px; }
+.story-events strong { min-width: 7rem; color: var(--accent-warm); }
+.story-background { padding: 18px 5px 8px; }
+.story-background p, .story-continuation p { margin-top: 5px; }
+.story-pager button { flex: 1; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--bg-card); padding: 12px; font-size: .94rem; }
+.story-pager button:last-child:not(:only-child), .story-pager button:only-child { text-align: right; }
+.story-pager span { display: block; color: var(--ink-secondary); font-size: .83rem; font-weight: 500; }
+.story-continuation { margin: 14px 0 20px; border-radius: 14px; padding: 14px; background: #e6ede5; color: var(--accent-primary); }
+.story-continuation .story-pager { margin-top: 12px; }
+@media (max-width: 768px) {
+  .story-layout { display: block; padding: 0 12px 20px; margin: 0 auto; max-width: 625px; }
+  .story-index { padding: 0; background: transparent; border: 0; margin-bottom: 5px; }
+  .story-index .story-toggle { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+  .story-toggle span { color: var(--accent-warm); font-size: .9rem; }
+  .story-index h2, .story-index ol { display: none; }
+  .story-index .is-open { display: grid; grid-template-columns: repeat(2,1fr); gap: 2px; padding-bottom: 10px; }
+  .story-index li button { font-size: .87rem; padding: 6px; }
+  .story-hero { padding: 20px 18px 64px; }
+  .story-passages { padding: 14px 15px 0; }
+  .story-hero p { font-size: .97rem; }
+}
+.home-path-cta-story { background: var(--accent-primary); color: white; }
+.home-story-location { color: var(--accent-warm); font-weight: 700; font-size: .9rem; }
+.timeline-page-shell .subpage-header-left { flex: 1 0 auto; }
+.timeline-page-shell .subpage-header-left > .story-switch { margin-left: auto; }
+@media (max-width: 480px) {
+  .timeline-page-shell .subpage-header-left { width: 100%; gap: 6px; }
+  .timeline-page-shell .subpage-header-left > .story-switch { padding: 4px 7px; }
+}
+.story-layout .story-resume {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 4px;
+  margin-bottom: 10px;
+  padding: 8px 14px;
+  background: #e6ede5;
+  border-radius: 12px;
+  font-size: .9rem;
+}
+.story-pager small { display: block; color: var(--accent-warm); margin-top: 4px; }
+@media (min-width: 769px) and (min-height: 650px) {
+  .story-index { position: sticky; top: 12px; }
+}
+@media (max-width: 768px) {
+  .story-desktop-era { display: none; }
+}
+@media (hover: none) {
+  .story-related:hover { background: transparent; }
+}

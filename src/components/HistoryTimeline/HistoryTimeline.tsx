@@ -55,6 +55,8 @@ interface HistoryTimelineProps {
   variant?: 'page' | 'embedded' | 'modal';
   anchorMapping?: ChapterHistoryMapping | null;
   initialViewState?: TimelineViewState | null;
+  preferredMode?: Exclude<TimelineDisplayMode, 'all'>;
+  preferredTarget?: string;
   onViewStateChange?: (state: TimelineViewState) => void;
   onSelectPassage: (ref: ScriptureRef, currentState: TimelineViewState) => void;
   onOpenFullTimeline?: () => void;
@@ -79,6 +81,8 @@ export function HistoryTimeline({
   variant = 'page',
   anchorMapping = null,
   initialViewState = null,
+  preferredMode = 'era',
+  preferredTarget,
   onViewStateChange,
   onSelectPassage,
   onOpenFullTimeline,
@@ -107,11 +111,14 @@ export function HistoryTimeline({
     return 3;
   }, [initialViewState, anchorMapping, erasById]);
 
+  const preferredEra = dataset.eras.find(era => era.id === preferredTarget);
+  const preferredSpecial = specials.find(sp => sp.id === preferredTarget);
   const defaultEraId: HistoryEraId =
-    initialViewState?.activeEraId ?? anchorMapping?.eraId ?? 'divided_kingdom';
+    initialViewState?.activeEraId ?? preferredEra?.id ?? anchorMapping?.eraId ?? 'divided_kingdom';
 
   const defaultSelection = useMemo<TimelineSelection | null>(() => {
     if (initialViewState?.selection) return initialViewState.selection;
+    if (preferredEra) return { kind: 'era', id: preferredEra.id };
     if (anchorMapping) {
       const firstPrimary = anchorMapping.primaryItemIds[0];
       if (firstPrimary && itemsById.has(firstPrimary)) {
@@ -120,19 +127,22 @@ export function HistoryTimeline({
       return { kind: 'era', id: anchorMapping.eraId };
     }
     return { kind: 'era', id: 'divided_kingdom' };
-  }, [initialViewState, anchorMapping, itemsById]);
+  }, [initialViewState, anchorMapping, itemsById, preferredEra]);
 
   const [displayMode, setDisplayMode] = useState<TimelineDisplayMode>(
     initialViewState?.displayMode && initialViewState.displayMode !== 'all'
       ? initialViewState.displayMode
-      : 'era',
+      : preferredMode,
   );
   const [activeChronicle, setActiveChronicle] = useState<ActiveChronicleTarget>(
-    initialViewState?.activeChronicle ?? { kind: 'era', id: defaultEraId },
+    initialViewState?.activeChronicle ?? (preferredSpecial
+      ? { kind: 'special', id: preferredSpecial.id }
+      : { kind: 'era', id: defaultEraId }),
   );
   const [verticalScope, setVerticalScope] = useState<'selected' | 'all'>(
     initialViewState?.verticalScope ?? 'selected',
   );
+  const [notesScope, setNotesScope] = useState<'selected' | 'all'>(initialViewState?.notesScope ?? 'all');
   const [zoomIndex, setZoomIndex] = useState<number>(defaultZoomIndex);
   const [earlyChurchScope, setEarlyChurchScope] = useState<'all' | 'acts'>(initialViewState?.earlyChurchScope ?? 'all');
   const categoryFilter: TimelineCategoryFilter = 'ALL';
@@ -271,6 +281,7 @@ export function HistoryTimeline({
       displayMode,
       activeChronicle,
       verticalScope,
+      notesScope,
       earlyChurchScope,
     };
   }, [
@@ -282,6 +293,7 @@ export function HistoryTimeline({
     displayMode,
     activeChronicle,
     verticalScope,
+    notesScope,
     earlyChurchScope,
   ]);
 
@@ -374,6 +386,17 @@ export function HistoryTimeline({
       centerX: g.x + g.width / 2,
     };
   }, [anchorMapping, dedicatedEraLayout, showAnchor, earlyChurchScope]);
+
+  useLayoutEffect(() => {
+    const bar = chroniclePillsRef.current;
+    const active = bar?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!bar || !active) return;
+    const bounds = bar.getBoundingClientRect();
+    const pill = active.getBoundingClientRect();
+    if (pill.left < bounds.left || pill.right > bounds.right) {
+      bar.scrollLeft += pill.left - bounds.left - (bounds.width - pill.width) / 2;
+    }
+  }, [activeChronicle]);
 
   // 초기 마운트·뷰 전환·스크롤 복원 처리
   useLayoutEffect(() => {
@@ -1426,6 +1449,8 @@ export function HistoryTimeline({
         {/* D. 연대 산출 근거 · 학설 비교 연구 노트 뷰 (Study Notes) */}
         {displayMode === 'notes' ? (
           <TimelineStudyNotesView
+            notesScope={notesScope}
+            setNotesScope={setNotesScope}
             dataset={dataset}
             translation={translation}
             activeChronicle={activeChronicle}

@@ -9,6 +9,7 @@ import type {
 } from '../types/bible';
 
 const KEYS = {
+  CHRONOLOGY: 'bible_web_v1:chronology',
   UNLOCKED_HASH: 'bible_web_v1:unlocked_hash',
   LAST_READ: 'bible_web_v1:last_read',
   FONT_SIZE: 'bible_web_v1:font_size',
@@ -198,4 +199,31 @@ export function removePersonalRecord(current: PersonalRecord[], id: string): Per
   const next = current.filter((r) => r.id !== id);
   safeSet(KEYS.RECORDS, JSON.stringify(next));
   return next;
+}
+
+export interface ChronologyPreference {
+  era?: string;
+  reading?: string;
+  view?: 'story' | 'timeline';
+  target?: string;
+  mode?: 'era' | 'vertical' | 'notes';
+}
+
+export function loadChronology(): ChronologyPreference {
+  try {
+    const value = JSON.parse(safeGet(KEYS.CHRONOLOGY) ?? '{}');
+    return {
+      era: typeof value.era === 'string' ? value.era : undefined,
+      reading: typeof value.reading === 'string' ? value.reading : undefined,
+      view: value.view === 'timeline' ? 'timeline' : 'story',
+      target: typeof value.target === 'string' ? value.target : undefined,
+      mode: value.mode === 'notes' || value.mode === 'vertical' ? value.mode : 'era',
+    };
+  } catch {
+    return {};
+  }
+}
+
+export function saveChronology(value: ChronologyPreference) {
+  safeSet(KEYS.CHRONOLOGY, JSON.stringify(value));
 }

@@ -1,4 +1,4 @@
-import { useState, type RefObject } from 'react';
+import type { RefObject } from 'react';
 import { DATE_PRECISION_LABELS_KO } from '../../services/historyDataService';
 import type { TranslationId } from '../../types/bible';
 import type {
@@ -10,6 +10,8 @@ import type {
 } from '../../types/history';
 
 interface TimelineStudyNotesViewProps {
+  notesScope: 'all' | 'selected';
+  setNotesScope: (scope: 'all' | 'selected') => void;
   dataset: BibleHistoryDataset;
   translation: TranslationId;
   activeChronicle: ActiveChronicleTarget;
@@ -22,6 +24,8 @@ interface TimelineStudyNotesViewProps {
 
 export function TimelineStudyNotesView({
   dataset,
+  notesScope,
+  setNotesScope,
   translation,
   activeChronicle,
   scrollContainerRef,
@@ -30,7 +34,6 @@ export function TimelineStudyNotesView({
   onOpenSpecialChart,
   onSelectPassage,
 }: TimelineStudyNotesViewProps) {
-  const [notesScope, setNotesScope] = useState<'all' | 'selected'>('all');
 
   const visibleEras =
     notesScope === 'selected' && activeChronicle.kind === 'era'
