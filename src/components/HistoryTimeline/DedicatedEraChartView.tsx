@@ -1,4 +1,6 @@
-import { type PointerEvent as ReactPointerEvent, type RefObject } from 'react';
+import { AtlasOverview } from './AtlasOverview';
+import { chartFocus, linksKeyReading, minorTicks, trackInk } from './chartAtlas';
+import { useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type RefObject } from 'react';
 import {
   DATE_PRECISION_LABELS_KO,
   JESUS_EVENT_ORDER,
@@ -28,6 +30,9 @@ interface DedicatedEraChartViewProps {
   selection: TimelineSelection | null;
   primaryHighlightIds: ReadonlySet<string>;
   relatedHighlightIds: ReadonlySet<string>;
+  onLocate: (id: string) => void;
+  comparisonYear?: number;
+  actsOnly: boolean;
   anchorXRange?: { x: number; width: number; centerX: number } | null;
   viewportRef: RefObject<HTMLDivElement | null>;
   onScrollViewport: () => void;
@@ -39,8 +44,8 @@ interface DedicatedEraChartViewProps {
   onSelectPassage: (link: HistoryPassageLink) => void;
 }
 
-const SUB_LANE_HEIGHT_PX = 46;
-const TRACK_PAD_Y_PX = 6;
+const SUB_LANE_HEIGHT_PX = 44;
+const TRACK_PAD_Y_PX = 3;
 export function DedicatedEraChartView({
   mode,
   eraLayout,
@@ -54,7 +59,7 @@ export function DedicatedEraChartView({
   selection,
   primaryHighlightIds,
   relatedHighlightIds,
-  anchorXRange,
+  anchorXRange, onLocate, comparisonYear, actsOnly,
   viewportRef,
   onScrollViewport,
   onPointerDown,
@@ -83,7 +88,12 @@ export function DedicatedEraChartView({
   const isPatriarchChart = mode === 'era' && eraLayout?.era.id === 'patriarchs';
   const isJudgesChart = mode === 'era' && eraLayout?.era.id === 'conquest_judges';
   const isExodusChart = mode === 'era' && eraLayout?.era.id === 'exodus';
-  const rulerHeight = isJesusChart || isExodusChart || (eraLayout?.era.id === 'early_church' && hasScaleBreaks) ? 76 : 54;
+  const rulerHeight = hasScaleBreaks ? 42 : 32;
+  const [keyboardId, setKeyboardId] = useState<string>();
+  const activeId = keyboardId ?? (selection?.kind === 'item' ? selection.id : null);
+  const selected = eraLayout?.tracks.flatMap(row => row.items).find(entry => entry.item.id === activeId);
+  const focus = selected && eraLayout ? chartFocus(eraLayout, selected) : null;
+  const guide = focus?.showGuide ? focus : null;
   const journeyTrack = eraLayout?.era.id === 'early_church'
     ? eraLayout.tracks.find((track) => track.key === 'ec_journeys') : undefined;
   const epistleTrack = eraLayout?.era.id === 'early_church'
@@ -101,7 +111,7 @@ export function DedicatedEraChartView({
     : [];
 
   return (
-    <div className="dedicated-era-chart-wrap">
+    <div className={`dedicated-era-chart-wrap${eraLayout ? ' chart-atlas' : ''}`}>
       {/* 상단 시리즈 카르투슈 헤더 (이전/다음 연대기 전환 + 표기 범례) */}
       <div
         className="era-chronicle-banner"
@@ -138,7 +148,8 @@ export function DedicatedEraChartView({
         </div>
 
         <div className="era-chronicle-legend" aria-label="차트 기호 범례">
-          {isPatriarchChart || isExodusChart || isJudgesChart ? (
+          {eraLayout && <span className="tl-legend-item">◆ 주요 본문 연결</span>}
+          {eraLayout?.era.id === 'primeval' ? <span className="tl-legend-item">○ 본문 순서</span> : isPatriarchChart || isExodusChart || isJudgesChart ? (
             <>
               <span className="tl-legend-item">{isJudgesChart ? '━ 인물별 본문 흐름' : isExodusChart ? '━ 여정에서의 활동' : '━ 생애 · 본문 수명'}</span>
               <span className="tl-legend-item">○ 주요 사건</span>
@@ -195,6 +206,9 @@ export function DedicatedEraChartView({
         ) : null}
       </div>
 
+      {eraLayout && <AtlasOverview layout={eraLayout} selected={selected} comparisonYear={comparisonYear}
+        viewport={viewportRef} onLocate={onLocate} actsOnly={actsOnly} />}
+
       {/* 1) 일반 12시대 전용 차트 (시대 맞춤 좌측 고정 행 + 전용 가변 축척 눈금자) */}
       {mode === 'era' && eraLayout ? (
         <div
@@ -218,9 +232,6 @@ export function DedicatedEraChartView({
                 className="timeline-ruler-cell"
                 style={{ width: `${eraLayout.canvasWidth}px`, height: `${rulerHeight}px` }}
               >
-                <span className="era-ruler-title" aria-hidden="true">
-                  {eraLayout.era.nameKo} · {eraLayout.era.displayPeriodKo}
-                </span>
                 <svg
                   className="timeline-ruler-svg"
                   width={eraLayout.canvasWidth}
@@ -228,73 +239,29 @@ export function DedicatedEraChartView({
                   viewBox={`0 0 ${eraLayout.canvasWidth} ${rulerHeight}`}
                   aria-hidden="true"
                 >
-                  <rect
-                    x={12}
-                    y={4}
-                    width={Math.max(40, eraLayout.canvasWidth - 28)}
-                    height={20}
-                    rx={5}
-                    fill={eraLayout.era.color}
-                    opacity={0.92}
-                  />
-                  <line
-                    x1={12}
-                    y1={50}
-                    x2={eraLayout.canvasWidth - 16}
-                    y2={50}
-                    stroke="#cfc5b4"
-                    strokeWidth={1}
-                  />
-
-                  {eraLayout.ticks.map((tick) => (
-                    <g key={`${tick.year}-${tick.label}`}>
-                      <line
-                        x1={tick.x}
-                        y1={27}
-                        x2={tick.x}
-                        y2={52}
-                        stroke={tick.isBoundary ? '#9a4d24' : '#bfb4a2'}
-                        strokeWidth={tick.isBoundary ? 1.8 : 1}
-                      />
-                      <text
-                        x={tick.x}
-                        y={41}
-                        textAnchor="middle"
-                        fill={tick.isBoundary ? '#9a4d24' : '#4a4339'}
-                        fontSize="10.8"
-                        fontWeight={tick.isBoundary ? '800' : '700'}
-                      >
-                        {tick.label}
-                      </text>
-                    </g>
+                  {minorTicks(eraLayout).map(x => (
+                    <line key={x} x1={x} x2={x} y1={rulerHeight - 5} y2={rulerHeight} stroke="#ae9c80" />
                   ))}
-
-                  {/* 가변 축척 압축 구간(≈) 마커 */}
+                  {eraLayout.ticks.map((tick, index) => {
+                    const major = tick.isBoundary || index % 2 === 0 || eraLayout.era.datePrecision === 'undetermined';
+                    return (
+                      <g key={tick.year}>
+                        <line x1={tick.x} x2={tick.x} y1={major ? 22 : 26} y2={rulerHeight}
+                          stroke={major ? '#82623c' : '#a89f8d'} strokeWidth={major ? 1.5 : 1} />
+                        <text className="atlas-tick-label" x={Math.max(32, tick.x)} y={17} textAnchor="middle"
+                          fill={major ? '#203e36' : '#5f594e'} fontSize={major ? 13 : 12}
+                          fontWeight={major ? 800 : 600}>{tick.label}</text>
+                      </g>
+                    );
+                  })}
                   {eraLayout.scaleBreaks.map((brk, idx) => (
                     <g key={idx}>
                       <title>{brk.labelKo}</title>
-                      <rect
-                        x={brk.x - 13}
-                        y={rulerHeight > 54 ? 55 : 28}
-                        width={26}
-                        height={18}
-                        rx={4}
-                        fill="#fbf2e6"
-                        stroke="#c2590a"
-                        strokeWidth={1}
-                      />
-                      <text
-                        x={brk.x}
-                        y={rulerHeight > 54 ? 68 : 41}
-                        textAnchor="middle"
-                        fill="#9a4d24"
-                        fontSize="11.5"
-                        fontWeight="800"
-                      >
-                        ≈
-                      </text>
+                      <rect x={brk.x - 9} y={23} width={18} height={17} rx={4} fill="#f2e2c8" />
+                      <text x={brk.x} y={36} textAnchor="middle" fill="#86411e" fontSize={14} fontWeight={800}>≈</text>
                     </g>
                   ))}
+                  {guide && <rect x={guide.x - 1} y={rulerHeight - 4} width={Math.max(3, guide.width)} height={4} fill="#a44921" />}
                 </svg>
 
               </div>
@@ -303,17 +270,23 @@ export function DedicatedEraChartView({
             {eraLayout.tracks.map((track) => {
               const isJesusEventTrack = eraLayout.era.id === 'jesus_life' && track.items.some((entry) => entry.item.category === 'event');
               const laneHeight = track.subLaneCount * SUB_LANE_HEIGHT_PX + TRACK_PAD_Y_PX * 2;
+              const active = track.items.some(entry => entry === selected);
+              const ink = trackInk(track.key);
               const life = isPatriarchChart || isJudgesChart ? track.items.find((entry) => entry.item.category !== 'event') : undefined;
               return (
-                <div key={track.key} className={`timeline-track-row${isPatriarchChart || isJudgesChart ? ' timeline-patriarch-row' : ''}`}>
+                <div key={track.key} data-track={track.key} data-active={active || undefined}
+                  style={{ '--row-ink': ink, '--axis-height': rulerHeight + 'px' } as CSSProperties}
+                  className={`timeline-track-row${isPatriarchChart || isJudgesChart ? ' timeline-patriarch-row' : ''}`}>
                   <div className="timeline-track-label-cell">
-                    <span className="timeline-track-name">{track.labelKo}</span>
-                    {track.subLabelKo ? <span className="timeline-track-sublabel">{track.subLabelKo}</span> : null}
+                    <div className="atlas-row-heading">
+                      <span className="timeline-track-name">{track.labelKo}</span>
+                      {track.subLabelKo && <span className="timeline-track-sublabel">{track.subLabelKo}</span>}
+                    </div>
                   </div>
 
                   <div
                     className="timeline-track-canvas"
-                    style={{ width: `${eraLayout.canvasWidth}px`, height: isExodusChart ? undefined : `${laneHeight}px`, minHeight: isExodusChart ? `${laneHeight}px` : undefined }}
+                    style={{ width: eraLayout.canvasWidth, minHeight: laneHeight }}
                   >
                     {track.key === 'ec_journeys' && epistleTrack ? (
                       <svg
@@ -343,8 +316,7 @@ export function DedicatedEraChartView({
                     <svg
                       className="timeline-track-bg-svg"
                       width={eraLayout.canvasWidth}
-                      height={isExodusChart ? '100%' : laneHeight}
-                      viewBox={isExodusChart ? undefined : `0 0 ${eraLayout.canvasWidth} ${laneHeight}`}
+                      height="100%"
                       aria-hidden="true"
                     >
                       {eraLayout.ticks.map((tick) => (
@@ -353,7 +325,7 @@ export function DedicatedEraChartView({
                           x1={tick.x}
                           y1={0}
                           x2={tick.x}
-                          y2={isExodusChart ? '100%' : laneHeight}
+                          y2="100%"
                           stroke={
                             tick.isBoundary
                               ? 'rgba(154, 77, 36, 0.35)'
@@ -383,32 +355,26 @@ export function DedicatedEraChartView({
                           x1={brk.x}
                           y1={0}
                           x2={brk.x}
-                          y2={isExodusChart ? '100%' : laneHeight}
+                          y2="100%"
                           stroke="rgba(194, 89, 10, 0.42)"
                           strokeWidth={1.3}
                           strokeDasharray="3 3"
                         />
                       ))}
 
-                      {anchorXRange ? (
-                        <g>
-                          <rect
-                            x={anchorXRange.x}
-                            y={0}
-                            width={anchorXRange.width}
-                            height={isExodusChart ? '100%' : laneHeight}
-                            fill="rgba(217, 119, 6, 0.13)"
-                          />
-                          <line
-                            x1={anchorXRange.centerX}
-                            y1={0}
-                            x2={anchorXRange.centerX}
-                            y2={isExodusChart ? '100%' : laneHeight}
-                            stroke="#d97706"
-                            strokeWidth={1.8}
-                          />
+                      {anchorXRange && <g className="atlas-reference">
+                        <rect x={anchorXRange.x} width={anchorXRange.width} height="100%" fill="#20594b" opacity=".09" />
+                        <line x1={anchorXRange.centerX} x2={anchorXRange.centerX} y2="100%" stroke="#20594b" strokeWidth="2" />
+                      </g>}
+                      {guide && (
+                        <g className="atlas-guide">
+                          {guide.width > 2 && <rect x={guide.x} width={guide.width} height="100%" fill="#b85c18" opacity=".08" />}
+                          <line x1={guide.x} x2={guide.x} y2="100%" stroke="#a44921" strokeWidth="1.6"
+                            strokeDasharray={focus?.uncertain ? '4 3' : undefined} />
+                          {guide.width > 2 && <line x1={guide.x + guide.width} x2={guide.x + guide.width}
+                            y2="100%" stroke="#a44921" strokeDasharray={guide.uncertain ? '4 3' : undefined} />}
                         </g>
-                      ) : null}
+                      )}
                     </svg>
 
                     {track.items.map((packed) => {
@@ -417,7 +383,10 @@ export function DedicatedEraChartView({
                       const eventOrder = isJesusEventTrack ? JESUS_EVENT_ORDER.indexOf(item.id) + 1 : 0;
                       const isPrimary = primaryHighlightIds.has(item.id);
                       const isRelated = relatedHighlightIds.has(item.id);
-                      const baseColor = item.accentColor ?? resolveEraCustomTrackDef(eraLayout.era.id, item).color;
+                      const baseColor = track.key === 'dk_polities' || track.key === 'ja_empires'
+                        ? resolveEraCustomTrackDef(eraLayout.era.id, item).color : ink;
+                      const backgroundColor = isSelected ? '#903a19' : isPrimary ? '#924713' : baseColor;
+                      const keyReading = linksKeyReading(eraLayout.era, item);
                       const topPx = TRACK_PAD_Y_PX + packed.subLane * SUB_LANE_HEIGHT_PX;
                       const isEvent = item.category === 'event';
                       const isWindow = item.periodScale === 'uncertainty_window';
@@ -435,6 +404,9 @@ export function DedicatedEraChartView({
                           type="button"
                           data-item-id={item.id}
                           data-sub-lane={packed.subLane}
+                          data-key-reading={keyReading || undefined}
+                          onFocus={e => { if (e.currentTarget.matches(':focus-visible')) setKeyboardId(item.id); }}
+                          onBlur={() => setKeyboardId(undefined)}
                           className={`timeline-item-hit ${isPointEvent ? 'timeline-event-point' : isWindow && isEvent ? 'timeline-event-range' : ''} ${isPatriarchChart ? isEvent ? 'timeline-patriarch-event' : 'timeline-patriarch-life' : ''} ${isJudgesChart && !isEvent ? 'timeline-ministry' : ''} ${isExodusChart ? isEvent ? 'timeline-journey-event' : 'timeline-ministry' : ''} ${
                             isSelected ? 'timeline-item-hit-selected' : ''
                           } ${isPrimary ? 'timeline-item-hit-primary' : ''} ${
@@ -446,6 +418,7 @@ export function DedicatedEraChartView({
                             width: `${packed.visualWidth}px`,
                           }}
                           aria-pressed={isSelected}
+                          aria-description={keyReading ? '시대 주요 본문과 연결된 사건' : undefined}
                           aria-label={`${eventOrder ? `${eventOrder}번째 사건, ` : ''}${item.recordType === 'epistle_background' ? item.nameKo : packed.displayLabel}, ${packed.customTrackLabelKo}, ${PERIOD_KIND_LABELS_KO[item.periodKind]} ${item.displayPeriodKo}${linkedJourneys.length ? `, 관련 여정: ${linkedJourneys.join(', ')}` : ''}`}
                           onClick={() => onSelectItem(item)}
                         >
@@ -460,13 +433,8 @@ export function DedicatedEraChartView({
                             style={{
                               width: `${packed.barWidth}px`,
                               minWidth: isEvent && item.periodScale === 'actual_duration' ? `${packed.barWidth}px` : undefined,
-                              backgroundColor: isExodusChart && isEvent
-                                ? track.defaultColor
-                                : isSelected
-                                ? '#c2590a'
-                                : isPrimary
-                                  ? '#b45309'
-                                  : baseColor,
+                              backgroundColor,
+                              color: backgroundColor === '#a17a35' ? '#100900' : undefined,
                             }}
                           >
                             {packed.labelInside ? (

@@ -1073,7 +1073,7 @@ export function buildDedicatedEraChartLayout(
   } else if (!numericSpec && era.relativeRange) {
     const [slotMin, slotMax] = era.relativeRange;
     const slotCount = Math.max(1, slotMax - slotMin + 1);
-    const pxPerSlot = Math.max(92, Math.round(118 * zFactor));
+    const pxPerSlot = Math.max(92, Math.round(110 * zFactor));
     innerWidth = Math.max(1, slotCount - 1) * pxPerSlot;
 
     const slotToX = (slot: number) => leftPad + (slot - slotMin) * pxPerSlot;
@@ -1084,7 +1084,7 @@ export function buildDedicatedEraChartLayout(
       if (customLbl || slotCount <= 6) {
         ticks.push({
           year: s,
-          x: slotToX(s) + pxPerSlot * 0.12,
+          x: slotToX(s),
           label: customLbl ?? `순서 ${s - slotMin + 1}`,
         });
       }
@@ -1279,8 +1279,18 @@ export function buildDedicatedEraChartLayout(
           : Math.max(MIN_BAR_VISUAL_PX, geom.width));
 
       const prefixExtra = (geom.clippedLeft ? 12 : 0) + (geom.clippedRight ? 12 : 0);
-      const labelPx = estimateLabelWidthPx(displayLabel) + prefixExtra;
-      const labelInside = isSuccessiveRuler || barWidth >= labelPx + 14;
+      const fullLabelPx = estimateLabelWidthPx(displayLabel) + prefixExtra;
+      const labelInside = isSuccessiveRuler || barWidth >= fullLabelPx + 14;
+      // Reserve two balanced lines at a word boundary for longer point labels.
+      // Packing depends only on the layout, never on the visible scroll window.
+      let labelPx = fullLabelPx;
+      if (item.category === 'event' && !isRange && item.periodScale !== 'actual_duration' && fullLabelPx > 114) {
+        for (const split of displayLabel.matchAll(/ /g)) {
+          const lineWidth = Math.max(estimateLabelWidthPx(displayLabel.slice(0, split.index)),
+            estimateLabelWidthPx(displayLabel.slice(split.index + 1)));
+          labelPx = Math.min(labelPx, lineWidth + prefixExtra);
+        }
+      }
       const totalInteractiveWidth = labelInside
         ? Math.max(barWidth, MIN_TOUCH_TARGET_PX)
         : Math.max(MIN_TOUCH_TARGET_PX, barWidth + 8 + labelPx);
@@ -1319,7 +1329,7 @@ export function buildDedicatedEraChartLayout(
 
     for (const m of measured) {
       let chosenLane = -1;
-      const laneGap = ['ret_persia', 'ec_emperors', 'ec_governors', 'jl_emperors'].includes(def.key) && m.item.category === 'ruler' ? 0 : HORIZONTAL_LANE_GAP_PX;
+      const laneGap = ['ret_persia', 'ec_emperors', 'ec_governors', 'jl_emperors'].includes(def.key) && m.item.category === 'ruler' ? 0 : 6;
       for (let i = 0; i < laneEnds.length; i += 1) {
         if (laneEnds[i] + laneGap <= m.barX) {
           chosenLane = i;

@@ -26,6 +26,7 @@ import {
   TIMELINE_ZOOM_PRESETS,
   yearToX,
 } from '../../services/historyDataService';
+import { trackInk } from './chartAtlas';
 import { EraFocus } from './EraFocus';
 import { focusGroups, scaleNote } from '../../services/eraFocus';
 import type { BibleMapMeta, ScriptureRef, TranslationId } from '../../types/bible';
@@ -495,12 +496,14 @@ export function HistoryTimeline({
       viewportRef.current.scrollLeft = computeCenterScrollForX(x);
       pendingYear.current = null;
     }
-    // On small screens the contextual years before the birth can fill the viewport.
+    // Start with the first event visible past the contextual lead-in on narrow screens.
     if (openChart.current && dedicatedEraLayout) {
       openChart.current = false;
-      if (dedicatedEraObj.id === 'jesus_life' && !pendingItem.current &&
+      if (!pendingItem.current &&
           viewportRef.current && viewportRef.current.clientWidth <= 480 && !dedicatedAnchorXRange) {
-        pendingItem.current = 'event-jesus-birth';
+        if (dedicatedEraObj.id === 'jesus_life') pendingItem.current = 'event-jesus-birth';
+        if (dedicatedEraObj.id === 'patriarchs') pendingItem.current = 'event-abraham-call';
+        if (dedicatedEraObj.id === 'exodus') pendingItem.current = 'event-moses-call';
       }
     }
     if (!pendingItem.current) return;
@@ -1225,7 +1228,11 @@ export function HistoryTimeline({
             <p className="timeline-scale-notice">
               {dataset.overviewNoticeKo}
               {displayMode === 'era' && !activeSpecialChronicle && <>
-                {' '}● 사건　━ 기간　┄ 추정 연대　▨ 가능한 시기　≈ 축척 변경
+                {' '}◆ 주요 본문과 연결된 사건　● 사건　━ 기간　┄ 추정 연대　▨ 가능한 시기　⋯ 성경 밖의 역사　≈ 축척 변경
+                <span className="atlas-key">
+                  {dedicatedEraLayout?.tracks.map(row =>
+                    <span key={row.key} style={{ borderColor: trackInk(row.key) }}>{row.labelKo}</span>)}
+                </span>
                 {dedicatedEraObj.id === 'exile' && ' 연보라색 바탕은 포로기 앞뒤의 배경입니다.'}
               </>}
               {!activeSpecialChronicle && dedicatedEraObj.id === 'jesus_life' && ' 공생애의 연도와 사건 순서는 추정이며 수난 연대에는 AD 30년설과 33년설이 있습니다.'}
@@ -1621,6 +1628,9 @@ export function HistoryTimeline({
             primaryHighlightIds={primaryHighlightIds}
             relatedHighlightIds={relatedHighlightIds}
             anchorXRange={dedicatedAnchorXRange}
+            comparisonYear={comparisonYear}
+            actsOnly={dedicatedEraObj.id === 'early_church' && earlyChurchScope === 'acts'}
+            onLocate={revealItem}
             viewportRef={viewportRef}
             onScrollViewport={() => onViewStateChange?.(buildCurrentState())}
             onPointerDown={handlePointerDown}
@@ -1801,7 +1811,7 @@ export function HistoryTimeline({
       {/* 5. 선택된 인물 · 사건 · 시대 · 특집 상세 바텀시트 */}
       {isDetailSheetOpen && (selectedSpecialPair || selectedItem || selectedEra) ? (
         <article
-          className="timeline-detail-sheet"
+          className={`timeline-detail-sheet${dedicatedEraLayout && selectedItem ? ' atlas-detail' : ''}`}
           aria-label="선택된 역사 항목 상세 정보"
           aria-live="polite"
         >

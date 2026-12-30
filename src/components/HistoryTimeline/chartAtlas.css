@@ -1,0 +1,87 @@
+/* Dedicated chart only. The inset represents the same, sometimes compressed, axis. */
+.chart-atlas { background:#fffcf5 }
+.chart-atlas .era-chronicle-banner { background:#fffcf5; padding:4px 12px 7px; gap:2px }
+.chart-atlas .era-chronicle-title { color:#1d4037; font-size:1.05rem }
+.atlas-overview {
+  flex:none; display:flex; align-items:center; gap:10px; padding:0 12px;
+  background:#1c4037; color:#fff9ec; border-bottom:2px solid #caa76a;
+}
+.atlas-caption {
+  display:flex; flex-direction:column; align-items:flex-start; text-align:left;
+  justify-content:center; min-height:48px; width:clamp(140px,42%,246px);
+  padding:3px 0; border:0; background:none; color:inherit; font:inherit; line-height:1.35;
+}
+button.atlas-caption { cursor:pointer }
+button.atlas-caption:hover strong { text-decoration:underline }
+.atlas-caption strong,.atlas-caption span { max-width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.atlas-caption strong { font-size:14px; font-weight:800 }
+.atlas-caption span { color:#f9db9b; font-size:12px; font-weight:650; font-variant-numeric:tabular-nums }
+.atlas-mini { flex:1; min-width:0; position:relative; height:44px }
+.atlas-mini svg { position:absolute; width:100%; height:26px; top:9px; background:#34584e; border-radius:4px }
+.atlas-window {
+  position:absolute; top:6px; height:32px; width:var(--view-width); border-radius:5px;
+  border:2px solid #ffda8c; background:#ffda8c26; box-shadow:0 0 0 1px #1c4037;
+}
+.atlas-mini input {
+  margin:0; width:100%; height:100%; position:absolute; inset:0; appearance:none;
+  background:transparent; cursor:ew-resize; touch-action:pan-y;
+}
+.atlas-mini input::-webkit-slider-thumb { appearance:none; width:var(--view-width); height:44px; background:transparent }
+.atlas-mini input::-moz-range-thumb { width:var(--view-width); height:44px; border:none; background:transparent }
+.atlas-mini input:disabled { cursor:default }
+.chart-atlas .atlas-overview :focus-visible { outline:2px solid white; outline-offset:-2px }
+.chart-atlas .timeline-sticky-header { background:#f5eddd; box-shadow:0 2px 4px #533b1910; border-bottom:1px solid #c7b99e }
+.chart-atlas .timeline-corner-cell { background:#eae0ca; padding:2px; color:#3d4637; font-size:12px }
+.chart-atlas .timeline-track-row { border-bottom:1px solid #e2d9c7; background:#fffdf8 }
+.chart-atlas .timeline-track-row:nth-child(odd) { background:#faf6ec }
+.chart-atlas .timeline-track-row[data-active] { background:#fff1d8 }
+.chart-atlas .timeline-track-label-cell {
+  background:#f6f0e3; padding:0; border-right:1px solid #d9cfba;
+  box-shadow:2px 0 4px #37261709;
+}
+.atlas-row-heading {
+  position:sticky; top:var(--axis-height); padding:7px 5px 7px 8px;
+  border-left:4px solid var(--row-ink); color:var(--row-ink);
+}
+.chart-atlas .timeline-track-name { display:block; font-size:13px; line-height:1.34; color:inherit; letter-spacing:-.035em }
+.chart-atlas .timeline-track-sublabel { display:block; margin-top:4px; color:#645c4f; line-height:1.35; font-size:11.5px }
+.chart-atlas [data-active] .timeline-track-label-cell { background:#f6e2bf }
+.chart-atlas [data-active] .atlas-row-heading { border-color:#903a19; color:#753419 }
+.chart-atlas .timeline-bar-shape { height:28px; border-radius:5px; font-size:13.5px; box-shadow:0 1px 2px #36270922 }
+.chart-atlas .timeline-bar-label-inside { left:calc(var(--tl-label-col-w) + 6px); letter-spacing:-.025em }
+.chart-atlas .timeline-bar-label-outside {
+  font-size:13.5px; line-height:17px; letter-spacing:-.025em; background:#fffdf8ed;
+  color:#252f2a; padding:2px 4px; flex-shrink:0;
+}
+.chart-atlas .timeline-event-point .timeline-bar-label-outside {
+  flex-shrink:1; min-width:0; white-space:normal; word-break:keep-all; text-wrap:balance;
+}
+.chart-atlas .timeline-event-point .timeline-bar-shape {
+  height:14px; border-radius:50%; box-shadow:0 0 0 1px var(--row-ink); border:3px solid #fffdf8;
+}
+.chart-atlas [data-key-reading].timeline-event-point .timeline-bar-shape {
+  transform:rotate(45deg) scale(.93); border-radius:2px; border-width:2px;
+}
+.chart-atlas [data-key-reading] .timeline-bar-label-outside { color:var(--row-ink); font-weight:800 }
+.chart-atlas .timeline-bar-window { opacity:1; background-image:repeating-linear-gradient(-45deg,#ffffff18 0 3px,transparent 3px 7px) }
+.chart-atlas .timeline-bar-uncertain { border:1px dashed #fffcf5dc }
+.chart-atlas .timeline-event-range .timeline-bar-shape { border:1px dashed #fff8e9; border-radius:4px }
+.chart-atlas .timeline-item-hit-selected .timeline-bar-shape { box-shadow:0 0 0 2px #fffdf8,0 0 0 4px #903a19 }
+.chart-atlas .timeline-item-hit-selected .timeline-bar-label-outside { background:#913a19; color:white }
+.chart-atlas .timeline-item-hit:focus-visible { outline:2px solid #903a19; outline-offset:-1px }
+.chart-atlas .timeline-item-hit { scroll-margin:44px 6px 6px calc(var(--tl-label-col-w) + 6px) }
+.atlas-detail .timeline-sheet-header { border-top:3px solid #2b5649; background:#f9f3e6; padding:12px 15px }
+.atlas-detail .timeline-detail-title { color:#193e34; font-size:1.25rem }
+.atlas-detail .timeline-detail-badges .comm-tag { font-size:12px }
+.atlas-detail .timeline-sub-title { font-size:14px; color:#254a3f }
+.atlas-detail .evidence-chip-btn { min-height:44px; border-radius:10px; font-size:13px; background:#edf2eb; border-color:#ccd9cf }
+.atlas-detail .timeline-passage-card { background:#fffcf5; border-left:3px solid #346758; padding:12px }
+.atlas-detail .timeline-passage-ref { font-size:14px; color:#88401f }
+.atlas-detail .timeline-passage-role,.atlas-detail .timeline-sources-footer { font-size:13px; line-height:1.55; color:#5c584f }
+.atlas-key { display:flex; flex-wrap:wrap; gap:5px 12px; margin-top:6px; color:#383f33; font-size:13px }
+.atlas-key span { border-left:4px solid; padding-left:5px }
+.chart-atlas .timeline-item-hit-primary:not(.timeline-item-hit-selected) .timeline-bar-shape { box-shadow:0 0 0 2px #b96a16 }
+.chart-atlas .timeline-item-hit-related:not(.timeline-item-hit-selected) .timeline-bar-shape { box-shadow:0 0 0 2px #356259 }
+@media (max-height:480px) {
+  .atlas-caption { min-height:44px }
+}
