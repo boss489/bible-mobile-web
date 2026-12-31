@@ -3418,23 +3418,6 @@ input {
   white-space: nowrap;
 }
 
-.timeline-fullscreen-btn {
-  padding: 5px 11px;
-  background: rgba(44, 74, 62, 0.95);
-  color: #ffffff;
-  font-size: 0.76rem;
-  box-shadow: 0 4px 14px rgba(31, 28, 24, 0.16);
-  white-space: nowrap;
-}
-
-.timeline-fullscreen-btn:hover:not(:disabled) {
-  background: #223b31;
-}
-
-.timeline-fullscreen-btn-active {
-  background: #7c3a14;
-}
-
 /* 본문 내장 연대표 요약 스트립 */
 .timeline-embedded-context-strip {
   padding: 12px;

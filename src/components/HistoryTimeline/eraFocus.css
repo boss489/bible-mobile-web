@@ -1,22 +1,15 @@
-.era-modes { display:flex; align-items:stretch; gap:5px }
-.era-modes .timeline-mode-switch-bar { flex:1; min-width:0 }
 .era-focus button,.era-focus summary {
   font:inherit; font-weight:700; cursor:pointer; color:var(--accent-primary);
   background:transparent; border:0; padding:0; min-height:44px;
 }
 .era-focus button[aria-pressed=true] { background:var(--accent-primary); color:white }
 .tl-short-label { display:none }
-.history-timeline-page .timeline-mode-switch-bar { grid-template-columns:repeat(2,minmax(0,1fr)) }
-.history-timeline-page .timeline-mode-tab { min-height:44px; font-size:.9rem }
-.history-timeline-page .timeline-mode-tab-active { background:var(--accent-primary); color:white }
-.era-vertical-option,.era-background-heading button,.history-timeline-page .era-background {
+.era-background-heading button,.history-timeline-page .era-background {
   display:inline-flex; align-items:center; justify-content:center; gap:5px; cursor:pointer;
   padding:0 6px; min-height:44px; background:transparent; border:none; border-radius:8px;
   font:inherit; font-weight:700; font-size:.8rem; white-space:nowrap; color:var(--accent-primary);
 }
-.era-vertical-option { padding-inline:10px; color:var(--ink-secondary); align-self:center }
-.era-vertical-option[aria-pressed=true] { background:#e2ede5; color:var(--accent-primary); box-shadow:inset 0 0 0 1px var(--accent-primary) }
-.era-vertical-option:hover,.era-background-heading button:hover,.history-timeline-page .era-background:hover { text-decoration:underline }
+.era-background-heading button:hover,.history-timeline-page .era-background:hover { text-decoration:underline }
 .ef-title-row,.era-background-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0 6px; flex:1 }
 .era-background-heading { justify-content:flex-start; gap:0 12px; color:var(--ink-secondary); font-size:.82rem }
 .era-background-heading button { font-size:.79rem }
@@ -25,30 +18,15 @@
 .ef-title-row .era-background { margin-left:auto }
 .ef-title-row h2 { margin:0 }
 @media (max-width:360px) {
-  .era-vertical-option { padding-inline:5px }
   .era-background-heading { gap:0 4px }
   .era-background-heading button { padding:0 2px }
-  .history-timeline-page .timeline-scale-meta-row:has(.era-background) { flex-wrap:wrap }
 }
-.history-timeline-page .timeline-era-pill { min-height:44px; padding:5px 12px }
-.history-timeline-page .timeline-era-jump-box { padding:3px 6px; gap:1px }
-.history-timeline-page[data-view=focus] .timeline-scale-meta-row,
-.history-timeline-page[data-view=focus] .timeline-scale-notice { display:none }
 .timeline-page-shell:has(.history-timeline-page) { height:100dvh }
-.timeline-page-shell .history-timeline-page .timeline-viewport-frame { flex:1; height:auto; min-height:235px }
-.era-modes .timeline-fullscreen-btn {
-  display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:0 10px;
-  align-self:center; border-radius:9px; box-shadow:none;
-}
-@media (max-width:768px), (max-height:520px) {
-  .era-modes .timeline-fullscreen-btn span { display:none }
-  .era-modes:has(.timeline-fullscreen-btn) .era-vertical-option { padding-inline:4px }
-}
+.timeline-page-shell .history-timeline-page .timeline-viewport-frame { flex:1; height:auto; min-height:0 }
 .history-timeline-page .timeline-floating-hud { position:static; flex:none; align-self:center; max-width:100%; padding:2px; background:transparent }
 .history-timeline-page .timeline-hud-btn { min-width:44px; min-height:44px }
 .history-timeline-page .timeline-zoom-group { padding:0; gap:0; box-shadow:none }
-.history-timeline-page .timeline-scale-short { white-space:normal; font-size:.78rem; color:var(--ink-secondary); line-height:1.35; word-break:keep-all }
-.history-timeline-page :is(.timeline-info-toggle-btn,.timeline-ctrl-btn,.vertical-scope-btn,.era-chronicle-step-btn) { min-height:44px }
+.history-timeline-page :is(.vertical-scope-btn,.era-chronicle-step-btn) { min-height:44px }
 .history-timeline-page .timeline-grid-table { padding-bottom:8px }
 .dedicated-era-chart-wrap .timeline-item-hit { height:44px }
 .dedicated-era-chart-wrap .timeline-bar-shape { overflow:clip }
@@ -107,32 +85,19 @@
   .tl-wide-label { display:none }
   .tl-short-label { display:inline }
   .tl-short-label::before { content:attr(data-short) }
-  .history-timeline-page .timeline-top-bars { padding:0 6px; gap:4px }
-  .history-timeline-page .timeline-scale-actions { gap:3px }
-  .history-timeline-page :is(.timeline-info-toggle-btn,.timeline-ctrl-btn) { padding:3px 6px; font-size:.72rem; white-space:normal; max-width:96px; word-break:keep-all }
-  .history-timeline-page .timeline-scale-short { font-size:.74rem }
-  .history-timeline-page .timeline-zoom-label { display:none }
   .history-timeline-page .timeline-acts-scope { padding:0 6px; gap:3px }
   .history-timeline-page .timeline-acts-scope button { flex:auto; padding:3px; font-size:.76rem }
-  .history-timeline-page .timeline-era-pill { font-size:.82rem }
 }
 @media (max-height:520px) and (orientation:landscape) {
   .history-timeline-page .era-chronicle-banner,.timeline-page-shell:has(.history-timeline-page) .subpage-subtitle { display:none }
-  .history-timeline-page .timeline-top-bars { display:grid; grid-template-columns: minmax(235px,38%) 1fr; align-items:start }
   .timeline-page-shell:has(.history-timeline-page) .subpage-header { padding:3px 6px }
   .timeline-page-shell:has(.history-timeline-page) .timeline-page-main { padding:2px 4px }
-  .history-timeline-page .timeline-era-jump-box { padding:0 4px }
   .history-timeline-page .timeline-acts-scope { padding:0; gap:2px }
   .history-timeline-page .timeline-acts-scope button { padding:2px 8px }
-  .timeline-page-shell .history-timeline-page .timeline-viewport-frame { min-height:180px }
   .history-timeline-page .timeline-floating-hud { position:absolute; left:3px; right:auto; bottom:auto; top:52px; background:transparent }
   .history-timeline-fullscreen .timeline-floating-hud { left:15px; top:60px }
-  .history-timeline-page .timeline-zoom-label { display:none }
-  .history-timeline-page .timeline-top-bars:has(.timeline-scale-meta-row):not([hidden]) { grid-template-columns:minmax(278px,38%) minmax(0,1fr) }
-  .history-timeline-page:not([data-view=focus]) .timeline-top-bars { min-height:100px }
   .history-timeline-page .timeline-hud-btn { padding:2px 5px }
   .history-timeline-page .timeline-sticky-header .timeline-corner-cell { font-size:.75rem }
-  .history-timeline-page .timeline-scale-short { font-size:.73rem }
 
   .ef-head { display:flex; gap:10px; align-items:center; padding:0 0 4px }
   .ef-head h2 { font-size:1rem }
@@ -142,8 +107,6 @@
 .timeline-page-shell:has(.history-timeline-page) .subpage-header button { min-width:44px; min-height:44px }
 .timeline-page-shell:has(.history-timeline-page) .subpage-header { gap:2px; padding:3px 8px }
 .timeline-page-shell:has(.history-timeline-page) .translation-toggle { padding:0 }
-.history-timeline-page .timeline-scale-notice { max-height:18dvh; overflow-y:auto }
-.history-timeline-page .timeline-scale-actions { flex-shrink:0 }
 .history-timeline-page .timeline-sheet-close-btn { min-height:44px; min-width:44px }
 .era-focus .ef-peer-links { margin-top:10px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:.84rem; color:var(--ink-secondary) }
 .ef-choices button,.ef-peers button,.ef-item { min-width:44px }
@@ -154,13 +117,9 @@
 
 .ef-peers summary { padding:10px 0; font-size:.83rem }
 .ef-note .ef-links { margin-top:6px }
-.history-timeline-page .timeline-scale-short { overflow:visible }
-.history-timeline-page .timeline-scale-meta-row { align-items:center }
-.history-timeline-page .timeline-scale-notice { word-break:keep-all }
 .era-focus .ef-open b { line-height:1.4 }
 @media (max-width:360px) {
   .era-focus .ef-choices button { padding:4px 7px }
-  .history-timeline-page .timeline-scale-actions button { font-size:.69rem; padding:3px 5px; max-width:82px }
 }
 
 .ef-path[data-unordered] .ef-event::before { display:none }

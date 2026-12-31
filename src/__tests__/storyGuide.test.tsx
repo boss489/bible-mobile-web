@@ -88,10 +88,12 @@ describe('이야기 따라 읽기', () => {
     render(<App />);
     await user.click(await button(/역사 연대표/));
     await user.click(await button(/^초대교회$/));
-    await user.click(await button(/세로 읽기/));
+    await user.click(await button(/보기 설정/));
+    await user.click(await button(/^세로 읽기$/));
     await user.click(await button(/^이야기 읽기$/));
     await user.click(await button(/^역사 연대표$/));
-    expect(await button(/세로 읽기/)).toHaveAttribute('aria-pressed', 'true');
+    expect(await button(/보기 설정/)).toHaveTextContent('세로 읽기');
+    expect(screen.getByRole('region', { name: '모바일 세로 읽기 연대기' })).toBeVisible();
     expect(await button(/^초대교회$/)).toHaveAttribute('aria-pressed', 'true');
   });
 
