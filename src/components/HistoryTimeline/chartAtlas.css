@@ -63,6 +63,10 @@ button.atlas-caption:hover strong { text-decoration:underline }
   transform:rotate(45deg) scale(.93); border-radius:2px; border-width:2px;
 }
 .chart-atlas [data-key-reading] .timeline-bar-label-outside { color:var(--row-ink); font-weight:800 }
+.chart-atlas [data-track^="jl_"] .timeline-item-hit:has(> .timeline-bar-event) { --row-ink:#934522 }
+.chart-atlas [data-track^="jl_"] .timeline-item-hit:not(.timeline-item-hit-selected,.timeline-item-hit-primary) > .timeline-bar-event {
+  background-color:var(--row-ink) !important;
+}
 .chart-atlas .timeline-bar-window { opacity:1; background-image:repeating-linear-gradient(-45deg,#ffffff18 0 3px,transparent 3px 7px) }
 .chart-atlas .timeline-bar-uncertain { border:1px dashed #fffcf5dc }
 .chart-atlas .timeline-event-range .timeline-bar-shape { border:1px dashed #fff8e9; border-radius:4px }
