@@ -27,6 +27,7 @@ import {
   yearToX,
 } from '../../services/historyDataService';
 import { trackInk } from './chartAtlas';
+import { ChartLegend } from './ChartLegend';
 import { EraFocus } from './EraFocus';
 import { focusGroups, scaleNote } from '../../services/eraFocus';
 import type { BibleMapMeta, ScriptureRef, TranslationId } from '../../types/bible';
@@ -347,7 +348,7 @@ export function HistoryTimeline({
   useEffect(() => {
     if (!isDetailSheetOpen && !isFullscreen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
+      if (e.key !== 'Escape' || (e.target instanceof Element && e.target.closest('dialog[open]'))) return;
       if (isDetailSheetOpen) {
         e.preventDefault();
         e.stopPropagation();
@@ -444,7 +445,7 @@ export function HistoryTimeline({
     resize();
     window.addEventListener('resize', resize);
     return () => window.removeEventListener('resize', resize);
-  }, [activeChronicle]);
+  }, [activeChronicle, displayMode, isFullscreen]);
 
   const revealItem = useCallback((id: string) => {
     const vp = viewportRef.current;
@@ -1049,6 +1050,122 @@ export function HistoryTimeline({
   const showZoomHud =
     displayMode === 'all' || (displayMode === 'era' && activeChronicle.kind === 'era');
 
+  const compactChart = variant === 'page' && dedicatedEraLayout !== null;
+  const sheetRef = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    if (!compactChart || !isDetailSheetOpen || !sheetRef.current) return;
+    const opener = document.activeElement;
+    sheetRef.current.querySelector('button')?.focus({ preventScroll: true });
+    return () => {
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
+    };
+  }, [compactChart, isDetailSheetOpen]);
+
+  const locateLabel = anchorMapping ? `현재 본문 시점 ${currentAnchor ? '켜짐' : '꺼짐'}` : '현재 위치 복귀';
+  const locateButton = (
+    <button
+      type="button"
+      aria-label={locateLabel}
+      title={locateLabel}
+      className={`timeline-ctrl-btn timeline-ctrl-locate ${currentAnchor ? 'timeline-ctrl-locate-active' : ''}`}
+      aria-pressed={anchorMapping ? Boolean(currentAnchor) : undefined}
+      onClick={() => {
+        if (anchorMapping) {
+          if (!currentAnchor) handleReturnToCurrentPosition();
+          setShowAnchor(!currentAnchor);
+        } else {
+          handleReturnToCurrentPosition();
+        }
+      }}
+    >
+      {compactChart && <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+        <circle cx="12" cy="12" r="7" /><circle cx="12" cy="12" r="2" />
+        <path d="M12 1v5m0 12v5M1 12h5m12 0h5" />
+      </svg>}
+      <span>{locateLabel}</span>
+    </button>
+  );
+  const fullscreenButton = variant === 'page' && displayMode !== 'focus' && (
+    <button
+      type="button"
+      className={`timeline-hud-btn timeline-fullscreen-btn ${
+        isFullscreen ? 'timeline-fullscreen-btn-active' : ''
+      }`}
+      aria-label={isFullscreen ? '전체화면 종료' : '크게 보기'}
+      title={isFullscreen ? '전체화면 종료' : '크게 보기'}
+      aria-pressed={isFullscreen}
+      onClick={() => setIsFullscreen((prev) => !prev)}
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d={isFullscreen ? 'M9 3v6H3m12-6v6h6M9 21v-6H3m12 6v-6h6' : 'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6'} />
+      </svg>
+      <span>{isFullscreen ? '전체화면 종료' : '크게 보기'}</span>
+    </button>
+  );
+  const panButton = (direction: -1 | 1) => (
+    <button type="button" className="timeline-hud-btn" onClick={() => handleStepPan(direction)}
+      aria-label={direction < 0 ? '연대표 왼쪽으로 스크롤' : '연대표 오른쪽으로 스크롤'}>
+      {direction < 0 ? '←' : '→'}
+    </button>
+  );
+  const zoomControls = (
+    <>
+      <button
+        type="button"
+        className="timeline-hud-btn"
+        disabled={zoomIndex <= 0}
+        onClick={() => handleChangeZoom(zoomIndex - 1)}
+        aria-label="연대표 축소"
+      >
+        −
+      </button>
+      <span className="timeline-zoom-label" aria-live="polite">
+        <span className="chart-zoom-name">배율: {zoom.labelKo}</span>
+        {compactChart && <span aria-hidden="true" className="chart-zoom-level">
+          <small>배율</small>{zoomIndex + 1} / {TIMELINE_ZOOM_PRESETS.length}
+        </span>}
+      </span>
+      <button
+        type="button"
+        className="timeline-hud-btn"
+        disabled={zoomIndex >= TIMELINE_ZOOM_PRESETS.length - 1}
+        onClick={() => handleChangeZoom(zoomIndex + 1)}
+        aria-label="연대표 확대"
+      >
+        +
+      </button>
+    </>
+  );
+  const actsScope = displayMode === 'era' && activeChronicle.kind === 'era' && activeChronicle.id === 'early_church' ? (
+    <div className="timeline-acts-scope" role="group" aria-label="초대교회 연대표 범위">
+      {(['all', 'acts'] as const).map((scope) => (
+        <button
+          key={scope}
+          aria-label={scope === 'all' ? '초대교회 전체' : '사도행전 · AD 30–62년경'}
+          type="button"
+          className={`vertical-scope-btn ${earlyChurchScope === scope ? 'vertical-scope-btn-active' : ''}`}
+          aria-pressed={earlyChurchScope === scope}
+          onClick={() => {
+            if (earlyChurchScope === scope) return;
+            const selected = selection?.kind === 'item' ? itemsById.get(selection.id) : undefined;
+            if (selected && (scope === 'all' || (selected.startYear ?? 0) <= 62)) {
+              pendingItem.current = selected.id;
+            } else {
+              pendingScrollLeftRef.current = 0;
+              pendingScrollTopRef.current = 0;
+              setSelection({ kind: 'era', id: 'early_church' });
+            }
+            setEarlyChurchScope(scope);
+            setIsDetailSheetOpen(false);
+          }}
+        >
+          {compactChart ? (scope === 'all' ? '전체' : '사도행전')
+            : scope === 'all' ? '초대교회 전체' : '사도행전 · AD 30–62년경'}
+        </button>
+      ))}
+    </div>
+  ) : null;
+
   const variantClass =
     variant === 'embedded'
       ? 'history-timeline-embedded'
@@ -1062,6 +1179,7 @@ export function HistoryTimeline({
         isFullscreen ? 'history-timeline-fullscreen' : ''
       }`}
       data-view={displayMode}
+      data-chart={compactChart || undefined}
       aria-label="성경 역사 연대표"
     >
       {/* 상단 압축 컨트롤 영역: 표시 방식 + 시대·특집 선택 + 현재 위치 복귀 */}
@@ -1099,10 +1217,21 @@ export function HistoryTimeline({
               세로 읽기
             </button>
           )}
+          {!compactChart && fullscreenButton}
         </div>
+
+        {compactChart && (
+          <div className="chart-actions" role="group" aria-label="차트 도구">
+            {locateButton}
+            <ChartLegend layout={dedicatedEraLayout} scale={chartScale} notice={dataset.overviewNoticeKo} />
+            {fullscreenButton}
+          </div>
+        )}
 
         {/* 1. 12시대 + 특집 빠른 이동 개요 바 */}
         <div className="timeline-era-jump-box">
+          {compactChart && <button type="button" className="chart-step" aria-label="이전 시대 연대기"
+            onClick={() => handleStepChronicle(-1)}>‹</button>}
           <div
             ref={chroniclePillsRef}
             className="timeline-era-pills"
@@ -1175,100 +1304,69 @@ export function HistoryTimeline({
               })}
           </div>
 
-          <div className="timeline-scale-meta-row">
-            {variant === 'page' && displayMode === 'notes' ? (
-              <div className="era-background-heading">
-                <button type="button" ref={backgroundControlRef} onClick={toggleBackground}>
-                  <span aria-hidden="true">‹</span>
-                  {backgroundParent === 'focus' ? '시대 맞춤으로 돌아가기'
-                    : backgroundParent === 'vertical' ? '세로 읽기로 돌아가기' : '특집 차트로 돌아가기'}
-                </button>
-                <strong>역사적 배경</strong>
+          {compactChart && <button type="button" className="chart-step" aria-label="다음 시대 연대기"
+            onClick={() => handleStepChronicle(1)}>›</button>}
+
+          {!compactChart && (
+            <>
+              <div className="timeline-scale-meta-row">
+                {variant === 'page' && displayMode === 'notes' ? (
+                  <div className="era-background-heading">
+                    <button type="button" ref={backgroundControlRef} onClick={toggleBackground}>
+                      <span aria-hidden="true">‹</span>
+                      {backgroundParent === 'focus' ? '시대 맞춤으로 돌아가기'
+                        : backgroundParent === 'vertical' ? '세로 읽기로 돌아가기' : '특집 차트로 돌아가기'}
+                    </button>
+                    <strong>역사적 배경</strong>
+                  </div>
+                ) : variant === 'page' && activeSpecialChronicle ? (
+                  backgroundLink
+                ) : (
+                  <span className="timeline-scale-short">
+                    {displayMode === 'era' ? chartScale
+                      : displayMode === 'vertical' ? '시대별 역사와 관련 말씀'
+                      : displayMode === 'notes' ? '성경 시대별 역사 해설'
+                      : '왕정 이전은 사건 순서 · 통일왕국 이후는 연도'}
+                  </span>
+                )}
+                <div className="timeline-scale-actions">
+                  {(displayMode === 'era' || displayMode === 'vertical') && locateButton}
+                  <button
+                    type="button"
+                    className="timeline-info-toggle-btn"
+                    aria-expanded={isScaleNoticeOpen}
+                    onClick={() => setIsScaleNoticeOpen((prev) => !prev)}
+                  >
+                    {isScaleNoticeOpen ? '기준 접기 ▴' : 'ⓘ 기준 안내'}
+                  </button>
+                </div>
               </div>
-            ) : variant === 'page' && activeSpecialChronicle ? (
-              backgroundLink
-            ) : (
-              <span className="timeline-scale-short">
-                {displayMode === 'era' ? chartScale
-                  : displayMode === 'vertical' ? '시대별 역사와 관련 말씀'
-                  : displayMode === 'notes' ? '성경 시대별 역사 해설'
-                  : '왕정 이전은 사건 순서 · 통일왕국 이후는 연도'}
-              </span>
-            )}
-            <div className="timeline-scale-actions">
-              {(displayMode === 'era' || displayMode === 'vertical') && (
-                <button
-                  type="button"
-                  className={`timeline-ctrl-btn timeline-ctrl-locate ${currentAnchor ? 'timeline-ctrl-locate-active' : ''}`}
-                  aria-pressed={anchorMapping ? Boolean(currentAnchor) : undefined}
-                  onClick={() => {
-                    if (anchorMapping) {
-                      if (!currentAnchor) handleReturnToCurrentPosition();
-                      setShowAnchor(!currentAnchor);
-                    } else {
-                      handleReturnToCurrentPosition();
-                    }
-                  }}
-                >
-                  {anchorMapping ? `현재 본문 시점 ${currentAnchor ? '켜짐' : '꺼짐'}` : '현재 위치 복귀'}
-                </button>
-              )}
-              <button
-                type="button"
-                className="timeline-info-toggle-btn"
-                aria-expanded={isScaleNoticeOpen}
-                onClick={() => setIsScaleNoticeOpen((prev) => !prev)}
-              >
-                {isScaleNoticeOpen ? '기준 접기 ▴' : 'ⓘ 기준 안내'}
-              </button>
-            </div>
-          </div>
 
-          {isScaleNoticeOpen ? (
-            <p className="timeline-scale-notice">
-              {dataset.overviewNoticeKo}
-              {displayMode === 'era' && !activeSpecialChronicle && <>
-                {' '}◆ 주요 본문과 연결된 사건　● 사건　━ 기간　┄ 추정 연대　▨ 가능한 시기　⋯ 성경 밖의 역사　≈ 축척 변경
-                <span className="atlas-key">
-                  {dedicatedEraLayout?.tracks.map(row =>
-                    <span key={row.key} style={{ borderColor: trackInk(row.key) }}>{row.labelKo}</span>)}
-                </span>
-                {dedicatedEraObj.id === 'exile' && ' 연보라색 바탕은 포로기 앞뒤의 배경입니다.'}
-              </>}
-              {!activeSpecialChronicle && dedicatedEraObj.id === 'jesus_life' && ' 공생애의 연도와 사건 순서는 추정이며 수난 연대에는 AD 30년설과 33년설이 있습니다.'}
-            </p>
-          ) : null}
+              {isScaleNoticeOpen ? (
+                <p className="timeline-scale-notice">
+                  {dataset.overviewNoticeKo}
+                  {displayMode === 'era' && !activeSpecialChronicle && <>
+                    {' '}◆ 주요 본문과 연결된 사건　● 사건　━ 기간　┄ 추정 연대　▨ 가능한 시기　⋯ 성경 밖의 역사　≈ 축척 변경
+                    <span className="atlas-key">
+                      {dedicatedEraLayout?.tracks.map(row =>
+                        <span key={row.key} style={{ borderColor: trackInk(row.key) }}>{row.labelKo}</span>)}
+                    </span>
+                    {dedicatedEraObj.id === 'exile' && ' 연보라색 바탕은 포로기 앞뒤의 배경입니다.'}
+                  </>}
+                  {!activeSpecialChronicle && dedicatedEraObj.id === 'jesus_life' && ' 공생애의 연도와 사건 순서는 추정이며 수난 연대에는 AD 30년설과 33년설이 있습니다.'}
+                </p>
+              ) : null}
+            </>
+          )}
         </div>
-
+        {compactChart && (
+          <div className="chart-zoom" role="group" aria-label="연대표 배율">
+            {zoomControls}
+          </div>
+        )}
       </div>
 
-      {displayMode === 'era' && activeChronicle.kind === 'era' && activeChronicle.id === 'early_church' ? (
-        <div className="timeline-acts-scope" role="group" aria-label="초대교회 연대표 범위">
-          {(['all', 'acts'] as const).map((scope) => (
-            <button
-              key={scope}
-              type="button"
-              className={`vertical-scope-btn ${earlyChurchScope === scope ? 'vertical-scope-btn-active' : ''}`}
-              aria-pressed={earlyChurchScope === scope}
-              onClick={() => {
-                if (earlyChurchScope === scope) return;
-                const selected = selection?.kind === 'item' ? itemsById.get(selection.id) : undefined;
-                if (selected && (scope === 'all' || (selected.startYear ?? 0) <= 62)) {
-                  pendingItem.current = selected.id;
-                } else {
-                  pendingScrollLeftRef.current = 0;
-                  pendingScrollTopRef.current = 0;
-                  setSelection({ kind: 'era', id: 'early_church' });
-                }
-                setEarlyChurchScope(scope);
-                setIsDetailSheetOpen(false);
-              }}
-            >
-              {scope === 'all' ? '초대교회 전체' : '사도행전 · AD 30–62년경'}
-            </button>
-          ))}
-        </div>
-      ) : null}
+      {!compactChart && actsScope}
 
       {/* 3. 메인 뷰포트 프레임 */}
       <div className="timeline-viewport-frame">
@@ -1631,6 +1729,7 @@ export function HistoryTimeline({
             comparisonYear={comparisonYear}
             actsOnly={dedicatedEraObj.id === 'early_church' && earlyChurchScope === 'acts'}
             onLocate={revealItem}
+            controls={compactChart ? { left: panButton(-1), right: panButton(1), scope: actsScope, scale: chartScale } : undefined}
             viewportRef={viewportRef}
             onScrollViewport={() => onViewStateChange?.(buildCurrentState())}
             onPointerDown={handlePointerDown}
@@ -1706,65 +1805,15 @@ export function HistoryTimeline({
 
       </div>
 
-      {/* 배율 · 좌우 이동 · 전체화면 컨트롤 */}
-      {showZoomHud || (variant === 'page' && displayMode !== 'focus') ? (
+      {!compactChart && showZoomHud && (
         <div className="timeline-floating-hud" role="group" aria-label="연대표 배율 및 화면 제어">
-          {showZoomHud ? (
-            <div className="timeline-zoom-group">
-              <button
-                type="button"
-                className="timeline-hud-btn"
-                onClick={() => handleStepPan(-1)}
-                aria-label="연대표 왼쪽으로 스크롤"
-              >
-                ←
-              </button>
-              <button
-                type="button"
-                className="timeline-hud-btn"
-                disabled={zoomIndex <= 0}
-                onClick={() => handleChangeZoom(zoomIndex - 1)}
-                aria-label="연대표 축소"
-              >
-                −
-              </button>
-              <span className="timeline-zoom-label" aria-live="polite">
-                배율: {zoom.labelKo}
-              </span>
-              <button
-                type="button"
-                className="timeline-hud-btn"
-                disabled={zoomIndex >= TIMELINE_ZOOM_PRESETS.length - 1}
-                onClick={() => handleChangeZoom(zoomIndex + 1)}
-                aria-label="연대표 확대"
-              >
-                +
-              </button>
-              <button
-                type="button"
-                className="timeline-hud-btn"
-                onClick={() => handleStepPan(1)}
-                aria-label="연대표 오른쪽으로 스크롤"
-              >
-                →
-              </button>
-            </div>
-          ) : null}
-
-          {variant === 'page' ? (
-            <button
-              type="button"
-              className={`timeline-hud-btn timeline-fullscreen-btn ${
-                isFullscreen ? 'timeline-fullscreen-btn-active' : ''
-              }`}
-              aria-pressed={isFullscreen}
-              onClick={() => setIsFullscreen((prev) => !prev)}
-            >
-              {isFullscreen ? '전체화면 종료' : '⤢ 크게 보기'}
-            </button>
-          ) : null}
+          <div className="timeline-zoom-group">
+            {panButton(-1)}
+            {zoomControls}
+            {panButton(1)}
+          </div>
         </div>
-      ) : null}
+      )}
 
       {/* embedded 직접 사용 시 하위 호환 컨텍스트 스트립 */}
       {variant === 'embedded' && anchorMapping ? (
@@ -1811,6 +1860,7 @@ export function HistoryTimeline({
       {/* 5. 선택된 인물 · 사건 · 시대 · 특집 상세 바텀시트 */}
       {isDetailSheetOpen && (selectedSpecialPair || selectedItem || selectedEra) ? (
         <article
+          ref={sheetRef}
           className={`timeline-detail-sheet${dedicatedEraLayout && selectedItem ? ' atlas-detail' : ''}`}
           aria-label="선택된 역사 항목 상세 정보"
           aria-live="polite"

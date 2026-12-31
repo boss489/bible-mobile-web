@@ -36,6 +36,14 @@
 .history-timeline-page[data-view=focus] .timeline-scale-notice { display:none }
 .timeline-page-shell:has(.history-timeline-page) { height:100dvh }
 .timeline-page-shell .history-timeline-page .timeline-viewport-frame { flex:1; height:auto; min-height:235px }
+.era-modes .timeline-fullscreen-btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:0 10px;
+  align-self:center; border-radius:9px; box-shadow:none;
+}
+@media (max-width:768px), (max-height:520px) {
+  .era-modes .timeline-fullscreen-btn span { display:none }
+  .era-modes:has(.timeline-fullscreen-btn) .era-vertical-option { padding-inline:4px }
+}
 .history-timeline-page .timeline-floating-hud { position:static; flex:none; align-self:center; max-width:100%; padding:2px; background:transparent }
 .history-timeline-page .timeline-hud-btn { min-width:44px; min-height:44px }
 .history-timeline-page .timeline-zoom-group { padding:0; gap:0; box-shadow:none }

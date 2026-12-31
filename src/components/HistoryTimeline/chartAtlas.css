@@ -85,3 +85,128 @@ button.atlas-caption:hover strong { text-decoration:underline }
 @media (max-height:480px) {
   .atlas-caption { min-height:44px }
 }
+
+/* Keep the chart controls in the navigation rows, outside the scrolling grid. */
+.timeline-page-shell:has(.history-timeline-page[data-view=era]) {
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.timeline-page-shell:has(.history-timeline-page[data-view=era]) .timeline-page-main { padding:0 }
+.history-timeline-page[data-chart] { gap:0; container-type:inline-size }
+.history-timeline-fullscreen[data-view=era] {
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.timeline-page-shell .history-timeline-page[data-view=era] .timeline-viewport-frame { min-height:0; border-radius:0 }
+.history-timeline-page[data-chart] .timeline-top-bars {
+  display:grid; grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"modes actions" "eras zoom";
+  align-items:center; min-height:0; gap:3px 5px; padding:3px 5px;
+}
+[data-chart] .era-modes { grid-area:modes; min-width:0; gap:2px }
+[data-chart] .timeline-mode-switch-bar { grid-template-columns:1.4fr 1fr; gap:1px; padding:1px; border:0 }
+[data-chart] .timeline-mode-tab, [data-chart] .era-vertical-option { padding:0 4px; font-size:13px }
+[data-chart] .timeline-era-jump-box {
+  grid-area:eras; flex-direction:row; align-items:center; padding:0; border:0; background:transparent;
+}
+[data-chart] .timeline-era-pills { flex:1; gap:4px; padding-inline:6px;
+  mask-image:linear-gradient(to right, transparent, black 6px, black calc(100% - 6px), transparent);
+}
+[data-chart] .timeline-era-pill { padding:4px 10px; font-size:13px }
+[data-chart] .timeline-era-pill-active { background-image:linear-gradient(#0002,#0002) }
+[data-chart] .timeline-era-pill-active .timeline-era-pill-num { opacity:1 }
+.chart-actions,.chart-zoom { display:flex; align-items:center; justify-content:space-between }
+.chart-actions { grid-area:actions; gap:2px }
+.chart-zoom { grid-area:zoom; background:var(--bg-card); border-radius:10px; box-shadow:inset 0 0 0 1px var(--border-soft) }
+.chart-zoom .timeline-hud-btn,.chart-step { color:var(--accent-primary); font-size:20px }
+.chart-step { display:none; font-size:26px }
+.chart-actions > button,.chart-step,.chart-legend button {
+  min-width:44px; min-height:44px; padding:0 6px; border:0; cursor:pointer; border-radius:9px;
+  background:transparent; color:var(--accent-primary); font-weight:750;
+}
+.chart-actions > button { display:inline-flex; align-items:center; justify-content:center; gap:6px; font-size:13px; box-shadow:none }
+.chart-actions .timeline-fullscreen-btn,.chart-actions button[aria-pressed=true] { background:var(--accent-primary); color:white }
+.chart-actions > button:not(.timeline-fullscreen-btn):not([aria-pressed=true]):hover,.chart-step:hover,.chart-legend button:hover { background:var(--bg-subtle) }
+.chart-zoom .timeline-zoom-label { display:inline; padding:0; font-size:13px; font-variant-numeric:tabular-nums }
+[data-chart] .chart-zoom-name { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.chart-zoom-level { display:inline-block; text-align:center; line-height:1.2 }
+.chart-zoom-level small { display:block; font-size:11px; color:var(--ink-secondary) }
+.chart-actions button span,.chart-scale { display:none }
+
+[data-chart] .atlas-overview { padding:0 4px 0 10px; gap:0 }
+[data-chart] .atlas-caption { width:clamp(120px,38%,210px) }
+[data-chart] .atlas-caption :is(strong,span) { white-space:normal; word-break:keep-all; overflow-wrap:anywhere }
+[data-chart] .atlas-overview .timeline-hud-btn { color:#fff9ec; font-size:19px; border-radius:8px }
+[data-chart] .atlas-overview .timeline-hud-btn:hover { background:#34584e }
+[data-chart] .atlas-overview .timeline-acts-scope { padding:0; flex-wrap:nowrap; gap:2px }
+[data-chart] .timeline-acts-scope button { min-width:44px; color:#fff9ec; background:transparent; border:none; padding:0 6px; font-size:13px; white-space:nowrap }
+[data-chart] .timeline-acts-scope button[aria-pressed=true] { color:#1c4037; background:#f9db9b }
+.chart-legend {
+  border:1px solid var(--border-soft); background:var(--bg-card); color:var(--ink-primary); padding:0;
+  width:min(480px,92vw); border-radius:16px; box-shadow:0 12px 42px #131d1940;
+}
+.chart-legend::backdrop { background:#16231e66 }
+.chart-legend header { display:flex; align-items:center; justify-content:space-between; padding:3px 12px 3px 18px; color:var(--accent-primary); border-bottom:1px solid var(--border-soft) }
+.chart-legend button { font-size:14px }
+.chart-legend-body { max-height:calc(85dvh - 56px); overflow:auto; overscroll-behavior:contain; padding:16px 18px; font-size:14px; line-height:1.6; word-break:keep-all }
+.chart-legend-body p { margin:8px 0 0; color:var(--ink-secondary) }
+.chart-legend-body p:empty { display:none }
+.chart-symbols { display:flex; flex-wrap:wrap; gap:6px 16px; color:var(--accent-primary); margin:12px 0 }
+.chart-legend .atlas-key { border-top:1px solid var(--border-soft); padding-block:12px; font-weight:700 }
+
+@container (max-width: 479px) {
+  [data-chart] .era-vertical-option svg { display:none }
+  [data-chart] .timeline-mode-tab { min-width:44px; padding:0 2px }
+  [data-chart] .atlas-overview { flex-wrap:wrap }
+  [data-chart] .atlas-overview .timeline-acts-scope { order:-1; width:100%; padding:3px 6px 0 0 }
+}
+@container (min-width: 550px) {
+  [data-chart] .chart-step { display:block }
+  [data-chart] .atlas-caption { width:clamp(155px,30%,230px) }
+  [data-chart] .timeline-acts-scope button { flex:auto }
+}
+@container (min-width: 780px) {
+  .chart-actions button span,.chart-scale { display:inline }
+  .chart-scale { font-size:13px; word-break:keep-all; max-width:28%; margin-right:12px; color:#e8f1e8 }
+  [data-chart] .timeline-mode-switch-bar { grid-template-columns:1fr 1fr }
+  [data-chart] .timeline-mode-tab,[data-chart] .era-vertical-option { font-size:14px; padding-inline:12px }
+  [data-chart] .timeline-era-pill { padding-inline:14px }
+  .chart-actions { gap:8px }
+  .chart-actions > button { padding-inline:12px }
+  .chart-zoom-level small { display:none }
+  .chart-zoom .chart-zoom-name { position:static; width:auto; height:auto; clip-path:none; margin-right:8px }
+}
+@media (max-height:520px) and (orientation:landscape) {
+  @container (min-width:562px) {
+    .history-timeline-page[data-chart] .timeline-top-bars {
+      grid-template-areas:"modes actions eras zoom";
+      grid-template-columns:auto auto minmax(0,1fr) 128px; gap:3px; padding:2px 4px;
+    }
+    [data-chart] .era-vertical-option svg,.chart-actions button span,[data-chart] .chart-step { display:none }
+    .chart-actions { gap:0 }
+    .chart-actions > button { padding-inline:4px }
+    [data-chart] .timeline-mode-switch-bar { grid-template-columns:auto auto }
+    [data-chart] .timeline-mode-tab { min-width:44px }
+    .chart-zoom-level small { display:block }
+    .chart-zoom .chart-zoom-name { position:absolute; width:1px; height:1px; clip-path:inset(50%) }
+  }
+}
+
+.timeline-page-shell:has(.history-timeline-fullscreen) .subpage-header { visibility:hidden }
+@media (max-width: 640px) {
+  .timeline-page-shell:has(.history-timeline-page[data-view=era]) .subpage-header { padding:2px 4px; gap:2px }
+  .timeline-page-shell:has(.history-timeline-page[data-view=era]) :is(.subpage-header-left,.subpage-header-right) { width:auto; gap:2px; flex:0 1 auto }
+  .timeline-page-shell:has(.history-timeline-page[data-view=era]) .subpage-header button { padding-inline:5px }
+  .timeline-page-shell:has(.history-timeline-page[data-view=era]) .subpage-header-left > .story-switch { padding-inline:5px }
+}
+@media (max-width: 510px) {
+  .timeline-page-shell:has(.history-timeline-page[data-view=era]) .subpage-title {
+    position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+  }
+  .timeline-page-shell:has(.history-timeline-page[data-view=era]) .subpage-header-left { flex:1 0 auto; justify-content:space-between }
+  .timeline-page-shell:has(.history-timeline-page[data-view=era]) .subpage-header-left > .story-switch { margin-left:0 }
+}
+@media (max-width: 359px) {
+  .timeline-page-shell:has(.history-timeline-page[data-view=era]) .subpage-header button,
+  .timeline-page-shell:has(.history-timeline-page[data-view=era]) .subpage-header-left > .story-switch { padding-inline:2px; font-size:12px }
+  .timeline-page-shell:has(.history-timeline-page[data-view=era]) .subpage-header-right { margin-left:auto }
+  .timeline-page-shell:has(.history-timeline-page[data-view=era]) button:has(.records-badge) { flex-direction:column; gap:1px; justify-content:center; padding-block:0 }
+}

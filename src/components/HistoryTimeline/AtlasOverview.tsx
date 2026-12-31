@@ -1,8 +1,16 @@
-import { useLayoutEffect, useState, type CSSProperties, type RefObject } from 'react';
+import { useLayoutEffect, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import type { DedicatedEraChartLayout, PackedEraTimelineItem } from '../../services/historyDataService';
 import { chartFocus, overviewExtent } from './chartAtlas';
 
+export interface OverviewControls {
+  left: ReactNode;
+  right: ReactNode;
+  scope: ReactNode;
+  scale: string;
+}
+
 interface Props {
+  controls?: OverviewControls;
   layout: DedicatedEraChartLayout;
   viewport: RefObject<HTMLDivElement | null>;
   selected?: PackedEraTimelineItem;
@@ -11,16 +19,28 @@ interface Props {
   actsOnly: boolean;
 }
 
-export function AtlasOverview({ layout, viewport, selected, onLocate, comparisonYear, actsOnly }: Props) {
+export function AtlasOverview({ controls, layout, viewport, selected, onLocate, comparisonYear, actsOnly }: Props) {
   const [extent, setExtent] = useState(() => overviewExtent(0, 0, layout.canvasWidth));
+  const trackedItem = controls && selected ? selected.item.id : null;
   useLayoutEffect(() => {
     const el = viewport.current;
     if (!el) return;
     // Keep a cropped "BC 605" from reading as "605" behind the fixed row heading.
     const labels = Array.from(el.querySelectorAll<SVGTextElement>('.timeline-ruler-svg .atlas-tick-label'))
       .map(node => ({ node, box: node.getBBox?.() }));
+    const corner = el.querySelector('.timeline-corner-cell');
+    const target = trackedItem ? el.querySelector<HTMLElement>(`[data-item-id="${trackedItem}"]`) : null;
+    let wasVisible = false;
+    let lastWidth = el.clientWidth;
+    let lastHeight = el.clientHeight;
     const update = () => {
-      const col = el.querySelector('.timeline-corner-cell')?.clientWidth ?? 0;
+      const col = corner?.clientWidth ?? 0;
+      if (target && corner && lastWidth === el.clientWidth && lastHeight === el.clientHeight) {
+        const box = target.getBoundingClientRect();
+        const axis = corner.getBoundingClientRect();
+        wasVisible = box.right > axis.right && box.left < axis.left + lastWidth &&
+          box.bottom > axis.bottom && box.top < axis.top + lastHeight;
+      }
       const width = el.clientWidth - col;
       const next = overviewExtent(el.scrollLeft, width, el.scrollWidth - col);
       for (const { node, box } of labels) {
@@ -32,14 +52,22 @@ export function AtlasOverview({ layout, viewport, selected, onLocate, comparison
       setExtent(prev => prev.left === next.left && prev.width === next.width && prev.max === next.max ? prev : next);
     };
     update();
-    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
+    // On rotation keep a previously visible selection in view, but respect a deliberate pan away.
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => {
+      if (wasVisible && trackedItem && (el.clientWidth < lastWidth || el.clientHeight < lastHeight)) {
+        onLocate(trackedItem);
+      }
+      lastWidth = el.clientWidth;
+      lastHeight = el.clientHeight;
+      update();
+    });
     observer?.observe(el);
     el.addEventListener('scroll', update, { passive: true });
     return () => {
       el.removeEventListener('scroll', update);
       observer?.disconnect();
     };
-  }, [layout, viewport]);
+  }, [layout, viewport, trackedItem, onLocate]);
 
   const total = extent.width + extent.max || layout.canvasWidth;
   const middle = extent.left + extent.width / 2;
@@ -61,6 +89,9 @@ export function AtlasOverview({ layout, viewport, selected, onLocate, comparison
           {caption}
         </button>
       ) : <div className="atlas-caption">{caption}</div>}
+      {controls && <span className="chart-scale">{controls.scale}</span>}
+      {controls?.scope}
+      {controls?.left}
       <div className="atlas-mini" style={{ '--view-width': (100 * extent.width / total) + '%' } as CSSProperties}>
         <svg viewBox={`0 0 ${total} 24`} preserveAspectRatio="none" aria-hidden="true">
           {layout.tracks.map((row, i) => (
@@ -79,6 +110,7 @@ export function AtlasOverview({ layout, viewport, selected, onLocate, comparison
             if (viewport.current) viewport.current.scrollLeft = e.target.valueAsNumber;
           }} />
       </div>
+      {controls?.right}
     </div>
   );
 }

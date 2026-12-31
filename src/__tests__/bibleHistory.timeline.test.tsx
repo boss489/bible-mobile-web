@@ -735,18 +735,18 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       screen.queryByRole('article', { name: '선택된 역사 항목 상세 정보' }),
     ).not.toBeInTheDocument();
 
-    // 상단 긴 안내문은 기본 접힘이며 'ⓘ 기준 안내' 클릭 시 펼쳐진다
-    const infoToggle = screen.getByRole('button', { name: 'ⓘ 기준 안내' });
+    const infoToggle = screen.getByRole('button', { name: '범례' });
     expect(infoToggle).toHaveAttribute('aria-expanded', 'false');
     await user.click(infoToggle);
-    expect(screen.getByRole('button', { name: '기준 접기 ▴' })).toHaveAttribute(
-      'aria-expanded',
-      'true',
-    );
-    expect(screen.getByText(/왕정 이전은 세대와 사건 순서/)).toBeInTheDocument();
+    const legend = screen.getByRole('dialog', { name: '분열왕국 범례' });
+    expect(infoToggle).toHaveAttribute('aria-expanded', 'true');
+    expect(within(legend).getByText(/왕정 이전은 세대와 사건 순서/)).toBeInTheDocument();
+    const closeLegend = within(legend).getByRole('button', { name: '닫기' });
+    expect(closeLegend).toHaveFocus();
+    await user.click(closeLegend);
+    expect(legend).not.toHaveAttribute('open');
 
-    // '⤢ 크게 보기' 클릭 시 전체화면 클래스 및 스크롤 잠금 적용 후 종료 시 복원
-    const fullscreenBtn = screen.getByRole('button', { name: '⤢ 크게 보기' });
+    const fullscreenBtn = screen.getByRole('button', { name: '크게 보기' });
     await user.click(fullscreenBtn);
     expect(screen.getByRole('region', { name: '성경 역사 연대표' })).toHaveClass(
       'history-timeline-fullscreen',
@@ -1514,7 +1514,10 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     expect(patriarchChart.querySelectorAll('.timeline-patriarch-life')).toHaveLength(4);
     expect(patriarchChart.querySelectorAll('.timeline-patriarch-event')).toHaveLength(24);
     expect(within(patriarchChart).queryByText('아들')).not.toBeInTheDocument();
-    expect(screen.getByText(/아브라함 출생을 기준으로/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '범례' }));
+    const patriarchLegend = within(screen.getByRole('dialog', { name: '족장 범례' }));
+    expect(patriarchLegend.getByText(/아브라함 출생을 기준으로/)).toBeVisible();
+    await user.click(patriarchLegend.getByRole('button', { name: '닫기' }));
     await user.click(within(patriarchChart).getByRole('button', { name: /리브가와 결혼/ }));
     const patriarchDetail = screen.getByRole('article', { name: '선택된 역사 항목 상세 정보' });
     expect(within(patriarchDetail).getByText('창세기 25:20')).toBeInTheDocument();
@@ -1711,8 +1714,11 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     await user.click(within(notes).getAllByRole('button', { name: '🔍 이 시대 차트 열기' })[10]);
 
     const chart = screen.getByRole('region', { name: '예수님의 생애 전용 역사 시간축' });
-    expect(screen.getByText(/공생애의 1년 간격은 주변 기본 구간보다 5배/)).toBeInTheDocument();
-    expect(screen.getByText('축척 전환점')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '범례' }));
+    const gospelLegend = within(screen.getByRole('dialog', { name: '예수님의 생애 범례' }));
+    expect(gospelLegend.getByText(/공생애의 1년 간격은 주변 기본 구간보다 5배/)).toBeVisible();
+    expect(gospelLegend.getByText(/축척 전환점/)).toBeVisible();
+    await user.click(gospelLegend.getByRole('button', { name: '닫기' }));
     for (const [label, ids] of [
       ['탄생 · 공생애 준비', ['event-jesus-birth', 'event-jesus-temple-child', 'event-jesus-baptism', 'event-jesus-temptation']],
       ['가르침 · 제자 사역', ['event-first-disciples', 'event-samaritan-woman', 'event-twelve-apostles', 'event-sermon-mount', 'event-peter-confession', 'event-transfiguration']],

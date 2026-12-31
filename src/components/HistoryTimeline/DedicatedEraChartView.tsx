@@ -1,4 +1,5 @@
-import { AtlasOverview } from './AtlasOverview';
+import { ScaleExplanation } from './ChartLegend';
+import { AtlasOverview, type OverviewControls } from './AtlasOverview';
 import { chartFocus, linksKeyReading, minorTicks, trackInk } from './chartAtlas';
 import { useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type RefObject } from 'react';
 import {
@@ -19,6 +20,7 @@ import type {
 
 interface DedicatedEraChartViewProps {
   mode: 'era' | 'special';
+  controls?: OverviewControls;
   eraLayout: DedicatedEraChartLayout | null;
   specialChronicle: SpecialChronicle | null;
   currentFestivalEventId: string | null;
@@ -47,7 +49,7 @@ interface DedicatedEraChartViewProps {
 const SUB_LANE_HEIGHT_PX = 44;
 const TRACK_PAD_Y_PX = 3;
 export function DedicatedEraChartView({
-  mode,
+  mode, controls,
   eraLayout,
   specialChronicle,
   currentFestivalEventId,
@@ -113,7 +115,7 @@ export function DedicatedEraChartView({
   return (
     <div className={`dedicated-era-chart-wrap${eraLayout ? ' chart-atlas' : ''}`}>
       {/* 상단 시리즈 카르투슈 헤더 (이전/다음 연대기 전환 + 표기 범례) */}
-      <div
+      {!controls && <div
         className="era-chronicle-banner"
         style={{ borderLeftColor: headerColor }}
         aria-label="선택된 시대 연대기 헤더"
@@ -183,30 +185,12 @@ export function DedicatedEraChartView({
             </>
           )}
         </div>
-        {isJesusChart ? (
-          <p className="timeline-scale-notice">
-            성장기(BC 2–AD 24년) 압축 · 공생애(AD 27–30년) 확대 · AD 31년 이후 압축.
-            공생애의 1년 간격은 주변 기본 구간보다 5배 넓습니다.
-          </p>
-        ) : null}
-        {isPatriarchChart ? (
-          <p className="timeline-scale-notice">
-            아브라함 출생을 기준으로 한 상대 연대입니다.
-            막대는 생애, 원은 주요 사건을 나타냅니다.
-          </p>
-        ) : null}
-        {isExodusChart ? (
-          <p className="timeline-scale-notice">
-            여정 순서 · 광야 구간 압축 · 구간 폭은 실제 연수와 비례하지 않습니다.
-            인물 막대는 이 여정에서의 활동을 나타냅니다.
-          </p>
-        ) : null}
-        {isJudgesChart ? (
-          <p className="timeline-scale-notice">사사기 본문 순서 · 막대 길이는 실제 연수와 비례하지 않습니다.</p>
-        ) : null}
-      </div>
+        {eraLayout && (isJesusChart || isPatriarchChart || isExodusChart || isJudgesChart) && (
+          <p className="timeline-scale-notice"><ScaleExplanation layout={eraLayout} /></p>
+        )}
+      </div>}
 
-      {eraLayout && <AtlasOverview layout={eraLayout} selected={selected} comparisonYear={comparisonYear}
+      {eraLayout && <AtlasOverview controls={controls} layout={eraLayout} selected={selected} comparisonYear={comparisonYear}
         viewport={viewportRef} onLocate={onLocate} actsOnly={actsOnly} />}
 
       {/* 1) 일반 12시대 전용 차트 (시대 맞춤 좌측 고정 행 + 전용 가변 축척 눈금자) */}

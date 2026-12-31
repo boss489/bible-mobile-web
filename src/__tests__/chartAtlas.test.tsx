@@ -67,6 +67,29 @@ describe('시대별 차트', () => {
     expect(overviewExtent(1, 900, 800)).toEqual({ left: 0, width: 800, max: 0 });
   });
 
+  it('차트 위에서 배율을 조절하고 미니맵 양쪽에서 이동한다', () => {
+    const { container } = render(<HistoryTimeline dataset={data} preferredMode="era" translation="kr"
+      preferredTarget="divided_kingdom" onSelectPassage={vi.fn()} />);
+    const viewport = container.querySelector('.timeline-viewport')!;
+    const controls = screen.getByRole('group', { name: '연대표 배율' });
+    expect(controls.closest('.timeline-top-bars')).not.toBeNull();
+    expect(container.querySelector('.timeline-floating-hud')).toBeNull();
+    const zoomIn = screen.getByRole('button', { name: '연대표 확대' });
+    fireEvent.click(zoomIn);
+    expect(zoomIn).toBeDisabled();
+    expect(controls).toHaveTextContent('5 / 5');
+    fireEvent.click(screen.getByRole('button', { name: '연대표 축소' }));
+    expect(controls).toHaveTextContent('4 / 5');
+    const slider = screen.getByRole('slider', { name: '연대표 가로 위치' });
+    const right = screen.getByRole('button', { name: '연대표 오른쪽으로 스크롤' });
+    expect(slider.closest('.atlas-overview')).toContainElement(right);
+    viewport.scrollLeft = 0;
+    fireEvent.click(right);
+    expect(viewport.scrollLeft).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('button', { name: '연대표 왼쪽으로 스크롤' }));
+    expect(viewport.scrollLeft).toBe(0);
+  });
+
   it('선택한 행과 탐색 막대를 연결하고 선택한 인물로 돌아간다', () => {
     const { container } = render(<HistoryTimeline dataset={data} preferredMode="era" translation="kr"
       preferredTarget="divided_kingdom" onSelectPassage={vi.fn()} />);
