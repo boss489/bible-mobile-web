@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { HistoryTimeline } from '../components/HistoryTimeline/HistoryTimeline';
 import { chartFocus, linksKeyReading, minorTicks, overviewExtent } from '../components/HistoryTimeline/chartAtlas';
-import { buildDedicatedEraChartLayout } from '../services/historyDataService';
+import { buildDedicatedEraChartLayout, JESUS_EVENT_ORDER } from '../services/historyDataService';
 import type { BibleHistoryDataset, HistoryEraId } from '../types/history';
 
 const data: BibleHistoryDataset = JSON.parse(readFileSync('public/data/history/timeline.json', 'utf8'));
@@ -41,6 +41,47 @@ describe('시대별 차트', () => {
       x: item.barX, width: item.barWidth, label: '함락 전후 미정', uncertain: true,
     });
     expect(item.barWidth).toBeGreaterThan(44);
+  });
+
+  it('주제별로 시점 기호 아래에 발생 가능 범위를 모으고 사건 순서와 연대 폭을 유지한다', () => {
+    for (const zoom of [0, 1, 2, 3, 4]) {
+      for (const id of ['exile', 'jesus_life'] as const) {
+        const { layout } = chart(id, zoom);
+        const rows = layout.tracks.filter(row => row.items.some(e => e.item.category === 'event'));
+        expect(rows.map(row => row.key)).toEqual(id === 'exile' ? ['exl_events']
+          : ['jl_preparation', 'jl_teaching', 'jl_signs', 'jl_passion']);
+        for (const row of rows) {
+          expect(row.items.every(e => e.item.category === 'event')).toBe(true);
+          if (id === 'jesus_life') {
+            expect(row.items.map(e => e.item.id)).toEqual(
+              JESUS_EVENT_ORDER.filter(key => row.items.some(e => e.item.id === key)),
+            );
+          }
+          const points = row.items.filter(e => e.item.periodScale === 'point_or_brief');
+          expect(points.length).toBeGreaterThan(0);
+          const lastPoint = Math.max(...points.map(e => e.subLane));
+          for (const range of row.items.filter(e => e.item.periodScale === 'uncertainty_window')) {
+            expect(range.subLane).toBeGreaterThan(lastPoint);
+            const span = layout.spanToGeometry(range.item.startYear, range.item.endYear);
+            expect(range.barX).toBeCloseTo(span.x);
+            expect(range.barWidth).toBeCloseTo(span.width);
+          }
+        }
+      }
+    }
+  });
+
+  it.each([
+    ['exile', 3], ['intertestamental', 0], ['jesus_life', 7], ['early_church', 0],
+  ] as const)('%s 차트에서 실제 기간과 서신 작성 시기를 사건 발생 범위로 표시하지 않는다', (id, count) => {
+    const { container } = render(<HistoryTimeline dataset={data} preferredMode="era" translation="kr"
+      preferredTarget={id} onSelectPassage={vi.fn()} />);
+    const windows = container.querySelectorAll('[data-event-window]');
+    expect(windows).toHaveLength(count);
+    for (const button of windows) {
+      expect(button).toHaveClass('timeline-event-range');
+      expect(button.querySelector('.timeline-bar-window')).toBeInTheDocument();
+    }
   });
 
   it('주요 본문과 사건의 절 범위가 겹칠 때만 강조한다', () => {

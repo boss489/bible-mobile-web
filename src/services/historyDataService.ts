@@ -836,6 +836,7 @@ export interface EraScaleBreakMark {
 export interface PackedEraTimelineItem extends PackedTimelineItem {
   clippedLeft: boolean;
   clippedRight: boolean;
+  isEventDateWindow: boolean;
   hasUncertaintyWhisker: boolean;
   customTrackKey: string;
   customTrackLabelKo: string;
@@ -1305,6 +1306,7 @@ export function buildDedicatedEraChartLayout(
         footprintEndX: barX + totalInteractiveWidth,
         clippedLeft: geom.clippedLeft,
         clippedRight: geom.clippedRight,
+        isEventDateWindow: isRange && item.periodKind === 'event',
         hasUncertaintyWhisker: item.periodScale === 'uncertainty_window' ||
           (item.category !== 'event' && item.datePrecision === 'range'),
         customTrackKey: itemTrack.key,
@@ -1324,10 +1326,13 @@ export function buildDedicatedEraChartLayout(
       return b.barWidth - a.barWidth;
     });
 
-    const laneEnds: number[] = [];
+    // 같은 주제 안에서 시점과 발생 가능 범위를 따로 채워 본문 순서와 가로 좌표를 유지한다.
+    const regularEnds: number[] = [];
+    const windowEnds: number[] = [];
     const packed: PackedEraTimelineItem[] = [];
 
     for (const m of measured) {
+      const laneEnds = m.isEventDateWindow ? windowEnds : regularEnds;
       let chosenLane = -1;
       const laneGap = ['ret_persia', 'ec_emperors', 'ec_governors', 'jl_emperors'].includes(def.key) && m.item.category === 'ruler' ? 0 : 6;
       for (let i = 0; i < laneEnds.length; i += 1) {
@@ -1343,13 +1348,16 @@ export function buildDedicatedEraChartLayout(
       }
       packed.push({ ...m, subLane: chosenLane });
     }
+    for (const entry of packed) {
+      if (entry.isEventDateWindow) entry.subLane += regularEnds.length;
+    }
 
     return {
       key: def.key,
       labelKo: def.labelKo,
       subLabelKo: def.subLabelKo,
       defaultColor: def.color,
-      subLaneCount: Math.max(1, laneEnds.length),
+      subLaneCount: Math.max(1, regularEnds.length + windowEnds.length),
       items: packed,
     };
   });

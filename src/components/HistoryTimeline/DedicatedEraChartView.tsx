@@ -388,6 +388,7 @@ export function DedicatedEraChartView({
                           type="button"
                           data-item-id={item.id}
                           data-sub-lane={packed.subLane}
+                          data-event-window={packed.isEventDateWindow || undefined}
                           data-key-reading={keyReading || undefined}
                           onFocus={e => { if (e.currentTarget.matches(':focus-visible')) setKeyboardId(item.id); }}
                           onBlur={() => setKeyboardId(undefined)}

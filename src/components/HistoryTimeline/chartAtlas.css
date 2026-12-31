@@ -70,6 +70,16 @@ button.atlas-caption:hover strong { text-decoration:underline }
 .chart-atlas .timeline-bar-window { opacity:1; background-image:repeating-linear-gradient(-45deg,#ffffff18 0 3px,transparent 3px 7px) }
 .chart-atlas .timeline-bar-uncertain { border:1px dashed #fffcf5dc }
 .chart-atlas .timeline-event-range .timeline-bar-shape { border:1px dashed #fff8e9; border-radius:4px }
+.chart-atlas [data-event-window] .timeline-bar-shape {
+  padding:11px 0; background-clip:content-box; border:0; box-shadow:none;
+  background-image:repeating-linear-gradient(-45deg,#ffffffaa 0 3px,transparent 3px 6px);
+}
+.chart-atlas [data-event-window] .timeline-bar-shape::before {
+  content:""; position:absolute; inset:7px 0; border-inline:2px solid var(--row-ink);
+}
+.chart-atlas [data-event-window] .timeline-bar-label-inside {
+  margin-inline:6px; padding:3px 6px; line-height:18px; border-radius:4px; background-color:inherit;
+}
 .chart-atlas .timeline-item-hit-selected .timeline-bar-shape { box-shadow:0 0 0 2px #fffdf8,0 0 0 4px #903a19 }
 .chart-atlas .timeline-item-hit-selected .timeline-bar-label-outside { background:#913a19; color:white }
 .chart-atlas .timeline-item-hit:focus-visible { outline:2px solid #903a19; outline-offset:-1px }
