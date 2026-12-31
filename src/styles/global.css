@@ -570,7 +570,8 @@ input {
 
 .reading-fact-anchor { white-space: nowrap; }
 
-.reading-fact-ref {
+.reading-fact-ref,
+.study-verse-ref {
   min-width: 28px;
   min-height: 32px;
   padding: 2px 4px;
@@ -582,7 +583,8 @@ input {
   cursor: pointer;
 }
 
-.reading-fact-dialog {
+.reading-fact-dialog,
+.study-dialog {
   width: min(520px, calc(100% - 32px));
   max-width: none;
   max-height: 80dvh;
@@ -594,7 +596,8 @@ input {
   color: var(--ink-primary);
 }
 
-.reading-fact-dialog::backdrop { background: rgba(24, 21, 18, 0.52); }
+.reading-fact-dialog::backdrop,
+.study-dialog::backdrop { background: rgba(24, 21, 18, 0.52); }
 .reading-fact-dialog .reading-fact-sheet { height: auto; max-height: 80dvh; border-radius: 16px; }
 .reading-fact-dialog .layer-scroll-body { font-size: 1rem; line-height: 1.7; }
 .reading-fact-dialog .layer-scroll-body p { margin: 0 0 16px; }
@@ -675,14 +678,6 @@ input {
   text-decoration-color: var(--underline-line);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
-}
-
-.study-verse-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent-primary);
-  opacity: 0.72;
 }
 
 .verse-toast-pill {
@@ -1755,6 +1750,23 @@ input {
 
 
 /* ===== P0 절 단위 본문 탐구 패널 (VerseStudySheet) ===== */
+.study-dialog {
+  width: min(760px, calc(100% - 24px));
+  max-height: calc(100dvh - 32px);
+}
+
+.study-layer-sheet {
+  max-width: none;
+  height: min(88dvh, 780px);
+  max-height: calc(100dvh - 32px);
+  border-radius: 16px;
+}
+
+.study-layer-sheet .layer-title {
+  max-height: 3em;
+  overflow-y: auto;
+}
+
 .study-layer-header {
   align-items: flex-start;
   flex-wrap: wrap;
@@ -2175,18 +2187,27 @@ input {
   color: var(--accent-warm);
 }
 
-/* 데스크톱 넓은 화면에서 탐구 시트 가독성 최적화 */
-@media (min-width: 1024px) {
-  .study-layer-backdrop {
-    align-items: center;
-    padding: 24px;
+@media (max-width: 440px) {
+  .study-dialog .study-layer-header {
+    padding: 10px 12px;
+    gap: 6px;
   }
 
-  .study-layer-sheet {
-    max-width: 760px;
-    height: min(82dvh, 780px);
-    border-radius: 18px;
-  }
+  .study-header-main { min-width: 0; }
+  .study-title-row { gap: 4px; }
+  .study-layer-header .layer-title { font-size: 1rem; }
+  .study-header-actions { gap: 4px; }
+  .study-layer-header .layer-close-btn { padding-inline: 8px; }
+  .study-layer-header .layer-subtitle { display: none; }
+  .study-anchor-strip { padding: 8px 12px; }
+  .study-tabs { padding: 8px; gap: 4px; }
+  .study-tabs .commentary-tab-btn { padding-inline: 7px; gap: 3px; }
+}
+
+@media (max-height: 480px) {
+  .study-layer-sheet { overflow-y: auto; }
+  .study-layer-sheet .layer-scroll-body { flex: none; }
+  .study-layer-header { position: sticky; top: 0; z-index: 1; }
 }
 
 @media (max-width: 359px) {

@@ -550,7 +550,15 @@ describe('P0 통합 및 E2E 사용자 동선 검증 (F01 ~ F04)', () => {
           return { ok: true, status: 200, json: async () => MOCK_STUDY_INDEX };
         }
         if (url.endsWith('/data/study/books/30.json')) {
-          return { ok: true, status: 200, json: async () => MOCK_AMOS_STUDY_BUNDLE };
+          return { ok: true, status: 200, json: async () => ({
+            ...MOCK_AMOS_STUDY_BUNDLE,
+            crossReferencesByVerse: { 'AMOS.7.16': MOCK_AMOS_STUDY_BUNDLE.crossReferencesByVerse['AMOS.7.16'] },
+          }) };
+        }
+        if (url.endsWith('/data/reading-facts/index.json')) {
+          return { ok: true, status: 200, json: async () => ({
+            '30_7': [{ verse: 16, term: '이삭', text: '각주 설명', sourceUrl: 'https://example.com' }],
+          }) };
         }
         const m = url.match(/\/data\/bible\/(kr|en)\/(\d+)\/(\d+)\.json$/);
         if (m) {
@@ -560,6 +568,53 @@ describe('P0 통합 및 E2E 사용자 동선 검증 (F01 ~ F04)', () => {
         return { ok: false, status: 404, json: async () => ({}) };
       }),
     );
+  });
+
+  it('한 절의 각주와 탐구를 각각 열고 선택과 스크롤을 유지한 채 표식으로 돌아온다', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const study = await screen.findByRole('button', { name: '16절 본문 탐구' });
+    const fact = await screen.findByRole('button', { name: '16절 각주 1: 이삭' });
+    expect(study).toHaveTextContent('[탐구]');
+    expect(study).toHaveAttribute('aria-haspopup', 'dialog');
+    expect(fact).toHaveTextContent('[1]');
+    expect(screen.queryByRole('button', { name: '17절 본문 탐구' })).not.toBeInTheDocument();
+    window.scrollY = 320;
+    await user.click(study);
+    const dialog = screen.getByRole('dialog', { name: '아모스 7:16 본문 탐구' });
+    expect(dialog).toHaveAttribute('open');
+    expect(screen.getAllByRole('dialog')).toHaveLength(1);
+    expect(screen.getByRole('button', { name: '본문 탐구 닫기' })).toHaveFocus();
+    expect(await within(dialog).findByText('아모스 2:12')).toBeInTheDocument();
+    expect(document.body.style.position).toBe('fixed');
+    await user.keyboard('{Escape}');
+    expect(study).toHaveFocus();
+    expect(document.body.style.position).toBe('');
+    expect(window.scrollY).toBe(320);
+    expect(screen.queryByRole('toolbar')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: '15절 선택' }));
+    await user.click(fact);
+    expect(screen.getByRole('dialog')).toHaveTextContent('각주 설명');
+    await user.click(screen.getByRole('button', { name: '각주 닫기' }));
+    expect(fact).toHaveFocus();
+    await user.click(study);
+    await user.click(screen.getByRole('dialog'));
+    expect(study).toHaveFocus();
+    expect(screen.getByRole('button', { name: '15절 선택 해제' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: '16절 선택' })).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('관주 없이 문맥 해설만 있는 절은 해당 해설부터 보여 준다', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole('button', { name: '15절 본문 탐구' }));
+    expect(await screen.findByText('벧엘 제사장 아마샤의 예언 금지와 아모스의 소명 변증')).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /문맥 해설/ })).toHaveAttribute('aria-selected', 'true');
+    await user.click(screen.getByRole('tab', { name: /관련 말씀/ }));
+    expect(screen.getByText('이 구절의 관련 말씀이 아직 없습니다.')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '본문 탐구 닫기' }));
+    expect(screen.getByRole('button', { name: '15절 본문 탐구' })).toHaveFocus();
   });
 
   it('첫 절부터 하단 도구를 표시하고 선택한 여러 절을 함께 번역 비교한다', async () => {
@@ -614,7 +669,7 @@ describe('P0 통합 및 E2E 사용자 동선 검증 (F01 ~ F04)', () => {
 
     // 16절 탭 -> 인라인 도구 바 노출 -> 본문 탐구 오픈
     await user.click(screen.getByRole('button', { name: /16절 선택/ }));
-    await user.click(screen.getByRole('button', { name: /본문 탐구/ }));
+    await user.click(screen.getByRole('button', { name: '본문 탐구' }));
 
     const dialog = await screen.findByRole('dialog', { name: '아모스 7:16 본문 탐구' });
     expect(within(dialog).getByText('AMOS.7.16')).toBeInTheDocument();
@@ -719,7 +774,7 @@ describe('P0 통합 및 E2E 사용자 동선 검증 (F01 ~ F04)', () => {
 
     // 15절 선택 후 본문 탐구 오픈 (첫 요청은 지연 중)
     await user.click(screen.getByRole('button', { name: /15절 선택/ }));
-    await user.click(screen.getByRole('button', { name: /본문 탐구/ }));
+    await user.click(screen.getByRole('button', { name: '본문 탐구' }));
 
     const dialog = await screen.findByRole('dialog', { name: '아모스 7:15 본문 탐구' });
     expect(within(dialog).getByText('탐구 자료를 불러오는 중입니다...')).toBeInTheDocument();

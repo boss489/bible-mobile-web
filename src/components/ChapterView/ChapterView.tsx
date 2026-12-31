@@ -258,7 +258,7 @@ export function ChapterView({
           const isUnderlined = recordIds.has(
             makeRecordId('underline', chapterData.translation, chapterData.book, chapterData.chapter, v.verse),
           );
-          const hasStudyNotes = Boolean(studyVersesInChapter?.has(v.verse));
+          const hasStudyNotes = !v.isOmitted && studyVersesInChapter?.has(v.verse);
           const isSelected = multiSelected.has(v.verse);
           const isHighlighted = highlightedVerse === v.verse;
           const verseFacts = numberedFacts.filter(({ fact }) => fact.verse === v.verse);
@@ -282,16 +282,9 @@ export function ChapterView({
                   disabled={v.isOmitted}
                   aria-label={`${v.verse}절 ${isSelected ? '선택 해제' : '선택'}${isBookmarked ? ', 책갈피됨' : ''}${
                     isUnderlined ? ', 밑줄됨' : ''
-                  }${hasStudyNotes ? ', 탐구 해설 있음' : ''}`}
+                  }`}
                 >
                   <span className="verse-num">{v.verse}</span>
-                  {hasStudyNotes ? (
-                    <span
-                      className="study-verse-dot"
-                      title="본문 탐구 자료 있음"
-                      aria-hidden="true"
-                    />
-                  ) : null}
                   {isBookmarked ? (
                     <span className="bookmark-indicator" aria-label="책갈피 표시됨" title="책갈피">
                       🔖
@@ -330,6 +323,21 @@ export function ChapterView({
                     className={isUnderlined ? 'verse-text-underlined' : ''}
                     data-underlined={isUnderlined ? 'true' : 'false'}
                   >{v.text.slice(verseFacts.at(-1)?.offset ?? 0)}</span>
+                  {hasStudyNotes && onOpenVerseStudy ? (
+                    <button
+                      type="button"
+                      className="study-verse-ref"
+                      aria-label={`${v.verse}절 본문 탐구`}
+                      aria-haspopup="dialog"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        event.currentTarget.focus({ preventScroll: true });
+                        onOpenVerseStudy(v.verse, 'default');
+                      }}
+                    >
+                      [탐구]
+                    </button>
+                  ) : null}
                 </span>
               </div>
               {continuation?.verse === v.verse && continuation.content}

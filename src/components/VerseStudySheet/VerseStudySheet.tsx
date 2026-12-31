@@ -84,7 +84,7 @@ export function VerseStudySheet({
 }: VerseStudySheetProps) {
   useBodyScrollLock(isOpen);
 
-  const [activeTab, setActiveTab] = useState<VerseStudyTabKey>(initialTab);
+  const [selectedTab, setSelectedTab] = useState<VerseStudyTabKey | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [payload, setPayload] = useState<VerseStudyDataPayload | null>(null);
@@ -96,35 +96,30 @@ export function VerseStudySheet({
   const requestSeqRef = useRef<number>(0);
   const previewSeqRef = useRef<number>(0);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
   const tabRefs = useRef<Record<VerseStudyTabKey, HTMLButtonElement | null>>({
     references: null,
     context: null,
     translations: null,
   });
 
-  // 시트 오픈 시 초기 탭 반영 및 닫기 버튼 동기 포커스 (지연 포커스로 인한 사용자 탭 조작 방해 방지)
   useLayoutEffect(() => {
     if (!isOpen) {
       setPreview(null);
+      setPayload(null);
+      setSelectedTab(null);
       return;
     }
-    setActiveTab(initialTab);
-    closeBtnRef.current?.focus();
-  }, [isOpen, initialTab]);
-
-  // Escape 키 닫기 지원
-  useEffect(() => {
-    if (!isOpen) return;
-    const onKeyDown = (e: globalThis.KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        handleCloseWithFocusRestore();
-      }
+    const dialog = dialogRef.current!;
+    returnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    dialog.showModal();
+    closeBtnRef.current?.focus({ preventScroll: true });
+    return () => {
+      dialog.close();
+      returnFocusRef.current?.focus({ preventScroll: true });
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen, verse]);
+  }, [isOpen]);
 
   // 절 변경 또는 재시도 시 탐구 데이터 로드 (요청 식별자 + AbortController 로 레이스 컨디션 원천 차단)
   useEffect(() => {
@@ -166,18 +161,24 @@ export function VerseStudySheet({
       });
 
     return () => {
+      previewSeqRef.current++;
       controller.abort();
     };
   }, [isOpen, book, chapter, verse, translation, comparisonVerses, retrySeq, repository]);
 
-  const handleCloseWithFocusRestore = () => {
-    const targetVerseBtn = document.getElementById(`verse-btn-${verse}`);
-    onClose();
-    if (targetVerseBtn) {
-      requestAnimationFrame(() => {
-        targetVerseBtn.focus({ preventScroll: true });
-      });
+  const refCount = payload?.crossReferences.length ?? 0;
+  const ctxCount = payload?.passageContexts.length ?? 0;
+  const activeTab = selectedTab ?? (
+    initialTab === 'references' && !refCount && ctxCount > 0 ? 'context' : initialTab
+  );
+
+  const changeVerse = (nextVerse: number) => {
+    if (nextVerse === chapterVerses[0]?.verse || nextVerse === chapterVerses.at(-1)?.verse) {
+      closeBtnRef.current?.focus({ preventScroll: true });
     }
+    returnFocusRef.current = document.getElementById(`verse-btn-${nextVerse}`);
+    setSelectedTab(activeTab);
+    onChangeVerse(nextVerse);
   };
 
   const handleTabKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -189,7 +190,8 @@ export function VerseStudySheet({
         ? (idx + 1) % TABS_ORDER.length
         : (idx - 1 + TABS_ORDER.length) % TABS_ORDER.length;
     const nextKey = TABS_ORDER[nextIdx].key;
-    setActiveTab(nextKey);
+    setSelectedTab(nextKey);
+    setPreview(null);
     tabRefs.current[nextKey]?.focus();
   };
 
@@ -198,6 +200,8 @@ export function VerseStudySheet({
     if (!ref) return;
 
     const seq = ++previewSeqRef.current;
+    const panel = dialogRef.current?.querySelector('[role="tabpanel"]');
+    if (panel) panel.scrollTop = 0;
     setPreview({ ref, loading: true, verses: [], error: null });
 
     loadChapterData(translation, ref.book, ref.chapter)
@@ -250,24 +254,24 @@ export function VerseStudySheet({
     canonicalBadge = '';
   }
 
-  const refCount = payload?.crossReferences.length ?? 0;
-  const ctxCount = payload?.passageContexts.length ?? 0;
   const bookMeta = getBookMeta(book);
   const studyLabel = activeTab === 'translations' && comparisonVerses
     ? comparisonVerses.map((selected) => formatVerseRef(book, chapter, selected, 'kr')).join(', ')
     : formatVerseRef(book, chapter, verse, 'kr');
 
   return (
-    <div
-      className="layer-backdrop study-layer-backdrop"
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialogRef}
+      className="study-dialog"
       aria-label={`${studyLabel} 본문 탐구`}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) {
-          handleCloseWithFocusRestore();
+      onCancel={(event) => { event.preventDefault(); onClose(); }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          onClose();
         }
       }}
+      onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
     >
       <div className="layer-sheet study-layer-sheet">
         <div className="layer-header study-layer-header">
@@ -286,7 +290,7 @@ export function VerseStudySheet({
                 type="button"
                 className="study-step-btn"
                 disabled={prevVerseNum === null}
-                onClick={() => prevVerseNum !== null && onChangeVerse(prevVerseNum)}
+                onClick={() => prevVerseNum !== null && changeVerse(prevVerseNum)}
                 aria-label={prevVerseNum !== null ? `이전 절 (${prevVerseNum}절)` : '첫 절입니다'}
               >
                 ‹ {prevVerseNum ?? ''}
@@ -295,7 +299,7 @@ export function VerseStudySheet({
                 type="button"
                 className="study-step-btn"
                 disabled={nextVerseNum === null}
-                onClick={() => nextVerseNum !== null && onChangeVerse(nextVerseNum)}
+                onClick={() => nextVerseNum !== null && changeVerse(nextVerseNum)}
                 aria-label={nextVerseNum !== null ? `다음 절 (${nextVerseNum}절)` : '마지막 절입니다'}
               >
                 {nextVerseNum ?? ''} ›
@@ -305,7 +309,7 @@ export function VerseStudySheet({
               ref={closeBtnRef}
               type="button"
               className="layer-close-btn"
-              onClick={handleCloseWithFocusRestore}
+              onClick={onClose}
               aria-label="본문 탐구 닫기"
             >
               닫기
@@ -407,7 +411,7 @@ export function VerseStudySheet({
                   activeTab === tab.key ? 'commentary-tab-active' : ''
                 }`}
                 onClick={() => {
-                  setActiveTab(tab.key);
+                  setSelectedTab(tab.key);
                   setPreview(null);
                 }}
               >
@@ -421,6 +425,7 @@ export function VerseStudySheet({
         </div>
 
         <div
+          key={`${verse}-${activeTab}`}
           id={`study-panel-${activeTab}`}
           role="tabpanel"
           aria-labelledby={`study-tab-${activeTab}`}
@@ -823,6 +828,6 @@ export function VerseStudySheet({
           ) : null}
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }
