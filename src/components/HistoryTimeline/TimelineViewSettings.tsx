@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef, useState } from 'react';
+import { type ReactNode, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { DedicatedEraChartLayout } from '../../services/historyDataService';
 import type { TimelineDisplayMode } from '../../types/history';
 import { ChartLegend } from './ChartLegend';
@@ -12,6 +12,7 @@ const modes = [
 interface Props {
   mode: TimelineDisplayMode;
   layout: DedicatedEraChartLayout | null;
+  zoomControls: ReactNode;
   scale: string;
   notice: string;
   fullscreen: boolean;
@@ -24,7 +25,7 @@ interface Props {
 }
 
 export function TimelineViewSettings({
-  mode, layout, scale, notice, fullscreen, notes, anchorActive, onOpen, onMode, onLocate, onFullscreen,
+  mode, layout, zoomControls, scale, notice, fullscreen, notes, anchorActive, onOpen, onMode, onLocate, onFullscreen,
 }: Props) {
   const id = useId();
   const trigger = useRef<HTMLButtonElement>(null);
@@ -74,6 +75,11 @@ export function TimelineViewSettings({
                   </button>
                 ))}
               </div>
+              {layout && (
+                <div className="chart-zoom" role="group" aria-label="연대표 배율">
+                  {zoomControls}
+                </div>
+              )}
               {!notes && (mode === 'era' || mode === 'vertical') && (
                 <button type="button" aria-pressed={anchorActive} onClick={() => { close(); onLocate(); }}>
                   {anchorActive === undefined ? '현재 위치 복귀' : <>현재 본문 시점 <span>{anchorActive ? '켜짐' : '꺼짐'}</span></>}

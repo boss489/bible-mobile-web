@@ -97,7 +97,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     expect(trigger).toHaveFocus();
     expect(trigger).toHaveTextContent('차트');
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.getByRole('button', { name: '연대표 확대' })).toBeVisible();
+    expect(screen.queryByRole('button', { name: '연대표 확대' })).toBeNull();
     expect(screen.queryByRole('button', { name: '범례' })).toBeNull();
     await chooseViewSetting(user, '세로 읽기');
     expect(trigger).toHaveTextContent('세로 읽기');
@@ -106,7 +106,9 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     expect(screen.queryByRole('group', { name: /연대표 배율/ })).toBeNull();
     expect(screen.queryByText(/배율/)).toBeNull();
     expect(screen.getByRole('group', { name: '세로 읽기 범위' })).toBeVisible();
-    await chooseViewSetting(user, '기준 안내');
+    await user.click(trigger);
+    expect(screen.queryByRole('group', { name: '연대표 배율' })).toBeNull();
+    await user.click(screen.getByRole('button', { name: '기준 안내' }));
     const guide = screen.getByRole('dialog', { name: '기준 안내' });
     expect(guide).toHaveTextContent(REAL_HISTORY_DATASET.overviewNoticeKo);
     fireEvent.click(guide);
@@ -171,8 +173,14 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     const { container } = render(<HistoryTimeline dataset={REAL_HISTORY_DATASET} translation="kr"
       preferredMode={mode} preferredTarget={target.id} onSelectPassage={vi.fn()} />);
     const view = settingsTrigger();
+    await user.click(view);
+    expect(screen.queryByRole('group', { name: '연대표 배율' })).toBeNull();
+    await user.click(screen.getByRole('button', { name: '닫기' }));
     await user.click(screen.getByRole('button', { name: '역사적 배경 더 보기' }));
     expect(view).toHaveTextContent(mode === 'vertical' ? '세로 읽기' : '차트');
+    await user.click(view);
+    expect(screen.queryByRole('group', { name: '연대표 배율' })).toBeNull();
+    await user.click(screen.getByRole('button', { name: '닫기' }));
     expect(container.querySelector('.study-note-era-card-active')).toHaveAttribute('data-special-id', target.id);
     await user.click(screen.getByRole('button', { name: mode === 'vertical' ? '세로 읽기로 돌아가기' : '특집 차트로 돌아가기' }));
     expect(container.querySelector('.history-timeline-page')).toHaveAttribute('data-view', mode);
@@ -608,8 +616,9 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     expect(screen.queryByRole('group', { name: '연대표 유형 필터' })).not.toBeInTheDocument();
 
     // 확대 + 버튼 클릭
-    await user.click(screen.getByRole('button', { name: '연대표 확대' }));
+    await chooseViewSetting(user, '연대표 확대');
     expect(screen.getByText('배율: 초상세 (신약·왕정)')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '닫기' }));
 
     // 스크롤 좌표 설정
     const viewport = screen.getByRole('region', { name: '분열왕국 전용 역사 시간축' });
@@ -637,12 +646,13 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     expect(
       await screen.findByRole('heading', { name: '연대순 읽기 · 역사 연대표' }),
     ).toBeInTheDocument();
-    expect(screen.getByText('배율: 초상세 (신약·왕정)')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: '아모스 · 관련 말씀' })).toBeInTheDocument();
     const restoredViewport = screen.getByRole('region', {
       name: '분열왕국 전용 역사 시간축',
     });
     expect(restoredViewport.scrollLeft).toBe(980);
+    await user.click(settingsTrigger());
+    expect(screen.getByText('배율: 초상세 (신약·왕정)')).toBeInTheDocument();
   });
 
   it('4. 중간기 외부 역사와 서신서 작성 시기 구분: 외부 역사는 억지 성경 구절을 연결하지 않고, 서신서는 작성 시기와 관련 사건을 구분한다', async () => {
@@ -1698,7 +1708,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     const user = userEvent.setup();
     const { container } = render(<HistoryTimeline dataset={REAL_HISTORY_DATASET} translation="kr" onSelectPassage={vi.fn()} />);
     expect(container.querySelector('.timeline-peek-bar')).not.toBeInTheDocument();
-    expect(screen.getByText('배율: 상세')).toBeInTheDocument();
+    expect(screen.queryByText(/배율/)).toBeNull();
     const eraButtons = within(screen.getByRole('navigation', { name: '시대 빠른 이동' }))
       .getAllByRole('button').slice(0, 12);
 

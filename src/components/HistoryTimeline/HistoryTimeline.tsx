@@ -1161,6 +1161,7 @@ export function HistoryTimeline({
       <div className="timeline-top-bars">
         {variant === 'page' ? (
           <TimelineViewSettings mode={activeMode} layout={dedicatedEraLayout} scale={chartScale}
+            zoomControls={zoomControls}
             notice={notice} fullscreen={isFullscreen} notes={displayMode === 'notes'}
             anchorActive={anchorMapping ? Boolean(currentAnchor) : undefined}
             onOpen={() => setIsDetailSheetOpen(false)} onMode={handleChangeDisplayMode}
@@ -1296,11 +1297,6 @@ export function HistoryTimeline({
             </>
           )}
         </div>
-        {compactChart && (
-          <div className="chart-zoom" role="group" aria-label="연대표 배율">
-            {zoomControls}
-          </div>
-        )}
       </div>
 
       {variant === 'page' && (displayMode === 'notes' ? (

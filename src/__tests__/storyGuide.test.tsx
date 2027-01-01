@@ -91,31 +91,37 @@ describe('이야기 따라 읽기', () => {
     await user.click(await button(/보기 설정/));
     await user.click(await button(/^세로 읽기$/));
     expect(screen.queryByRole('button', { name: '이야기 읽기' })).toBeNull();
-    await user.click(await button(/메인 홈 화면으로 이동/));
+    await user.click(await button(/^홈$/));
     await user.click(await button(/이야기 따라 읽기/));
     expect(screen.getByRole('group', { name: '번역본 선택' })).toBeVisible();
+    expect(await button(/메인 홈 화면으로 이동/)).toHaveTextContent('홈');
+    expect(await button(/내 기록 열기/)).toBeVisible();
     await user.click(await button(/^역사 연대표$/));
     expect(await button(/보기 설정/)).toHaveTextContent('세로 읽기');
     expect(screen.getByRole('region', { name: '모바일 세로 읽기 연대기' })).toBeVisible();
     expect(await button(/^초대교회$/)).toHaveAttribute('aria-pressed', 'true');
   });
 
-  it('연대표의 번역본을 바꾸고 새로고침해도 읽던 본문은 그대로 남는다', async () => {
+  it('연대표에는 홈 아이콘과 검색만 두고 새로고침해도 홈에서 선택한 번역본과 읽던 본문을 유지한다', async () => {
     const user = userEvent.setup();
     const lastRead = JSON.stringify({ translation: 'kr', book: 1, chapter: 1, verse: 2 });
     window.localStorage.setItem('bible_web_v1:last_read', lastRead);
     const app = render(<App />);
+    await user.click(await button(/^NIV$/));
     await user.click(await button(/역사 연대표/));
-    const select = await screen.findByRole('combobox', { name: '번역본 선택' });
-    expect(select).toHaveValue('kr');
-    await user.selectOptions(select, 'NIV');
-    expect(select).toHaveValue('en');
+    const header = screen.getByRole('banner');
+    expect(within(header).getByRole('heading', { name: /역사 연대표/ })).toBeVisible();
+    expect(within(header).getByRole('button', { name: '본문 검색 열기' })).toBeVisible();
+    expect(header.querySelector('select, [aria-label*="번역본"], [aria-label^="내 기록"]')).toBeNull();
+    expect(header).not.toHaveTextContent(/개역개정|NIV|내 기록/);
+    const home = within(header).getByRole('button', { name: '홈' });
+    expect(home.querySelector('svg[aria-hidden="true"]')).toBeInTheDocument();
+    expect(home.textContent).toBe('');
     app.unmount();
     render(<App />);
-    const restored = await screen.findByRole('combobox', { name: '번역본 선택' });
-    expect(restored).toHaveValue('en');
-    await user.selectOptions(restored, '개역개정');
-    expect(restored).toHaveValue('kr');
+    await user.click(await button(/^홈$/));
+    expect(await button(/^NIV$/)).toHaveAttribute('aria-pressed', 'true');
+    expect(await button(/내 기록 열기/)).toBeVisible();
     expect(window.localStorage.getItem('bible_web_v1:last_read')).toBe(lastRead);
   });
 

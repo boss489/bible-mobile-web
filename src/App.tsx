@@ -112,6 +112,12 @@ export function App() {
     const saved = screen === 'timeline' ? window.history.state?.timelineTranslation : undefined;
     return saved === 'kr' || saved === 'en' ? saved : startPos.translation;
   });
+  useEffect(() => {
+    if (screen === 'timeline' && window.history.state?.timelineTranslation !== translation) {
+      window.history.replaceState({ ...window.history.state, timelineTranslation: translation }, '');
+    }
+  }, [screen, translation]);
+
   const [book, setBook] = useState<number>(startPos.book);
   const [chapter, setChapter] = useState<number>(startPos.chapter);
   const [activeVerse, setActiveVerse] = useState<number>(startPos.verse);
@@ -902,15 +908,20 @@ export function App() {
             <div className="subpage-header-left">
               <button
                 type="button"
-                className="nav-back-btn"
+                className={screen === 'timeline' ? 'nav-back-btn timeline-home-btn' : 'nav-back-btn'}
                 onClick={() => {
                   setTimelineBackToReader(null);
                   navigateScreen('home');
                   window.scrollTo(0, 0);
                 }}
-                aria-label="메인 홈 화면으로 이동"
+                aria-label={screen === 'timeline' ? '홈' : '메인 홈 화면으로 이동'}
               >
-                홈
+                {screen === 'timeline' ? (
+                  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M3 10.5 12 3l9 7.5M5 9v12h5v-7h4v7h5V9" />
+                  </svg>
+                ) : '홈'}
               </button>
 
               {screen === 'timeline' && timelineBackToReader ? (
@@ -948,21 +959,7 @@ export function App() {
             </div>
 
             <div className="subpage-header-right">
-              {screen === 'timeline' ? (
-                <select
-                  className="timeline-translation"
-                  aria-label="번역본 선택"
-                  value={translation}
-                  onChange={event => {
-                    const next = event.currentTarget.value === 'en' ? 'en' : 'kr';
-                    handleSwitchTranslation(next);
-                    window.history.replaceState({ ...window.history.state, timelineTranslation: next }, '');
-                  }}
-                >
-                  <option value="kr">개역개정</option>
-                  <option value="en">NIV</option>
-                </select>
-              ) : (
+              {screen === 'story' && (
                 <div className="translation-toggle" role="group" aria-label="번역본 선택">
                   <button
                     type="button"
@@ -996,15 +993,17 @@ export function App() {
                 검색
               </button>
 
-              <button
-                type="button"
-                className="toolbar-action-btn"
-                onClick={() => setIsRecordsOpen(true)}
-                aria-label={`내 기록 열기${records.length > 0 ? ` (${records.length}개)` : ''}`}
-              >
-                <span>내 기록</span>
-                {records.length > 0 ? <span className="records-badge">{records.length}</span> : null}
-              </button>
+              {screen === 'story' && (
+                <button
+                  type="button"
+                  className="toolbar-action-btn"
+                  onClick={() => setIsRecordsOpen(true)}
+                  aria-label={`내 기록 열기${records.length > 0 ? ` (${records.length}개)` : ''}`}
+                >
+                  <span>내 기록</span>
+                  {records.length > 0 ? <span className="records-badge">{records.length}</span> : null}
+                </button>
+              )}
             </div>
           </header>
 

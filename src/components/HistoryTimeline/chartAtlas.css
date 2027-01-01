@@ -215,11 +215,11 @@ body:has(.timeline-settings[open]) { overflow:hidden }
 }
 
 .timeline-page-shell:has(.history-timeline-fullscreen) .subpage-header { visibility:hidden }
-.timeline-translation {
-  min-height:44px; padding:0 6px; border:1px solid var(--border-soft); border-radius:10px;
-  font:inherit; font-size:14px; font-weight:700; color:var(--accent-primary); background:var(--bg-card); cursor:pointer;
+.timeline-page-shell .timeline-home-btn {
+  display:grid; place-items:center; min-width:44px; min-height:44px; padding:0;
 }
 @media (max-width: 768px), (max-width: 1024px) and (max-height: 520px) {
+  .chart-scale { display:none }
   .history-timeline-page[data-view=vertical] .timeline-vertical-scroll:has(.vertical-scope-bar) {
     padding-top:4px; row-gap:6px;
   }
@@ -234,12 +234,10 @@ body:has(.timeline-settings[open]) { overflow:hidden }
   .timeline-page-shell:has(.history-timeline-page) .subpage-header { padding:2px 4px; gap:2px }
   .timeline-page-shell:has(.history-timeline-page) :is(.subpage-header-left,.subpage-header-right) { width:auto; gap:2px; flex:0 1 auto }
   .timeline-page-shell:has(.history-timeline-page) .subpage-header button { padding-inline:5px }
-  .timeline-translation { font-size:13px; padding-inline:4px }
 }
 @media (max-width: 510px) {
   .timeline-page-shell:has(.history-timeline-page) .subpage-title { margin-left:6px; font-size:14px }
-  .timeline-page-shell:has(.history-timeline-page) .subpage-title span,
-  .timeline-page-shell:has(.history-timeline-page) .reader-back-route-btn + div .subpage-title {
+  .timeline-page-shell:has(.history-timeline-page) .subpage-title span {
     position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
   }
   .timeline-page-shell:has(.history-timeline-page) .subpage-header-left { flex:1; min-width:0; flex-wrap:nowrap }
@@ -249,5 +247,4 @@ body:has(.timeline-settings[open]) { overflow:hidden }
 @media (max-width: 359px) {
   .timeline-page-shell:has(.history-timeline-page) .subpage-header button { padding-inline:2px; font-size:12px }
   .timeline-page-shell:has(.history-timeline-page) .subpage-header-right { margin-left:auto }
-  .timeline-page-shell:has(.history-timeline-page) button:has(.records-badge) { flex-direction:column; gap:1px; justify-content:center; padding-block:0 }
 }

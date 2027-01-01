@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { HistoryTimeline } from '../components/HistoryTimeline/HistoryTimeline';
 import { chartFocus, linksKeyReading, minorTicks, overviewExtent } from '../components/HistoryTimeline/chartAtlas';
@@ -138,19 +138,28 @@ describe('시대별 차트', () => {
     expect(overviewExtent(1, 900, 800)).toEqual({ left: 0, width: 800, max: 0 });
   });
 
-  it('차트 위에서 배율을 조절하고 미니맵 양쪽에서 이동한다', () => {
+  it('보기 설정에서만 차트 배율을 조절하고 미니맵 양쪽에서 이동한다', () => {
     const { container } = render(<HistoryTimeline dataset={data} preferredMode="era" translation="kr"
       preferredTarget="divided_kingdom" onSelectPassage={vi.fn()} />);
     const viewport = container.querySelector('.timeline-viewport')!;
-    const controls = screen.getByRole('group', { name: '연대표 배율' });
-    expect(controls.closest('.timeline-top-bars')).not.toBeNull();
+    expect(container.querySelector('.chart-zoom')).toBeNull();
     expect(container.querySelector('.timeline-floating-hud')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /보기 설정/ }));
+    const settings = screen.getByRole('dialog', { name: '보기 설정' });
+    const controls = within(settings).getByRole('group', { name: '연대표 배율' });
+    expect(controls).toHaveTextContent('배율: 상세');
     const zoomIn = screen.getByRole('button', { name: '연대표 확대' });
     fireEvent.click(zoomIn);
     expect(zoomIn).toBeDisabled();
     expect(controls).toHaveTextContent('5 / 5');
-    fireEvent.click(screen.getByRole('button', { name: '연대표 축소' }));
-    expect(controls).toHaveTextContent('4 / 5');
+    const zoomOut = screen.getByRole('button', { name: '연대표 축소' });
+    for (let level = 4; level >= 1; level--) {
+      fireEvent.click(zoomOut);
+      expect(controls).toHaveTextContent(level + ' / 5');
+    }
+    expect(zoomOut).toBeDisabled();
+    fireEvent.click(within(settings).getByRole('button', { name: '닫기' }));
+    expect(controls).not.toBeInTheDocument();
     const slider = screen.getByRole('slider', { name: '연대표 가로 위치' });
     const right = screen.getByRole('button', { name: '연대표 오른쪽으로 스크롤' });
     expect(slider.closest('.atlas-overview')).toContainElement(right);
