@@ -99,19 +99,24 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
     expect(screen.queryByRole('button', { name: '연대표 확대' })).toBeNull();
     expect(screen.queryByRole('button', { name: '범례' })).toBeNull();
-    await chooseViewSetting(user, '세로 읽기');
-    expect(trigger).toHaveTextContent('세로 읽기');
-    expect(screen.queryByRole('button', { name: '연대표 확대' })).toBeNull();
-    expect(screen.queryByRole('button', { name: '연대표 축소' })).toBeNull();
-    expect(screen.queryByRole('group', { name: /연대표 배율/ })).toBeNull();
-    expect(screen.queryByText(/배율/)).toBeNull();
-    expect(screen.getByRole('group', { name: '세로 읽기 범위' })).toBeVisible();
+    await user.click(trigger);
+    const modeTabs = within(screen.getByRole('group', { name: '연대표 표시 방식 선택' })).getAllByRole('button');
+    expect(modeTabs.map(button => button.textContent)).toEqual(['시대 맞춤', '차트']);
+    expect(screen.queryByRole('button', { name: '기준 안내' })).toBeNull();
+    expect(screen.getByRole('button', { name: '범례' })).toBeVisible();
+    await user.click(modeTabs[0]);
+    expect(trigger).toHaveTextContent('시대 맞춤');
     await user.click(trigger);
     expect(screen.queryByRole('group', { name: '연대표 배율' })).toBeNull();
-    await user.click(screen.getByRole('button', { name: '기준 안내' }));
-    const guide = screen.getByRole('dialog', { name: '기준 안내' });
-    expect(guide).toHaveTextContent(REAL_HISTORY_DATASET.overviewNoticeKo);
-    fireEvent.click(guide);
+    expect(screen.queryByRole('button', { name: '범례' })).toBeNull();
+    expect(screen.queryByRole('button', { name: '기준 안내' })).toBeNull();
+    fireEvent.click(screen.getByRole('dialog', { name: '보기 설정' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    await user.click(screen.getByRole('button', { name: '역사적 배경 더 보기' }));
+    await user.click(trigger);
+    expect(screen.queryByRole('button', { name: '기준 안내' })).toBeNull();
+    expect(screen.queryByRole('button', { name: '세로 읽기' })).toBeNull();
+    fireEvent.click(screen.getByRole('dialog', { name: '보기 설정' }));
     expect(trigger).toHaveFocus();
     expect(screen.queryByRole('dialog')).toBeNull();
   });
@@ -608,8 +613,8 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
 
     await user.click(settingsTrigger());
     const modeTabs = within(screen.getByRole('group', { name: '연대표 표시 방식 선택' })).getAllByRole('button');
-    expect(modeTabs.map(button => button.textContent)).toEqual(['시대 맞춤', '차트', '세로 읽기']);
-    expect(screen.getByRole('button', { name: '세로 읽기' })).toHaveAttribute('aria-pressed', 'false');
+    expect(modeTabs.map(button => button.textContent)).toEqual(['시대 맞춤', '차트']);
+    expect(screen.queryByRole('button', { name: '세로 읽기' })).toBeNull();
     expect(screen.queryByRole('button', { name: /연대 노트/ })).not.toBeInTheDocument();
     expect(modeTabs[1]).toHaveAttribute('aria-pressed', 'true');
     await user.click(modeTabs[1]);
@@ -1482,7 +1487,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
 
   });
 
-  it('10. 3중 뷰 전환(시대별 차트 · 특집 · 모바일 세로 읽기 · 연대 노트) 및 본문 이동 후 뷰 상태 복원', async () => {
+  it('10. 뷰 전환(시대별 차트 · 시대 맞춤 · 특집 · 연대 노트) 및 본문 이동 후 뷰 상태 복원', async () => {
     window.localStorage.setItem('bible_web_v1:unlocked_hash', UNLOCKED_SHA256);
     const user = userEvent.setup();
     render(<App />);
@@ -1558,15 +1563,6 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     expect(within(festivalsBoard).getByText('승천일 (부활절 39일 후)')).toBeInTheDocument();
     expect(within(festivalsBoard).getByText('성령강림절 (부활절 49일 후)')).toBeInTheDocument();
     expect(within(festivalsBoard).getByText('예수 그리스도의 성육신을 기념합니다.')).toBeInTheDocument();
-    await chooseViewSetting(user, '세로 읽기');
-    const festivalsVertical = screen.getByRole('region', { name: '모바일 세로 읽기 연대기' });
-    expect(within(festivalsVertical).getByRole('status').closest('.vertical-era-title')).not.toBeNull();
-    expect(within(festivalsVertical).getByRole('button', { name: '대림절 (성탄절 전 네 번째 주일부터)' })).toBeInTheDocument();
-    expect(within(festivalsVertical).getByRole('button', { name: '성령강림절 (부활절 49일 후)' })).toBeInTheDocument();
-    if (getCurrentChurchSeason(new Date()).eventId) {
-      expect(within(festivalsVertical).getByText('현재 절기')).toBeInTheDocument();
-    }
-
     // 4) '역사적 배경 더 보기' 뷰에서 족장 시대 차트 바로 열기 동작 확인
     await user.click(screen.getByRole('button', { name: '역사적 배경 더 보기' }));
     const notesRegion = screen.getByRole('region', {
@@ -1666,53 +1662,27 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     }
     expect(churchChart.querySelector('[data-item-id="event-pentecost"]')).toHaveClass('timeline-event-point');
 
-    // 5) '세로 읽기' 전환 -> 분열왕국 선택 -> 아모스 1:1 말씀 이동 -> 연대표 복귀 시 세로 읽기 상태 그대로 유지!
-    await chooseViewSetting(user, '세로 읽기');
-    const allErasButton = screen.getByRole('button', { name: '12시대 전체 연속' });
-    await user.click(allErasButton);
-    const allEraCards = within(screen.getByRole('region', { name: '모바일 세로 읽기 연대기' }))
-      .getAllByRole('article');
-    expect(allEraCards).toHaveLength(12);
-    expect(allEraCards[0]).toHaveAttribute('aria-label', '원역사 세로 연대기');
-    expect(allEraCards[11]).toHaveAttribute('aria-label', '초대교회 세로 연대기');
-    const verticalScroll = screen.getByRole('region', { name: '모바일 세로 읽기 연대기' });
-    const patriarchs = within(verticalScroll).getByRole('article', { name: '족장 세로 연대기' });
-    verticalScroll.scrollTop = 180;
-    const viewportRect = vi.spyOn(verticalScroll, 'getBoundingClientRect')
-      .mockReturnValue({ top: 100 } as DOMRect);
-    const patriarchsRect = vi.spyOn(patriarchs, 'getBoundingClientRect')
-      .mockReturnValue({ top: 430 } as DOMRect);
-    const eraNav = screen.getByRole('navigation', { name: '시대 빠른 이동' });
-    await user.click(within(eraNav).getByRole('button', { name: /족장/ }));
-    expect(verticalScroll.scrollTop).toBe(510);
-    expect(within(verticalScroll).getAllByRole('article')).toHaveLength(12);
-    viewportRect.mockRestore();
-    patriarchsRect.mockRestore();
-    await user.click(screen.getByRole('button', { name: '선택 시대만' }));
-    await user.click(within(eraNav).getByRole('button', { name: /분열왕국/ }));
-
-    const verticalView = screen.getByRole('region', { name: '모바일 세로 읽기 연대기' });
-    expect(within(verticalView).getByText('⚖ 분열왕국 역사 해설')).toBeInTheDocument();
-
-    const amosVerseChip = within(verticalView).getAllByRole('button', { name: /아모스 1:1.*읽기/ })[0];
-    await user.click(amosVerseChip);
-
-    expect(await screen.findByRole('heading', { name: '아모스 1장' })).toBeInTheDocument();
-
+    // 5) 시대 맞춤 → 본문 이동 → 연대표 복귀 시 시대·모드 보존
+    await chooseViewSetting(user, '시대 맞춤');
+    await user.click(within(screen.getByRole('navigation', { name: '시대 빠른 이동' })).getByRole('button', { name: /분열왕국/ }));
+    const focus = screen.getByRole('region', { name: '분열왕국 시대 맞춤' });
+    fireEvent.change(within(focus).getByRole('slider'), { target: { value: '-755' } });
+    await user.click(within(focus).getByRole('button', { name: /호세아 1:1/ }));
+    expect(await screen.findByRole('heading', { name: '호세아 1장' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: '연대표로 돌아가기' }));
-    expect(settingsTrigger()).toHaveTextContent('세로 읽기');
-    expect(screen.getByRole('region', { name: '모바일 세로 읽기 연대기' })).toBeInTheDocument();
+    expect(settingsTrigger()).toHaveTextContent('시대 맞춤');
+    expect(screen.getByRole('region', { name: '분열왕국 시대 맞춤' })).toBeInTheDocument();
+    expect(screen.getByRole('slider')).toHaveValue('-755');
   });
 
   it('세로 읽기와 연대 노트에서 12시대 버튼이 선택한 내용으로 이동한다', async () => {
     const user = userEvent.setup();
-    const { container } = render(<HistoryTimeline dataset={REAL_HISTORY_DATASET} translation="kr" onSelectPassage={vi.fn()} />);
+    const { container } = render(<HistoryTimeline dataset={REAL_HISTORY_DATASET} translation="kr" preferredMode="vertical" onSelectPassage={vi.fn()} />);
     expect(container.querySelector('.timeline-peek-bar')).not.toBeInTheDocument();
     expect(screen.queryByText(/배율/)).toBeNull();
     const eraButtons = within(screen.getByRole('navigation', { name: '시대 빠른 이동' }))
       .getAllByRole('button').slice(0, 12);
 
-    await chooseViewSetting(user, '세로 읽기');
     const vertical = screen.getByRole('region', { name: '모바일 세로 읽기 연대기' });
     expect(container.querySelector('.timeline-peek-bar')).not.toBeInTheDocument();
     await user.click(within(vertical).getAllByRole('button', { name: /상세 열기$/ })[0]);

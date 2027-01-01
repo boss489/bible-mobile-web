@@ -98,6 +98,17 @@ function screenToHash(screen: AppScreen): string {
   }
 }
 
+// A previously saved vertical page is migrated to the remaining page view.
+function normalizeTimelinePageState(state: TimelineViewState | null): TimelineViewState | null {
+  if (!state) return null;
+  const normalized = state.specialBackgroundOrigin === 'vertical'
+    ? { ...state, specialBackgroundOrigin: 'era' as const }
+    : state;
+  if (state.displayMode !== 'vertical') return normalized;
+  const mode = state.activeChronicle?.kind === 'special' ? 'era' : 'focus';
+  return { ...normalized, displayMode: mode, scrollLeft: 0, scrollTop: 0, isDetailOpen: false };
+}
+
 export function App() {
   const initialSavedPos = useMemo(() => loadLastReadPosition(), []);
   const startPos = initialSavedPos ?? DEFAULT_START_POSITION;
@@ -1028,12 +1039,14 @@ export function App() {
               <HistoryTimeline
                 journeyMap={commentaryIndex?.maps['paul-mediterranean']}
                 preferredTarget={timelineAnchorOverride || timelineBackToReader ? undefined : chronology.target}
-                preferredMode={timelineAnchorOverride || timelineBackToReader ? 'era' : chronology.mode}
+                preferredMode={timelineAnchorOverride || timelineBackToReader ? 'era' : chronology.mode === 'vertical'
+                  ? historyDataset.specialChronicles?.some(special => special.id === chronology.target) ? 'era' : 'focus'
+                  : chronology.mode}
                 variant="page"
                 dataset={historyDataset}
                 translation={translation}
                 anchorMapping={timelineAnchorOverride ?? fallbackAnchorFromLastRead}
-                initialViewState={savedTimelineState}
+                initialViewState={normalizeTimelinePageState(savedTimelineState)}
                 onViewStateChange={(st) => {
                   latestTimelineStateRef.current = st;
                   // Keep per-entry scroll/zoom without writing every scroll event to local storage.

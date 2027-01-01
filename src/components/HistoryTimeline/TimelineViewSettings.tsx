@@ -6,7 +6,6 @@ import { ChartLegend } from './ChartLegend';
 const modes = [
   { mode: 'focus', label: '시대 맞춤' },
   { mode: 'era', label: '차트' },
-  { mode: 'vertical', label: '세로 읽기' },
 ] as const;
 
 interface Props {
@@ -32,8 +31,9 @@ export function TimelineViewSettings({
   const dialog = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const [panel, setPanel] = useState<'settings' | 'guide' | null>(null);
-  const label = modes.find(item => item.mode === mode)?.label;
-  const title = panel === 'guide' ? (layout ? layout.era.nameKo + ' 범례' : '기준 안내') : '보기 설정';
+  const label = mode === 'vertical' ? '세로 읽기' : modes.find(item => item.mode === mode)?.label ?? '차트';
+  const showLegend = panel === 'guide' && layout !== null;
+  const title = panel === 'guide' && layout ? layout.era.nameKo + ' 범례' : '보기 설정';
 
   useLayoutEffect(() => {
     if (!panel) return;
@@ -65,7 +65,7 @@ export function TimelineViewSettings({
             <strong id={id + '-title'}>{title}</strong>
             <button type="button" ref={closeButton} onClick={close}>닫기</button>
           </header>
-          {panel === 'settings' && (
+          {(panel === 'settings' || (panel === 'guide' && !layout)) && (
             <div className="timeline-settings-body">
               <div className="timeline-mode-switch-bar" role="group" aria-label="연대표 표시 방식 선택">
                 {modes.map(item => (
@@ -85,9 +85,9 @@ export function TimelineViewSettings({
                   {anchorActive === undefined ? '현재 위치 복귀' : <>현재 본문 시점 <span>{anchorActive ? '켜짐' : '꺼짐'}</span></>}
                 </button>
               )}
-              {(notes || mode !== 'focus') && (
+              {layout && (
                 <button type="button" onClick={() => setPanel('guide')}>
-                  {layout ? '범례' : '기준 안내'} <span aria-hidden="true">›</span>
+                  범례 <span aria-hidden="true">›</span>
                 </button>
               )}
               <button type="button" aria-pressed={fullscreen} onClick={() => { close(); onFullscreen(); }}>
@@ -98,9 +98,7 @@ export function TimelineViewSettings({
               </button>
             </div>
           )}
-          {panel === 'guide' && (layout
-            ? <ChartLegend layout={layout} scale={scale} notice={notice} />
-            : <div className="chart-legend-body" tabIndex={0}>{notice}</div>)}
+          {showLegend && <ChartLegend layout={layout} scale={scale} notice={notice} />}
         </div>
       </dialog>
     </>

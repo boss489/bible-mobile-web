@@ -83,13 +83,13 @@ describe('이야기 따라 읽기', () => {
     expect(await button(/이전 본문.*마가복음 15/)).toBeVisible();
   });
 
-  it('연대표에서 선택한 세로 읽기와 시대를 이야기 화면에서 돌아왔을 때 복원한다', async () => {
+  it('연대표에서 선택한 시대 맞춤과 시대를 이야기 화면에서 돌아왔을 때 복원한다', async () => {
     const user = userEvent.setup();
     render(<App />);
     await user.click(await button(/역사 연대표/));
     await user.click(await button(/^초대교회$/));
     await user.click(await button(/보기 설정/));
-    await user.click(await button(/^세로 읽기$/));
+    await user.click(await button(/^시대 맞춤$/));
     expect(screen.queryByRole('button', { name: '이야기 읽기' })).toBeNull();
     await user.click(await button(/^홈$/));
     await user.click(await button(/이야기 따라 읽기/));
@@ -97,9 +97,33 @@ describe('이야기 따라 읽기', () => {
     expect(await button(/메인 홈 화면으로 이동/)).toHaveTextContent('홈');
     expect(await button(/내 기록 열기/)).toBeVisible();
     await user.click(await button(/^역사 연대표$/));
-    expect(await button(/보기 설정/)).toHaveTextContent('세로 읽기');
-    expect(screen.getByRole('region', { name: '모바일 세로 읽기 연대기' })).toBeVisible();
+    expect(await button(/보기 설정/)).toHaveTextContent('시대 맞춤');
+    expect(screen.getByRole('region', { name: '초대교회 시대 맞춤' })).toBeVisible();
     expect(await button(/^초대교회$/)).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it.each(['early_church', 'passion_week'])('기존 세로 읽기 설정을 남은 보기로 복원한다 (%s)', async target => {
+    const user = userEvent.setup();
+    window.localStorage.setItem('bible_web_v1:chronology', JSON.stringify({ view: 'timeline', mode: 'vertical', target }));
+    render(<App />);
+    await user.click(await button(/역사 연대표/));
+    const trigger = await button(/보기 설정/);
+    expect(trigger).toHaveTextContent(target === 'early_church' ? '시대 맞춤' : '차트');
+    await user.click(trigger);
+    expect(screen.queryByRole('button', { name: '세로 읽기' })).toBeNull();
+    expect(screen.queryByRole('button', { name: '기준 안내' })).toBeNull();
+  });
+
+  it('기존 브라우저 기록의 세로 읽기를 같은 시대로 복원하고 번역본은 유지한다', async () => {
+    window.history.replaceState({ screen: 'timeline', timelineTranslation: 'en', timeline: {
+      scrollLeft: 0, scrollTop: 100, zoomIndex: 3, categoryFilter: 'ALL',
+      activeEraId: 'early_church', selection: { kind: 'era', id: 'early_church' },
+      activeChronicle: { kind: 'era', id: 'early_church' }, displayMode: 'vertical'
+    } }, '', '#/timeline');
+    render(<App />);
+    expect(await screen.findByRole('region', { name: '초대교회 시대 맞춤' })).toBeVisible();
+    expect(await button(/보기 설정/)).toHaveTextContent('시대 맞춤');
+    expect(window.history.state.timelineTranslation).toBe('en');
   });
 
   it('연대표에는 홈 아이콘과 검색만 두고 새로고침해도 홈에서 선택한 번역본과 읽던 본문을 유지한다', async () => {
