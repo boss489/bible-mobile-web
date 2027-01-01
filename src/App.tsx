@@ -108,7 +108,10 @@ export function App() {
   );
   const [lastReadPos, setLastReadPos] = useState<ReadingPosition | null>(initialSavedPos);
 
-  const [translation, setTranslation] = useState<TranslationId>(startPos.translation);
+  const [translation, setTranslation] = useState<TranslationId>(() => {
+    const saved = screen === 'timeline' ? window.history.state?.timelineTranslation : undefined;
+    return saved === 'kr' || saved === 'en' ? saved : startPos.translation;
+  });
   const [book, setBook] = useState<number>(startPos.book);
   const [chapter, setChapter] = useState<number>(startPos.chapter);
   const [activeVerse, setActiveVerse] = useState<number>(startPos.verse);
@@ -924,47 +927,65 @@ export function App() {
                     });
                   }}
                 >
-                  ← 읽던 본문 ({getChapterLabel(timelineBackToReader.book, timelineBackToReader.chapter, 'kr')})
+                  ← 읽던 본문 <span>({getChapterLabel(timelineBackToReader.book, timelineBackToReader.chapter, 'kr')})</span>
                 </button>
               ) : null}
 
               <div>
-                <h1 className="subpage-title">{screen === 'story' ? '이야기 따라 읽기' : '연대순 읽기 · 역사 연대표'}</h1>
+                <h1 className="subpage-title">
+                  {screen === 'story' ? '이야기 따라 읽기' : <><span>연대순 읽기 · </span>역사 연대표</>}
+                </h1>
                 <p className="subpage-subtitle">
                   {screen === 'story' ? '12시대의 주요 본문 30곳을 따라 읽습니다.' : '시대 · 왕국 · 인물 · 사건을 선택해 연결된 성경 본문으로 바로 이동합니다'}
                 </p>
               </div>
-              <button type="button" className="nav-back-btn story-switch"
-                onClick={() => screen === 'story'
-                  ? openTimeline(chronology.target ? undefined : story?.era.id)
-                  : openStory()}>
-                {screen === 'story' ? '역사 연대표' : '이야기 읽기'}
-              </button>
+              {screen === 'story' && (
+                <button type="button" className="nav-back-btn story-switch"
+                  onClick={() => openTimeline(chronology.target ? undefined : story?.era.id)}>
+                  역사 연대표
+                </button>
+              )}
             </div>
 
             <div className="subpage-header-right">
-              <div className="translation-toggle" role="group" aria-label="번역본 선택">
-                <button
-                  type="button"
-                  className={`tr-btn ${translation === 'kr' ? 'tr-btn-active' : ''}`}
-                  aria-pressed={translation === 'kr'}
-                  onClick={() => {
-                    if (translation !== 'kr') handleSwitchTranslation('kr');
+              {screen === 'timeline' ? (
+                <select
+                  className="timeline-translation"
+                  aria-label="번역본 선택"
+                  value={translation}
+                  onChange={event => {
+                    const next = event.currentTarget.value === 'en' ? 'en' : 'kr';
+                    handleSwitchTranslation(next);
+                    window.history.replaceState({ ...window.history.state, timelineTranslation: next }, '');
                   }}
                 >
-                  개역개정
-                </button>
-                <button
-                  type="button"
-                  className={`tr-btn ${translation === 'en' ? 'tr-btn-active' : ''}`}
-                  aria-pressed={translation === 'en'}
-                  onClick={() => {
-                    if (translation !== 'en') handleSwitchTranslation('en');
-                  }}
-                >
-                  NIV
-                </button>
-              </div>
+                  <option value="kr">개역개정</option>
+                  <option value="en">NIV</option>
+                </select>
+              ) : (
+                <div className="translation-toggle" role="group" aria-label="번역본 선택">
+                  <button
+                    type="button"
+                    className={`tr-btn ${translation === 'kr' ? 'tr-btn-active' : ''}`}
+                    aria-pressed={translation === 'kr'}
+                    onClick={() => {
+                      if (translation !== 'kr') handleSwitchTranslation('kr');
+                    }}
+                  >
+                    개역개정
+                  </button>
+                  <button
+                    type="button"
+                    className={`tr-btn ${translation === 'en' ? 'tr-btn-active' : ''}`}
+                    aria-pressed={translation === 'en'}
+                    onClick={() => {
+                      if (translation !== 'en') handleSwitchTranslation('en');
+                    }}
+                  >
+                    NIV
+                  </button>
+                </div>
+              )}
 
               <button
                 type="button"

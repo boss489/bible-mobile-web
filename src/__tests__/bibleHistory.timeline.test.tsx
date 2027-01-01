@@ -102,6 +102,10 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     await chooseViewSetting(user, '세로 읽기');
     expect(trigger).toHaveTextContent('세로 읽기');
     expect(screen.queryByRole('button', { name: '연대표 확대' })).toBeNull();
+    expect(screen.queryByRole('button', { name: '연대표 축소' })).toBeNull();
+    expect(screen.queryByRole('group', { name: /연대표 배율/ })).toBeNull();
+    expect(screen.queryByText(/배율/)).toBeNull();
+    expect(screen.getByRole('group', { name: '세로 읽기 범위' })).toBeVisible();
     await chooseViewSetting(user, '기준 안내');
     const guide = screen.getByRole('dialog', { name: '기준 안내' });
     expect(guide).toHaveTextContent(REAL_HISTORY_DATASET.overviewNoticeKo);
@@ -1080,7 +1084,12 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
         for (const event of layout.tracks.flatMap((track) => track.items).filter((entry) => entry.item.category === 'event' && entry.item.periodScale !== 'actual_duration')) {
           if (event.item.periodScale === 'uncertainty_window') {
             const geometry = layout.spanToGeometry(event.item.startYear, event.item.endYear);
-            expect(event.barX).toBeCloseTo(geometry.x);
+            if (era.id === 'jesus_life') {
+              expect(event.barX).toBeGreaterThanOrEqual(geometry.x);
+              expect(event.barX).toBeLessThan(layout.yearOrOrderToX(event.item.startYear! + 1));
+            } else {
+              expect(event.barX).toBeCloseTo(geometry.x);
+            }
             expect(event.barWidth).toBeCloseTo(era.id === 'jesus_life' ? 14 : geometry.width);
             expect(event.isApproximateEventMarker).toBe(era.id === 'jesus_life');
             expect(event.hasUncertaintyWhisker).toBe(era.id !== 'jesus_life');
@@ -1349,8 +1358,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
       [['event-storm-calmed', 'event-feeding-five-thousand', 'event-peter-confession', 'event-transfiguration'], 29],
       [['event-lazarus', 'event-triumphal-entry', 'event-last-supper', 'event-gethsemane-arrest', 'event-pilate-trial', 'item-crucifixion', 'event-resurrection', 'event-emmaus', 'event-ascension'], 31],
     ] as const) {
-      const positions = ids.map((id) => jesusEvents.find((entry) => entry.item.id === id)!)
-        .filter(e => e.item.periodScale !== 'uncertainty_window').map(e => e.barX);
+      const positions = ids.map((id) => jesusEvents.find((entry) => entry.item.id === id)!.barX);
       expect(positions).toEqual([...positions].sort((a, b) => a - b));
       expect(new Set(positions).size).toBe(positions.length);
       expect(positions.at(-1)).toBeLessThan(jesusLayout.yearOrOrderToX(nextYear));
@@ -1429,13 +1437,8 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
         const layout = buildDedicatedEraChartLayout(era, reversedItems, preset.index, 'ALL');
         const entries = layout.tracks.flatMap((track) => track.items);
         const group = ordered.map(id => entries.find(entry => entry.item.id === id)!);
-        if (group.some(entry => entry.item.periodScale === 'uncertainty_window')) {
-          // Different scenes share a possible start year, not invented sub-year dates.
-          expect(group.every(entry => entry.barX === layout.yearOrOrderToX(27))).toBe(true);
-        } else {
-          for (let index = 1; index < group.length; index += 1) {
-            expect(group[index].barX).toBeGreaterThan(group[index - 1].barX);
-          }
+        for (let index = 1; index < group.length; index += 1) {
+          expect(group[index].barX).toBeGreaterThan(group[index - 1].barX);
         }
         if (eraId === 'early_church') {
           const secondJourney = entries.find((entry) => entry.item.id === 'item-second-journey')!;
@@ -1771,6 +1774,7 @@ describe('성경 앱 개편: 성경순 · 연대순 읽기 및 역사 연대표 
     expect(gospelLegend.getByText(/공생애의 1년 간격은 주변 기본 구간보다 5배/)).toBeVisible();
     expect(gospelLegend.getByText(/축척 전환점/)).toBeVisible();
     expect(gospelLegend.getByText('~ 발생 시기 추정')).toBeVisible();
+    expect(gospelLegend.getByText(/추정 범위의 첫해.*왼쪽부터 사건 순서.*실제 시간 차이/)).toBeVisible();
     expect(gospelLegend.queryByText('▨ 가능한 시기')).not.toBeInTheDocument();
     await user.click(gospelLegend.getByRole('button', { name: '닫기' }));
     for (const [label, ids] of [

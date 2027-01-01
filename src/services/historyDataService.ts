@@ -1249,7 +1249,6 @@ export function buildDedicatedEraChartLayout(
         item.relativeOrder,
         item.relativeSpan,
       );
-      // A possible date is an interval, not the midpoint or a fixed event order.
       const isRange = item.category === 'event' && item.periodScale === 'uncertainty_window';
       const eventOrder = findEventOrder(era.id, item.id);
       const sameSlotEvents =
@@ -1263,7 +1262,8 @@ export function buildDedicatedEraChartLayout(
                 (!genealogy || PATRIARCH_CHRONOLOGY[candidate.id]?.start === genealogy.start))
                 .sort((a, b) => eventOrder.indexOf(a.id) - eventOrder.indexOf(b.id))
           : [];
-      const barX = !isRange && sameSlotEvents.length > 1
+      // 예수님 생애의 추정 사건도 첫해 안에서 순서만 구분한다. 선택 범위는 원래 연대를 따른다.
+      const barX = (!isRange || isApproximateEventMarker) && sameSlotEvents.length > 1
         ? geom.x + Math.round(
             (eventOrder ? mapPoint((genealogy?.start ?? item.startYear ?? 0) + 1) - geom.x : geom.width)
             * 0.75 * sameSlotEvents.indexOf(item) / (sameSlotEvents.length - 1),

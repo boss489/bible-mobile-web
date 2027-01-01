@@ -63,12 +63,19 @@ describe('시대별 차트', () => {
       });
       expect(events).toHaveLength(23);
       expect(events.every(e => e.barWidth === 14 && !e.labelInside && !e.isEventDateWindow)).toBe(true);
+      const ordered = JESUS_EVENT_ORDER.map(id => events.find(e => e.item.id === id)!);
+      for (const [index, event] of ordered.entries()) {
+        if (index > 0) expect(event.barX).toBeGreaterThan(ordered[index - 1].barX);
+        if (!event.isApproximateEventMarker) {
+          expect(chartFocus(layout, event)).toMatchObject({ x: layout.yearOrOrderToX(event.item.startYear), width: 0 });
+        }
+      }
       const approximate = events.filter(e => e.isApproximateEventMarker);
       expect(approximate).toHaveLength(7);
       for (const event of approximate) {
         expect(event.displayLabel).toMatch(/^~ /);
         const span = layout.spanToGeometry(event.item.startYear, event.item.endYear);
-        expect(event.barX).toBeCloseTo(span.x);
+        expect(event.barX).toBeGreaterThan(span.x);
         expect(chartFocus(layout, event)).toMatchObject({ x: span.x, width: span.width, uncertain: true });
       }
       expect(layout.tracks.filter(row => !rows.includes(row)).every(row => row.items.every(e => e.item.category === 'ruler' && e.barWidth > 14))).toBe(true);

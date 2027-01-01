@@ -27,6 +27,7 @@ import {
   yearToX,
 } from '../../services/historyDataService';
 import { trackInk } from './chartAtlas';
+import { jesusEventGuide } from './ChartLegend';
 import { TimelineViewSettings } from './TimelineViewSettings';
 import { EraFocus } from './EraFocus';
 import { focusGroups, scaleNote } from '../../services/eraFocus';
@@ -1044,10 +1045,8 @@ export function HistoryTimeline({
     return dataset.items.filter((it) => it.eraIds.includes(selectedEra.id)).slice(0, 12);
   }, [dataset.items, selectedEra]);
 
-  const showZoomHud =
-    displayMode === 'all' || (displayMode === 'era' && activeChronicle.kind === 'era');
-
   const compactChart = variant === 'page' && dedicatedEraLayout !== null;
+  const showZoomHud = displayMode === 'all' || (variant !== 'page' && dedicatedEraLayout !== null);
   const sheetRef = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     if (!compactChart || !isDetailSheetOpen || !sheetRef.current) return;
@@ -1063,8 +1062,9 @@ export function HistoryTimeline({
     if (!currentAnchor) handleReturnToCurrentPosition();
     if (anchorMapping) setShowAnchor(!currentAnchor);
   };
-  const notice = dataset.overviewNoticeKo + (!compactChart && !activeSpecialChronicle && dedicatedEraObj.id === 'jesus_life'
-    ? ' 공생애의 연도와 사건 순서는 추정이며 수난 연대에는 AD 30년설과 33년설이 있습니다. ~는 발생 시기 추정 사건으로 가능한 범위의 시작 위치에 표시합니다. 연도 범위는 사건을 선택해 확인하세요.' : '');
+  const notice = dataset.overviewNoticeKo + (!activeSpecialChronicle && dedicatedEraObj.id === 'jesus_life'
+    ? ' 공생애의 연도와 사건 순서는 추정이며 수난 연대에는 AD 30년설과 33년설이 있습니다.' : '')
+    + (variant !== 'page' && dedicatedEraLayout?.era.id === 'jesus_life' ? ' ' + jesusEventGuide : '');
   const locateButton = (
     <button
       type="button"
@@ -1753,7 +1753,7 @@ export function HistoryTimeline({
 
       </div>
 
-      {!compactChart && showZoomHud && (
+      {showZoomHud && (
         <div className="timeline-floating-hud" role="group" aria-label="연대표 배율 및 화면 제어">
           <div className="timeline-zoom-group">
             {panButton(-1)}

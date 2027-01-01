@@ -1,6 +1,8 @@
 import type { DedicatedEraChartLayout } from '../../services/historyDataService';
 import { trackInk } from './chartAtlas';
 
+export const jesusEventGuide = '~가 붙은 사건은 추정 범위의 첫해에 표시합니다. 같은 해의 점은 왼쪽부터 사건 순서로 읽습니다. 점 사이의 간격은 실제 시간 차이를 뜻하지 않습니다. 사건을 선택하면 추정 범위를 볼 수 있습니다.';
+
 export function ScaleExplanation({ layout }: { layout: DedicatedEraChartLayout }) {
   switch (layout.era.id) {
     case 'jesus_life':
@@ -41,7 +43,7 @@ export function ChartLegend({ layout, scale, notice }: Props) {
           <span key={row.key} style={{ borderColor: trackInk(row.key) }}>{row.labelKo}</span>)}
       </div>
       {era.id === 'exile' && <p>연보라색 바탕은 포로기 앞뒤의 배경입니다.</p>}
-      {era.id === 'jesus_life' && <p>공생애의 연도와 사건 순서는 추정이며 수난 연대에는 AD 30년설과 33년설이 있습니다. ~ 표시는 가능한 범위의 시작 위치에 놓인 사건입니다. 사건을 눌러 실제 추정 범위를 확인하세요.</p>}
+      {era.id === 'jesus_life' && <p>{jesusEventGuide}</p>}
       <p>{notice}</p>
     </div>
   );

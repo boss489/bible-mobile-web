@@ -404,7 +404,7 @@ export function DedicatedEraChartView({
                           }}
                           aria-pressed={isSelected}
                           aria-description={[
-                            packed.isApproximateEventMarker ? '발생 시기 추정, 표시 위치는 가능한 시기의 시작이며 정확한 발생 연도가 아닙니다.' : '',
+                            packed.isApproximateEventMarker ? '추정 범위의 첫해에 사건 순서대로 표시합니다. 정확한 발생 연도가 아닙니다.' : '',
                             keyReading ? '시대 주요 본문과 연결된 사건' : '',
                           ].filter(Boolean).join(' ') || undefined}
                           aria-label={`${eventOrder ? `${eventOrder}번째 사건, ` : ''}${item.recordType === 'epistle_background' ? item.nameKo : packed.displayLabel}, ${packed.customTrackLabelKo}, ${PERIOD_KIND_LABELS_KO[item.periodKind]} ${item.displayPeriodKo}${linkedJourneys.length ? `, 관련 여정: ${linkedJourneys.join(', ')}` : ''}`}
