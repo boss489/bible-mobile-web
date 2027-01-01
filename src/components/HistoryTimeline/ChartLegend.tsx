@@ -32,7 +32,7 @@ export function ChartLegend({ layout, scale, notice }: Props) {
         <span>◆ 주요 본문과 연결된 사건</span><span>● 사건</span>
         {era.id !== 'primeval' && <span>━ {era.id === 'patriarchs' ? '생애' : era.datePrecision === 'undetermined' ? '활동' : '기간'}</span>}
         {era.datePrecision !== 'undetermined' && <>
-          <span>┄ 추정 연대</span><span>▨ 가능한 시기</span><span>⋯ 성경 밖의 역사</span>
+          <span>┄ 추정 연대</span><span>{era.id === 'jesus_life' ? '~ 발생 시기 추정' : '▨ 가능한 시기'}</span><span>⋯ 성경 밖의 역사</span>
         </>}
         {layout.scaleBreaks.length > 0 && <span>≈ 축척 전환점</span>}
       </div>
@@ -41,7 +41,7 @@ export function ChartLegend({ layout, scale, notice }: Props) {
           <span key={row.key} style={{ borderColor: trackInk(row.key) }}>{row.labelKo}</span>)}
       </div>
       {era.id === 'exile' && <p>연보라색 바탕은 포로기 앞뒤의 배경입니다.</p>}
-      {era.id === 'jesus_life' && <p>공생애의 연도와 사건 순서는 추정이며 수난 연대에는 AD 30년설과 33년설이 있습니다.</p>}
+      {era.id === 'jesus_life' && <p>공생애의 연도와 사건 순서는 추정이며 수난 연대에는 AD 30년설과 33년설이 있습니다. ~ 표시는 가능한 범위의 시작 위치에 놓인 사건입니다. 사건을 눌러 실제 추정 범위를 확인하세요.</p>}
       <p>{notice}</p>
     </div>
   );

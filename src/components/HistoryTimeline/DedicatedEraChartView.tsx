@@ -168,8 +168,7 @@ export function DedicatedEraChartView({
                 추정 연대
               </span>
               <span className="tl-legend-item">
-                <i className="tl-legend-whisker" aria-hidden="true" />
-                가능 범위
+                {isJesusChart ? '~ 발생 시기 추정' : <><i className="tl-legend-whisker" aria-hidden="true" /> 가능 범위</>}
               </span>
               <span className="tl-legend-item">
                 <span className="tl-legend-diamond" aria-hidden="true">
@@ -373,7 +372,7 @@ export function DedicatedEraChartView({
                       const keyReading = linksKeyReading(eraLayout.era, item);
                       const topPx = TRACK_PAD_Y_PX + packed.subLane * SUB_LANE_HEIGHT_PX;
                       const isEvent = item.category === 'event';
-                      const isWindow = item.periodScale === 'uncertainty_window';
+                      const isWindow = item.periodScale === 'uncertainty_window' && !packed.isApproximateEventMarker;
                       const isPointEvent = isEvent && !isWindow && item.periodScale !== 'actual_duration';
                       const isUncertain =
                         !isPointEvent && (item.datePrecision === 'estimated' || item.datePrecision === 'range');
@@ -389,6 +388,7 @@ export function DedicatedEraChartView({
                           data-item-id={item.id}
                           data-sub-lane={packed.subLane}
                           data-event-window={packed.isEventDateWindow || undefined}
+                          data-approximate-event={packed.isApproximateEventMarker || undefined}
                           data-key-reading={keyReading || undefined}
                           onFocus={e => { if (e.currentTarget.matches(':focus-visible')) setKeyboardId(item.id); }}
                           onBlur={() => setKeyboardId(undefined)}
@@ -403,7 +403,10 @@ export function DedicatedEraChartView({
                             width: `${packed.visualWidth}px`,
                           }}
                           aria-pressed={isSelected}
-                          aria-description={keyReading ? '시대 주요 본문과 연결된 사건' : undefined}
+                          aria-description={[
+                            packed.isApproximateEventMarker ? '발생 시기 추정, 표시 위치는 가능한 시기의 시작이며 정확한 발생 연도가 아닙니다.' : '',
+                            keyReading ? '시대 주요 본문과 연결된 사건' : '',
+                          ].filter(Boolean).join(' ') || undefined}
                           aria-label={`${eventOrder ? `${eventOrder}번째 사건, ` : ''}${item.recordType === 'epistle_background' ? item.nameKo : packed.displayLabel}, ${packed.customTrackLabelKo}, ${PERIOD_KIND_LABELS_KO[item.periodKind]} ${item.displayPeriodKo}${linkedJourneys.length ? `, 관련 여정: ${linkedJourneys.join(', ')}` : ''}`}
                           onClick={() => onSelectItem(item)}
                         >

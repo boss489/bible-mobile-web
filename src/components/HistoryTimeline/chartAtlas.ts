@@ -60,9 +60,11 @@ export function chartFocus(layout: DedicatedEraChartLayout, entry: PackedEraTime
   const patriarch = layout.era.id === 'patriarchs' && PATRIARCH_CHRONOLOGY[item.id];
   const x = point && patriarch ? layout.yearOrOrderToX(patriarch.start)
     : point && !relative ? layout.yearOrOrderToX(item.startYear) : barX;
+  // The compact marker is not a fixed date: selecting it still highlights the actual possible range.
+  const approximateRange = entry.isApproximateEventMarker ? layout.spanToGeometry(item.startYear, item.endYear) : null;
   const phase = layout.era.id === 'conquest_judges' ? JUDGES_NARRATIVE[item.id] : undefined;
   return {
-    label, x, width: point ? 0 : barWidth,
+    label, x: approximateRange?.x ?? x, width: approximateRange?.width ?? (point ? 0 : barWidth),
     uncertain: item.periodScale === 'uncertainty_window' || item.datePrecision === 'estimated' || item.datePrecision === 'range',
     showGuide: layout.era.id !== 'conquest_judges' || Boolean(phase && !['jud_context', 'jud_ruth'].includes(phase.trackKey)),
   };

@@ -1064,7 +1064,7 @@ export function HistoryTimeline({
     if (anchorMapping) setShowAnchor(!currentAnchor);
   };
   const notice = dataset.overviewNoticeKo + (!compactChart && !activeSpecialChronicle && dedicatedEraObj.id === 'jesus_life'
-    ? ' 공생애의 연도와 사건 순서는 추정이며 수난 연대에는 AD 30년설과 33년설이 있습니다.' : '');
+    ? ' 공생애의 연도와 사건 순서는 추정이며 수난 연대에는 AD 30년설과 33년설이 있습니다. ~는 발생 시기 추정 사건으로 가능한 범위의 시작 위치에 표시합니다. 연도 범위는 사건을 선택해 확인하세요.' : '');
   const locateButton = (
     <button
       type="button"
@@ -1284,7 +1284,7 @@ export function HistoryTimeline({
                 <p className="timeline-scale-notice">
                   {notice}
                   {displayMode === 'era' && !activeSpecialChronicle && <>
-                    {' '}◆ 주요 본문과 연결된 사건　● 사건　━ 기간　┄ 추정 연대　▨ 가능한 시기　⋯ 성경 밖의 역사　≈ 축척 변경
+                    {' '}◆ 주요 본문과 연결된 사건　● 사건　━ 기간　┄ 추정 연대　{dedicatedEraObj.id === 'jesus_life' ? '~ 발생 시기 추정' : '▨ 가능한 시기'}　⋯ 성경 밖의 역사　≈ 축척 변경
                     <span className="atlas-key">
                       {dedicatedEraLayout?.tracks.map(row =>
                         <span key={row.key} style={{ borderColor: trackInk(row.key) }}>{row.labelKo}</span>)}

@@ -43,36 +43,40 @@ describe('시대별 차트', () => {
     expect(item.barWidth).toBeGreaterThan(44);
   });
 
-  it('주제별로 시점 기호 아래에 발생 가능 범위를 모으고 사건 순서와 연대 폭을 유지한다', () => {
+  it('포로기는 시점과 가능 범위를 구분하고 예수님 생애는 모든 사건을 같은 기호로 표시한다', () => {
     for (const zoom of [0, 1, 2, 3, 4]) {
-      for (const id of ['exile', 'jesus_life'] as const) {
-        const { layout } = chart(id, zoom);
-        const rows = layout.tracks.filter(row => row.items.some(e => e.item.category === 'event'));
-        expect(rows.map(row => row.key)).toEqual(id === 'exile' ? ['exl_events']
-          : ['jl_preparation', 'jl_teaching', 'jl_signs', 'jl_passion']);
-        for (const row of rows) {
-          expect(row.items.every(e => e.item.category === 'event')).toBe(true);
-          if (id === 'jesus_life') {
-            expect(row.items.map(e => e.item.id)).toEqual(
-              JESUS_EVENT_ORDER.filter(key => row.items.some(e => e.item.id === key)),
-            );
-          }
-          const points = row.items.filter(e => e.item.periodScale === 'point_or_brief');
-          expect(points.length).toBeGreaterThan(0);
-          const lastPoint = Math.max(...points.map(e => e.subLane));
-          for (const range of row.items.filter(e => e.item.periodScale === 'uncertainty_window')) {
-            expect(range.subLane).toBeGreaterThan(lastPoint);
-            const span = layout.spanToGeometry(range.item.startYear, range.item.endYear);
-            expect(range.barX).toBeCloseTo(span.x);
-            expect(range.barWidth).toBeCloseTo(span.width);
-          }
-        }
+      const exile = chart('exile', zoom).layout;
+      const row = exile.tracks.find(row => row.key === 'exl_events')!;
+      const lastPoint = Math.max(...row.items.filter(e => e.item.periodScale === 'point_or_brief').map(e => e.subLane));
+      for (const range of row.items.filter(e => e.item.periodScale === 'uncertainty_window')) {
+        expect(range.subLane).toBeGreaterThan(lastPoint);
+        const span = exile.spanToGeometry(range.item.startYear, range.item.endYear);
+        expect(range.barX).toBeCloseTo(span.x);
+        expect(range.barWidth).toBeCloseTo(span.width);
       }
+      const { layout } = chart('jesus_life', zoom);
+      const rows = layout.tracks.filter(row => row.items.some(e => e.item.category === 'event'));
+      expect(rows.map(row => row.key)).toEqual(['jl_preparation', 'jl_teaching', 'jl_signs', 'jl_passion']);
+      const events = rows.flatMap(row => {
+        expect(row.items.map(e => e.item.id)).toEqual(JESUS_EVENT_ORDER.filter(key => row.items.some(e => e.item.id === key)));
+        return row.items;
+      });
+      expect(events).toHaveLength(23);
+      expect(events.every(e => e.barWidth === 14 && !e.labelInside && !e.isEventDateWindow)).toBe(true);
+      const approximate = events.filter(e => e.isApproximateEventMarker);
+      expect(approximate).toHaveLength(7);
+      for (const event of approximate) {
+        expect(event.displayLabel).toMatch(/^~ /);
+        const span = layout.spanToGeometry(event.item.startYear, event.item.endYear);
+        expect(event.barX).toBeCloseTo(span.x);
+        expect(chartFocus(layout, event)).toMatchObject({ x: span.x, width: span.width, uncertain: true });
+      }
+      expect(layout.tracks.filter(row => !rows.includes(row)).every(row => row.items.every(e => e.item.category === 'ruler' && e.barWidth > 14))).toBe(true);
     }
   });
 
   it.each([
-    ['exile', 3], ['intertestamental', 0], ['jesus_life', 7], ['early_church', 0],
+    ['exile', 3], ['intertestamental', 0], ['jesus_life', 0], ['early_church', 0],
   ] as const)('%s 차트에서 실제 기간과 서신 작성 시기를 사건 발생 범위로 표시하지 않는다', (id, count) => {
     const { container } = render(<HistoryTimeline dataset={data} preferredMode="era" translation="kr"
       preferredTarget={id} onSelectPassage={vi.fn()} />);
@@ -82,6 +86,25 @@ describe('시대별 차트', () => {
       expect(button).toHaveClass('timeline-event-range');
       expect(button.querySelector('.timeline-bar-window')).toBeInTheDocument();
     }
+    const estimated = container.querySelectorAll('[data-approximate-event]');
+    expect(estimated).toHaveLength(id === 'jesus_life' ? 7 : 0);
+    for (const button of estimated) {
+      expect(button).toHaveClass('timeline-event-point');
+      expect(button.querySelector('.timeline-bar-window')).toBeNull();
+      expect(button).toHaveTextContent(/^~ /);
+      expect(button).toHaveAttribute('aria-description', expect.stringContaining('정확한 발생 연도가 아닙니다'));
+    }
+  });
+
+  it('추정 사건을 선택하면 원래의 연도 범위와 관련 본문을 확인할 수 있다', () => {
+    const { container } = render(<HistoryTimeline dataset={data} preferredMode="era" translation="kr"
+      preferredTarget="jesus_life" onSelectPassage={vi.fn()} />);
+    const marker = container.querySelector('[data-item-id="event-jesus-temptation"]')!;
+    fireEvent.click(marker);
+    expect(marker).toHaveAttribute('aria-pressed', 'true');
+    expect(container.querySelector('.timeline-item-hit-selected')).toBe(marker);
+    expect(container.querySelector('.atlas-guide rect')).toBeInTheDocument();
+    expect(container.querySelector('.atlas-caption')).toHaveTextContent('27–28년');
   });
 
   it('주요 본문과 사건의 절 범위가 겹칠 때만 강조한다', () => {

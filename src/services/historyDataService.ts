@@ -837,6 +837,7 @@ export interface PackedEraTimelineItem extends PackedTimelineItem {
   clippedLeft: boolean;
   clippedRight: boolean;
   isEventDateWindow: boolean;
+  isApproximateEventMarker: boolean;
   hasUncertaintyWhisker: boolean;
   customTrackKey: string;
   customTrackLabelKo: string;
@@ -1238,7 +1239,8 @@ export function buildDedicatedEraChartLayout(
         ? `${item.nameKo} (${genealogy.end - genealogy.start}세)`
         : item.shortLabelKo ?? (era.id === 'early_church' && item.recordType === 'epistle_background'
           ? item.nameKo.replace(/ 작성$/, '') : item.nameKo);
-      const displayLabel = ['dk_israel', 'dk_judah', 'ja_judah'].includes(def.key)
+      const isApproximateEventMarker = era.id === 'jesus_life' && item.category === 'event' && item.periodScale === 'uncertainty_window';
+      const displayLabel = isApproximateEventMarker ? `~ ${label}` : ['dk_israel', 'dk_judah', 'ja_judah'].includes(def.key)
         ? label.replace(/^(?:남유다|유다|북이스라엘)\s+|\s*\((?:남유다|북이스라엘)(?: 왕)?\)$/g, '')
         : label;
       const geom = mapSpan(
@@ -1273,7 +1275,7 @@ export function buildDedicatedEraChartLayout(
         item.startYear !== null && item.endYear !== null && item.endYear > item.startYear
         ? Math.max(1, mapPoint(Math.min(item.endYear, numericSpec.domainEndYear + 1)) - barX)
         : null;
-      const barWidth = isRange ? geom.width : durationWidth ?? (item.category === 'event' && item.periodScale !== 'actual_duration'
+      const barWidth = isRange && !isApproximateEventMarker ? geom.width : durationWidth ?? (item.category === 'event' && item.periodScale !== 'actual_duration'
         ? 14
         : item.periodScale === 'point_or_brief'
           ? Math.min(26, Math.max(MIN_BAR_VISUAL_PX, geom.width))
@@ -1285,7 +1287,7 @@ export function buildDedicatedEraChartLayout(
       // Reserve two balanced lines at a word boundary for longer point labels.
       // Packing depends only on the layout, never on the visible scroll window.
       let labelPx = fullLabelPx;
-      if (item.category === 'event' && !isRange && item.periodScale !== 'actual_duration' && fullLabelPx > 114) {
+      if (item.category === 'event' && (!isRange || isApproximateEventMarker) && item.periodScale !== 'actual_duration' && fullLabelPx > 114) {
         for (const split of displayLabel.matchAll(/ /g)) {
           const lineWidth = Math.max(estimateLabelWidthPx(displayLabel.slice(0, split.index)),
             estimateLabelWidthPx(displayLabel.slice(split.index + 1)));
@@ -1306,8 +1308,9 @@ export function buildDedicatedEraChartLayout(
         footprintEndX: barX + totalInteractiveWidth,
         clippedLeft: geom.clippedLeft,
         clippedRight: geom.clippedRight,
-        isEventDateWindow: isRange && item.periodKind === 'event',
-        hasUncertaintyWhisker: item.periodScale === 'uncertainty_window' ||
+        isEventDateWindow: isRange && item.periodKind === 'event' && !isApproximateEventMarker,
+        isApproximateEventMarker,
+        hasUncertaintyWhisker: (item.periodScale === 'uncertainty_window' && !isApproximateEventMarker) ||
           (item.category !== 'event' && item.datePrecision === 'range'),
         customTrackKey: itemTrack.key,
         customTrackLabelKo: itemTrack.labelKo,
